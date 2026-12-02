@@ -1,0 +1,14 @@
+{
+  "name": "rain-in-la-reconstruction",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "export": "node export.cjs",
+    "test": "node check.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.2"
+  }
+}
