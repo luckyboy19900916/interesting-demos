@@ -1,0 +1,135 @@
+{
+  "demo": "d02",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director-w2 (Antigravity image-generator raw by coordinator + Python/Pillow 12.3.0 post-processing)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "harbour-chart.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 875917,
+      "sha256": "3cc758c4020f43af189fd4503916b448e295dc0f77fd408697baa35759308042",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d02_harbour_chart_1796205211189.jpg",
+      "source_jpg_sha256": "191181265b270a7b55e2eb779dc0a7a0c9430d62946bda2ba2be9bdf2ced568f",
+      "raw_archive": "assets/d02/raw/harbour-chart.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720 (opaque RGB)"
+    },
+    {
+      "file": "lighthouse-island.png",
+      "size": [
+        320,
+        320
+      ],
+      "mode": "RGBA",
+      "bytes": 72365,
+      "sha256": "d1565d24b90904866edfb889e969b5c17bc5fcb194fa2a63cf442ff8fd3e6d64",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d02_lighthouse_island_1796205237392.jpg",
+      "source_jpg_sha256": "84f2e28470c8c6750abb44e890218b7ac434197cc4fbcccec3acec47986ff6df",
+      "raw_archive": "assets/d02/raw/lighthouse-island.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad + border flood-fill + trapped-pocket chroma key + full despill of 2px outer ring + ring-1 feather + anti-halo RGB bleed; trimmed, LANCZOS scaled, bbox bottom at (0.5,0.9); contract base waterline (0.50,0.84)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          51,
+          13,
+          51,
+          32
+        ],
+        "pass": true
+      }
+    },
+    {
+      "file": "tide-gate-rocks.png",
+      "size": [
+        384,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 108577,
+      "sha256": "3c8693283efa59d66db4c847d69748b2ad35534fc84c2bef07e52565d5abe317",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d02_tide_gate_rocks_1796205255779.jpg",
+      "source_jpg_sha256": "e06298a1bac0a9bc1881ac36024a700559262d9cde8b3cfa80ac5ae162599ef6",
+      "raw_archive": "assets/d02/raw/tide-gate-rocks.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "48px #FF00FF pad + border flood-fill + trapped-pocket chroma key + full despill of 2px outer ring + ring-1 feather + anti-halo RGB bleed; trimmed, LANCZOS scaled, bbox center at (0.4845,0.52); contract gate gap centre (0.50,0.56)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          31,
+          21,
+          42,
+          10
+        ],
+        "pass": true
+      }
+    },
+    {
+      "file": "fishing-boat.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "bytes": 25042,
+      "sha256": "21aee51efb3054046f8b831b0a5a1186fdd9ab6dd71a16cd1d2b1d36e06495c7",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d02_fishing_boat_1796205272220.jpg",
+      "source_jpg_sha256": "81a30307b869c5b176b13ad06ed37629056cd4c69b5e9e050471e52a1aabb44a",
+      "raw_archive": "assets/d02/raw/fishing-boat.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad + border flood-fill + trapped-pocket chroma key + full despill of 2px outer ring + ring-1 feather + anti-halo RGB bleed; trimmed, LANCZOS scaled, bbox center at (0.5,0.52); contract hull waterline (0.50,0.68)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          11,
+          38,
+          11,
+          31
+        ],
+        "pass": true
+      }
+    }
+  ]
+}

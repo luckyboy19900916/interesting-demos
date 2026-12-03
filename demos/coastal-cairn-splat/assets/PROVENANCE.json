@@ -1,0 +1,73 @@
+{
+  "asset": "coastal-cairn.splat",
+  "title": "岬角石冢 · Coastal Cairn",
+  "origin": "100% original procedurally synthesized 3D Gaussian Splatting binary (generated locally by demos/d12/generate_splat.py; NOT a third-party academic or external capture)",
+  "license": "MIT",
+  "license_text": "MIT License\nCopyright (c) 2026 D12 Coastal Cairn contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+  "format": "antimatter15-splat-32B (3f32 pos, 3f32 scale, 4u8 rgba, 4u8 rot_wxyz)",
+  "seed": 20261202,
+  "splat_count": 16300,
+  "byte_length": 521600,
+  "sha256": "17ff2ccc58e8fb048c71794c5e09feeb292afcd4b0ae892f59fc9d3c55eea471",
+  "bounds": {
+    "min": [
+      -2.7675671577453613,
+      -0.30959126353263855,
+      -2.7756757736206055
+    ],
+    "max": [
+      2.7758851051330566,
+      2.761866569519043,
+      2.7573587894439697
+    ],
+    "center": [
+      0.004158973693847656,
+      1.2261376529932022,
+      -0.009158492088317871
+    ],
+    "radius": 3.054331735774326
+  },
+  "bounds_definition": "AABB and enclosing radius of decoded float32 Gaussian centers; Gaussian support extends beyond these bounds.",
+  "recommended_camera": {
+    "target": [
+      -0.1,
+      0.9,
+      0.0
+    ],
+    "distance": 7.6,
+    "yaw": 0.63,
+    "pitch": 0.34
+  },
+  "camera_convention": "Radians; camera = target + distance * [sin(yaw)*cos(pitch), sin(pitch), cos(yaw)*cos(pitch)]; Y-up.",
+  "part_counts": {
+    "tidal_water_foam_and_beacon_reflections": 3000,
+    "basalt_headland_arch_and_carved_stair": 4500,
+    "cairn_stone_lantern_copper_roof_and_glow": 3800,
+    "two_windswept_black_pines": 2800,
+    "cedar_jetty_rope_dock_lantern_and_signal_buoy": 1800,
+    "coastal_mist_and_lantern_motes": 400
+  },
+  "generator": {
+    "path": "demos/d12/generate_splat.py",
+    "sha256": "1a4bb5e51474334ca0176cd16564be0fdd3b8af1154c9c77636b1ae3fceba4f3",
+    "dependencies": "Python 3 standard library only: math, struct, random, json, hashlib, pathlib",
+    "method": "Analytic closed surfaces, area-weighted triangle surfels, oriented curve tubes, low-discrepancy water discs, procedural baked lighting; no machine learning or captured input.",
+    "external_assets": [],
+    "determinism": "Fixed local random.Random seed, stable iteration order, no timestamps or environment-dependent metadata. Byte-identical reruns on the same Python/math runtime; last-bit libm differences across platforms are possible."
+  },
+  "validation": {
+    "record_size_bytes": 32,
+    "all_records_checked": true,
+    "finite_positions_and_scales": true,
+    "linear_scale_range": [
+      0.008,
+      0.45
+    ],
+    "quaternion_order": "wxyz",
+    "canonical_qw_nonnegative": true,
+    "max_prequantization_quaternion_norm_error": 2.220446049250313e-16,
+    "quantization": "clamp(round(q * 128 + 128), 0, 255); normalize after decoding",
+    "byte_length_equals_count_times_32": true
+  },
+  "rendering_notes": "Real 3D anisotropic Gaussians with baked sRGB color/opacity. Pixelation is a viewer effect. Mobile frame rate depends on renderer, resolution, sorting, and GPU; no performance benchmark is claimed."
+}

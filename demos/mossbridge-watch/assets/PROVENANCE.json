@@ -1,0 +1,126 @@
+{
+  "demo": "d10",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director (Antigravity image-generator + Python/Pillow 12.3.0)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "battlefield-map.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1547026,
+      "sha256": "ab618e65c02d0d83f159d6c14c0da6e5d3e9ae2790261210c12ea21a0f9b41a9",
+      "source_kind": "antigravity-image-generator+composite",
+      "raw_archive": [
+        "assets/d10/raw/valley-terrain.png",
+        "assets/d10/raw/flagstone-tile.png",
+        "assets/d10/raw/stone-bridge.png",
+        "assets/d10/raw/keep-gate.png",
+        "assets/d10/raw/plinth.png"
+      ],
+      "processing": "Pixel-exact composite aligned to #9 W0..W9 road, N->S glowing river, bridge crown (610,298), Keep Gate (1215,485), and 5 elevated stone plinths P0..P4",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "tower-archer.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bytes": 37085,
+      "sha256": "4c7d86af880692b04a5518a137c8a75852d511497d6d87bc11d46baa13d1a8ee",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d10/raw/tower-archer.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 192x192 base centered at (0.5, 0.85)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "tower-lantern.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bytes": 52506,
+      "sha256": "de80a062254c0d36cc4f6124bfa6444fe500ae2584afadbf00e076f571acd322",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d10/raw/tower-lantern.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 192x192 base centered at (0.5, 0.85)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "tower-ballista.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bytes": 61453,
+      "sha256": "658d8bc7f70fb00294d517c48c9649855d83d650579b0a6c03c060f760293847",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d10/raw/tower-ballista.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 192x192 base centered at (0.5, 0.85)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "enemy-wisp.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 24995,
+      "sha256": "a7a2d28eec24c6a433da24f7292c78aa33918b77b5e26b415657a7419469164a",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d10/raw/enemy-wisp.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 128x128 facing right, foot anchor (0.5, 0.78)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "enemy-stalker.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 22091,
+      "sha256": "02ffd2b6dd00841a50edeb6d01e7c0f9100f5f9f15fb860a5a859ed7338a0bde",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d10/raw/enemy-stalker.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 128x128 facing right, foot anchor (0.5, 0.78)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "enemy-ram.png",
+      "size": [
+        160,
+        160
+      ],
+      "mode": "RGBA",
+      "bytes": 40203,
+      "sha256": "ee965218edf4966aee9d419f8902076d2859453f276b85739012d5af926b6c88",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d10/raw/enemy-ram.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 160x160 facing right, foot anchor (0.5, 0.78)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "vfx-atlas.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 17355,
+      "sha256": "912502ba47dcc44ddc57a9b79d97b399f66ccea2a3c8ced21995abcd28af0200",
+      "source_kind": "procedural-painterly-supersampled",
+      "raw_archive": null,
+      "processing": "4x supersampled (1024x256 -> 256x64 LANCZOS) painterly VFX atlas: arrow, lantern ember, brass bolt, stone-gold burst",
+      "qa": "visually verified via read_file"
+    }
+  ]
+}

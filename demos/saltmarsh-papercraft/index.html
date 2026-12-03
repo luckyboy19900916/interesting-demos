@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b7ac96">
+  <title>Saltmarsh · 纸艺立体书</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main aria-label="Saltmarsh interactive paper diorama">
+    <div id="stage" tabindex="0" aria-label="Explore the saltmarsh. Click the paper to walk, drag to look around, or use arrow keys and W A S D. Press V to change view." aria-describedby="hint">
+      <canvas id="scene" aria-label="A watercolor saltmarsh folded from paper"></canvas>
+      <div id="fallback" role="img" aria-label="A paper saltmarsh with reeds, a lighthouse and an origami heron">
+        <svg viewBox="0 0 1000 720" aria-hidden="true">
+          <defs>
+            <filter id="paper-shadow"><feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#5a5140" flood-opacity=".25"/></filter>
+            <pattern id="linen" width="360" height="360" patternUnits="userSpaceOnUse"><image href="./assets/table-linen.png" width="360" height="360"/></pattern>
+          </defs>
+          <rect width="1000" height="720" fill="url(#linen)"/>
+          <g filter="url(#paper-shadow)" transform="translate(95 190) rotate(-7 400 200)">
+            <rect x="-5" y="5" width="810" height="423" rx="2" fill="#cfc3a7"/>
+            <rect x="-2" y="1" width="805" height="418" fill="#e9dfc8"/>
+            <image href="./assets/marsh-map-albedo.png" width="800" height="412" preserveAspectRatio="none"/>
+            <image href="./assets/lighthouse-cutout.png" x="35" y="-84" width="145" height="145"/>
+            <image href="./assets/reeds-cutout.png" x="592" y="115" width="150" height="150"/>
+            <image id="fallback-heron" href="./assets/heron-body-tex.png" x="444" y="7" width="175" height="175"/>
+            <image href="./assets/reeds-cutout.png" x="390" y="139" width="130" height="130"/>
+            <path d="M105 295l15-44 16 44-15-8z" fill="#c96c4a"/>
+          </g>
+        </svg>
+        <p id="fallback-notice" role="status">Opening the paper landscape…</p>
+      </div>
+    </div>
+    <header class="edition" aria-label="Saltmarsh, a paper landscape">
+      <p class="eyebrow"><span class="edition-mark">W / 01</span> FIELDNOTES IN PAPER</p>
+      <h1>Saltmarsh<span lang="zh">纸艺立体书</span></h1>
+      <p class="subtitle">A little closer. A world unfolds.</p>
+    </header>
+    <p id="hint" class="hint">Click the paper to wander <span>·</span> Drag to look around <span>·</span> WASD / ↑↓←→</p>
+    <div class="folio-label" aria-hidden="true"><span>07</span> THE TIDAL FOLIO <i></i> A STUDY IN STILLNESS</div>
+    <nav class="actions" aria-label="Diorama actions">
+      <button id="walkBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 14-1 14-10 0-4-6-5-6-1 0 3 6 4 6-1M3 19h4"/></svg><span>Walk closer</span></button>
+      <button id="viewBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Zm0 6 9 5 9-5M12 14v6"/></svg><span>Shore view</span></button>
+    </nav>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

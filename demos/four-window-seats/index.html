@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ece3d0">
+  <title>窗边的四个座位 · 午后茶室</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main id="app">
+    <header class="masthead">
+      <div class="edition"><span class="leaf">❧</span> 午后茶室 <span class="edition-line"></span> 一道小小的座次谜题</div>
+      <div class="title-row"><h1>窗边的四个座位</h1><span class="chapter">茶室手记 <b>09</b></span></div>
+      <p class="intro">阳光刚好，茶还温着。为三位朋友，找到各自喜欢的座位。</p>
+    </header>
+
+    <section class="tearoom" aria-label="四个坐垫的午后茶室" aria-describedby="how-to">
+      <canvas id="backdrop" width="1280" height="720" aria-hidden="true"></canvas>
+      <canvas id="scene" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="scene-note"><span></span> 午后 · 宜小坐</div>
+      <div id="seat-targets" role="group" aria-label="选择座位"></div>
+      <div class="scene-caption">一扇窗 · 三位朋友 · 一个留白</div>
+      <div id="solved-note" hidden>❧ 座位正好，来喝杯茶吧。</div>
+    </section>
+
+    <section class="dashboard" aria-label="座位安排与线索">
+      <div class="waiting">
+        <div class="section-heading"><h2><span>01</span> 候座的小伙伴</h2><span class="small-note" id="seat-count">0 / 3 已入座</span></div>
+        <div id="tray" class="cat-tray" role="group" aria-label="选择猫咪"></div>
+        <div class="actions">
+          <button id="btn-empty" type="button" aria-pressed="false"><span aria-hidden="true">◯</span> <span id="empty-label">留空</span></button>
+          <button id="btn-undo" type="button"><span aria-hidden="true">↶</span> 撤回一步</button>
+          <button id="btn-clear" type="button">清空座位</button>
+        </div>
+      </div>
+      <div class="clues">
+        <div class="section-heading"><h2><span>02</span> 它们的小心愿</h2><span class="small-note">循着线索，慢慢来</span></div>
+        <ul id="rules"></ul>
+      </div>
+      <div class="announcement-wrap"><span class="status-dot" aria-hidden="true"></span><output id="announcement" aria-live="polite" aria-atomic="true"></output></div>
+    </section>
+    <footer><p id="how-to">拖动入座，或轻点猫咪再点坐垫。<span>点满座可交换，拖回候座可移出。</span></p><p class="keyboard-hint"><kbd>1</kbd>–<kbd>4</kbd> 选座 <span>·</span> <kbd>Z</kbd> 撤回 <span>·</span> <kbd>Esc</kbd> 取消</p></footer>
+  </main>
+  <img id="drag-cat" alt="" draggable="false" hidden>
+  <noscript>请启用 JavaScript，和三位猫咪一起安排茶室座位。</noscript>
+</body>
+</html>

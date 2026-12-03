@@ -1,0 +1,97 @@
+{
+  "demo": "d04-d06-d15",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director-w2 (Antigravity image-generator raw by coordinator + Python/Pillow 12.3.0 post-processing)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "stationery-paper.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 97534,
+      "sha256": "f7bc9bdffd5b1b2c7a4e90b30c0c835f4fe9f19276d2c6d237811fa8d0ed3fa4",
+      "source_kind": "procedural-synthesis",
+      "raw_archive": null,
+      "processing": "Pre-existing procedural seamless 512x512 archival rag paper (Wave 1 generator); unchanged"
+    },
+    {
+      "file": "desk-surface.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1728909,
+      "sha256": "448ad372aae47b85be050607b72dfae6808c817bc2cd760adafbe3a4438ebf25",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d06_desk_surface_1796205809001.jpg",
+      "source_jpg_sha256": "bbe113a6754105a62138ab41f17696479e319ce424b5ad9747f70822c2e8a7af",
+      "raw_archive": "assets/d04-d06-d15/raw/desk-surface.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "per-channel mean tone shift (216, 200, 176) -> (217, 207, 188); half-offset cosine crossfade seamless tiling 1024x1024",
+      "measured": {
+        "mean_rgb": [
+          218,
+          207,
+          188
+        ],
+        "std_rgb": [
+          6.3,
+          6.6,
+          6.9
+        ],
+        "edge_seam_vs_interior_step": [
+          7.87,
+          7.08
+        ],
+        "contrast": {
+          "ink_1d2420_on_paper": 14.16,
+          "focus_1f5940_on_desk": 5.32,
+          "focus_1f5940_on_paper": 7.33
+        }
+      }
+    },
+    {
+      "file": "botanical-vignette.png",
+      "size": [
+        512,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 188245,
+      "sha256": "6683e764861708a2d77aedec86c512ebf5d1df2a029f52e6bdeb5803731dab54",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d06_botanical_vignette_1796205748916.jpg",
+      "source_jpg_sha256": "13e8017bc958ef5e7ead6206f9757a53ce751fedd3e80294509e3be70a8eaa63",
+      "raw_archive": "assets/d04-d06-d15/raw/botanical-vignette.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "48px #FF00FF pad + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; bbox centred 512x256",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          26,
+          25,
+          25,
+          25
+        ],
+        "pass": true
+      }
+    }
+  ]
+}

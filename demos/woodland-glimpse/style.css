@@ -1,0 +1,62 @@
+:root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #f4e9d2; background: #0b1d21; font-synthesis: none; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus:not(:focus-visible) { outline: none; }
+button:focus-visible { outline: 2px solid #f3ce83; outline-offset: 5px; }
+#stage-root { position: relative; width: 100%; height: 100vh; height: 100dvh; isolation: isolate; overflow: hidden; }
+#stage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.gallery-heading { position: absolute; top: max(35px, env(safe-area-inset-top)); left: max(40px, env(safe-area-inset-left)); pointer-events: none; text-shadow: 0 2px 18px #07171bd9; }
+.eyebrow { display: flex; gap: 11px; align-items: center; font-size: 9px; letter-spacing: 2.8px; color: #bac5b9; margin: 0 0 18px; }
+.edition { font-size: 10px; letter-spacing: 1px; padding-right: 11px; border-right: 1px solid #c3c4a44f; }
+h1 { font-family: "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif; font-size: 34px; letter-spacing: 7px; font-weight: 400; margin: 0; }
+#gaze { font-size: 11px; letter-spacing: 2px; color: #c4cbbd; margin-top: 13px; }
+.lantern-btn { position: absolute; width: 76px; height: 86px; transform: translate(-50%, -50%); border: 1px solid transparent; border-radius: 48%; background: transparent; padding: 0; transition: border-color 180ms, box-shadow 180ms; }
+.lantern-btn:hover { border-color: #e7bd686b; box-shadow: 0 0 30px #deb15318, inset 0 0 20px #deb1530c; }
+.lantern-btn:focus-visible { outline-offset: 1px; }
+.lantern-btn span { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; letter-spacing: 3px; text-indent: 3px; opacity: .62; transition: opacity 180ms, color 180ms; color: #e2d1a7; text-shadow: 0 2px 10px #040d0f, 0 0 6px #040d0f; pointer-events: none; }
+.lantern-btn[data-target="up"] span, .lantern-btn[data-target="down"] span { top: 50%; left: calc(100% + 8px); transform: translateY(-50%); }
+.lantern-btn:hover span, .lantern-btn:focus-visible span, .lantern-btn[aria-pressed="true"] span { opacity: 1; color: #ffe5aa; }
+.bottom-ui { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(460px, calc(100% - 28px)); text-align: center; }
+.invitation { margin: 0 0 18px; font-size: 11px; font-weight: 300; letter-spacing: 2px; color: #d0d4c5; text-shadow: 0 2px 10px #000; }
+.control-pill { display: flex; align-items: center; justify-content: center; gap: 3px; padding: 6px; width: fit-content; max-width: 460px; margin: auto; border: 1px solid #d8d5b52e; border-radius: 40px; background: #102327bf; box-shadow: 0 10px 35px #0004, inset 0 1px #ffffff09; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.control-pill button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; background: transparent; min-height: 44px; padding: 0 14px; border-radius: 26px; white-space: nowrap; color: #c9cdbf; font-size: 12px; transition: color 160ms, background 160ms; }
+.control-pill button:hover { color: #fff2d2; background: #f0d69912; }
+.mode-switch { display: flex; border-radius: 24px; background: #06171c50; padding: 2px; }
+.mode-switch button { min-height: 44px; }
+.mode-switch button[aria-pressed="true"] { background: #d6bc80; color: #23302c; box-shadow: 0 2px 10px #0002; }
+.control-pill svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.separator { width: 1px; height: 18px; background: #d6d8bc24; margin: 0 5px; }
+.privacy { font-size: 9px; letter-spacing: 1.7px; color: #a0b3aa; margin: 15px 0 0; }
+.privacy span { padding: 0 5px; }
+body .x28-corner-pill { top: max(30px, env(safe-area-inset-top)) !important; right: max(32px, env(safe-area-inset-right)) !important; background: #10232780; opacity: .85; }
+#error { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); background: #102327ed; border-radius: 12px; padding: 20px; text-align: center; max-width: 90%; }
+[data-reduced-motion="true"] *, [data-still="true"] * { transition: none !important; }
+@media (max-width: 600px) {
+  .gallery-heading { top: max(27px, env(safe-area-inset-top)); left: 23px; }
+  .eyebrow { font-size: 7px; letter-spacing: 1.7px; gap: 7px; margin-bottom: 15px; }
+  .edition { padding-right: 7px; font-size: 9px; }
+  h1 { font-size: 27px; letter-spacing: 5px; }
+  #gaze { font-size: 10px; letter-spacing: 1px; }
+  body .x28-corner-pill { top: max(22px, env(safe-area-inset-top)) !important; right: 15px !important; gap: 0; padding: 2px; }
+  .lantern-btn { width: 60px; height: 72px; }
+  .lantern-btn span { top: calc(100% + 4px); font-size: 10px; }
+  .control-pill { gap: 0; padding: 5px; }
+  .control-pill button { padding: 0 11px; font-size: 11px; gap: 5px; }
+  .separator { margin: 0 4px; }
+  .invitation { font-size: 10px; letter-spacing: 1px; margin-bottom: 17px; }
+  .privacy { font-size: 8px; margin-top: 14px; }
+  .bottom-ui { bottom: max(22px, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1.25/1) {
+  .gallery-heading { top: max(12px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); }
+  h1 { font-size: 22px; letter-spacing: 4px; }
+  #gaze { margin-top: 6px; font-size: 10px; }
+  .eyebrow, .invitation, .privacy { display: none; }
+  body .x28-corner-pill { top: max(12px, env(safe-area-inset-top)) !important; right: max(16px, env(safe-area-inset-right)) !important; }
+  .lantern-btn { width: 48px; height: 48px; }
+  .lantern-btn span { font-size: 10px; opacity: .72; }
+  .bottom-ui { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .control-pill { padding: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

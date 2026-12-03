@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1922">
+  <meta name="description" content="岬角石冢，一件由 16,300 颗原创三维高斯构成的可漫游海岸微缩景观。">
+  <title>原初点云匣 · 岬角石冢</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage-root" data-mode="smooth" data-preset="overview" data-ready="false" data-still="false" data-reduced-motion="false">
+    <canvas id="splat-canvas" tabindex="0" aria-label="岬角石冢三维高斯景观。拖动或方向键旋转，右键拖动、WASD 或 Shift+方向键平移，滚轮、双指捏合或加减号缩放，P 切换画质，1 至 4 切换视角，空格暂停，R 重置。"></canvas>
+    <header class="gallery-header">
+      <p class="edition">D12 <span>／</span> COASTAL STUDIES</p>
+      <h1>原初点云匣</h1>
+      <p class="subtitle">岬角石冢 <span>·</span> 16,300 3D Gaussians</p>
+      <p class="provenance"><i aria-hidden="true"></i>100% 原创本地合成 MIT .splat</p>
+    </header>
+    <div id="loading" role="status" aria-live="polite"><span class="loading-line"></span><p>正在拾起海岸的微光</p></div>
+    <section class="control-dock" aria-label="景观控制">
+      <div class="control-pill">
+        <div class="mode-switch" role="group" aria-label="渲染方式，快捷键 P">
+          <button type="button" data-mode="smooth" aria-pressed="true" title="平滑高斯 · P">平滑高斯</button>
+          <button type="button" data-mode="pixel" aria-pressed="false" title="像素点云 · P">像素点云</button>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <div class="views" role="group" aria-label="相机视角">
+          <button type="button" data-preset="overview" aria-pressed="true" title="全景 · 1">全景</button>
+          <button type="button" data-preset="lantern" aria-pressed="false" title="灯龛 · 2">灯龛</button>
+          <button type="button" data-preset="arch" aria-pressed="false" title="海拱 · 3">海拱</button>
+          <button type="button" data-preset="cove" aria-pressed="false" title="俯瞰 · 4">俯瞰</button>
+        </div>
+        <button type="button" id="play-toggle" aria-label="暂停环绕" aria-pressed="true" title="暂停 / 继续环绕 · Space"><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+      <p class="interaction-hint"><span class="desktop-hint">左键旋转 · 右键平移 · 滚轮缩放</span><span class="touch-hint">单指旋转 · 双指缩放平移</span></p>
+    </section>
+    <noscript>此三维景观需要启用 JavaScript 与 WebGL2。</noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

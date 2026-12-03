@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c2024">
+  <meta name="description" content="点亮一盏林间的灯，与一只猫头鹰交换目光。离线、无需摄像头的交互作品。">
+  <title>林间一瞥 · Woodland Glimpse</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage-root" data-target="center" data-mode="mesh" data-ready="false" aria-label="林间一瞥，猫头鹰目光互动作品">
+    <canvas id="stage" aria-label="暮色森林中，猫头鹰栖在苔藓枝头，四盏黄铜灯围绕着它。">请使用支持 Canvas 的浏览器欣赏林间一瞥。</canvas>
+    <header class="gallery-heading">
+      <p class="eyebrow"><span class="edition">05</span> WOODLAND STUDIES</p>
+      <h1>林间一瞥</h1>
+      <p id="gaze" role="status" aria-live="polite">此刻，正看向你</p>
+    </header>
+    <nav class="lanterns" aria-label="点亮一盏灯，引导目光">
+      <button type="button" class="lantern-btn" data-target="up" aria-label="看向高处的灯" aria-pressed="false"><span>高处</span></button>
+      <button type="button" class="lantern-btn" data-target="left" aria-label="看向左侧的灯" aria-pressed="false"><span>左侧</span></button>
+      <button type="button" class="lantern-btn" data-target="right" aria-label="看向右侧的灯" aria-pressed="false"><span>右侧</span></button>
+      <button type="button" class="lantern-btn" data-target="down" aria-label="看向低处的灯" aria-pressed="false"><span>低处</span></button>
+    </nav>
+    <footer class="bottom-ui">
+      <p class="invitation" id="invitation">点亮一盏灯，借它的目光看森林。</p>
+      <div class="control-pill" role="toolbar" aria-label="目光与变形控制">
+        <div class="mode-switch" role="group" aria-label="变形方式，快捷键 M">
+          <button type="button" data-mode="mesh" aria-pressed="true" title="局部网格 · M">局部网格</button>
+          <button type="button" data-mode="flat" aria-pressed="false" title="整体平移 · M">整体平移</button>
+        </div>
+        <span class="separator" aria-hidden="true"></span>
+        <button type="button" id="blink" title="眨眼 · 空格" aria-keyshortcuts="Space"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10q9 9 18 0M6 13l-2 3m8-1v3m6-5 2 3"/></svg><span>眨眼</span></button>
+        <button type="button" id="recenter" title="回正 · R / Home" aria-keyshortcuts="R Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7a7 7 0 1 1-1 9M6 3v5H1"/></svg><span>回正</span></button>
+      </div>
+      <p class="privacy">本地离线渲染 <span>·</span> 无需摄像头</p>
+    </footer>
+    <p id="error" role="alert" hidden></p>
+    <noscript>请开启 JavaScript 来点亮林间的灯。</noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

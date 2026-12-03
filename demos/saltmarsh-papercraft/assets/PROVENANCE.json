@@ -1,0 +1,134 @@
+{
+  "demo": "d07",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director (Antigravity image-generator + Python/Pillow 12.3.0)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "paper-albedo.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "bytes": 136823,
+      "sha256": "a3060309e82e7716ac04cfd727e700d81fabd6aaaac39e1bb258bf428e0216ce",
+      "source_kind": "procedural-synthesis",
+      "raw_archive": null,
+      "processing": "Procedural toroidal multi-octave cold-press 300gsm rag paper albedo (512x512, 3x3 seamless)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "paper-bump.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "L",
+      "bytes": 118271,
+      "sha256": "a7f554429bf2d5848ee328ce48eab74db63ab97a2f964a4499e51556cb30cc93",
+      "source_kind": "procedural-synthesis",
+      "raw_archive": null,
+      "processing": "Mathematically paired toroidal cold-press rag paper height/tooth bump map (512x512, 3x3 seamless)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "table-linen.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 846781,
+      "sha256": "36ddecd31db7dcc13d687640780994c7bfbcce8e8b64035538e6e760479ad805",
+      "source_kind": "procedural-synthesis",
+      "raw_archive": null,
+      "processing": "Procedural toroidal woven coastal oatmeal-taupe studio linen desk texture (1024x1024, 3x3 seamless)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "marsh-map-albedo.png",
+      "size": [
+        1024,
+        640
+      ],
+      "mode": "RGB",
+      "bytes": 1022262,
+      "sha256": "d6920e7d7c6e59be67db790359e6bfa23ee9b9541d17c479be6803d8185fd727",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d07/raw/marsh-map-albedo.png",
+      "processing": "Aspect fit to 1024x640 + 14% cold-press rag paper tooth harmonization (zero baked bird/UI)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "heron-body-tex.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 142052,
+      "sha256": "e264210884251b7efa2124eb69e998995b44846c2afdc267df48fe3467646edc",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d07/raw/heron-body-tex.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + 512x512 feet anchored y=486",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "heron-wing-tex.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 163636,
+      "sha256": "a90b1c7c479c68b0dfc041f4a323f1de1b6b5a5d40c4bde9b9c9b92ddea01e52",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d07/raw/heron-wing-tex.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + centered padded 512x512 framing",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "reeds-cutout.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 330838,
+      "sha256": "da1ab592c27e4b3c727f068916ddf6cacc0298e96d62bde0b0170effe475474a",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d07/raw/reeds-cutout.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + bottom-anchored 512x512",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "lighthouse-cutout.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 126316,
+      "sha256": "9560238f8f6ebde0e817b8593b08c4b9f0c8a9073b59454af8a35898cf15787e",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d07/raw/lighthouse-cutout.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + bottom-anchored 512x512",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "boardwalk-cutout.png",
+      "size": [
+        512,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 171227,
+      "sha256": "8a1c91b4ccff6d96702129b41f4b33402b25348725ca53195c377fddce17ee93",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d07/raw/boardwalk-cutout.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + anti-halo RGB bleed + centered 512x256 framing",
+      "qa": "visually verified via read_file"
+    }
+  ]
+}

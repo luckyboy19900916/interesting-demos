@@ -1,0 +1,106 @@
+{
+  "demo": "d14",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director (Antigravity image-generator + Python/Pillow 12.3.0)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "clearing-ground.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGB",
+      "bytes": 94282,
+      "sha256": "ff048b9d142cce534767e19c7a43c5279370b310bc23a74bdda5d932258388b1",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d14/raw/clearing-ground.png",
+      "processing": "BOX downsample to native 480x270 + upper forest shade + tree-root contact shadows + locked 40-color D14 quantization (dither=NONE)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "distant-canopy.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGBA",
+      "bytes": 28419,
+      "sha256": "2e4c66ffa7f8fa1011725371d05e29065283c2a8f5c24365bdaeb0e4a61288f7",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d14/raw/distant-canopy.png",
+      "processing": "Hard-alpha #FF00FF chroma-key + top-band 480px placement with organic scalloped lower treeline contour + 40-color quantization",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "west-oak.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGBA",
+      "bytes": 41017,
+      "sha256": "03276cf2be251209cf840bb8778255fc5ff04bb19c4f5b0427991e5441b45ae0",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d14/raw/west-oak.png",
+      "processing": "Hard-alpha #FF00FF chroma-key + pixel-grid BOX scale to 179x168 placed on 480x270 at trunk (84,187) + 40-color D14 quantization",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "center-birch.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGBA",
+      "bytes": 17647,
+      "sha256": "42f519b7a6f154e1a0919a9e224a36e0b9e72e84ac895512238abd21a64f68a7",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d14/raw/center-birch.png",
+      "processing": "Hard-alpha #FF00FF chroma-key + pixel-grid BOX scale to 78x134 placed on 480x270 at trunk (214,135) + 40-color D14 quantization",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "east-spruce.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGBA",
+      "bytes": 27383,
+      "sha256": "0c76190e3a1cb706340a0cadd591cbf67e13811963da3213138cfb0a51e2582e",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d14/raw/east-spruce.png",
+      "processing": "Hard-alpha #FF00FF chroma-key + pixel-grid BOX scale to 109x190 placed on 480x270 at trunk (408,207) + 40-color D14 quantization",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "foreground-shrubs.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGBA",
+      "bytes": 52011,
+      "sha256": "c7e223b7cffa4cef526cbd5bec24c9846188b0b7117422edea168e9fde0acf96",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d14/raw/foreground-shrubs.png",
+      "processing": "Hard-alpha #FF00FF chroma-key + BOX downsample to 480x270 + 40-color D14 quantization",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "leaf-sprites.png",
+      "size": [
+        64,
+        16
+      ],
+      "mode": "RGBA",
+      "bytes": 556,
+      "sha256": "d14f627b4ffb170dc646df550900d9ef94cd52adb1a1fd3991e1d3f9c86ad282",
+      "source_kind": "hand-pixeled-procedural",
+      "raw_archive": null,
+      "processing": "Native 64x16 (4x 16x16) hand-pixeled pixel-art leaf sprites locked to D14 40-color palette",
+      "qa": "visually verified via read_file"
+    }
+  ]
+}

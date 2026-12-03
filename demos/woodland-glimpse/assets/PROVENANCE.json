@@ -1,0 +1,112 @@
+{
+  "demo": "d05",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director-w2 (Antigravity image-generator raw by coordinator + Python/Pillow 12.3.0 post-processing)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "twilight-woods.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1543974,
+      "sha256": "f72ad3a443ba463d742198eacdacd4e7f6967ff2d1b130724d95b215040aee49",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d05_twilight_woods_1796205876531.jpg",
+      "source_jpg_sha256": "16a75e55f764ec88dd3177ea5b92c2082fb1acca9ea249af72de79b02fc1713e",
+      "raw_archive": "assets/d05/raw/twilight-woods.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720 (opaque RGB)"
+    },
+    {
+      "file": "owl-portrait.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 273241,
+      "sha256": "f2ba2640c83fa8a7a9f3a374161357992acd8a19d378b0d9ada41c9beb20aeb3",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d05_owl_portrait_1796205713721.jpg",
+      "source_jpg_sha256": "be5289504b1c55b22617a7cad545aee3b9fd14130a0873755991d6fe4c0fc9f8",
+      "raw_archive": "assets/d05/raw/owl-portrait.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad (talons ~6% from raw bottom) + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; bbox centred 512x512",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          90,
+          26,
+          90,
+          25
+        ],
+        "pass": true
+      },
+      "measured_eye_centroids_px": {
+        "L": [
+          202.4,
+          138.3,
+          345
+        ],
+        "R": [
+          312.4,
+          137.1,
+          293
+        ]
+      },
+      "alpha_mirror_asymmetry": 0.0114
+    },
+    {
+      "file": "firefly-lantern.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 14233,
+      "sha256": "1e5d54ae004a2d0bbd388b4a4ba217b9adfebcaef8a77829f7c108f797bde570",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d05_firefly_lantern_1796205731024.jpg",
+      "source_jpg_sha256": "4004f6ad0f2a9d519ee8b48af1d457ec88920377653151882ea493bcb6935305",
+      "raw_archive": "assets/d05/raw/firefly-lantern.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; bbox centred (0.50,0.50)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          41,
+          8,
+          41,
+          7
+        ],
+        "pass": true
+      }
+    }
+  ]
+}

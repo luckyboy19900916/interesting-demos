@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1715">
+  <meta name="description" content="三座哨塔，一道苔桥。以射程、雾印与重弩，守住最后的山谷。">
+  <title>苔桥守望 · Mossbridge Watch</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" data-status="planning">
+  <div class="valley-backdrop" aria-hidden="true"></div>
+  <header class="hud">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 28V15l6-4 5 4v8h8v-8l5-4 6 4v13M5 29h30M16 29v-4a4 4 0 0 1 8 0v4M8 9V5m21 4V5M3 34h34"/></svg><div><h1>苔桥守望</h1><span>MOSSBRIDGE WATCH</span></div></div>
+    <div class="resources"><span id="life" class="life">♢ 城门 <b>5/5</b></span><span class="gold">◈ <b id="gold">205</b> 铜</span><span id="tower-count" class="tower-count" aria-label="哨塔 0/3"><i></i><i></i><i></i><b>0/3</b></span></div>
+    <div class="wave-block"><span class="live-dot"></span><span id="wave">备战布防</span><button id="speed" class="speed" hidden aria-label="切换战斗速度">1×</button></div>
+  </header>
+  <div class="chapter" aria-hidden="true"><span>THE WESTERN PASS</span><div>一桥之地，寸步不让。</div><small>暮光渐隐，雾泽来敌。</small></div>
+  <div id="stage-viewport">
+    <section id="stage" aria-label="苔桥战场：选择石台布防">
+      <canvas id="battlefield" width="1280" height="720" aria-label="实时战场，使用数字键 1 至 5 选择石台"></canvas>
+      <div id="plinth-targets"></div>
+      <span class="map-caption">西境 · 苔桥山谷</span>
+    </section>
+  </div>
+  <section id="mobile-tray" aria-label="战术托盘">
+    <div id="plinth-chips" aria-label="选择布防石台"></div>
+    <div id="garrison" hidden><div class="tray-heading">驻防战况 <span>伤害 · 击杀 · 雾印</span></div><div id="garrison-cards"></div>
+      <nav class="pan-controls" aria-label="巡视战场"><button data-pan="0">← 左翼</button><button data-pan="610">桥头</button><button data-pan="1280">右翼 →</button></nav>
+    </div>
+    <section id="build-popover" class="popover" role="dialog" aria-labelledby="build-title" hidden>
+      <div class="popover-heading"><div><span class="eyebrow" id="build-eyebrow">守望据点 · 01</span><h2 id="build-title">西林崖台</h2></div><button id="close-build" class="icon-button" aria-label="关闭建造菜单">×</button></div>
+      <div id="tower-choices"></div>
+      <div class="popover-foot"><span id="build-hint">射程交叠 · 雾印增伤</span><button id="undo" class="text-button" hidden>撤回</button></div>
+    </section>
+  </section>
+  <section id="outcome" class="outcome" role="dialog" aria-labelledby="outcome-title" hidden>
+    <span id="outcome-eyebrow" class="eyebrow">守望战报</span><h2 id="outcome-title"></h2>
+    <p id="outcome-detail"></p><div id="contributions"></div><p id="insight" class="insight"></p>
+    <div id="replay-badge" class="replay-badge" hidden></div>
+    <button id="keep" class="primary">保留布防，只换一座塔再试</button>
+    <div class="outcome-actions"><button id="replay">确定性重放</button><button id="fresh">全新布防</button></div>
+  </section>
+  <footer class="action-area"><div id="planning-actions"><p id="ready-hint">五处石台 · 三座哨塔 · 守住三波来敌</p><div class="action-buttons"><button id="start" class="primary" disabled><span>开始守桥</span><kbd>SPACE</kbd></button><button id="clear" class="text-button" hidden>清空</button></div></div><button id="abort" class="abort" hidden>↶ 撤回重布</button></footer>
+  <div class="edition" aria-hidden="true">WAVE I <span> / </span> TACTICAL CHRONICLES</div>
+  <div class="keyboard-hint">选石台 <kbd>1</kbd> — <kbd>5</kbd><span>·</span>关闭 <kbd>ESC</kbd></div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="loading" class="loading"><span>◇</span>山谷正在苏醒…</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

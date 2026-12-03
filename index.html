@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interesting Demos · 交互与视觉实验展厅</title>
+  <link rel="stylesheet" href="./gallery.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-kicker">INTERESTING DEMOS · ARCHIVAL FOLIO</div>
+      <h1>交互、视觉与微体验实验展厅</h1>
+      <p class="masthead-lead">
+        11 组可离线零构建运行的独立 WebGL2 / Three.js / Canvas 2D / 确定性仿真作品，配备原创美术与程序化 Web Audio 声景。
+      </p>
+      <div class="masthead-bar">
+        <div class="metrics-strip">11/11 实机验收通过 · 离线零依赖 · 原创 MIT 资产</div>
+        <div class="masthead-actions">
+          <div class="filter-pills" role="tablist" aria-label="按分组筛选">
+            <button type="button" class="pill is-active" data-filter="all" role="tab" aria-selected="true">全部 11 组</button>
+            <button type="button" class="pill" data-filter="wave1" role="tab" aria-selected="false">Wave 1 旗舰 (4)</button>
+            <button type="button" class="pill" data-filter="wave2" role="tab" aria-selected="false">Wave 2 精选 (7)</button>
+          </div>
+          <button type="button" class="btn-secondary" id="open-guide-btn">10 分钟人工试玩指南</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery-main">
+    <section id="gallery-grid" class="gallery-grid" aria-label="作品目录"></section>
+  </main>
+
+  <footer class="gallery-footer">
+    <p>全部源码与原创资产采用 MIT License · 启动方式 <code>./serve.sh</code> · 验收边界：已完成 Chrome 桌面与 4× CPU 移动视口实机自动化核验，人工盲测与物理手机手感想由试玩者亲自把关。</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div id="lb-kicker" class="modal-kicker"></div>
+          <h2 id="lb-title"></h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="关闭预览">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="lb-img" class="lb-image" alt="">
+        <p id="lb-summary" class="lb-summary"></p>
+        <div class="lb-meta">
+          <div><strong>交互操作：</strong><span id="lb-controls"></span></div>
+          <div><strong>实测验证：</strong><span id="lb-metrics"></span></div>
+          <div><strong>测试命令：</strong><code id="lb-cmd"></code></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="lb-readme" class="btn-secondary" target="_blank" rel="noopener">查看 README</a>
+        <a id="lb-launch" class="btn-primary" target="_blank" rel="noopener">打开作品 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10-Minute Human Blind Playtest Guide Drawer -->
+  <div id="guide-drawer" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel modal-panel--narrow">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">HUMAN PLAYTEST PROTOCOL</div>
+          <h2 id="guide-title">10 分钟人工盲测路线</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="关闭指南">✕</button>
+      </div>
+      <div class="modal-body guide-content">
+        <ol>
+          <li><strong>开声体验（0–2 min）</strong>：打开《渡影》与《Saltmarsh 纸艺立体书》，先点击画面解锁 Web Audio，感受踩水涟漪与走近纸鹭展开时的折纸拟音。</li>
+          <li><strong>策略复玩（2–5 min）</strong>：进入《苔桥守望》随意布防一局，若失守则点「保留布防，只换一座塔再试」，检验策略反馈是否清晰。</li>
+          <li><strong>手感与像素（5–7 min）</strong>：在《风中像素林》调节风向阵风，再切入《穿谷巡检》完成一轮四门穿环。</li>
+          <li><strong>细节与静谧（7–10 min）</strong>：抽查《窗边的四个座位》拖拽逻辑、《折页观察站》纸面对比度，以及《原初点云匣》平滑/Bayer 像素点云切换。</li>
+        </ol>
+        <p class="guide-note">建议同时用浏览器开发者工具切换到 390×844 竖屏手机视口，核查触控热区与排版留白。</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./gallery.js"></script>
+</body>
+</html>

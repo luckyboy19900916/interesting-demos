@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1f27">
+  <meta name="description" content="一张雾中的海图，一盏等你靠岸的灯。循内湾，或等一潮，驶向属于你的航路。">
+  <title>雾里航路 · Fog Harbour</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main id="app" aria-label="雾里航路互动海图">
+    <header class="masthead">
+      <div class="identity">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div><p class="eyebrow">FOG HARBOUR</p><h1>雾里航路</h1></div>
+      </div>
+      <div class="status" aria-label="航海状态">
+        <span id="tide-pill" class="pill tide-pill">涨潮 · 浪急</span>
+        <span id="checkpoint-pill" class="pill checkpoint-pill">落脚处 · 码头</span>
+      </div>
+    </header>
+
+    <section class="chart-section" aria-label="北岸航海图">
+      <div class="chart-caption"><span><b>02</b> / 北岸航海图</span><span>听潮声，认灯火。</span></div>
+      <div class="chart-frame">
+        <canvas id="harbour" width="1280" height="720" role="img" aria-label="雾中海湾：左侧内湾航路通往锚湾与浮标，右侧潮门在低潮时开放。使用下方按钮选择航路。"></canvas>
+        <div id="chart-labels" class="chart-labels" aria-hidden="true">
+          <span id="lbl-lamp" class="chart-pill pill-lamp" data-node="lamp">灯塔</span>
+          <span id="lbl-shoal" class="chart-pill pill-shoal" data-node="shoal">浮标浅滩</span>
+          <span id="lbl-anchor" class="chart-pill pill-anchor" data-node="anchor">锚湾 · 可落锚</span>
+          <span id="lbl-gate" class="chart-pill pill-gate" data-node="gate">潮门 · 涨潮涌浪</span>
+          <span id="lbl-dock" class="chart-pill pill-dock" data-node="dock">旧码头</span>
+        </div>
+        <div class="chart-heading" aria-hidden="true"><span>A LITTLE LIGHT, A WAY HOME</span><p>雾再深，<br>也有一盏灯等你。</p></div>
+        <span class="chart-coordinate" aria-hidden="true">N 58° 21′ &nbsp; / &nbsp; E 06° 14′</span>
+        <div id="loading" class="loading" role="status">正在展开海图<span>…</span></div>
+      </div>
+      <div class="chart-legend" aria-hidden="true"><span><i class="safe-line"></i>内湾航路</span><span><i class="gate-line"></i>潮门近路</span><span class="chart-scale">0 ─── 1 海里</span></div>
+    </section>
+
+    <section class="control-deck" aria-label="航行选择">
+      <div class="notice-row"><span class="notice-star" aria-hidden="true">✧</span><p id="notice" aria-live="polite" aria-atomic="true">潮声正紧，先走内湾，或等潮水缓一缓。</p><span id="log-number" aria-hidden="true">航海记 / 00</span></div>
+      <div id="route-controls" class="route-controls">
+        <button id="btn-left" class="route-card safe-card" type="button" aria-keyshortcuts="a ArrowLeft">
+          <span class="route-top"><span class="route-symbol" aria-hidden="true">↖</span><span class="route-kicker">THE INNER COVE</span><kbd>A</kbd></span>
+          <strong id="left-title">沿内湾，去锚湾</strong><span id="left-sub" class="route-sub">水路绕一点，每一程都踏实</span>
+        </button>
+        <button id="btn-right" class="route-card gate-card" type="button" aria-keyshortcuts="d ArrowRight">
+          <span class="route-top"><span class="route-symbol" aria-hidden="true">↗</span><span class="route-kicker">THE TIDE GATE</span><kbd>D</kbd></span>
+          <strong id="right-title">穿潮门，直抵灯塔</strong><span id="right-sub" class="route-sub">涨潮浪急，会被送回码头</span>
+        </button>
+        <button id="btn-wait" class="wait-button" type="button" aria-keyshortcuts="w Space"><span class="wait-symbol" aria-hidden="true">≈</span><span>等一潮</span><kbd>W</kbd></button>
+      </div>
+      <article id="arrival-log" class="arrival-log" aria-labelledby="arrival-title" hidden>
+        <div class="arrival-heading"><span class="arrival-icon" aria-hidden="true">☼</span><div><span class="eyebrow">THE ARRIVAL LOG</span><h2 id="arrival-title" tabindex="-1">灯火可亲，此刻靠岸。</h2></div></div>
+        <div class="arrival-detail"><p id="arrival-route"></p><dl class="tallies"><div><dt>出航</dt><dd id="count-sailed">0</dd></div><div><dt>等潮</dt><dd id="count-waited">0</dd></div><div><dt>折返</dt><dd id="count-returns">0</dd></div></dl></div>
+        <p class="arrival-poem">绕过的路，等过的潮，都把你带到这束光里。</p>
+        <button id="btn-reset-voyage" type="button">回码头重航 <span aria-hidden="true">↗</span></button>
+      </article>
+    </section>
+    <footer class="colophon"><span>不必赶路，潮水自有时辰。</span><span class="interaction-hint desktop-hint">轻点海图，或用 A / D / W 航行</span><span class="interaction-hint mobile-hint">轻点海图或下方航路出航</span><span class="edition">A SMALL VOYAGE · № 02</span></footer>
+    <noscript>请启用 JavaScript，展开海图并选择航路。</noscript>
+  </main>
+</body>
+</html>

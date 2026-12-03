@@ -1,0 +1,167 @@
+{
+  "demo": "d09",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director-w2 (Antigravity image-generator raw by coordinator + Python/Pillow 12.3.0 post-processing)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "window-bench-bg.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1317455,
+      "sha256": "6ed7b718c975ba4394e61b08098e49e28c873db53ad6be498af650f838843635",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d09_window_bench_bg_1796205469991.jpg",
+      "source_jpg_sha256": "bd826339db5135f7b2156e07015799a0f486a75a757f5eb88eb9a58659fe1ef3",
+      "raw_archive": "assets/d09/raw/window-bench-bg.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720 (opaque RGB); Seat 2 window focal point",
+      "measured_seat_cushions_1280": {
+        "runs_x": [
+          [
+            170,
+            291
+          ],
+          [
+            428,
+            600
+          ],
+          [
+            741,
+            891
+          ],
+          [
+            1047,
+            1159
+          ]
+        ],
+        "centres_x": [
+          230,
+          514,
+          816,
+          1103
+        ],
+        "centres_frac": [
+          0.18,
+          0.402,
+          0.637,
+          0.862
+        ]
+      }
+    },
+    {
+      "file": "char-moss.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 71158,
+      "sha256": "37ff98d5b548bb58d08b70df15b1552599fe39b2e1e90c54cdd30b6fdb0dc38c",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d09_char_moss_1796205487257.jpg",
+      "source_jpg_sha256": "af665f920a59af4cd021f317ed2f3a9fffd99c0aa48563c6daff6b744c810205",
+      "raw_archive": "assets/d09/raw/char-moss.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; shared set scale 0.2750; seated bbox bottom at (0.50,0.92)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          49,
+          21,
+          49,
+          20
+        ],
+        "pass": true
+      }
+    },
+    {
+      "file": "char-dune.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 71410,
+      "sha256": "8d69fecbb2e6e8b2ace335e8de0569544a00e6efe981a0eeaa7366c5d6b8f744",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d09_char_dune_1796205507747.jpg",
+      "source_jpg_sha256": "91d8ce2e033c05dbaa92402a93d69a723546b65c8e3f4d45e9d75210eb922f47",
+      "raw_archive": "assets/d09/raw/char-dune.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; shared set scale 0.2750; seated bbox bottom at (0.50,0.92)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          44,
+          22,
+          44,
+          20
+        ],
+        "pass": true
+      }
+    },
+    {
+      "file": "char-echo.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 47161,
+      "sha256": "731c8cb2a2f67d824894c31743ec6e21364a1464e10a1ea051e691e245f869d9",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d09_char_echo_1796205529449.jpg",
+      "source_jpg_sha256": "2f53f7230bc55da30a88cd9974ba3cf67e6b200327f5941e4aaaffd4e89eb0fa",
+      "raw_archive": "assets/d09/raw/char-echo.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; shared set scale 0.2750; seated bbox bottom at (0.50,0.92)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          72,
+          25,
+          73,
+          20
+        ],
+        "pass": true
+      }
+    }
+  ]
+}

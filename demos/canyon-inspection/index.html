@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183247">
+  <meta name="description" content="穿谷巡检 — 驾驶黄铜与象牙白滑翔机，沿着风穿过四道金色航门。">
+  <title>穿谷巡检 · Canyon Field Notes / D03</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main id="app" data-phase="ready" data-mode="soft">
+    <header class="masthead">
+      <div class="wordmark"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3v23M3 13l17 5 17-5M11 27l9-3 9 3"/></svg><span>山谷飞行事务所<small>VALLEY FLIGHT BUREAU</small></span></div>
+      <span class="edition">INTERACTIVE FIELD NOTES <b>003</b></span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">ALPINE ROUTE / 向风而行</p><h1 id="page-title">穿谷巡检<span>。</span></h1></div>
+      <p class="intro-note">让山谷从翼下流过。<br><span>Four gates. One quiet journey.</span></p>
+    </section>
+    <section class="flight-deck" aria-label="山谷飞行交互体验">
+      <div class="deck-toolbar">
+        <div class="telemetry">
+          <div class="mission"><span class="mission-icon" aria-hidden="true">◇</span><strong>穿谷巡检</strong><div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span id="progress" aria-label="航门进度">0/4</span></div>
+          <div class="navigation"><span id="alignment" class="alignment">已对准</span><span class="distance"><b id="distance">22</b> m</span><span class="nav-label">NEXT GATE</span></div>
+        </div>
+        <div class="toolbar-actions">
+          <div class="mode-switch" role="radiogroup" aria-label="转向模式">
+            <button type="button" role="radio" data-mode="soft" aria-checked="true" tabindex="0">惯性跟拍</button>
+            <button type="button" role="radio" data-mode="flat" aria-checked="false" tabindex="-1">即时转向</button>
+          </div>
+          <div id="corner-controls"></div>
+        </div>
+      </div>
+      <div class="scene-wrap">
+        <div class="scene">
+          <canvas id="flight-canvas" width="1280" height="720" role="img" aria-label="日照高山峡谷、金色航门与象牙白滑翔机。使用下方按钮或键盘驾驶。"></canvas>
+          <div class="scene-caption"><span class="live-dot"></span><span id="flight-status">AWAITING TAKEOFF</span></div>
+          <div class="scene-coordinate" aria-hidden="true">ALPINE SECTOR 03 <span>↗</span></div>
+          <div class="altimeter" aria-hidden="true"><span>ALT</span><i></i><i></i><i class="major"></i><i></i><i></i><b>↑</b></div>
+          <div id="toast" class="toast" role="status"></div>
+        </div>
+        <div class="state-zone" aria-live="polite" aria-atomic="true">
+          <section class="state-card ready-card" data-overlay="ready">
+            <div class="state-copy"><span class="state-kicker">PREFLIGHT / 准备就绪</span><p>对准金色航门穿行 <span class="desktop-cue">· WASD / 方向键转向</span></p></div>
+            <button class="primary" id="btn-primary" type="button">开始飞行 <span aria-hidden="true">↗</span></button>
+          </section>
+          <section class="state-card retry-card" data-overlay="retry" hidden>
+            <div class="state-copy"><span class="state-kicker" id="retry-message">错过第 2 道门 · 已退回 10 米</span><p id="retry-guidance">向右上调整</p></div>
+            <button class="primary" id="btn-retry" type="button">重试第 2 道门 <span aria-hidden="true">↗</span></button>
+          </section>
+          <section class="state-card" data-overlay="paused" hidden><div class="state-copy"><span class="state-kicker">FLIGHT ON HOLD</span><p>已暂停 · 山风在等你</p></div><button class="primary" id="btn-resume" type="button">继续飞行 <span aria-hidden="true">↗</span></button></section>
+          <section class="state-card done-card" data-overlay="done" hidden>
+            <div class="report-title"><span class="report-seal" aria-hidden="true">✓</span><div><span class="state-kicker">INSPECTION COMPLETE / 巡检完成</span><h2>4 / 4 航门通过</h2></div></div>
+            <dl class="report-stats"><div><dt>重试次数</dt><dd id="report-retries">0</dd></div><div><dt>平均精度</dt><dd id="report-accuracy">—</dd></div><div><dt>飞行用时</dt><dd id="report-time">0.0 s</dd></div></dl>
+            <button class="primary" id="btn-restart-done" type="button">再次巡检 <span aria-hidden="true">↗</span></button>
+          </section>
+        </div>
+      </div>
+    </section>
+    <footer class="flight-footer">
+      <div class="flight-instructions"><span class="eyebrow">YOUR WINGS, YOUR WAY</span><p>轻轻转向，让风带路。</p><span class="key-guide"><kbd>P</kbd> 暂停 <kbd>R</kbd> 重新巡检 <kbd>M</kbd> 切换模式</span></div>
+      <div class="touch-controls" role="group" aria-label="飞行操纵">
+        <span class="control-hint">转向 <span>WASD / ↑↓←→</span></span>
+        <div id="flight-pad" class="direction-pad" role="group" aria-label="单指滑移方向盘，支持斜向与连续换向">
+          <span id="pad-puck" class="pad-puck" aria-hidden="true"></span>
+          <button type="button" class="dir-up" data-direction="w" aria-label="向上转向">↑</button>
+          <button type="button" class="dir-left" data-direction="a" aria-label="向左转向">←</button>
+          <button type="button" class="dir-right" data-direction="d" aria-label="向右转向">→</button>
+          <button type="button" class="dir-down" data-direction="s" aria-label="向下转向">↓</button>
+        </div>
+        <button id="btn-boost" class="boost-button" type="button" data-direction="shift" aria-label="按住加速">加速 <small>SHIFT</small></button>
+      </div>
+    </footer>
+    <div class="colophon"><span>D03 / A LITTLE FLIGHT, A WIDER WORLD</span><span>戴上耳机，听见山谷 <span aria-hidden="true">♫</span></span></div>
+    <p class="sr-only" id="asset-status" role="status">正在准备飞行画面。</p>
+    <noscript><p class="load-error">请启用 JavaScript 以开始飞行。</p></noscript>
+  </main>
+</body>
+</html>

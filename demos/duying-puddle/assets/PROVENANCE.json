@@ -1,0 +1,106 @@
+{
+  "demo": "d01",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director (Antigravity image-generator + Python/Pillow 12.3.0)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "harbor-world.png",
+      "size": [
+        1280,
+        560
+      ],
+      "mode": "RGB",
+      "bytes": 1039532,
+      "sha256": "8fc2d5cb58b5918d00fb9089e51e3ea2e5cce10e9e3d86fde45e795c8fb76630",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d01/raw/harbor-world.png",
+      "processing": "Aspect-preserving width fit to 1280px + curb-aligned crop to 1280x560 (quay curb at y≈480)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "lantern-world.png",
+      "size": [
+        1280,
+        560
+      ],
+      "mode": "RGB",
+      "bytes": 1102929,
+      "sha256": "5e343b9054ab15107488bcafade3f23f0fb574289e29d286d790ea582b7d48da",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d01/raw/lantern-world.png",
+      "processing": "Aspect-preserving width fit to 1280px + curb-aligned crop to 1280x560 (quay curb at y≈480)",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "cobblestone-albedo.png",
+      "size": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "bytes": 185464,
+      "sha256": "2ab14b9442bf8c6478f0f996e98ec34d0e11a23971e7dcb76b639d97922dec57",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d01/raw/cobblestone-albedo.png",
+      "processing": "2:1 aspect crop + toroidal half-shift diamond crossfade seamless tiling to 512x256 + wet-slate exposure match",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "cobblestone-normal.png",
+      "size": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "bytes": 150520,
+      "sha256": "7c90d47d3c0f8b22ec250f50e696e40346e3abdd3cbb7d7b7f08eaba09ef81cd",
+      "source_kind": "derived-procedural",
+      "raw_archive": "assets/d01/raw/cobblestone-albedo.png",
+      "processing": "Toroidal Sobel tangent-space normal map (+Y up, #8080FF base, strength 3.0) derived from cobblestone-albedo.png",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "traveler-sheet.png",
+      "size": [
+        512,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 48006,
+      "sha256": "7f428fc220d64ab9acb8a59a8442257efafbe08ac8e087dfe01de0e5e3bbe355",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d01/raw/traveler-sheet.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + 4-pose segmentation + unified height scale + boot baseline lock at y=118 + anti-halo RGB bleed",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "origami-boat.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 16518,
+      "sha256": "b59de2c0acbb9a3d3ec7332c048a4e696fe83b921a7a909a323e3d101087ca7b",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d01/raw/origami-boat.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + centered 128x128 framing + anti-halo RGB bleed",
+      "qa": "visually verified via read_file"
+    },
+    {
+      "file": "luminous-manta.png",
+      "size": [
+        256,
+        160
+      ],
+      "mode": "RGBA",
+      "bytes": 37704,
+      "sha256": "bdd42765246ba08dea2d574e6020e3606d8c2967d40fe600a9e03dc4d864ad63",
+      "source_kind": "antigravity-image-generator",
+      "raw_archive": "assets/d01/raw/luminous-manta.png",
+      "processing": "Flood-fill #FF00FF chroma-key + despill + centered 256x160 framing facing right + anti-halo RGB bleed",
+      "qa": "visually verified via read_file"
+    }
+  ]
+}

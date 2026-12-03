@@ -1,0 +1,111 @@
+{
+  "demo": "d03",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director-w2 (Antigravity image-generator raw by coordinator + Python/Pillow 12.3.0 post-processing)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "canyon-skybox.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1619574,
+      "sha256": "4e352d4bc8e45872a4acbaf8a5a64357dea1b8b1fcc66431dfca3364d4115521",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d03_canyon_skybox_1796205321979.jpg",
+      "source_jpg_sha256": "45549aed523bfea684818eb508915120f3fa5f15d55d094fcc5bf479c446f953",
+      "raw_archive": "assets/d03/raw/canyon-skybox.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720 (opaque RGB)"
+    },
+    {
+      "file": "glider-drone.png",
+      "size": [
+        256,
+        160
+      ],
+      "mode": "RGBA",
+      "bytes": 24263,
+      "sha256": "fc83b6a0683c2903517bd4ce5af8f67037a812709acf7662b0fd9a0f06357284",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d03_glider_drone_1796205337681.jpg",
+      "source_jpg_sha256": "f54f463b270282412fbab80b9c75176754134e8a3ec0d7ce3b816810ac932957",
+      "raw_archive": "assets/d03/raw/glider-drone.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "48px #FF00FF pad + flood-fill + trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; bbox centre at pivot (0.50,0.52)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          10,
+          44,
+          10,
+          38
+        ],
+        "pass": true
+      },
+      "alpha_mirror_asymmetry": 0.0025
+    },
+    {
+      "file": "gate-ring.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 69057,
+      "sha256": "74840560e4ea2a88c899f3a3857a5227b71a6d0598e33fb22689f53eb6074e12",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d03_gate_ring_1796205426467.jpg",
+      "source_jpg_sha256": "2c244fac0051b3f91a37152808665b4f4536e19058440bff98ac412c1d1d47db",
+      "raw_archive": "assets/d03/raw/gate-ring.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "processing": "48px #FF00FF pad (fin tips ~3.5% from raw edge) + flood-fill + interior-hole/trapped-pocket chroma key + full 2px-ring despill + ring-1 feather + anti-halo bleed; measured opening centre placed at (0.50,0.50)",
+      "qa": {
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "magenta_leak_px": 0,
+        "pinkish_soft_px": 0,
+        "margins_px": [
+          10,
+          11,
+          10,
+          10
+        ],
+        "pass": true
+      },
+      "hole_bbox": [
+        64,
+        65,
+        192,
+        193
+      ],
+      "hole_centre": [
+        0.5,
+        0.5039
+      ],
+      "hole_diam_frac_of_canvas": 0.5
+    }
+  ]
+}

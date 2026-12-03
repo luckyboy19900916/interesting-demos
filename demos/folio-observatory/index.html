@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e7">
+  <meta name="description" content="折页观察站：收起一页，留住一次观察。四则海岸田野手记。">
+  <title>折页观察站 · Field Notes</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body data-skin="paper" data-motion="spring" data-focus="guided" data-reduced-motion="false" data-running-springs="0">
+  <a class="skip-link" href="#notebook">跳至观察手记</a>
+  <header class="desk-heading">
+    <span class="archive-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M9 12h6M9 16h4"/></svg></span>
+    <span>日常观察档案 <span class="desk-english" lang="en">/ THE OBSERVATION ARCHIVE</span></span>
+  </header>
+  <main class="folio" aria-labelledby="notebook">
+    <svg class="deckle deckle-top" viewBox="0 0 760 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 12 3 25 5 37 2 53 4 66 3 78 5 94 2 110 4 123 3 139 5 152 2 169 4 184 3 201 5 216 2 230 4 245 3 259 5 273 2 289 4 303 3 319 5 334 2 350 4 364 3 379 5 393 2 410 4 426 3 441 5 456 2 472 4 488 3 504 5 519 2 533 4 548 3 563 5 579 2 594 4 608 3 625 5 641 2 655 4 670 3 686 5 702 2 716 4 731 3 746 5 760 3V10H0Z"/></svg>
+    <div class="bookmark" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="eyebrow" lang="en">FIELD NOTES <span>·</span> VOL. 001</p>
+        <h1 id="notebook" tabindex="-1"><span class="sr-only">FIELD NOTES · </span>折页观察站</h1>
+        <p class="lede">收起一页，留住一次观察。</p>
+      </div>
+      <figure class="vignette" aria-hidden="true">
+        <img src="./assets/botanical-vignette.png" alt="" width="512" height="256">
+        <figcaption lang="en">Fig. 01 — littoral flora</figcaption>
+      </figure>
+    </header>
+    <form class="settings" aria-label="阅读体验设置">
+      <fieldset><legend>动效</legend><div class="segments">
+        <label><input type="radio" name="motion" value="spring" checked><span>轻回弹</span></label>
+        <label><input type="radio" name="motion" value="instant"><span>即时</span></label>
+      </div></fieldset>
+      <fieldset><legend>纸感</legend><div class="segments">
+        <label><input type="radio" name="skin" value="paper" checked><span>纸面</span></label>
+        <label><input type="radio" name="skin" value="plain"><span>素面</span></label>
+      </div></fieldset>
+      <fieldset><legend>移焦</legend><div class="segments">
+        <label><input type="radio" name="focus" value="guided" checked><span>相邻交接</span></label>
+        <label><input type="radio" name="focus" value="default"><span>默认</span></label>
+      </div></fieldset>
+    </form>
+    <div class="collection-label"><span>海岸样区 <span aria-hidden="true">/</span> 观察摘录</span><span id="note-count">04 则手记</span></div>
+    <ul id="notes" aria-label="田野观察手记"></ul>
+    <div id="empty" hidden><p>这一页，暂时留白。</p><span>撤销移除，或重置以重新翻阅四则手记。</span></div>
+    <footer class="journal-footer">
+      <div class="activity"><span class="status-mark" aria-hidden="true"></span><p id="live" role="status" aria-live="polite" aria-atomic="true">四则手记，待你慢慢翻阅。</p></div>
+      <div class="footer-actions"><button id="undo" type="button" disabled><span aria-hidden="true">↶</span> 撤销移除</button><button id="reset" type="button">重置</button></div>
+    </footer>
+    <div class="colophon" aria-hidden="true"><span lang="en">OBSERVE SLOWLY. KEEP A TRACE.</span><span>— 01 —</span></div>
+    <svg class="deckle deckle-bottom" viewBox="0 0 760 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H760V5L747 7 732 5 718 8 702 6 687 7 670 5 655 8 639 6 623 7 608 5 594 8 577 6 563 7 548 5 533 8 517 6 503 7 487 5 473 8 456 6 441 7 425 5 410 8 394 6 380 7 364 5 350 8 334 6 318 7 303 5 289 8 272 6 259 7 244 5 228 8 214 6 198 7 183 5 168 8 153 6 137 7 123 5 108 8 92 6 78 7 62 5 46 8 30 6 16 7 0 5Z"/></svg>
+  </main>
+  <p class="desk-caption">把细微之处，留在纸上。<span lang="en">A SMALL RECORD OF THE EVERYDAY</span></p>
+  <noscript><p class="noscript">请启用 JavaScript 以翻阅和整理观察手记。</p></noscript>
+</body>
+</html>

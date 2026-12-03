@@ -1,0 +1,98 @@
+{
+  "demo": "d08-d13",
+  "license": "MIT (100% original AI-generated + custom Pillow post-processed artwork created for X28 Mastercraft)",
+  "producer": "art-director-w2 (Antigravity image-generator raw by coordinator + Python/Pillow 12.3.0 post-processing)",
+  "third_party_assets": false,
+  "assets": [
+    {
+      "file": "cape-mist.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1517950,
+      "sha256": "38189c3c3b08778e28a038af3ac78457f444c905f521dbee35f014a0d9ea20ee",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d08_cape_mist_1796205660354.jpg",
+      "source_jpg_sha256": "0567b5c848c136fef6065743b281b3672b49ec5c7789a299b49ecef2a11b82b3",
+      "raw_archive": "assets/d08-d13/raw/cape-mist.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720, locked camera phase=mist",
+      "registration_vs_mist_px_1280": [
+        0,
+        0
+      ],
+      "measured_anchors_1280x720": {
+        "horizon_y": 340,
+        "beacon_xy": [
+          363,
+          156
+        ]
+      }
+    },
+    {
+      "file": "cape-rain.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1450942,
+      "sha256": "4dc83d7a494c6ad5523aebd7970b431b37a1324b960ecfc9edc7489f954fb1aa",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d08_cape_rain_1796205675014.jpg",
+      "source_jpg_sha256": "6e81e4106ed0e4bdd73ed9cd65484c2f4e94b8b30164b3f2fbf61f9c6a576bc4",
+      "raw_archive": "assets/d08-d13/raw/cape-rain.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720, locked camera phase=rain",
+      "registration_vs_mist_px_1280": [
+        0,
+        0
+      ],
+      "measured_anchors_1280x720": {
+        "horizon_y": 340,
+        "beacon_xy": [
+          363,
+          156
+        ]
+      }
+    },
+    {
+      "file": "cape-dusk.png",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1301382,
+      "sha256": "3bcd914848e3e78e382e43b578b7e6cf26a766147ce826a94bc08ab26c858fb8",
+      "source_kind": "antigravity-image-generator",
+      "source_jpg": "d08_cape_dusk_1796205691908.jpg",
+      "source_jpg_sha256": "8cc02336bd8422278b026c15f20cdda8ee9ed77de0367596b2a202a30f64c92e",
+      "raw_archive": "assets/d08-d13/raw/cape-dusk.png",
+      "raw_size": [
+        1376,
+        768
+      ],
+      "processing": "16:9 LANCZOS centre-fit to 1280x720, locked camera phase=dusk",
+      "registration_vs_mist_px_1280": [
+        0,
+        0
+      ],
+      "measured_anchors_1280x720": {
+        "horizon_y": 340,
+        "beacon_xy": [
+          363,
+          156
+        ]
+      }
+    }
+  ]
+}
