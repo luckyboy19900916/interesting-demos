@@ -56,3 +56,11 @@ Supersedes the portrait numbers above; landscape framing is unchanged.
 - **Caption placement**: measured against the puddle on every resize and line; sits below it, or moves to the top (portrait) or a left corner (landscape) when there is no room.
 - **Reflection**: mirrored left to right, keeping the pagoda and lighthouse clear of the child's reflection.
 - **Cost**: the 96-edge SDF and the ripple loop run only beside the puddle; sustained slow frames lower the pixel ratio stepwise to `1.25`.
+
+## 5. Drawn Friends (2026-12-10)
+The scene alone was pretty but passive: every visitor saw the same animation. Now the visitor supplies the character (`friends.js`).
+- **Story**: draw a friend in the air -> it opens its eyes and tumbles into the puddle -> jump in after it -> it circles the child underwater -> it flies over the far shore and comes home too.
+- **Drag draws, tap jumps** (9 px threshold). Any wet tap now crosses; the boat and manta peeks stay on the arrow keys.
+- **Alive from any scribble**: closed loops fill as bodies, open lines stay limbs, the heavier half becomes the head and gets the eyes, and the tail end sways. Up to 6 friends.
+- **Teaching without words**: until the first touch a light draws a fish in the air and it opens its eyes.
+- **Falsifiable check**: a first-time viewer, told nothing, draws something within 10 seconds and laughs or shows it to someone.

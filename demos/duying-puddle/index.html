@@ -14,6 +14,7 @@
     body { font-family: 'Songti SC', 'Noto Serif CJK SC', 'Times New Roman', serif; }
     #world { display: block; width: 100%; height: 100svh; height: 100dvh; background: #101c2b; touch-action: none; outline: none; }
     #world:focus-visible { outline: 1px solid #f1dbad88; outline-offset: -5px; }
+    #friends { position: fixed; inset: 0; width: 100%; height: 100svh; height: 100dvh; pointer-events: none; }
     #whisper { position: fixed; bottom: calc(clamp(6px, 1.4svh, 18px) + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(var(--tx, -50%)); margin: 0; padding: 6px 17px; line-height: 1.4; white-space: nowrap; font-size: 17px; font-weight: 400; letter-spacing: .1em; color: #f6eedb; background: #0d1620a6; border-radius: 30px; backdrop-filter: blur(4px); text-shadow: 0 1px 6px #000b; pointer-events: none; transition: opacity 1.8s ease; }
     #whisper.quiet { opacity: 0; }
     body[data-phase]:not([data-phase="steady"]) #whisper, #whisper[hidden] { display: none; animation: none; transition: none; opacity: 0; }
@@ -40,8 +41,9 @@
 </head>
 <body>
   <canvas id="world" tabindex="0" role="application" aria-label="渡影，雨港与灯市之间的水面" aria-describedby="instructions"></canvas>
-  <p id="whisper" aria-hidden="true">水洼里怎么亮着灯？点一点看</p>
-  <p id="instructions" class="sr-only">点击水洼中央或按回车、空格渡往对岸。点击左、右水畔或按左右方向键窥见微影，再次选择取消。R 重置，M 静音。右上角可调整声音与减弱动态。</p>
+  <canvas id="friends" aria-hidden="true"></canvas>
+  <p id="whisper" aria-hidden="true">用手指，在空中画一个朋友</p>
+  <p id="instructions" class="sr-only">在画面上拖动手指画一个朋友，它会活过来，掉进水洼。点击水洼，或按回车、空格，跳去对岸找它。按左右方向键可看水洼两边。R 重来，M 静音。右上角可调整声音与减弱动态。</p>
   <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="veil" aria-hidden="true"><b>渡影</b><span></span></div>
   <div id="error" role="alert" hidden></div>

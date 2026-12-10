@@ -25,7 +25,7 @@ function throws(callback, error) {
   assert.throws(callback, error);
 }
 
-for (const name of ['app.js', 'webgl-renderer.js', 'puddle-geometry.js', 'verify-d01.mjs']) {
+for (const name of ['app.js', 'friends.js', 'webgl-renderer.js', 'puddle-geometry.js', 'verify-d01.mjs']) {
   const result = spawnSync(process.execPath, ['--check', new URL(name, import.meta.url).pathname], {
     encoding: 'utf8',
   });
