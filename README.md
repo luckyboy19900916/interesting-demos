@@ -2,6 +2,8 @@
 
 这里收藏已完成独立实现与实机验收的交互、视觉与技术微体验 Demo。所有条目均可离线零构建本地运行，源码、视觉资产与 Web Audio 声景均为 100% 原创 MIT（`saltmarsh-papercraft` 另含本地 Three.js r160 MIT 副本），不包含任何第三方受限素材或原帖截图。
 
+[接手现状与下一步](docs/HANDOFF.md) · [展厅灵感来源](DEMO-SOURCES.md) · [X 上的 AI 案例索引](docs/X-AI-CASES.md)
+
 ## 快速启动本地展厅
 
 ```bash

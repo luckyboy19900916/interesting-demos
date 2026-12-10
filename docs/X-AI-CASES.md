@@ -1,0 +1,172 @@
+# X 案例：AI 方法、互动作品和工具
+
+复查日期：2026-12-10。重新翻到 X「历史」页的书签、喜欢两栏不再出现新帖，筛出 **81 条**可入库的公开案例或线索，其中 **65 条**在下方旧档没有。合并后本页覆盖 **95 条去重 X 帖**；数量指帖子，不是作品数量。不含删帖、不可访问帖子或历史页不展示的活动。
+
+**证据口径**：本轮表格为历史页实见；模型、工序和作者关系按原帖自述或转述标明，未做独立复验。只展示公开帖子与可复用观察，不存账户信息、互动记录、素材或截图。旧档的部分帖子只保留链接，不保证当前可打开。
+
+**接收规则**：独立可玩、能对照、许可清楚的作品才考虑进 `interesting-demos`；能复跑、能解释何时不用的方法才考虑进 `agent-skills`；工具先验证实际收益，不随索引安装。[交接与放行标准](HANDOFF.md) · [展厅来源对应表](../DEMO-SOURCES.md)
+
+## 本轮优先看三个
+
+- **作品质量怎么比**：[雨夜东京四模型同题](https://x.com/teddyaisi/status/2130089981582700990)。参考它的同题设计，补上同一镜头和输入，比较整段而非挑一张最好看的图。
+- **互动绘本怎么做厚**：[Getting There](https://x.com/8x8x8_x/status/2129486005183074763)。优先复用每章靠一个动作推进同一故事，而不是每页都加一种手势。
+- **角色制作怎么拆**：[单图到实时面捕](https://x.com/pengx17/status/2127683513046769783)。先把拆层、补画、绑定与口型各做一项可检查的样本，再决定是否写入技能。
+
+
+## Demo 与产品案例 · 25 条
+
+| 案例与原帖 | 可复用点 | 证据与边界 |
+| --- | --- | --- |
+| [独钓寒江雪](https://x.com/gofelixpy/status/2130158232320799173) | 天气、远景与触水反馈围绕一个安静的主场景 | 作者称 Gemini Neon＋Antigravity、Three.js WebGPU/TSL |
+| [Nocturne 氛围小镇](https://x.com/Rainandust/status/2128675595089494463) | 用灯光和构图讲清纸艺小镇的层次 | 作者称 Astra＋Three.js |
+| [许愿式三维动效](https://x.com/Rainandust/status/2128695691161784381) | 用两三轮实录迭代动效流畅度 | 作者称 Astra；与 Nocturne 是否同案未核 |
+| [雨夜东京街机四模型实验](https://x.com/teddyaisi/status/2130089981582700990) | 固定场景描述、程序化 3DGS 和 Bayer 抖动做同题比较 | 作者列出四模型；没有独立跑分 |
+| [Getting There 互动绘本游戏](https://x.com/8x8x8_x/status/2129486005183074763) | 以小孩与狗归家主线串起差异化章节 | 转述 Rubzem；称 Fable 辅助美术、音效与音乐 |
+| [水琴](https://x.com/KanaWorks_AI/status/2111461426657423588) | 同一次交互把光点、涟漪、音高系在一起 | 作者称 Claude Opus＋Three.js |
+| [可步行油画](https://x.com/rewind02/status/2121575140307706285) | 让笔触成为场景结构，而非全屏滤镜 | 作者给出 Fable＋Three.js/WebGPU 工序 |
+| [油画三维世界昼夜变换](https://x.com/rewind02/status/2122298720955830563) | 让昼夜状态改变画面叙事而不牺牲笔触结构 | 作者称 Opus＋Three.js |
+| [像素风 3D Gaussian Splatting](https://x.com/BeyondTheBoxCN/status/2123340518125916209) | 先定轮廓和色阶，再验证三维移动时的像素质感 | 转述 JungleSilicon 的 Astra 实验 |
+| [2.5D 横向探索场景](https://x.com/thomas_guilcher/status/2123191800701870122) | 先给前、中、背景分层，再做探索取景 | 作者称 Astra＋ImageGen |
+| [单文件程序化微缩塔防](https://x.com/BeyondTheBoxCN/status/2122947921708822860) | 场景、玩法、声景共享同一简洁的游戏节奏 | 转述 Gemini＋Three.js＋Web Audio；无独立验证 |
+| [单图到实时面捕角色](https://x.com/pengx17/status/2127683513046769783) | 分层、补画、绑定、物理、口型分别验收 | 作者称 AI 补画，WebGL 实时面捕 |
+| [河马跑步循环三模型对照](https://x.com/jony_palino/status/2110456897077702969) | 固定动作主题，拆看表情、水花和构图 | 帖子展示 Gemini、Claude 和 GPT 三种结果 |
+| [Nari 动漫 AI 笔友](https://x.com/Nari_NariYume/status/2119816036216180953) | 低负担开场：先写脑中最响的念头 | 项目帖自称 AI Anime Penpal；未体验 |
+| [Papertrails 纸艺世界](https://x.com/xikhar/status/2122682962647122403) | 让走近、纸件弹起和路径延伸形成连续发现 | 帖子正文直接称 Papertrails、Fable＋Opus；与旧档标题冲突时，以正文证实该帖确实讨论 Papertrails，不据此称独立首发 |
+| [雨夜便利店](https://x.com/BilalGreyrat/status/2124884777501172045) | 以雨声、室内灯光与窗外冷色塑造天气体验 | 作者称 GLM 生成；未独立运行 |
+| [Fable 游戏制作案例](https://x.com/BilalGreyrat/status/2122022106653147253) | 适合作为短周期原型线索，术语与项目身份待补 | 帖子称 Fable；耗时为原帖说法 |
+| [Keraunos 作者工序说明](https://x.com/yugen_matuni/status/2120121332700705203) | 先定机体和渲染／交互模型，再复用生成流程 | 作者列 Opus、Sol、DeepSeek、Tripo；此帖是幕后不等同首发 |
+| [雨夜城市与地铁剖面](https://x.com/diegocabezas01/status/2129638502782636141) | 同屏展示街道与地下层，方便逐条检查构图与照明 | 帖正文提供生成提示词；模型、可玩性未确认 |
+| [LLM 辅助 Blender 短片](https://x.com/UFO2002616/status/2124830780878905371) | 区分 AI 辅助、Blender 渲染和人工审美判断 | 帖子转述 Gemini/Claude 辅助；不是纯自动制作证明 |
+| [概念图到角色网格](https://x.com/Dstudio_ai/status/2112652857086550266) | 概念图生成后再成模，保留手调表情作为质检阶段 | 作者称 Midjourney、Tripo、きゃらくる及人工修改 |
+| [自有立绘转化三维角色](https://x.com/kazuph/status/2110954601541427268) | 使用授权输入，独立审查拓扑与正侧背还原 | 作者自述使用 Kyarakuru；非源码核验 |
+| [单张立绘实时交互](https://x.com/jiangjiangling/status/2114997818989683123) | 把眨眼、转头及触碰回应拆开验证 | 转述实机实时驱动；AI 模型未明确 |
+| [从视频场景到 Blender 厨房资产](https://x.com/tetumemo/status/2109631632676364299) | 使用输入图限定轮廓，分件检查生成资产 | 作者称 Dot＋Blender；不采用额度或成本结论 |
+| [Dot 资产制作跟帖](https://x.com/tetumemo/status/2110892901224034696) | 作为同作者资产工作流补充，不计成新项目 | 简短展示断言；工序以同作者厨房帖为准 |
+
+## 技能与制作工序 · 28 条
+
+| 案例与原帖 | 可复用点 | 证据与边界 |
+| --- | --- | --- |
+| [像素资产解耦光照](https://x.com/s21walker/status/2128837225509199957) | 把烘死的静态光从角色资源分离，移动时按方向重新打光 | 转述 AI 像素生成技能，未验仓 |
+| [成熟组件先于 AI 生成](https://x.com/bookiroad1/status/2125990721954185710) | 把物理、导航等仓库连同验证文档交给代理接入 | 帖子给 Claude Code/Codex 接库方法 |
+| [游戏开发 Skills 候选目录](https://x.com/awe0_io/status/2125406446187843953) | 按引擎、系统、资产和工作流评估是否有可复用指令 | 第三方 CURATION 线索；不使用热度作质量证明 |
+| [AnyMachine 机械模型分件](https://x.com/ClaudeCode_love/status/2123396119745212693) | 多角度参考→零件图→逐件脚本装配→验比例与交界 | 转述 @apekshik，称 Claude Code/Fable＋Blender |
+| [Blender 技能目录](https://x.com/lxfater/status/2122940385227833478) | 把建模、雕刻、重拓扑与拆分拆成可检查的单项 | 转述，目录能力/许可待查 |
+| [石巨人绑定与动作](https://x.com/BeyondTheBoxCN/status/2122268440790483249) | 先校验自动骨架、权重以及关键动作，再谈可用 | 转述 Tripo＋Gemini＋Blender Python |
+| [衣服独立绑定](https://x.com/ClaudeCode_love/status/2121385622325903666) | 衣服、蝴蝶结等次级运动不可只跟随整体身体 | 转述 @rewind02 的 Claude＋Blender 流程 |
+| [角色拓扑与绑定校验](https://x.com/baku_lab/status/2112121327847154080) | 用表情形态键、手指、姿态变形作为定项验收 | 作者称 Astra＋Tripo＋Blender |
+| [Tripo 分件重做](https://x.com/hos_giken/status/2110143552357388620) | 只重做不合格部件，组装后统一阴影和纹理色阶 | 作者称用 Tripo 几何、Astra 协调纹理 |
+| [Claude 编排 Blender 工序](https://x.com/rewind02/status/2109661035036635291) | 代理应编排、验证和返工，几何由合适程序工具执行 | 原帖提供 Opus/Blender 工作流；不依帖自动安装 |
+| [Pixelmon 素材风格统一](https://x.com/BeyondTheBoxCN/status/2119792618431238536) | 同提示结构、尺寸、色阶和导出去批量检验素材 | 转述本地 ComfyUI 项目 |
+| [Claude Animated Shorts](https://x.com/TiagerBao/status/2117256780413800734) | 拆分分镜、配音和程序化渲染，逐段验收 | 转述 Claude Code＋Three.js/Remotion |
+| [Kinetics 动效参考库](https://x.com/PayneL_AI/status/2119817811598209467) | 先找可运行实例，再措辞给代码代理，不用抽象“丝滑” | 转述有 AI 提示词的前端参考库 |
+| [具名页面过渡](https://x.com/awe0_io/status/2117588383421943860) | 描述淡化、滑入等实际轨迹与前后元素关系 | 帖子提供适用于 AI 的交互提示方法 |
+| [单图表演生成评测循环](https://x.com/sabopura/status/2119628392706560019) | 固定输入，生成→测量→修正，保留失败样本 | 作者明确自律迭代中断；只能算试验 |
+| [Still2Rig PSD 分层](https://x.com/shinshin86/status/2120449715754213783) | 检查嘴部遮挡、边缘修补、分层质量 | 作者称试用 Codex；嘴部还需修 |
+| [Live2D 动作切换与回放](https://x.com/shinshin86/status/2118850836533252154) | 分别验预录、循环和摄像头采集动作的切换 | 作者称可由 Claude Code/Codex 接入 |
+| [现代 Web 技能指导](https://x.com/don_tech1/status/2121060480714469728) | 把现代浏览器功能和适用边界收敛为技能卡 | 转述 Modern Web Guidance，不承诺帖称通过率 |
+| [Tidebreaker 分阶段做游戏](https://x.com/chongdashu/status/2109452512160039063) | 概念→3D/2D 素材→声景→实现，每步独立验收 | 作者提供 Images、Tripo、音效和 Opus 清单 |
+| [先生成视觉基准再开发](https://x.com/NullXroor/status/2122066892084982224) | 先批准参照图和关键帧，再约束代码实现 | 作者观点，非实证 |
+| [OhMyGame 一体化流程](https://x.com/fhwofjow51260/status/2127737290533576728) | 核实策划、美术、实现、试玩和缺陷反馈各自产物 | 转述开源工具，未验证自动修复能力 |
+| [Papercraft 工具与新样例](https://x.com/xikhar/status/2127262118605185472) | 把纸片层次、铰链、受力图纳入技能验收 | 作者给技能入口，未自动安装 |
+| [单图动态角色工具套件](https://x.com/shinshin86/status/2122281474301030886) | 将眨眼、嘴形、头发分开建立质量门槛 | 作者发布 OSS 汇总；不假定每个工具都调用模型 |
+| [视频 AI 工作流仓库汇总](https://x.com/jiangjiangling/status/2113279014479475035) | 先跑最小示例，再决定参考提示词、模板或渲染工程 | 二手目录，源码及许可逐项待核 |
+| [旅行照片改造提示词](https://x.com/Callmeeasya/status/2129468288346587483) | 保留授权原图，比较提示前后的内容一致性 | 作者指为提示词案例，模型和完整提示待核 |
+| [生成式设计工具链](https://x.com/777iiikk/status/2129573620091650229) | 评估界面、动效、图像、视频的交接结果，而非只比工具数量 | 作者称 Gemini 与 Antigravity；官方性与数目不采信 |
+| [AI 三维网页教程](https://x.com/himanshubuildss/status/2108441862935814546) | 候选：最小网站、交互入口和资源可移植性 | 教程帖自称 AI；正文与源码待核 |
+| [数字人口播与 Renoise 路线](https://x.com/berryxia/status/2114580519312855465) | 分别检查口型、语音和音频编排的可交换接口 | 可见帖提供两个链接，未体验或安装 |
+
+## 协作工作流 · 7 条
+
+| 案例与原帖 | 可复用点 | 证据与边界 |
+| --- | --- | --- |
+| [手机指令分派开发代理](https://x.com/showheyohtaki/status/2117086292022309161) | 将输入收集、任务分工和复核分开，不采信模型排名 | 作者称 Grok Bot、Claude Code 和 Codex 联动 |
+| [多代理协调架构比较](https://x.com/snwiki238337/status/2111339705774317898) | 比较中央调度与分布式协调的可恢复性，先起小规模试验 | 设计观点，不是可复现对照 |
+| [共享代理会话接手](https://x.com/cognition/status/2117306524632822255) | 交接保留当前目标、已试失败和未决 PR | 项目官方帖介绍多人接手；未实测 |
+| [并行自检与浏览器子代理](https://x.com/chasen_liao/status/2116033995825889683) | 按任务难度拆分，另派验证者，注明只读根因范围 | 第三方 Antigravity 实践，命令适用性待核 |
+| [真实仓库缺陷任务比较](https://x.com/PawelHuryn/status/2110009814067577229) | 用同一组保留的历史缺陷、统一验证标准；不照搬绝对排名 | 作者自述两仓比较，未复验 |
+| [桌面代理远程开发](https://x.com/antigravity/status/2123476398601908551) | 将本地控制和服务器工作区权限分开诊断 | 项目官方帖发布 SSH 特性；非连接结果 |
+| [跨腕端辅助交互](https://x.com/Muse/status/2119919277692383330) | 手表只承载短时态与轻操作，复杂任务留给主端 | 项目帖称支持 Apple Watch/Wear OS；未体验 |
+
+## 视觉与技术参考（不计为已证实 AI 作品） · 21 条
+
+| 案例与原帖 | 可复用点 | 证据与边界 |
+| --- | --- | --- |
+| [字符画湖畔四季](https://x.com/cfenghub/status/2130936812181033426) | 先辨清四季，再微调帧率与天气密度 | 帖子只证明描述 Python 字符画；AI 工序未证实 |
+| [流畅交互视频参考](https://x.com/guanmo_ai/status/2130566869258010817) | 先拆手势、形变与收尾关键帧 | 帖未证明模型与工序 |
+| [微交互动效合集](https://x.com/guanmo_ai/status/2125922208421978615) | 用 Tab、Toast、Skeleton 与 Swipe 的真实状态验样式 | 参考资料；AI 参与未证实 |
+| [Wild 水彩树](https://x.com/madebywild/status/2128447734046765060) | 从点、笔触到湿色逐层复建画面 | 作者原帖和在线作品；AI 参与未证实 |
+| [Niwa 浮岛神社](https://x.com/noireservoir/status/2129442682531660010) | 同机位验证昼夜、路径层级和声景 | 作者展示雕塑与昼夜；AI 参与未证实 |
+| [OpenPixel 早期像素玩法合集](https://x.com/MarkMFFF/status/2122266409896218956) | 可跑小样、源代码与说明配套 | 作者项目帖；不能当作《渡影》独立发布证据 |
+| [OpenPixel 扩充像素玩法合集](https://x.com/MarkMFFF/status/2124556012913099211) | 跟随作者开源迭代，按单项目查看授权 | 作者项目帖；不能当作《渡影》独立发布证据 |
+| [像素树整像素风动画](https://x.com/vikingmute/status/2121584360247988409) | 树干静止，树冠分区进行整数像素位移 | 转述 SpriteCook 教程；不证明使用生成 AI |
+| [Looseleaf 纸感 UI 组件](https://x.com/ricouii/status/2117169896379551936) | 把纸感边缘、文字层和交互状态并行校样 | 转述开源库；AI 参与未证实 |
+| [Godot HD-2D 模板](https://x.com/aiiii498/status/2124521578214101049) | 在 2D 人物与 3D 景深之间保持轮廓清晰 | 转述模板；AI 参与未证实 |
+| [Flutter Games 开源骨架](https://x.com/songsong/status/2122874850184405428) | 先验证基本玩法可运行，再替换美术规则 | 公开工具依赖；AI 参与未证实 |
+| [Live2D JSON 运动工具](https://x.com/dextune/status/2119173045797708268) | 动作以轻量 JSON 复用，保留手工编辑能力 | 项目演示；模型未写明 |
+| [LivLiv 浏览器虚拟主播](https://x.com/DDJCXX/status/2118931450812568006) | 分别验证转头、眨眼、摄像头与声音口型 | 转述实时播放器；生成 AI 未证实 |
+| [单图到 Live2D 制作套件](https://x.com/lnkiai/status/2119019264824979666) | 比较生成多张与单张输入要求及装配质量 | 作者预告图像生成与装配；具体模型和速度未核 |
+| [猫咪排座玩法参考](https://x.com/IndieGameJoe/status/2127512249484931541) | 座位约束本身决定可玩性，不只靠猫咪外观 | 玩法帖与 Catomino 关联待比对；AI 未证实 |
+| [倒影视觉线索](https://x.com/pcjusthere/status/2129818035032920437) | 抽查倒影角色与真实空间的对应 | 标题极短，不能确认交互或 AI |
+| [八色像素氛围参考](https://x.com/AnasAbdin/status/2128938591954882827) | 减少颜色，用留白和休止建立层次 | 原作者标记八色像素画；非 AI 证据 |
+| [Ember Forge 昼夜灯光](https://x.com/danjan_design/status/2130085195126898774) | 日落时以灯火逐盏打开建立记忆点 | 作者引擎片段；AI 未证实 |
+| [复古像素 3D 林中场景](https://x.com/BeyondTheBoxCN/status/2124155890752442681) | 废旧物件、人物、光斑建立同一故事 | 转述场景；引擎及 AI 未证实 |
+| [低多边形素材库线索](https://x.com/zuohai/status/2127721588741320727) | 评估统一风格与逐项许可，未核不要入仓 | 第三方素材线索；AI 不明确 |
+| [卡片离场设计](https://x.com/Kubai087/status/2119831380276523207) | 动效包括邻项重排和整体影响，非单卡特效 | 帖子称 Vibe 产品建议；模型不明 |
+
+## 旧档附录 · X-28 与六条后续线索
+
+保留旧档的 34 条案例记录及上游入口；其中部分帖子在上面的本轮表格也出现，不重复计入去重总数。
+### AI 与创作方法（含非 AI 辅助参考）
+
+| 编号 | 案例 | 公开来源 | 可借鉴点与边界 |
+| --- | --- | --- | --- |
+| S01 | Papercraft | [上游 1](https://github.com/xikhar/papercraft) · [X / @xikhar](https://x.com/xikhar/status/2122682962647122403) | 纸片层次与铰链，推荐作现有纸艺案例参考；不是 AI 制作证据。 |
+| S02 | Blender Agent Skills | [上游 1](https://github.com/EL4CTEO/blender-skills) | AI 辅助 Blender 的候选方法；优先验证轴、动作范围及穿插，不整套安装。 |
+| S03 | AnyMachine | [上游 1](https://github.com/apekshik/anymachine/blob/main/PIPELINE.md) | 制作流程参考；先用实际关节资产验证 Blender 导出至网页后的动作；不推断 AI 参与。 |
+| S04 | Awesome Gamedev Agent Skills | [上游 1](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 面向游戏的 Agent 技能索引；按引擎与阶段选用，不等同项目已采纳。 |
+| S05 | Modern Web Guidance | [上游 1](https://developer.chrome.com/docs/modern-web-guidance) · [上游 2](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion) | 网页与减弱动效参考；技术文档并非 AI 制作案例。 |
+| S06 | Claude Animated Shorts | [上游 1](https://github.com/mromidev/claude-animated-shorts) | Claude 短片工作流；值得拆分镜、动作节拍和成片验收，不以仓库名称推断每帧由何模型生产。 |
+| S07 | Claude Skills 67 选 | [X / @ClaudeCode_love](https://x.com/ClaudeCode_love/status/2045082723027751079) | Claude Skill 发现索引；单项看来源、权限、许可证和可复跑证据。 |
+| S08 | 三模型协作 | [X / @Khazix0918](https://x.com/Khazix0918/status/2124680457623425334) · [X / @momoai_daily](https://x.com/momoai_daily/status/2124713634920296744) | 多模型协作的经验帖；只收录为流程假设，不把帖中经验视为实测结论。 |
+
+### 互动作品及视觉参考（不预设用过 AI）
+
+| 编号 | 案例 | 公开来源 | 可借鉴点与边界 |
+| --- | --- | --- | --- |
+| D01 | OpenPixel 水洼倒影 | [上游 1](https://ma1902056219-coder.github.io/openpixel/works/puddle-worlds/) · [上游 2](https://github.com/ma1902056219-coder/openpixel/tree/main/works/puddle-worlds) | 对应本仓渡影；比较倒影引导、入水与返程；未确认独立 X 发布帖。 |
+| D02 | Tidebreaker | [上游 1](https://tidebreaker.vercel.app/) · [X / @chongdashu](https://x.com/chongdashu/status/2109452512160039063) | 对应雾里航路；本仓潮汐通路不是原作机制。 |
+| D03 | Keraunos | [上游 1](https://keraunos.yugen-matsuni.chatgpt.site/) · [X / @yugen_matuni](https://x.com/yugen_matuni/status/2120109639803265059) | 对应穿谷巡检；重点看首次转向及地标识别。 |
+| D04 | Kinetics | [上游 1](https://kinetics.colorion.co/) · [X / @lxfater](https://x.com/lxfater/status/2122615741568733237) · [X / @KanaWorks_AI](https://x.com/KanaWorks_AI/status/2111461426657423588) · [X / @guanmo_ai](https://x.com/guanmo_ai/status/2125922208421978615) · [X / @Kubai087](https://x.com/Kubai087/status/2119831380276523207) | 折页观察站的交互参考；未确认 X 发布帖。 |
+| D05 | Mesh Avatar Studio | [上游 1](https://shinshin86.github.io/mesh-avatar-studio/play/) · [上游 2](https://github.com/shinshin86/mesh-avatar-studio) | 林间一瞥的变形与视线参考；不使用原角色。 |
+| D06 | Looseleaf | [上游 1](https://kevintngo.github.io/looseleaf/) · [上游 2](https://github.com/kevintngo/looseleaf) · [X / @lxfater](https://x.com/lxfater/status/2122615741568733237) · [X / @KanaWorks_AI](https://x.com/KanaWorks_AI/status/2111461426657423588) · [X / @guanmo_ai](https://x.com/guanmo_ai/status/2125922208421978615) · [X / @Kubai087](https://x.com/Kubai087/status/2119831380276523207) | 折页观察站的纸面参考；未确认 X 发布帖。 |
+| D07 | Papertrails | [X / @xikhar](https://x.com/xikhar/status/2122682962647122403) · [上游 2](https://github.com/xikhar/papercraft) · [上游 3](https://xikhar.github.io/papertrails/) · [上游 4](https://github.com/xikhar/papertrails/tree/5a284f71164ea3bd54ee788553e21f7f21a1b7b7) | 对应 Saltmarsh；原帖正文讨论 Papertrails、Fable 与 Opus；未核实是否为首发。 |
+| D08 | 程序化水粉／油画世界 | [X / @rewind02](https://x.com/rewind02/status/2122298720955830563) · [X / @rewind02](https://x.com/rewind02/status/2121216070375612527) · [X / @NegativeVibrat1](https://x.com/NegativeVibrat1/status/2126838376523309238) · [X / @elyradream](https://x.com/elyradream/status/2126498813661913532) · [X / @purelivn](https://x.com/purelivn/status/2126321608860037351) · [X / @BilalGreyrat](https://x.com/BilalGreyrat/status/2124884777501172045) | 候潮的厚涂参考；关注远近层次，不凭画风断定 AI。 |
+| D09 | Catomino | [上游 1](https://store.steampowered.com/app/4303380/) | 窗边的四个座位参考；借鉴约束，不复用原画。 |
+| D10 | 单 HTML 中土风塔防 | [X / @sunset_evm](https://x.com/sunset_evm/status/2122338014529503368) · [X / @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2122947921708822860) | 苔桥守望参考；单文件是工程形式，不能证明由 AI 做出。 |
+| D11 | HD-2D Godot 模板 | [上游 1](https://github.com/Meowa-AI/HD2D-template-meowa) · [上游 2](https://game.meowa.ai/hd2d/) | Godot 参考模板；不新增为本仓展厅条目。 |
+| D12 | 像素 Splat 与 2.5D | [X / @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2123340518125916209) · [X / @thomas_guilcher](https://x.com/thomas_guilcher/status/2123191800701870122) · [X / @suemaruuuuuuX](https://x.com/suemaruuuuuuX/status/2124144043366244744) | 原初点云匣相关参考；点云、像素与 2.5D 不等同实现机制。 |
+| D13 | 安静天气和环境动效 | [X / @NegativeVibrat1](https://x.com/NegativeVibrat1/status/2126838376523309238) · [X / @elyradream](https://x.com/elyradream/status/2126498813661913532) · [X / @purelivn](https://x.com/purelivn/status/2126321608860037351) · [X / @BilalGreyrat](https://x.com/BilalGreyrat/status/2124884777501172045) · [X / @rewind02](https://x.com/rewind02/status/2122298720955830563) · [X / @rewind02](https://x.com/rewind02/status/2121216070375612527) | 候潮的天气与氛围参考；按帖核对工具，不作模型推断。 |
+| D14 | 像素树的风 | [上游 1](https://www.spritecook.ai/blog/pixel-art-trees-wind-animation) · [X / @vikingmute](https://x.com/vikingmute/status/2121584360247988409) · [X / @asynkimo](https://x.com/asynkimo/status/2121230694860890582) | 风中像素林参考；观察有方向的起风、传播和停风。 |
+| D15 | 可互动小场景和 UI | [X / @lxfater](https://x.com/lxfater/status/2122615741568733237) · [X / @KanaWorks_AI](https://x.com/KanaWorks_AI/status/2111461426657423588) · [X / @guanmo_ai](https://x.com/guanmo_ai/status/2125922208421978615) · [X / @Kubai087](https://x.com/Kubai087/status/2119831380276523207) | 折页观察站的微交互参考；按原帖核对是否明确涉及 AI。 |
+
+### 工具待评估
+
+| 编号 | 案例 | 公开来源 | 可借鉴点与边界 |
+| --- | --- | --- | --- |
+| T01 | Polyfork | [上游 1](https://polyfork.dev/asset/pop-top-camper-van-62a322) | 资产工具候选；查看器对照需另检许可、体积和真实端表现。 |
+| T02 | OhMyGame | [上游 1](https://github.com/WhiteTowerAI/ohmygame) · [上游 2](https://ohmygame.ai/docs/) · [上游 3](https://ohmygame.ai/community/) | AI 游戏工具候选；可看首方文档，不据此推断具体产物品质。 |
+| T03 | 角色动作工具 | [上游 1](https://github.com/shinshin86/still2rig-psd) · [上游 2](https://github.com/shinshin86/live2d-add-motion-sample-web-ui) · [上游 3](https://github.com/shinshin86/mesh-avatar-studio) | 角色绑定与网页运动的候选工具；逐工具核实用途和许可。 |
+| T04 | Flutter Games | [上游 1](https://github.com/flutter/games) · [上游 2](https://flutter.dev/games) | Flutter 游戏生态参考，不是 AI 工具采购或安装建议。 |
+| T05 | Pixelmon | [X / @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2119792618431238536) · [上游 2](https://github.com/grymmjack/pixelmon) | 像素工具候选；转述与源码分开，未核实 AI 产物或本仓采用。 |
+
+### 后续 X 线索
+
+| 编号 | 案例 | 公开来源 | 可借鉴点与边界 |
+| --- | --- | --- | --- |
+| R01 | 榉林 | [X / @threejs](https://x.com/threejs/status/2128478520854896650) · [上游 2](https://akella.github.io/codevember-2026/24/) | 作者演示与原版网页；AI 使用未核实。 |
+| R02 | 雪松 | [X / @madebywild](https://x.com/madebywild/status/2128447734046765060) · [上游 2](https://tree.by.wild.builders/) | 水彩树步骤可观察；未找到官方公开源码。 |
+| R03 | 小镇 | [X / @Rainandust](https://x.com/Rainandust/status/2128675595089494463) | 以演示视频做对照，不把其他作品的源码当成小镇。 |
+| R04 | Niwa | [X / @noireservoir](https://x.com/noireservoir/status/2129442682531660010) | 昼夜和多机位对照；原帖不是已确认的可玩版。 |
+| R05 | 独钓寒江雪 | [X / @gofelixpy](https://x.com/gofelixpy/status/2130158232320799173) | 复现队列；公开源码和真机证据待核。 |
+| R06 | 早期复刻参考 | [X / @loktar00](https://x.com/loktar00/status/2126862208097567084) | 聊天中提供的原帖；作品身份和 AI 方法待核，不进入 16 个 Demo 的计数。 |
