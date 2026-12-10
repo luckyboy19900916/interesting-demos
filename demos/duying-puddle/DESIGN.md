@@ -45,3 +45,14 @@ Create a museum/indie-game-cover-grade atmospheric dual-world puddle portal expe
 4. **Genuine carry-over**: Peeking `'near'` -> crossing carries origami boat visually & aurally to opposite world; peeking `'far'` -> crossing carries luminous manta to opposite sky & audio; peeking and untoggling -> crossing arrives with `discovery === 'none'`.
 5. **Reduced motion**: Under `prefers-reduced-motion: reduce` or `?reducedMotion=1`, dive completes in `0.45s` with gentle crossfade (zero violent zoom/camera shake, zero flashes > 3Hz).
 6. **Zero-GC & 60 FPS**: `dpr <= 2`, pre-warmed ripple/particle pools, WebGL shaders compiled once at startup, zero console/network 404 errors.
+
+## 4. Phone Portrait Revision (2026-12-10)
+Supersedes the portrait numbers above; landscape framing is unchanged.
+- **Stage** (`getStageLayout` in `webgl-renderer.js`): portrait raises the horizon from `0.67` to `0.545` and slides the crop centre from art x `640` to `512`, so the lamp, bridge, stall and pagoda stay in frame. A centred crop shows only open water.
+- **Puddle**: portrait pixel aspect goes from `3.25:1` to `2.25:1` (about `317 x 141` CSS px at `390x844`); a peek widens it but barely deepens it. The reflection is the picture, so it must be large enough to read; `>= 2.0:1` still reads as lying on the ground.
+- **Light**: the reflection is no longer dimmed, and the other world's colour spills onto the surrounding stones.
+- **Dive**: the underwater stage is lit rather than near-black, and the child sinks through it in one slow somersault.
+- **Words**: picture-book lines replace the operating instructions: an invitation, an arrival, then a hint at the two hidden friends.
+- **Caption placement**: measured against the puddle on every resize and line; sits below it, or moves to the top (portrait) or a left corner (landscape) when there is no room.
+- **Reflection**: mirrored left to right, keeping the pagoda and lighthouse clear of the child's reflection.
+- **Cost**: the 96-edge SDF and the ripple loop run only beside the puddle; sustained slow frames lower the pixel ratio stepwise to `1.25`.

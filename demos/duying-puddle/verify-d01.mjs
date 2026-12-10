@@ -398,14 +398,15 @@ throws(() => createDiveStateMachine({ focus: 'boat' }), RangeError);
 throws(() => createDiveStateMachine({ discovery: 'manta' }), RangeError);
 for (const invalid of [-1, NaN, Infinity]) throws(() => toggles.update(invalid), RangeError);
 
-// Portrait mobile (390x844) aspect-compensation contract: broad shallow rain puddle (>= 2.8:1),
+// Portrait mobile (390x844) composition contract: a large puddle that still lies on the ground (>= 2.0:1),
 // comfortable near/cross/far touch zones, dry-stone rejection right outside rim, and SDF parity.
 const mobileAspect = 390 / 844;
 for (const expansion of [0, 1]) {
   const radii = getPuddleRadii(expansion, mobileAspect);
   const pxW = 2 * radii.rx * 390;
   const pxH = 2 * radii.ry * 844;
-  check(pxW / pxH >= 2.8, `390x844 puddle pixel aspect >= 2.8 (got ${(pxW / pxH).toFixed(2)})`);
+  check(pxW / pxH >= 2.0, `390x844 puddle pixel aspect >= 2.0, not a dome (got ${(pxW / pxH).toFixed(2)})`);
+  check(pxH >= 130, `390x844 puddle tall enough to read the other world (got ${pxH.toFixed(1)}px)`);
   check(pxW >= 290 && pxW <= 365, `390x844 puddle width comfortable (got ${pxW.toFixed(1)}px)`);
   equal(classifyWaterZone(0.50, 0.83, expansion, mobileAspect), 'cross', 'mobile center cross');
   equal(classifyWaterZone(0.28, 0.83, expansion, mobileAspect), 'near', 'mobile near zone');

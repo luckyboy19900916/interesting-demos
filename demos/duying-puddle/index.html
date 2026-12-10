@@ -14,26 +14,36 @@
     body { font-family: 'Songti SC', 'Noto Serif CJK SC', 'Times New Roman', serif; }
     #world { display: block; width: 100%; height: 100svh; height: 100dvh; background: #101c2b; touch-action: none; outline: none; }
     #world:focus-visible { outline: 1px solid #f1dbad88; outline-offset: -5px; }
-    #whisper { position: fixed; bottom: max(2.8svh, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); margin: 0; padding: 9px 17px; white-space: nowrap; font-size: clamp(10px, 1vw, 12px); font-weight: 400; letter-spacing: .19em; color: #e3dfd1ad; background: #15202c24; border-radius: 30px; backdrop-filter: blur(4px); text-shadow: 0 1px 6px #000b; pointer-events: none; transition: opacity 1.8s ease; }
+    #whisper { position: fixed; bottom: calc(clamp(6px, 1.4svh, 18px) + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(var(--tx, -50%)); margin: 0; padding: 6px 17px; line-height: 1.4; white-space: nowrap; font-size: 17px; font-weight: 400; letter-spacing: .1em; color: #f6eedb; background: #0d1620a6; border-radius: 30px; backdrop-filter: blur(4px); text-shadow: 0 1px 6px #000b; pointer-events: none; transition: opacity 1.8s ease; }
     #whisper.quiet { opacity: 0; }
     body[data-phase]:not([data-phase="steady"]) #whisper, #whisper[hidden] { display: none; animation: none; transition: none; opacity: 0; }
     #whisper.nudge { animation: whisperNudge 650ms ease; }
-    @keyframes whisperNudge { 0% { opacity: .65; } 35% { opacity: 1; color: #f6ead0e6; } 100% { opacity: .88; } }
-    @media (max-width: 520px) { #whisper { font-size: 11px; letter-spacing: .08em; padding: 8px 14px; } }
+    @keyframes whisperNudge { 0% { opacity: .5; } 35% { opacity: 1; transform: translateX(var(--tx, -50%)) scale(1.06); } 100% { opacity: 1; } }
+    @media (max-width: 520px) { #whisper { font-size: 16px; letter-spacing: .05em; padding: 6px 16px; } }
+    /* app.js picks a place that never covers the water. */
+    #whisper[data-place="corner"], #whisper[data-place="top-left"] { left: max(18px, env(safe-area-inset-left, 0px)); --tx: 0; }
+    #whisper[data-place="top-left"] { bottom: auto; top: max(18px, env(safe-area-inset-top, 0px)); }
+    #whisper[data-place="top"] { bottom: auto; top: calc(max(18px, env(safe-area-inset-top, 0px)) + 58px); }
+    #veil { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #101c2b; color: #f6eedb; pointer-events: none; transition: opacity .9s ease; }
+    #veil b { font-size: 40px; font-weight: 400; letter-spacing: .3em; margin-right: -.3em; }
+    #veil span { width: 64px; height: 18px; border: 1px solid #f1dbad; border-radius: 50%; animation: veilRipple 1.6s ease-out infinite; }
+    #veil.gone { opacity: 0; }
+    @keyframes veilRipple { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #error { position: fixed; inset: 0; display: grid; place-content: center; padding: 32px; text-align: center; background: #101c2b; color: #dfddcf; line-height: 2; }
     #error[hidden] { display: none; }
     body .x28-corner-pill { top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); opacity: .55; background: #15202c38; border-color: #e5d9bc18; box-shadow: none; transition: opacity .4s; }
     body .x28-corner-pill:hover, body .x28-corner-pill:focus-within { opacity: 1; }
     body .x28-corner-btn { min-width: 44px; min-height: 44px; }
-    @media (prefers-reduced-motion: reduce) { #whisper { transition-duration: .2s; } }
+    @media (prefers-reduced-motion: reduce) { #whisper, #veil { transition-duration: .2s; } #veil span { animation: none; } }
   </style>
 </head>
 <body>
   <canvas id="world" tabindex="0" role="application" aria-label="渡影，雨港与灯市之间的水面" aria-describedby="instructions"></canvas>
-  <p id="whisper" aria-hidden="true">点水面正中渡往对岸 · 左右水畔可窥微影</p>
+  <p id="whisper" aria-hidden="true">水洼里怎么亮着灯？点一点看</p>
   <p id="instructions" class="sr-only">点击水洼中央或按回车、空格渡往对岸。点击左、右水畔或按左右方向键窥见微影，再次选择取消。R 重置，M 静音。右上角可调整声音与减弱动态。</p>
   <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="veil" aria-hidden="true"><b>渡影</b><span></span></div>
   <div id="error" role="alert" hidden></div>
   <script type="module" src="./app.js"></script>
 </body>

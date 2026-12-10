@@ -53,8 +53,9 @@ const SMOOTH_CONTOUR = (() => {
 /**
  * Shared puddle radii & vertical center. Desktop/landscape (aspect >= 1) keeps
  * exact canonical normalized bounds; narrow portrait viewports (aspect < 1,
- * e.g. 390x844) widen horizontally and flatten vertically so the physical pixel
- * aspect stays a broad shallow rain puddle (>= 2.8:1) instead of a steep dome.
+ * e.g. 390x844) widen horizontally so the physical pixel aspect stays a puddle
+ * on the ground (>= 2.1:1, not a dome) while filling the lower half of the phone:
+ * the reflected world is the picture, so it must be large enough to read.
  */
 export function getPuddleRadii(expand01 = 0, viewportAspect = 16 / 9, outObj = null) {
   const expansion = unit(expand01);
@@ -69,9 +70,11 @@ export function getPuddleRadii(expand01 = 0, viewportAspect = 16 / 9, outObj = n
     const widthBoost = 1 + 0.31 * portrait;
     rx = baseRx * widthBoost;
     const steadyRx = 0.31 * widthBoost;
-    const targetAspect = 3.25 - 0.35 * expansion;
-    steadyRy = Math.min(0.086, (steadyRx * aspect) / 3.25);
-    ry = Math.min(baseRy, (rx * aspect) / targetAspect);
+    const steadyAspect = 3.25 - 1.0 * portrait;
+    const targetAspect = steadyAspect - 0.15 * expansion;
+    steadyRy = Math.min(0.086, (steadyRx * aspect) / steadyAspect);
+    // A peek widens the puddle but barely deepens it: the caption sits below.
+    ry = Math.min(baseRy, (rx * aspect) / targetAspect, steadyRy + 0.006 * expansion);
   }
   const cy = PUDDLE_CENTER.y + (ry - steadyRy);
   const steadyTopY = PUDDLE_CENTER.y - steadyRy;
@@ -236,7 +239,7 @@ function sampleInto(seq, reducedMotion, out) {
   const submerged = smoothRamp(0.34, 0.44, t) * (1 - smoothRamp(0.78, 1, t));
   out.travelerPos.x = reducedMotion ? 0.43 : 0.43 + 0.07 * walk;
   out.travelerPos.y = reducedMotion ? 0.732 : 0.732 + 0.098 * landing + 0.08 * submerged;
-  out.travelerAlpha = 1 - smoothRamp(0.18, 0.34, t) * (1 - smoothRamp(0.78, 1, t));
+  out.travelerAlpha = 1 - smoothRamp(0.25, 0.34, t) * (1 - smoothRamp(0.78, 1, t));
   return out;
 }
 

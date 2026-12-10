@@ -30,7 +30,15 @@ node demos/duying-puddle/verify-d01.mjs
 
 ## 交互说明
 
-- 方向键 / WASD 漫步 · 点击水洼激起涟漪或切换镜像世界 · `M` 静音
+- 点水洼中间跳去另一个世界 · 点水洼左边 / 右边发现小纸船和光鳐，带着它们过去 · 键盘：回车或空格跳、`←` `→` 看两边、`R` 重来、`M` 静音
+
+## 打包分享
+
+```bash
+node demos/duying-puddle/build-share.mjs
+```
+
+生成 `dist/index.html`（单个网页，不联网，手机可直接打开）和 `dist/duying-xhs.zip`（小红书「小工具」上传用）。
 
 ## 核心机制与可复用做法
 

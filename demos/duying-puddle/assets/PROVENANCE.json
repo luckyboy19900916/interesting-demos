@@ -101,6 +101,30 @@
       "raw_archive": "assets/d01/raw/luminous-manta.png",
       "processing": "Flood-fill #FF00FF chroma-key + despill + centered 256x160 framing facing right + anti-halo RGB bleed",
       "qa": "visually verified via read_file"
+    },
+    {
+      "file": "harbor-world.webp",
+      "bytes": 87882,
+      "sha256": "9f2f27e688ddc6f325dd7f1a24853e40e083cdd5514d037cc968440e714b5b4a",
+      "source_kind": "derived",
+      "derived_from": "harbor-world.png",
+      "processing": "WebP q86, same pixel size; loaded at runtime in place of the PNG master"
+    },
+    {
+      "file": "lantern-world.webp",
+      "bytes": 101394,
+      "sha256": "161cb485ca0ae96bf350c21433b3d1063229e3697cf5fe5b4d10474cbca494df",
+      "source_kind": "derived",
+      "derived_from": "lantern-world.png",
+      "processing": "WebP q86, same pixel size; loaded at runtime in place of the PNG master"
+    },
+    {
+      "file": "cobblestone-albedo.webp",
+      "bytes": 17916,
+      "sha256": "a63ea686426263418d10acca72c9295c9be418463f0be07e01bd60242d181a40",
+      "source_kind": "derived",
+      "derived_from": "cobblestone-albedo.png",
+      "processing": "WebP q86, same pixel size; loaded at runtime in place of the PNG master"
     }
   ]
 }
