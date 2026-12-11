@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Heap, U, AIR, put, rod, glow } from './paint.js';
 
-export const RADIUS = 5;
+export const RADIUS = 5; export const RINGS = [{ r: 3.6, n: 32 }, { r: 2.58, n: 16 }]; export const uSlots = { uStart: { value: 0 }, uHint: { value: 0 } };
 export function box() {
   // a box that is nearly round, a little longer on the arm's side
   const rim = (a) => { const c = Math.cos(a); const s = Math.sin(a); const n = 3.1; const q = Math.pow(Math.abs(c) ** n + Math.abs(s) ** n, -1 / n); return [c * q * 5.72 + 0.28, s * q * 5.45]; };
@@ -19,9 +19,10 @@ export function box() {
 }
 
 export function record(mirror, view) {
-  return new THREE.Mesh(new THREE.CircleGeometry(RADIUS, 160).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: { ...U, uMirror: { value: mirror }, uView: { value: view } },
+  return new THREE.Mesh(new THREE.CircleGeometry(RADIUS, 160).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: { ...U, ...uSlots, uMirror: { value: mirror }, uView: { value: view } },
     vertexShader: 'varying vec3 vP; varying vec2 vL; varying vec4 vM; uniform mat4 uView; void main() { vL = position.xz; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vM = uView * w; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `varying vec3 vP; varying vec2 vL; varying vec4 vM; uniform sampler2D uMirror; ${AIR}
+    fragmentShader: `varying vec3 vP; varying vec2 vL; varying vec4 vM; uniform sampler2D uMirror; uniform float uStart, uHint; ${AIR}
+      float pip(float r, float a, float ring, float n) { float f = (uStart - a) / 6.28318 * n; float d = length(vec2((fract(f + .5) - .5) * 6.28318 / n * ring, r - ring)); return exp(-d * d * 420.) + exp(-d * d * 60.) * .25; }
       float arc(float r, float a, float r0, float a0, float a1, float tail) { float x = mod(a - a0 + 6.28318, 6.28318) / (a1 - a0); if (x > 1.) return 0.; float q = r - r0 - .05 * sin(a * 3. + r0 * 9.); return (exp(-q * q * 900.) * 1.3 + exp(-abs(q) * 16.) * .30 + exp(-abs(q) * 4.5) * .07) * smoothstep(0., tail, x) * smoothstep(1., .72, x); }
       void main() {
         float r = length(vL), a = atan(vL.y, vL.x); vec2 w = normalize(vP.xz + 1e-4); vec3 V = normalize(cameraPosition - vP); vec3 T = vec3(-w.y, 0., w.x); float groove = .6 + .4 * sin(r * 190.) * smoothstep(.9, .3, fwidth(r) * 60.); float band = .75 + .5 * vn(vec2(r * 14., 3.)); float gap = smoothstep(.0, .02, abs(r - 4.06)) * smoothstep(.0, .015, abs(r - 2.15));
@@ -33,6 +34,8 @@ export function record(mirror, view) {
         vec2 p = vP.xz; vec2 q = vM.xy / vM.w; float still = smoothstep(4.3, 3.6, r); vec2 wob = (vec2(vn(p * 3. + uTime * .5), vn(p * 3.4 - uTime * .45 + 7.)) - .5) * .010 * still; float F = .10 + .75 * pow(1. - max(0., V.y), 3.2); vec3 m = vec3(0.); for (int i = 0; i < 5; i++) { float t = (float(i) - 2.); m += texture2D(uMirror, q + wob + vec2(0., t * .0045)).rgb * (i == 2 ? .30 : i == 1 || i == 3 ? .22 : .13); } c += m * F * mix(.55, .95, still);
         // the wake of light
         float l = arc(r, a, 1.92, -.10, 1.95, .5) + arc(r, a, 2.30, .25, 1.85, .4) * .55 + arc(r, a, 1.55, .9, 2.9, .5) * .5; l *= .70 + .6 * vn(vec2(a * 9. - uTime * 1.2, r * 7.)); c += AMBER * l * 1.05;
+        // a pip of light wherever a house could stand
+        c += vec3(.16, .50, .72) * (pip(r, a, 3.6, 32.) + pip(r, a, 2.58, 16.) * .8) * (.22 + uHint * .75);
         // the label, and the lamp on the needle
         float lab = smoothstep(.50, .49, r); c = mix(c, vec3(.10, .045, .018) + vec3(.35, .16, .05) * smoothstep(.02, .0, abs(r - .40)), lab); c = mix(c, vec3(.35, .42, .5), smoothstep(.06, .05, r));
         vec2 d = p - uNeedle.xz; c += AMBER * uNeedle.w * (.55 * exp(-dot(d, d) * 9.) + .16 * exp(-dot(d, d) * 1.6)); d = p - uMouth.xz; c += AMBER * uMouth.w * .06 * exp(-dot(d, d) * .6);
@@ -54,8 +57,8 @@ export function horn() {
   const L = 1.75; const N = 64; const M = 26; const pos = []; const uv = []; const idx = []; const r = (t) => 0.055 + 0.17 * t + 0.98 * Math.pow(t, 3.0);
   for (let j = 0; j <= M; j++) { const t = j / M; for (let i = 0; i <= N; i++) { const a = i / N * 6.28318; const k = r(t) * (1 + 0.030 * Math.cos(a * 12) * t ** 4); pos.push(Math.cos(a) * k, t * L - 0.16 * t ** 6, Math.sin(a) * k); uv.push(i / N, t); if (i && j) { const b = j * (N + 1) + i; idx.push(b - N - 2, b - N - 1, b - 1, b - 1, b - N - 1, b); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); { const n = g.attributes.normal; const p = g.attributes.position; for (let i = 0; i < n.count; i++) if (n.getX(i) * p.getX(i) + n.getZ(i) * p.getZ(i) < 0) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); }
-  const bell = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: 'varying vec3 vP, vN; varying vec2 vUv; uniform float uGrow; void main() { vUv = uv; float k = uGrow > 60. ? 1. : 1. - exp(-4. * max(0., uGrow - 1.9)) * cos(7. * max(0., uGrow - 1.9)); vec4 w = modelMatrix * vec4(position * k, 1.); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }',
+  const bell = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: 'varying vec3 vP, vN; varying vec2 vUv; uniform float uOpen; void main() { vUv = uv; float k = uOpen; vec4 w = modelMatrix * vec4(position * k, 1.); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: `varying vec3 vP, vN; varying vec2 vUv; ${AIR} void main() { vec3 N = normalize(vN), V = normalize(cameraPosition - vP); float t = vUv.y; vec3 c; float rib = .5 + .5 * cos(vUv.x * 6.28318 * 12.); if (dot(N, V) > 0.) { c = dusk(vec3(.10, .20, .30), N, vP, .35); c += vec3(.10, .35, .55) * pow(1. - dot(N, V), 2.5) * .6; } else { N = -N; c = dusk(vec3(.070, .062, .060), N, vP, .22); c += mix(vec3(.78, .34, .11), vec3(1., .52, .20), exp(-t * 3.)) * (2.2 * exp(-t * 5.) + .62 * exp(-t * 1.5) * (.62 + .38 * rib) + .05) * uMouth.w; c *= .80 + .20 * rib; } c += vec3(.20, .48, .72) * smoothstep(.972, 1., t) * .6; gl_FragColor = vec4(c, 1.); }` })); bell.frustumCulled = false;
-  const group = new THREE.Group(); const lean = new THREE.Group(); lean.rotation.z = -0.86; lean.position.set(0.1, 0.62, 0); lean.add(bell); group.add(lean); const h = new Heap(); h.at = [0, 0, 1.6, 38]; h.add(new THREE.CylinderGeometry(0.34, 0.40, 0.14, 24), 0x2a4458, put(0, 0.07, 0)); for (let k = 0; k < 3; k++) { const a = k / 3 * 6.283 + 0.4; h.add(rod([Math.cos(a) * 0.30, 0.12, Math.sin(a) * 0.30], [0.08, 0.60, 0], 0.03, 0.022, 6), 0x46708c, put(0, 0, 0)); } h.add(new THREE.SphereGeometry(0.11, 16, 10), 0x46708c, put(0.1, 0.62, 0)); group.add(h.mesh());
+  const group = new THREE.Group(); const lean = new THREE.Group(); lean.rotation.z = -0.86; lean.position.set(0.1, 0.62, 0); lean.add(bell); group.add(lean); const h = new Heap(); h.add(new THREE.CylinderGeometry(0.34, 0.40, 0.14, 24), 0x2a4458, put(0, 0.07, 0)); for (let k = 0; k < 3; k++) { const a = k / 3 * 6.283 + 0.4; h.add(rod([Math.cos(a) * 0.30, 0.12, Math.sin(a) * 0.30], [0.08, 0.60, 0], 0.03, 0.022, 6), 0x46708c, put(0, 0, 0)); } h.add(new THREE.SphereGeometry(0.11, 16, 10), 0x46708c, put(0.1, 0.62, 0)); group.add(h.mesh());
   const core = glow(1.7, 0xffb066, 0.9); core.position.set(0, 0.5, 0); lean.add(core); return { group, lean, L, core };
 }
