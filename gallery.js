@@ -64,6 +64,38 @@ const DEMOS = [
     "thumb": "./demos/water-koto/preview.jpg"
   },
   {
+    "slug": "record-town",
+    "code": "X07",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "唱片小镇",
+    "subtitle": "种几座房子，写一首歌",
+    "stack": "Three.js · 受 @Rainandust 的 Nocturne 启发，程序自写",
+    "summary": "唱片上站着一圈小房子，转到唱针底下就唱一个音，楼越高音越高。把空地盖满，就是自己写的一首歌，还能连小镇一起送给朋友。",
+    "controls": "点空地盖房子，点房子加高一层 · 拖动拨唱片 · M 键静音",
+    "metrics": "模拟手机（390×780）上试过盖房、加高、拨唱片和送给朋友，没有报错；真手机还没试。",
+    "testCmd": "node demos/record-town/verify.mjs",
+    "href": "./demos/record-town/index.html",
+    "readme": "./demos/record-town/README.md",
+    "thumb": "./demos/record-town/preview.jpg"
+  },
+  {
+    "slug": "rain-store",
+    "code": "X08",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "雨夜便利店",
+    "subtitle": "下雨了，小动物来躲雨",
+    "stack": "Three.js · 受 @BilalGreyrat 的便利店启发，程序自写",
+    "summary": "雨夜里，小动物一个个来便利店躲雨，孩子看图给它们递上热包子、热牛奶。最后把招牌点亮，帮小鸭子等来妈妈，雨停了，天亮了，出彩虹了。",
+    "controls": "点卡片递吃的，点招牌点亮它 · 拖动转着看 · M 键静音",
+    "metrics": "模拟手机（390×780）上走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/rain-store/verify.mjs",
+    "href": "./demos/rain-store/index.html",
+    "readme": "./demos/rain-store/README.md",
+    "thumb": "./demos/rain-store/preview.jpg"
+  },
+  {
     "slug": "duying-puddle",
     "code": "D01",
     "wave": "Wave 1 · 旗舰",
