@@ -1,0 +1,29 @@
+// 《五桶蜂蜜》 - a path through a misty wood of firs, painted thick. Five barrels of honey have rolled down it, and a small bear is looking for them. After a painted wood shown on X; the code and the drawing are our own.
+import * as THREE from 'three';
+import { U, V, bend, R } from './kit.js';
+import { wood, far, barrel, lie } from './wood.js';
+import { bear } from './bear.js';
+import { painter } from './post.js';
+
+const q = new URLSearchParams(location.search); const canvas = document.querySelector('#c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: q.has('still') }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.autoClear = false;
+const scene = new THREE.Scene(); const sky = far(); const land = wood(); scene.add(land, sky);
+const cub = bear(); cub.group.position.set(-0.34, lie(-0.34, 0.9) - 0.02, 0.9); cub.group.rotation.y = 0.16; cub.group.scale.setScalar(1.12); scene.add(cub.group); cub.arms[1].rotation.x = -0.3; cub.arms[0].rotation.z = -0.15;
+const casks = [[-1.30, -1.0, 0, 0.25, 0.04], [0.98, 0.15, 1, 0.5, 0], [0.80, -3.0, 0, -0.2, -0.07], [0.10, -5.7, 1, -0.6, 0], [-0.62, -8.6, 0, 0, 0.06]].map(([x, z, tip, ry, rz]) => { const b = barrel(); const g = new THREE.Group(); b.position.y = tip ? -0.43 : 0; g.add(b); b.rotation.set(0, 0, 0); g.rotation.order = 'YXZ'; g.rotation.set(tip ? Math.PI / 2 : 0, ry, rz); g.position.set(x, lie(x, z) + (tip ? 0.36 : -0.02), z); scene.add(g); if (tip) { b.position.set(0, -0.43, 0); } return g; });
+
+const shafts = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: U, vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 vU; uniform float uTime; float h(float n) { return fract(sin(n * 91.7) * 4375.5); } float n1(float x) { float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(h(i), h(i + 1.), f); } void main() { float s = vU.x * 1.0 - vU.y * .62; float b = smoothstep(.45, .85, n1(s * 11. + uTime * .03)) * .7 + smoothstep(.4, .9, n1(s * 23. - uTime * .02)) * .3; float m = smoothstep(0., .25, vU.x) * smoothstep(1., .7, vU.x) * smoothstep(.0, .22, vU.y) * smoothstep(1., .75, vU.y); gl_FragColor = vec4(vec3(1., .84, .60) * b * m * .13, 1.); }' })); shafts.position.set(0.2, 3.0, -5.2); shafts.scale.set(7, 6.4, 1); scene.add(shafts);
+const SH = new THREE.WebGLRenderTarget(2048, 2048, { depthTexture: new THREE.DepthTexture(2048, 2048, THREE.FloatType) }); SH.depthTexture.minFilter = SH.depthTexture.magFilter = THREE.NearestFilter; const shCam = new THREE.OrthographicCamera(-11, 11, 11, -11, 1, 50); shCam.position.copy(U.uL.value).multiplyScalar(22).add(V(0, 1, -4.5)); shCam.lookAt(0, 1, -4.5); shCam.updateMatrixWorld(); U.uShM.value.multiplyMatrices(shCam.projectionMatrix, shCam.matrixWorldInverse);
+const film = painter(renderer); const camera = new THREE.PerspectiveCamera(50, 1, 0.2, 200); let W = 1; let H = 1; let most = 1.5;
+function size() { W = innerWidth; H = innerHeight; const dpr = Math.min(devicePixelRatio || 1, q.has('still') ? 3 : 2); const w = Math.round(W * dpr); const h = Math.round(H * dpr); const k = Math.min(1, most / dpr) * Math.min(1, Math.sqrt(1.4e6 / (w * h * Math.min(1, most / dpr) ** 2))); renderer.setPixelRatio(1); renderer.setSize(w, h, false); canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; film.resize(w, h, Math.round(w * k), Math.round(h * k)); camera.aspect = W / H; }
+addEventListener('resize', size); size();
+let time = 0; let yaw = 0; let to = 0; let hold = null;
+function step(dt) { time += dt; yaw += (to - yaw) * Math.min(1, dt * 4); if (!hold) to *= Math.exp(-dt * 0.8); cub.arms[1].rotation.z = 2.45 + Math.sin(time * 3.2) * 0.18; cub.head.rotation.z = Math.sin(time * 1.1) * 0.05; cub.head.rotation.y = 0.1 + Math.sin(time * 0.7) * 0.12; cub.body.scale.set(1, 1 + 0.012 * Math.sin(time * 2.4), 1); }
+canvas.addEventListener('pointerdown', (e) => { hold = { x: e.clientX }; canvas.setPointerCapture(e.pointerId); }); canvas.addEventListener('pointermove', (e) => { if (!hold) return; to = Math.max(-0.16, Math.min(0.16, to + (e.clientX - hold.x) * 0.001)); hold.x = e.clientX; }); for (const k of ['pointerup', 'pointercancel']) canvas.addEventListener(k, () => { hold = null; });
+function draw() {
+  U.uTime.value = time; const up = W < H; const D = up ? 6.9 : 6.2; const y = 2.05; const aim = up ? 1.42 : 1.35; camera.fov = up ? 50 : 40; const x = up ? 0 : 0.0; const a = yaw + Math.sin(time * 0.2) * 0.012; camera.position.set(x + Math.sin(a) * D, y, Math.cos(a) * D + 0.2); camera.lookAt(x, aim, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); sky.position.copy(camera.position);
+  scene.updateMatrixWorld(); U.uSh.value = null; U.uPass.value = 1; sky.visible = shafts.visible = land.userData.still.visible = false; land.userData.ghost.visible = true; renderer.setRenderTarget(SH); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(scene, shCam); U.uPass.value = 0; sky.visible = shafts.visible = land.userData.still.visible = true; land.userData.ghost.visible = false; U.uSh.value = SH.depthTexture; renderer.setClearColor(0xb0a0a8, 1); film.draw(scene, camera);
+}
+for (let i = 0; i < 60; i++) step(1 / 60);
+if (q.has('still')) window.__WALK__ = { step, draw, renderer };
+// a slow machine is given fewer dots to paint
+else { let t0 = performance.now(); let slow = 0; let count = 0; const f = (t) => { const gap = Math.max(0, (t - t0) / 1000); t0 = t; if (gap < 1) { slow += gap; if (++count === 60) { if (slow / 60 > 0.030 && most > 0.75) { most = Math.max(0.75, most - 0.25); size(); } slow = count = 0; } } step(Math.min(0.05, gap)); draw(); requestAnimationFrame(f); }; requestAnimationFrame(f); }

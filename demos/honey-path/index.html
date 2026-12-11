@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>五桶蜂蜜</title>
+<meta name="theme-color" content="#2a2422">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2422;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;bottom:calc(5.5vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(15vw,11vh);line-height:1.1;letter-spacing:.12em;text-indent:.12em;color:#fff1d2;text-shadow:0 0 24px #2a1608cc,0 2px 10px #2a1608;pointer-events:none;transition:opacity 1s}
+#title.gone{opacity:0}
+#title small{display:block;margin-top:.5em;font-size:.33em;letter-spacing:.28em;text-indent:.28em;color:#ffd58a}
+@media (orientation:landscape){#title{right:auto;left:5vw;bottom:9vh;text-align:left;text-indent:0}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="雾蒙蒙的松林里有一条亮亮的小路，路上散着五桶蜂蜜，戴红围巾的小熊在招手"></canvas>
+<h1 id="title">五桶蜂蜜<small>从一数到五</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
