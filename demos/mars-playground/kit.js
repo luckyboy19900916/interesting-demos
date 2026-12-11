@@ -34,7 +34,7 @@ export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms
     else if (w > 1.5 && w < 2.5) { float n = fbm(q * vec2(2.2, 4.5) + fbm(q * 1.2) * 2.); base *= .45 + 1.0 * n; base *= mix(1., .6, smoothstep(.1, .0, abs(fract(vP.y * 2.3 + fbm(q * .9) * 1.2) - .5) - .06)); vec3 d = vec3(fbm(q * 5.) - .5, fbm(q * 5. + 7.) - .5, fbm(q * 5. + 13.) - .5); N = normalize(N + d * 1.0); c = lit(base, N, vP, 10., .03, 0.); }
     else if (w > 2.5 && w < 3.5) { float r = smoothstep(.50, .72, fbm(q * 5. + vP.z * 2.) + (vW.y - .5) * .4); base = mix(base, vec3(.24, .10, .05), r * .75); c = lit(base, N, vP, mix(60., 12., r), mix(.22, .05, r), 0.); }
     else if (w > 3.5 && w < 4.5) { float n = fbm(q * 2.2 + vP.z); base *= .60 + .65 * n; base = mix(base, vec3(.40, .17, .08), smoothstep(.45, .70, fbm(q * 1.5 + 4.)) * .7); base *= .88 + .2 * vn(vec2(q.x * 22., q.y * 2.)); c = lit(base, N, vP, 22., .10, .05); }
-    else if (w > 4.5 && w < 5.5) { base *= .93 + .12 * vn(q * 16.); c = lit(base, N, vP, 18., .07, .25); c += base * vec3(.13, .115, .12) * (.35 + .65 * max(0., dot(N, V))); }
+    else if (w > 4.5 && w < 5.5) { base *= .93 + .12 * vn(q * 16.); c = lit(base, N, vP, 18., .07, .25); c += base * vec3(.13, .115, .12) * (.35 + .65 * max(0., dot(N, V))); c += base * max(0., vW.y - 1.) * (.45 + .55 * max(0., dot(N, V))); }
     else if (w > 6.5) { float x = q.x / .14; base *= (.65 + .55 * vn(vec2(q.x * 26., q.y * 26. / 12.))) * (.85 + .3 * h2(vec2(floor(x), 2.))); c = lit(base, N, vP, 16., .06, .05); }
     else { base *= .86 + .28 * vn(q * 9.); c = lit(base, N, vP, 20., .06, .1); }
     gl_FragColor = vec4(c, 1.); }` });
