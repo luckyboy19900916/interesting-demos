@@ -1,8 +1,10 @@
-# 19 个复刻候选的已下载视频
+# 已下载的原作视频参考
 
-2026-12-10。规划中等待视频的 19 个候选都有实际文件，共 20 个 MP4（油画另有一份昼夜片）。下载后逐个检查了 MP4 文件结构并计算 SHA-256。它们是对照参考，不等同可玩版、素材授权或已完成的复刻。
+## 2026-12-10：19 个候选的备份批次
 
-《Getting There》另有[可玩原作](https://tesana.com/game/getting-there/play)；《独钓寒江雪》另有[可玩原作](https://felixpy.com/vitrine/scenes/three-snowy-river)。地铁剖面的规划帖是提示词回复，下表指向含视频的作者原帖。字符画链接是视频转载，并非作品作者；作品归属请核对 [@dwcminh.ascii 的说明](https://github.com/dwcminh/ascii-art)。
+当时的 19 个候选共备份 20 个 MP4；其中另存的油画风航海片为不同作品，不能用于《走进秋天》同作对照。下载后逐个检查了 MP4 文件结构并计算 SHA-256。它们是对照参考，不等同可玩版、素材授权或已完成的复刻。
+
+《Getting There》另有[可玩原作](https://tesana.com/game/getting-there/play)；《独钓寒江雪》另有[可玩原作](https://felixpy.com/vitrine/scenes/three-snowy-river)。地铁剖面的规划帖是提示词回复，下表指向含视频的作者原帖。字符画链接是视频转载，并非作品作者；作品准确归属未核清；[疑似作者的许可](https://github.com/dwcminh/ascii-art/blob/main/LICENSE.txt)限制 AI 使用，暂只归档，不作 AI 输入或复刻素材。
 
 视频是仅供内部比对的下载件，不提交、不打包发布。这里记录出处、文件名和校验值，用于按 ID 复查、避免拿错版本。
 
@@ -28,3 +30,20 @@
 | 复古像素林中场景 | [打开帖子](https://x.com/eddietree/status/2123920955353538711) | `pixel-forest-2124155890752442681.mp4` | 5.4 | `5e8d77cb3ecd2ab4b384d62c6600850ab1be80e219b7e690f8fdb7f55aac88cd` |
 | Cold Pause 八色像素 | [打开帖子](https://x.com/AnasAbdin/status/2128938591954882827) | `cold-pause-2128938591954882827.mp4` | 0.1 | `393539f438c64c0bd48e0533d84599632ed88475d528f5b0dfcc46248d8fa494` |
 | 雨夜城市与地铁剖面 | [打开帖子](https://x.com/diegocabezas01/status/2129638501801144751) | `rain-subway-2129638501801144751.mp4` | 17.4 | `0a9255ab9ee2ad8a6fc678853483aff74b3868ba9818b6989658bc315c245657` |
+
+
+## 2026-12-11：补齐 9 段参考视频
+
+9 个 MP4 与前一批按 SHA-256 查重。下表为实际存档规格；Three.js 展示帖不等于原作者或可玩的原作。仍不提交视频本身。
+
+| 参考 | 视频帖 | 文件名 | 分辨率 / 秒 | MiB | SHA-256 |
+| --- | --- | --- | --- | ---: | --- |
+| 太空游乐场微缩景 | [X](https://x.com/apekshik/status/2131066913824309623) | `far-from-home-2131066913824309623.mp4` | 720×720 / 24.0 | 2.4 | `7c1958bf636cc02d751e1c4228301fb522fe8b05d47f9cd400b37bb89a0249a0` |
+| The North Shore 雪地滑行 | [X](https://x.com/Ravine_Studios/status/2131075722253050226) | `north-shore-2131075722253050226.mp4` | 720×720 / 11.8 | 1.8 | `23bfdf14fab1a6fb300a304b04298c679a6dc6f90df6730c17eb0df48d448476` |
+| 林中机械遗迹 | [X](https://x.com/threejs/status/2131163819645026652) | `threejs-showcase-2131163819645026652.mp4` | 540×540 / 24.0 | 2.3 | `d5621e17062033c6d92bd1956cb2d4e8981cc5e5511d6316aa855a77e4226527` |
+| 雨后枫叶苔球 | [X](https://x.com/cfenghub/status/2130965244034023885) | `maple-moss-ball-2130965244034023885.mp4` | 720×720 / 20.0 | 2.5 | `6552ac201c13c1bb62df9ac1f4b7d6742c0dd972fbb0ea3046c992cd9ac2cd5e` |
+| 进度卡片交互 | [X](https://x.com/guanmo_ai/status/2130566869258010817) | `fluid-interface-2130566869258010817.mp4` | 540×540 / 38.0 | 1.2 | `d07f37cc00f6c64f54ac03116396884bbb85a8951257d5da0daa81aa4464d935` |
+| 林径厚涂场景 | [X](https://x.com/Zedumoff/status/2130302833106784451) | `art-motion-2130302833106784451.mp4` | 1280×712 / 14.9 | 2.2 | `f968758529a7da55bc1c9fdf8456d197049e3d60d663144d3cc3b644727c1db6` |
+| 人像星点光效 | [X](https://x.com/threejs/status/2130589511877075097) | `threejs-study-2130589511877075097.mp4` | 720×720 / 22.4 | 2.0 | `c3ccdf9ae6f0f767771a8647b5b5f3c39601392b36346fbba5a022fcd5cd2957` |
+| 雪景水晶球 | [X](https://x.com/threejs/status/2130242796368077168) | `threejs-sketch-2130242796368077168.mp4` | 480×270 / 76.8 | 1.8 | `46a5a6e979e840312e908f4b7db003278711684e2fa348dea0a543b042766e76` |
+| 《银翼杀手 2049》雪中台阶 | [X](https://x.com/apekshik/status/2129654356014239902) | `blade-runner-scene-2129654356014239902.mp4` | 720×720 / 24.0 | 2.2 | `317b688a702cd0b67426b50db4750dbcb0bd10eec1f95258512f418337814d03` |
