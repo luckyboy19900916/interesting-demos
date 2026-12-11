@@ -7,14 +7,52 @@
 <meta name="theme-color" content="#1b1930">
 <link rel="icon" href="data:,">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#1b1930;overscroll-behavior:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--ink:#231b3a;--card:min(20.5vw,104px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1930;overscroll-behavior:none;font-family:Book,"Kaiti SC",KaiTi,serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 @font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;top:max(6.5vh,calc(env(safe-area-inset-top) + 34px));margin:0;text-align:center;font-weight:400;font-size:clamp(44px,9.4vmin,92px);line-height:1.2;letter-spacing:.1em;text-indent:.1em;color:#fff3dc;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;pointer-events:none;transition:opacity .9s}
+#title small{display:block;margin-top:.35em;font-size:.4em;letter-spacing:.06em;text-indent:.06em;color:#ffe2a6}
+@media (orientation:landscape){#title{right:auto;left:6vw;top:7vh;text-align:left}}
+#title.gone{opacity:0}
+#say{position:fixed;left:5vw;right:5vw;bottom:calc(var(--card) + 38px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:clamp(23px,3.5vmin,38px);line-height:1.4;letter-spacing:.04em;color:#fff3dc;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+#say.high{bottom:auto;top:13vh}
+@media (orientation:landscape){#say.high{top:6vh}}
+#say.on{opacity:1;transform:none}
+button{border:0;color:#fff3dc;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;padding:0;border-radius:50%;font:20px/44px serif;background:#2c2648c0}
+#note.off{opacity:.45;text-decoration:line-through}
+#tray{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:min(2.6vw,18px);transform:translate(-50%,190%);visibility:hidden;transition:transform .5s cubic-bezier(.3,1.35,.5,1),visibility .5s}
+#tray.on{transform:translate(-50%,0);visibility:visible}
+#tray button{width:var(--card);height:var(--card);padding:0;border:3px solid var(--ink);border-radius:24px;background:#fdf1d6;box-shadow:inset 0 -6px 0 #efd6a8,0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+#tray button:active{transform:translateY(4px);box-shadow:inset 0 -6px 0 #efd6a8,0 1px 0 var(--ink)}
+#tray canvas,#want canvas{display:block;width:86%;height:86%;margin:auto}
+#tray .hint{animation:nudge .75s infinite}
+@keyframes nudge{0%,100%{transform:none}30%{transform:translateY(-9px) rotate(-4deg)}60%{transform:translateY(-3px) rotate(4deg)}}
+#want{position:fixed;left:0;top:0;width:calc(var(--card)*.98);height:calc(var(--card)*.98);margin:calc(var(--card)*-.98) 0 0 calc(var(--card)*-.49);pointer-events:none}
+#want i{position:absolute;inset:0;display:flex;background:#fffaf0;border:3px solid var(--ink);border-radius:50%;transform:scale(0);transform-origin:50% 112%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#want i::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-11px;background:#fffaf0;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(8deg,8deg)}
+#want.on i{transform:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-44px;top:-44px;width:82px;height:82px;border:3px solid #fff3dc;border-radius:50%;animation:ring 1.5s infinite ease-out}
+#ring::after{animation-delay:.75s}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
+#again{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);height:56px;padding:0 30px;border:3px solid var(--ink);border-radius:28px;background:#fdf1d6;box-shadow:inset 0 -5px 0 #efd6a8,0 5px 0 var(--ink);color:#5a3c1c;font-size:24px;letter-spacing:.08em;transition:opacity .8s}
+#again[hidden]{display:none}
+@media (orientation:landscape){#again{bottom:16vh}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="下雨的夜里，街角的星星便利店亮着灯，一只小熊撑着伞走过来"></canvas>
+<canvas id="c" aria-label="下雨的夜里，街角的星星便利店亮着灯，小动物们一个个来躲雨"></canvas>
+<h1 id="title">雨夜便利店<small>帮猫店员招待客人吧</small></h1>
+<div id="want" aria-hidden="true"><i><canvas></canvas></i></div>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<div id="tray"></div>
+<button id="again" hidden>再开一夜</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

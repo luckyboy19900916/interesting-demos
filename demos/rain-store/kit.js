@@ -6,21 +6,21 @@ let seed = 21;
 export const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 export const R = (a, b) => a + (b - a) * rnd();
 export const pick = (a) => a[Math.floor(rnd() * a.length)];
-export const U = { uTime: { value: 0 }, uShop: { value: 1 }, uLamp: { value: [new THREE.Vector4(5.0, 5.2, 2.5, 0.6), new THREE.Vector4(-1.6, 2.9, 6.9, 0.95), new THREE.Vector4(-6.0, 2.6, 1.9, 0.7), new THREE.Vector4(4.5, 2.9, 0.9, 0.5)] } };
+export const U = { uTime: { value: 0 }, uShop: { value: 1 }, uSign: { value: 1 }, uRain: { value: 1 }, uDawn: { value: 0 }, uLamp: { value: [new THREE.Vector4(5.0, 5.2, 2.5, 0.6), new THREE.Vector4(-1.6, 2.9, 6.9, 0.95), new THREE.Vector4(-6.0, 2.6, 1.9, 0.7), new THREE.Vector4(4.5, 2.9, 0.9, 0.5)] } };
 // the shop window: x from -3 to 3.4, up to 2.9, at z = 0
 export const AIR = /* glsl */`
-  uniform float uTime, uShop; uniform vec4 uLamp[4];
+  uniform float uTime, uShop, uSign, uRain, uDawn; uniform vec4 uLamp[4];
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
   vec3 shine(vec3 N, vec3 P) {
     vec3 c = vec3(0.); vec3 q = vec3(clamp(P.x, -2.8, 3.2), clamp(P.y, .5, 2.6), .05); vec3 d = q - P; float r2 = dot(d, d); float face = dot(N, normalize(d + vec3(0., .25, 0.))); float out_ = smoothstep(-.05, .25, P.z);
     c += vec3(1., .86, .62) * uShop * out_ * smoothstep(-.1, .18, face) * .95 / (1. + r2 * .17);
-    for (int i = 0; i < 4; i++) { vec3 l = uLamp[i].xyz - P; float h = max(.01, l.y); float s = length(l.xz) / (h * .62); c += (i == 0 ? vec3(.80, .88, 1.) : vec3(1., .80, .52)) * uLamp[i].w * smoothstep(1.05, .55, s) * smoothstep(0., .25, dot(N, normalize(l))) * step(0., l.y) * 1.5 / (1. + h * .18); }
-    return c;
+    for (int i = 0; i < 4; i++) { vec3 l = uLamp[i].xyz - P; float h = max(.01, l.y); float s = length(l.xz) / (h * .62); c += (i == 0 ? vec3(.80, .88, 1.) : vec3(1., .80, .52)) * uLamp[i].w * smoothstep(1.05, .55, s) * smoothstep(0., .25, dot(N, normalize(l))) * step(0., l.y) * 1.5 * (1. - .75 * uDawn) / (1. + h * .18); }
+    return c * (1. - .68 * uDawn);
   }
   vec3 night(vec3 base, vec3 N, vec3 P) {
-    vec3 K = normalize(vec3(-.45, .70, .55)); vec3 c = base * mix(vec3(.235, .205, .315), vec3(.40, .375, .52), smoothstep(-.4, .9, N.y)); c += base * vec3(.17, .165, .24) * smoothstep(.22, .34, dot(N, K)); c += base * shine(N, P);
-    return mix(c, vec3(.135, .125, .235), smoothstep(22., 44., distance(cameraPosition, P)) * .35);
+    vec3 K = normalize(vec3(-.45, .70, .55)); vec3 c = base * mix(mix(vec3(.235, .205, .315), vec3(.50, .42, .50), uDawn), mix(vec3(.40, .375, .52), vec3(.86, .78, .80), uDawn), smoothstep(-.4, .9, N.y)); c += base * mix(vec3(.17, .165, .24), vec3(.36, .25, .17), uDawn) * smoothstep(.22, .34, dot(N, K)); c += base * shine(N, P);
+    return mix(c, mix(vec3(.135, .125, .235), vec3(.86, .66, .66), uDawn), smoothstep(22., 44., distance(cameraPosition, P)) * .35);
   }`;
 
 const VERT = `attribute vec3 color; attribute vec2 aInk; varying vec3 vP, vN, vC; varying vec2 vInk, vUv; void main() { vC = color; vInk = aInk; vUv = uv; mat4 M = modelMatrix; vec4 w = M * vec4(position, 1.); vP = w.xyz; vN = normalize(mat3(M) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`;
@@ -50,10 +50,10 @@ export class Kit {
 }
 
 /** Something printed: what `draw` puts on a canvas, hung up as a w by h sheet. */
-export function sheet(w, h, res, draw, { what = 0, alpha = false } = {}) {
+export function sheet(w, h, res, draw, { what = 0, alpha = false, sign = false } = {}) {
   const c = document.createElement('canvas'); c.width = Math.round(w * res); c.height = Math.round(h * res); const q = c.getContext('2d'); draw(q, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8;
   const id = ids++; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ uniforms: { ...U, uMap: { value: t }, uInk: { value: code(id, 0) } }, transparent: alpha, depthWrite: !alpha, vertexShader: 'varying vec2 vUv; varying vec3 vP, vN; void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `varying vec2 vUv; varying vec3 vP, vN; uniform sampler2D uMap; uniform float uInk; ${AIR} void main() { vec4 t = texture2D(uMap, vUv); vec3 c = t.rgb; ${what >= 2 ? `c *= ${(what - 1).toFixed(2)} * mix(.25, 1., uShop);` : what === 1 ? 'c *= mix(.2, .96, uShop);' : 'c = night(c, normalize(vN), vP);'} gl_FragColor = vec4(c, ${alpha ? 't.a' : 'uInk'}); }`,
+    fragmentShader: `varying vec2 vUv; varying vec3 vP, vN; uniform sampler2D uMap; uniform float uInk; ${AIR} void main() { vec4 t = texture2D(uMap, vUv); vec3 c = t.rgb; ${what >= 2 ? `c *= ${(what - 1).toFixed(2)} * mix(.25, 1., uShop)${sign ? ' * uSign' : ''};` : what === 1 ? 'c *= mix(.2, .96, uShop);' : 'c = night(c, normalize(vN), vP);'} gl_FragColor = vec4(c, ${alpha ? 't.a' : 'uInk'}); }`,
     ...(alpha ? { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } : {}) }));
   m.frustumCulled = false; if (alpha) m.renderOrder = 8; return m;
 }
