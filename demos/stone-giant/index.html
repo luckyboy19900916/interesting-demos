@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>石头巨人睡着了</title>
+<meta name="theme-color" content="#eee2c6">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#eee2c6;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.42em;font-weight:400;font-size:min(10.4vw,5.6vh);line-height:1.1;letter-spacing:.08em;text-indent:.08em;color:#2c3b35;pointer-events:none;transition:opacity 1s}
+#title.gone{opacity:0}
+#title small{font-size:.46em;letter-spacing:.24em;text-indent:.24em;color:#b24a38}
+@media (orientation:landscape){#title{font-size:min(4.2vw,9vh)}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="一幅旧版画：密林里睡着一个石头巨人，额头上开着一扇圆窗，里面是金色的钟，红衣小女孩站在梯子上，背着一把大钥匙"></canvas>
+<h1 id="title">石头巨人睡着了<small>谁来给它上发条</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
