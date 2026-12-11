@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小蜗牛的星球</title>
+<meta name="theme-color" content="#120d08">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#120d08;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;bottom:calc(6.5vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(11.2vw,10vh);line-height:1.1;letter-spacing:.10em;text-indent:.10em;color:#f6e6c4;text-shadow:0 0 26px #d8963055,0 2px 12px #000;pointer-events:none;transition:opacity 1s}
+#title.gone{opacity:0}
+#title small{display:block;margin-top:.6em;font-size:.42em;letter-spacing:.26em;text-indent:.26em;color:#c9a96a}
+@media (orientation:landscape){#title{right:auto;left:6vw;bottom:12vh;text-align:left;text-indent:0;font-size:8.6vh}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="一颗吊着的苔藓球，上面长着一枝红枫，一只小蜗牛在苔藓上慢慢爬"></canvas>
+<h1 id="title">小蜗牛的星球<small>走一圈，要一个秋天</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
