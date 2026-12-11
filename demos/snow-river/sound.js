@@ -11,7 +11,7 @@ function string(freq) {
   return b;
 }
 export function wake() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  if (ctx) { if (ctx.state !== 'running' && !document.hidden) ctx.resume(); return; }
   const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (!A) return;
   ctx = new A(); out = ctx.createGain(); out.gain.value = muted ? 0 : 0.9; out.connect(ctx.destination);
   const room = ctx.createConvolver(); room.buffer = noise(2.6, (t) => Math.pow(1 - t, 3)); wet = ctx.createGain(); wet.gain.value = 0.35; wet.connect(room).connect(out);
@@ -19,6 +19,8 @@ export function wake() {
   const bed = noise(5); const layer = (type, f, q, vol, rate, depth) => { const s = ctx.createBufferSource(); s.buffer = bed; s.loop = true; const bq = ctx.createBiquadFilter(); bq.type = type; bq.frequency.value = f; bq.Q.value = q; const g = ctx.createGain(); g.gain.value = vol; const o = ctx.createOscillator(); o.frequency.value = rate; const og = ctx.createGain(); og.gain.value = depth; o.connect(og).connect(g.gain); o.start(); s.connect(bq).connect(g).connect(out); s.start(0, Math.random() * 4); };
   layer('lowpass', 320, 0.4, 0.030, 0.07, 0.016); layer('bandpass', 620, 0.9, 0.012, 0.23, 0.010); layer('bandpass', 1500, 2.2, 0.004, 0.31, 0.003);
 }
+// A phone lets sound start only as a finger lifts, and nothing should play on from a page that has been put away.
+if (globalThis.document) { for (const k of ['pointerup', 'touchend', 'click']) addEventListener(k, () => wake()); document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); }); }
 const ready = () => ctx && ctx.state === 'running';
 export function mute(v) { muted = v; if (out) out.gain.setTargetAtTime(v ? 0 : 0.9, ctx.currentTime, 0.05); }
 export function pluck(i, vol = 0.5, when = 0) { if (!ready()) return; const s = ctx.createBufferSource(); s.buffer = strings[Math.max(0, Math.min(SCALE.length - 1, i))]; const g = ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(out); g.connect(wet); s.start(ctx.currentTime + when); }

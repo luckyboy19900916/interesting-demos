@@ -11,7 +11,7 @@ function string(freq) {
   return b;
 }
 export function wake() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  if (ctx) { if (ctx.state !== 'running' && !document.hidden) ctx.resume(); return; }
   const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (!A) return;
   ctx = new A(); out = ctx.createGain(); out.gain.value = muted ? 0 : 0.9; out.connect(ctx.destination);
   const room = ctx.createConvolver(); room.buffer = noise(2.2, (t) => Math.pow(1 - t, 3)); wet = ctx.createGain(); wet.gain.value = 0.3; wet.connect(room).connect(out);
@@ -19,6 +19,8 @@ export function wake() {
   const bed = noise(6); const layer = (type, f, q, vol, rate, depth) => { const s = ctx.createBufferSource(); s.buffer = bed; s.loop = true; const bq = ctx.createBiquadFilter(); bq.type = type; bq.frequency.value = f; bq.Q.value = q; const g = ctx.createGain(); g.gain.value = vol; const o = ctx.createOscillator(); o.frequency.value = rate; const og = ctx.createGain(); og.gain.value = depth; o.connect(og).connect(g.gain); o.start(); s.connect(bq).connect(g).connect(out); s.start(0, Math.random() * 5); };
   layer('bandpass', 420, 0.5, 0.020, 0.06, 0.012); layer('bandpass', 2600, 0.7, 0.007, 0.11, 0.006);
 }
+// A phone lets sound start only as a finger lifts, and nothing should play on from a page that has been put away.
+if (globalThis.document) { for (const k of ['pointerup', 'touchend', 'click']) addEventListener(k, () => wake()); document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); }); }
 const ready = () => ctx && ctx.state === 'running';
 export function mute(v) { muted = v; if (out) out.gain.setTargetAtTime(v ? 0 : 0.9, ctx.currentTime, 0.05); }
 function pluck(i, vol, when = 0) { if (!ready()) return; const s = ctx.createBufferSource(); s.buffer = strings[Math.max(0, Math.min(SCALE.length - 1, i))]; const g = ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(out); g.connect(wet); s.start(ctx.currentTime + when); }

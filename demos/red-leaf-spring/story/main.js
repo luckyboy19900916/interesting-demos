@@ -283,6 +283,9 @@ async function boot() {
   const paint = () => { btn.setAttribute('aria-pressed', String(audio.muted)); btn.setAttribute('aria-label', audio.muted ? '打开声音' : '关闭声音'); music.refresh(); };
   btn.addEventListener('click', () => { audio.setMuted(!audio.muted); paint(); });
   addEventListener('keydown', (e) => { if (e.code === 'KeyM' && !e.repeat) btn.click(); });
+  // a phone lets sound start only as a finger lifts, and nothing should play on from a page that has been put away
+  for (const k of ['pointerup', 'touchend', 'click']) addEventListener(k, (e) => { if (e.isTrusted) audio.unlock(); });
+  document.addEventListener('visibilitychange', () => { const c = audio.context; if (c) document.hidden ? c.suspend() : c.resume(); });
   paint();
 
   // ---- open the book -----------------------------------------------------------------------------------------
