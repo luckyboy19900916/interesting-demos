@@ -128,6 +128,22 @@ const DEMOS = [
     "thumb": "./demos/neon-arcade/preview.jpg"
   },
   {
+    "slug": "moon-boat",
+    "code": "X11",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "月亮船",
+    "subtitle": "送月亮回天上",
+    "stack": "Three.js · 受 JungleSilicon 的像素点云启发，程序自写",
+    "summary": "月亮打瞌睡掉进了星河，变成一条小船。孩子用手指带着小巫师划船，一路点灯、叫醒小动物，河上的光点连起来是一首《小星星》，最后穿过星门，月亮回家。",
+    "controls": "按住前面的河水 · 跟着光圈点 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/moon-boat/verify.mjs",
+    "href": "./demos/moon-boat/index.html",
+    "readme": "./demos/moon-boat/README.md",
+    "thumb": "./demos/moon-boat/preview.jpg"
+  },
+  {
     "slug": "duying-puddle",
     "code": "D01",
     "wave": "Wave 1 · 旗舰",

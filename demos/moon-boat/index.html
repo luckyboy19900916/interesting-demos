@@ -7,13 +7,31 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#000;overscroll-behavior:none}
+:root{--px:3px;--line:calc(-1*var(--px)) 0 #000,var(--px) 0 #000,0 calc(-1*var(--px)) #000,0 var(--px) #000,calc(-1*var(--px)) calc(-1*var(--px)) #000,var(--px) calc(-1*var(--px)) #000,calc(-1*var(--px)) var(--px) #000,var(--px) var(--px) #000}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;overscroll-behavior:none;font-family:Book,monospace;-webkit-font-smoothing:none}
 canvas{position:fixed;left:0;top:0;display:block;image-rendering:pixelated;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;bottom:max(3vh,calc(env(safe-area-inset-bottom) + 18px));margin:0;text-align:center;font-weight:400;font-size:60px;line-height:1.2;letter-spacing:6px;text-indent:6px;color:#ffd880;text-shadow:var(--line),0 calc(var(--px)*2) #a8703e;pointer-events:none;transition:opacity .6s steps(6)}
+#title small{display:block;margin-top:6px;font-size:24px;letter-spacing:2px;text-indent:2px;color:#fff6d0;text-shadow:var(--line)}
+@media (orientation:landscape){#title{right:auto;left:5vw;bottom:8vh;text-align:left;text-indent:0}#title small{text-indent:0}}
+#title.gone{opacity:0}
+#say{position:fixed;left:4vw;right:4vw;bottom:calc(5.5vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:24px;line-height:1.5;letter-spacing:1px;color:#fff6d0;text-shadow:var(--line);pointer-events:none;opacity:0;transition:opacity .4s steps(5)}
+#say.on{opacity:1}
+@media (min-width:700px) and (min-height:560px){:root{--px:4px}#title{font-size:96px}#title small,#say{font-size:36px}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;padding:0;color:#fff6d0;background:#2a2350;font-size:24px;line-height:44px;box-shadow:var(--px) 0 #2a2350,calc(-1*var(--px)) 0 #2a2350,0 var(--px) #2a2350,0 calc(-1*var(--px)) #2a2350}
+#note.off{opacity:.45;text-decoration:line-through}
+#again{position:fixed;left:50%;bottom:calc(16vh + env(safe-area-inset-bottom));transform:translateX(-50%);height:54px;padding:0 24px;color:#3c2430;background:#ffd880;font-size:24px;letter-spacing:2px;box-shadow:inset 0 -6px #e0a24c,4px 0 #ffd880,-4px 0 #ffd880,0 4px #a8703e,0 -4px #fff6d0}
+#again[hidden]{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="c" aria-label="黑夜里一条发光的河从石门里流出来，小巫师坐着月亮船漂在河上"></canvas>
+<h1 id="title">月亮船<small>送月亮回天上</small></h1>
+<p id="say" role="status"></p>
+<button id="again" hidden>再来一次</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>
