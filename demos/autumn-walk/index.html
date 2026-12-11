@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>走进秋天</title>
+<meta name="theme-color" content="#ece8df">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#ece8df;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;top:max(11vh,calc(env(safe-area-inset-top) + 40px));margin:0;text-align:center;font:clamp(40px,9vmin,92px)/1.2 Book,"Kaiti SC",KaiTi,serif;letter-spacing:.16em;text-indent:.16em;color:#3b3540;text-shadow:0 0 22px #f7f3e8,0 0 6px #f7f3e8;pointer-events:none;transition:opacity 1.2s}
+#title small{display:block;margin-top:.5em;font-size:.36em;letter-spacing:.14em;color:#5a5260}
+#title.gone{opacity:0}
+#say{position:fixed;left:6vw;right:6vw;bottom:max(6vh,calc(env(safe-area-inset-bottom) + 20px));margin:0;text-align:center;font:clamp(22px,3.4vmin,36px)/1.5 Book,"Kaiti SC",KaiTi,serif;letter-spacing:.06em;color:#2f2832;text-shadow:0 0 14px #fff8e6,0 0 5px #fff8e6,0 0 2px #fff8e6;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+#say.on{opacity:1;transform:none}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff8e6b0;color:#3b3540;font:20px/44px serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#note.off{opacity:.45;text-decoration:line-through}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="一片丢了颜色的秋林，按住屏幕往前走，找到三只小动物，颜色就会回来"></canvas>
+<h1 id="title">走进秋天<small>按住屏幕，往前走</small></h1>
+<p id="say" role="status"></p>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
