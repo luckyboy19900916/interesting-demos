@@ -9,7 +9,7 @@ export const pick = (a) => a[Math.floor(rnd() * a.length)];
 
 // ---- the block of light ---------------------------------------------------------------------------------------------------------------
 export const LO = [-6.4, -1.6, -6.4]; export const CELL = 0.2; export const N = [66, 62, 66];
-export const U = { uTime: { value: 0 }, uVol: { value: null }, uLo: { value: new THREE.Vector3(...LO) }, uSize: { value: new THREE.Vector3(N[0] * CELL, N[1] * CELL, N[2] * CELL) } };
+export const U = { uTime: { value: 0 }, uRain: { value: 1 }, uClear: { value: 0 }, uLamp: { value: new THREE.Vector4(0, 1, 3, 0) }, uVol: { value: null }, uLo: { value: new THREE.Vector3(...LO) }, uSize: { value: new THREE.Vector3(N[0] * CELL, N[1] * CELL, N[2] * CELL) } };
 const solids = []; const lamps = [];
 export const solid = (x0, x1, y0, y1, z0, z1) => solids.push([x0, x1, y0, y1, z0, z1]);
 /** A lamp: where, its colour, how strong, and how far it reaches. */
@@ -39,7 +39,7 @@ export function bake() {
 
 // ---- the paint ----------------------------------------------------------------------------------------------------------------------------
 export const LIGHT = /* glsl */`
-  precision highp sampler3D; uniform sampler3D uVol; uniform vec3 uLo, uSize; uniform float uTime;
+  precision highp sampler3D; uniform sampler3D uVol; uniform vec3 uLo, uSize; uniform vec4 uLamp; uniform float uTime;
   vec4 vol(vec3 p) { vec4 t = texture(uVol, (p - uLo) / uSize); return vec4(t.rgb * t.rgb * 5., t.a); }
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
@@ -47,6 +47,7 @@ export const LIGHT = /* glsl */`
   vec3 lit(vec3 base, vec3 N, vec3 P, float gloss, float F0) {
     vec4 a = vol(P + N * .20), b = vol(P + N * .55); vec3 L = a.rgb * .5 + b.rgb * .42; L = L / (1. + max(L.r, max(L.g, L.b)) * .42); float ao = a.a * .6 + b.a * .4; ao = smoothstep(.05, .85, ao);
     vec3 sky = mix(vec3(.075, .068, .140), vec3(.180, .185, .350), N.y * .5 + .5); vec3 c = base * (sky * (.3 + .7 * ao) + L);
+    vec3 hl = uLamp.xyz - P; float hd = dot(hl, hl); c += base * vec3(1.05, .86, .66) * uLamp.w * max(0., dot(N, hl) / sqrt(hd + .01) * .6 + .4) * smoothstep(4.2, .0, hd);
     c += base * vec3(.10, .12, .24) * max(0., dot(N, normalize(vec3(.2, .8, .5)))) * ao; float rim = pow(1. - max(dot(N, normalize(cameraPosition - P)), 0.), 3.); c += base * rim * vec3(.22, .20, .42) * ao * .6;
     if (gloss > .01) { vec3 V = normalize(cameraPosition - P); vec3 Q = reflect(-V, N); vec3 s = vol(P + N * .15 + Q * .4).rgb * .35 + vol(P + N * .15 + Q * 1.0).rgb * .3 + vol(P + N * .15 + Q * 1.9).rgb * .22 + vol(P + N * .15 + Q * 3.1).rgb * .18; float F = F0 + (1. - F0) * pow(1. - max(dot(N, V), 0.), 4.); c += s * F * gloss; }
     return c;

@@ -7,14 +7,53 @@
 <meta name="theme-color" content="#0a0f1c">
 <link rel="icon" href="data:,">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#0a0f1c;overscroll-behavior:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--ink:#0b1020;--card:min(25vw,112px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0f1c;overscroll-behavior:none;font-family:Book,"Kaiti SC",KaiTi,serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 @font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#shade{position:fixed;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(#0a0f1c00,#0a0f1c88 55%,#0a0f1cb8);pointer-events:none;opacity:0;transition:opacity .6s}
+#shade.on{opacity:1}
+#title{position:fixed;left:0;right:0;bottom:max(7vh,calc(env(safe-area-inset-bottom) + 34px));margin:0;text-align:center;font-weight:400;font-size:clamp(46px,9.6vmin,92px);line-height:1.2;letter-spacing:.12em;text-indent:.12em;color:#fff0cf;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;pointer-events:none;transition:opacity .9s}
+#title small{display:block;margin-top:.3em;font-size:.4em;letter-spacing:.08em;text-indent:.08em;color:#ffd48a}
+@media (orientation:landscape){#title{right:auto;left:5.5vw;bottom:9vh;text-align:left;text-indent:0;font-size:clamp(40px,10vmin,96px)}#title small{text-indent:0}}
+#title.gone{opacity:0}
+#say{position:fixed;left:5vw;right:5vw;bottom:calc(5.5vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:clamp(24px,4.4vmin,44px);line-height:1.4;letter-spacing:.04em;color:#fff3dc;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,bottom .5s}
+#say.on{opacity:1;transform:none}
+#say.up{bottom:calc(var(--card) + 62px + env(safe-area-inset-bottom))}
+button{border:0;color:#fff3dc;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;padding:0;border-radius:50%;font:20px/44px serif;background:#1c2740c0}
+#note.off{opacity:.45;text-decoration:line-through}
+#tray{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:min(4vw,22px);transform:translate(-50%,190%);visibility:hidden;transition:transform .5s cubic-bezier(.3,1.35,.5,1),visibility .5s}
+#tray.on{transform:translate(-50%,0);visibility:visible}
+#tray button{width:var(--card);height:var(--card);padding:0;border:5px solid var(--dot);border-radius:24px;background:#fdf1d6;box-shadow:inset 0 -6px 0 #efd6a8,0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+#tray button:active{transform:translateY(4px);box-shadow:inset 0 -6px 0 #efd6a8,0 1px 0 var(--ink)}
+#tray canvas,#want canvas{display:block;width:88%;height:88%;margin:auto}
+#tray .hint{animation:nudge .75s infinite}
+@keyframes nudge{0%,100%{transform:none}30%{transform:translateY(-9px) rotate(-4deg)}60%{transform:translateY(-3px) rotate(4deg)}}
+#want{position:fixed;left:0;top:0;width:calc(var(--card)*.95);height:calc(var(--card)*.95);margin:calc(var(--card)*-1.02) 0 0 calc(var(--card)*-.475);pointer-events:none}
+#want i{position:absolute;inset:0;display:flex;background:#fffaf0;border:3px solid var(--ink);border-radius:50%;transform:scale(0);transform-origin:50% 112%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#want i::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-11px;background:#fffaf0;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(8deg,8deg)}
+#want.on i{transform:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}
+#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-45px;top:-45px;width:82px;height:82px;border:4px solid #ffe39a;border-radius:50%;box-shadow:0 0 14px #ffb84a,inset 0 0 14px #ffb84a;animation:ring 1.5s infinite ease-out}
+#ring::after{animation-delay:.75s}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.2);opacity:0}}
+#again{position:fixed;left:50%;bottom:calc(15vh + env(safe-area-inset-bottom));transform:translateX(-50%);height:56px;padding:0 30px;border:3px solid var(--ink);border-radius:28px;background:#fdf1d6;box-shadow:inset 0 -5px 0 #efd6a8,0 5px 0 var(--ink);color:#5a3c1c;font-size:24px;letter-spacing:.08em}
+#again[hidden]{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="夜里的街道和街道下面：霓虹灯、地铁站、站台上的末班车，再往下还有恐龙化石和鼹鼠的家"></canvas>
+<canvas id="c" aria-label="夜里的街道和街道下面：霓虹灯、地铁站、站台上的末班车，再往下还有恐龙化石和小老鼠的家"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<h1 id="title">末班地铁<small>送小兔子去外婆家</small></h1>
+<div id="want" aria-hidden="true"><i><canvas></canvas></i></div>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<div id="tray"></div>
+<button id="again" hidden>再坐一班</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

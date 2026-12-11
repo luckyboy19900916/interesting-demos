@@ -8,8 +8,8 @@ export const R = (a, b) => a + (b - a) * rnd();
 export const pick = (a) => a[Math.floor(rnd() * a.length)];
 
 // ---- the block of light ---------------------------------------------------------------------------------------------------------------
-export const LO = [-11, -13, -7]; export const CELL = 0.25; export const N = [88, 92, 52];
-export const U = { uTime: { value: 0 }, uVol: { value: null }, uLo: { value: new THREE.Vector3(...LO) }, uSize: { value: new THREE.Vector3(N[0] * CELL, N[1] * CELL, N[2] * CELL) } };
+export const LO = [-11, -13, -7]; export const CELL = 0.25; export const N = [88, 118, 52];
+export const U = { uTime: { value: 0 }, uVol: { value: null }, uLo: { value: new THREE.Vector3(...LO) }, uSize: { value: new THREE.Vector3(N[0] * CELL, N[1] * CELL, N[2] * CELL) }, uLamp: { value: new THREE.Vector4(0, 0, 0, 0) } };
 const solids = []; const lamps = [];
 export const solid = (x0, x1, y0, y1, z0, z1) => solids.push([x0, x1, y0, y1, z0, z1]);
 /** A lamp: where, its colour, how strong, and how far it reaches. */
@@ -39,7 +39,7 @@ export function bake() {
 
 // ---- the paint ----------------------------------------------------------------------------------------------------------------------------
 export const LIGHT = /* glsl */`
-  precision highp sampler3D; uniform sampler3D uVol; uniform vec3 uLo, uSize; uniform float uTime;
+  precision highp sampler3D; uniform sampler3D uVol; uniform vec3 uLo, uSize; uniform vec4 uLamp; uniform float uTime;
   vec4 vol(vec3 p) { vec4 t = texture(uVol, (p - uLo) / uSize); return vec4(t.rgb * t.rgb * 5., t.a); }
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
@@ -48,13 +48,15 @@ export const LIGHT = /* glsl */`
     vec4 a = vol(P + N * .20), b = vol(P + N * .55); vec3 L = a.rgb * .5 + b.rgb * .42; L = L / (1. + max(L.r, max(L.g, L.b)) * .42); float ao = a.a * .6 + b.a * .4; ao = smoothstep(.05, .85, ao);
     float out_ = smoothstep(-.4, .2, P.y); vec3 sky = mix(vec3(.030, .034, .052), vec3(.075, .100, .170), N.y * .5 + .5); vec3 c = base * (sky * (.35 + .65 * ao) * (.75 + .65 * out_) + L);
     c += base * vec3(.10, .14, .24) * max(0., dot(N, normalize(vec3(-.55, .55, .6)))) * ao; c += base * vec3(.16, .095, .055) * max(0., dot(N, normalize(vec3(.75, -.15, .65)))) * ao * (1. - out_);
+    vec3 tl = uLamp.xyz - P; float dl = dot(tl, tl); c += base * vec3(1., .66, .32) * uLamp.w * exp(-dl * 1.1) * (.35 + .65 * max(0., dot(N, tl / sqrt(dl + 1e-3))));
     if (gloss > .01) { vec3 V = normalize(cameraPosition - P); vec3 Q = reflect(-V, N); vec3 s = vol(P + N * .15 + Q * .4).rgb * .35 + vol(P + N * .15 + Q * 1.0).rgb * .3 + vol(P + N * .15 + Q * 1.9).rgb * .22 + vol(P + N * .15 + Q * 3.1).rgb * .18; float F = F0 + (1. - F0) * pow(1. - max(dot(N, V), 0.), 4.); c += s * F * gloss; }
     return c;
   }`;
 const VERT = 'attribute vec3 color; attribute vec2 aWhat; varying vec3 vP, vN, vC; varying vec2 vW, vUv; void main() { vC = color; vW = aWhat; vUv = uv; mat4 M = modelMatrix; vec4 w = M * vec4(position, 1.); vP = w.xyz; vN = mat3(M) * normal; gl_Position = projectionMatrix * viewMatrix * w; }';
 export const PLAIN = 0; export const BRICK = 1; export const TILE = 2; export const ROCK = 3; export const ROAD = 4; export const METAL = 5; export const GLOW = 6; export const FLOOR = 7; export const PANE = 8; export const LEAF = 9;
-export const paint = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: `varying vec3 vP, vN, vC; varying vec2 vW, vUv; ${LIGHT}
-  void main() {
+/** `cut`: nothing is drawn further from the middle than this. `from`: nor, deep down, anything left of this. That is how a train goes into a wall. */
+export const painted = (cut = 1e3, from = -1e3) => new THREE.ShaderMaterial({ uniforms: { ...U, uCut: { value: cut }, uFrom: { value: from } }, vertexShader: VERT, fragmentShader: `varying vec3 vP, vN, vC; varying vec2 vW, vUv; uniform float uCut, uFrom; ${LIGHT}
+  void main() { if (abs(vP.x) > uCut || (vP.y < -3.4 && vP.x < uFrom)) discard;
     vec3 N = normalize(vN); vec3 base = vC; vec2 q = abs(N.y) > .7 ? vP.xz : abs(N.x) > .7 ? vP.zy : vP.xy; float w = vW.x; float gloss = 0., F0 = .04; float px = fwidth(q.x) + fwidth(q.y);
     if (w > 5.5 && w < 6.5) { gl_FragColor = vec4(vC * vW.y, 1.); return; }
     if (w < .5) { base *= .92 + .14 * vn(q * 9.); }
@@ -68,6 +70,7 @@ export const paint = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT,
     else { base *= .6 + .8 * h2(floor(q * 11.) + floor(vP.z * 9.)); }
     gl_FragColor = vec4(lit(base, N, vP, gloss, F0), 1.);
   }` });
+export const paint = painted();
 
 const v3 = new THREE.Vector3(); const nm = new THREE.Matrix3(); const ONE = new THREE.Matrix4();
 export const put = (x = 0, y = 0, z = 0, s = 1, ry = 0, rx = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), Array.isArray(s) ? new THREE.Vector3(...s) : new THREE.Vector3(s, s, s));

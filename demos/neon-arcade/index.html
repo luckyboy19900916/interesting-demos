@@ -7,14 +7,54 @@
 <meta name="theme-color" content="#0a0818">
 <link rel="icon" href="data:,">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#0a0818;overscroll-behavior:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--ink:#120a24;--card:min(25vw,112px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0818;overscroll-behavior:none;font-family:Book,"Kaiti SC",KaiTi,serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 @font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#shade{position:fixed;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(#0a081800,#0a081888 55%,#0a0818b8);pointer-events:none;opacity:0;transition:opacity .6s}
+#shade.on{opacity:1}
+#title{position:fixed;left:0;right:0;bottom:max(6vh,calc(env(safe-area-inset-bottom) + 30px));margin:0;text-align:center;font-weight:400;font-size:clamp(44px,9.2vmin,88px);line-height:1.2;letter-spacing:.1em;text-indent:.1em;color:#ffe6f4;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;pointer-events:none;transition:opacity .9s}
+#title small{display:block;margin-top:.3em;font-size:.4em;letter-spacing:.06em;text-indent:.06em;color:#9feef6}
+@media (orientation:landscape){#title{right:auto;left:5vw;bottom:8vh;text-align:left;text-indent:0;font-size:clamp(38px,9.4vmin,90px)}#title small{text-indent:0}}
+#title.gone{opacity:0}
+#say{position:fixed;left:5vw;right:5vw;bottom:calc(5.5vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:clamp(24px,4.4vmin,44px);line-height:1.4;letter-spacing:.04em;color:#fff3fa;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,bottom .5s}
+#say.on{opacity:1;transform:none}
+#say.up{bottom:calc(var(--card)*1.15 + 50px + env(safe-area-inset-bottom))}
+button{border:0;color:#fff3dc;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit;touch-action:manipulation}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;padding:0;border-radius:50%;font:20px/44px serif;background:#2a1c48c0}
+#note.off{opacity:.45;text-decoration:line-through}
+#grab{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));width:calc(var(--card)*1.15);height:calc(var(--card)*1.15);margin-left:calc(var(--card)*-.575);padding:0;border-radius:50%;background:radial-gradient(circle at 36% 28%,#ffd9ec 0 6%,#ff7ab8 30%,#f0408e 72%);border:5px solid #fff0f8;box-shadow:inset 0 -8px 0 #b81f68,0 8px 0 #5a1240,0 0 0 4px var(--ink),0 10px 0 4px var(--ink);font-size:calc(var(--card)*.56);line-height:1;color:#fff8fc;-webkit-text-stroke:.14em #8a1850;paint-order:stroke fill;transform:translateY(200%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.35,.5,1),visibility .45s,filter .2s}
+#grab.on{transform:none;visibility:visible}
+#grab.on:active,#grab.down{transform:translateY(6px);box-shadow:inset 0 -3px 0 #b81f68,0 2px 0 #5a1240,0 0 0 4px var(--ink),0 4px 0 4px var(--ink)}
+#grab.busy{filter:saturate(.45) brightness(.7)}
+#grab.hint::after{content:"";position:absolute;inset:-12px;border:4px solid #ffe39a;border-radius:50%;box-shadow:0 0 14px #ffb84a;animation:beat 1s infinite ease-out}
+@keyframes beat{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+@media (orientation:landscape){#grab{left:auto;right:calc(6vw + env(safe-area-inset-right));bottom:12vh;--card:min(19vmin,130px)}#say.up{bottom:calc(5.5vh + env(safe-area-inset-bottom))}}
+#want canvas{display:block;width:88%;height:88%;margin:auto}
+#want{position:fixed;left:0;top:0;width:calc(var(--card)*.95);height:calc(var(--card)*.95);margin:calc(var(--card)*-1.02) 0 0 calc(var(--card)*-.475);pointer-events:none}
+#want i{position:absolute;inset:0;display:flex;background:#fffaf4;border:3px solid var(--ink);border-radius:50%;transform:scale(0);transform-origin:50% 112%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#want i::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-11px;background:#fffaf4;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(8deg,8deg)}
+#want.on i{transform:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}
+#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-45px;top:-45px;width:82px;height:82px;border:4px solid #ffe39a;border-radius:50%;box-shadow:0 0 14px #ffb84a,inset 0 0 14px #ffb84a;animation:ring 1.5s infinite ease-out}
+#ring::after{animation-delay:.75s}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.2);opacity:0}}
+#again{position:fixed;left:50%;bottom:calc(15vh + env(safe-area-inset-bottom));transform:translateX(-50%);height:56px;padding:0 30px;border:3px solid var(--ink);border-radius:28px;background:#ffeaf5;box-shadow:inset 0 -5px 0 #f0bcd8,0 5px 0 var(--ink);color:#7a1c50;font-size:24px;letter-spacing:.08em}
+#again[hidden]{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="下雨的夜里，街角的霓虹游戏厅，门口有一台装满娃娃的抓娃娃机"></canvas>
+<canvas id="c" aria-label="下雨的夜里，街角的霓虹游戏厅，门口有一台装满娃娃的抓娃娃机，箱子里睡着一只小猫"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<h1 id="title">星光游戏厅<small>抓个娃娃，送给淋雨的小动物</small></h1>
+<div id="want" aria-hidden="true"><i><canvas></canvas></i></div>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<button id="grab" aria-label="放下爪子">抓</button>
+<button id="again" hidden>再来一次</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

@@ -96,6 +96,38 @@ const DEMOS = [
     "thumb": "./demos/rain-store/preview.jpg"
   },
   {
+    "slug": "last-train",
+    "code": "X09",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "末班地铁",
+    "subtitle": "送小兔子去外婆家",
+    "stack": "Three.js · 受 @diegocabezas01 的城市剖面启发，程序自写",
+    "summary": "把城市切开来看：陪小兔子坐扶梯、买票、叫醒打瞌睡的小老鼠，赶上末班车。地铁从山里钻出来，沿着孩子点亮的星星飞上天，去月亮旁边的外婆家。",
+    "controls": "跟着光圈点 · 拖动转着看 · M 键静音",
+    "metrics": "模拟手机（390×780）上走完全程两遍，没有报错；真手机还没试。",
+    "testCmd": "node demos/last-train/verify.mjs",
+    "href": "./demos/last-train/index.html",
+    "readme": "./demos/last-train/README.md",
+    "thumb": "./demos/last-train/preview.jpg"
+  },
+  {
+    "slug": "neon-arcade",
+    "code": "X10",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "星光游戏厅",
+    "subtitle": "抓个娃娃，送给淋雨的小动物",
+    "stack": "Three.js · 受 @teddyaisi 的雨夜东京街机启发，程序自写",
+    "summary": "下雨的夜里，街角的游戏厅还亮着。淋湿的小动物跑来躲雨，孩子亲手开抓娃娃机，抓出它们想要的娃娃。最后纸箱里的小猫想要的，是一个家。",
+    "controls": "点娃娃对准 · 按“抓”放下爪子 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏各走完两遍，没有报错；真手机还没试。",
+    "testCmd": "node demos/neon-arcade/verify.mjs",
+    "href": "./demos/neon-arcade/index.html",
+    "readme": "./demos/neon-arcade/README.md",
+    "thumb": "./demos/neon-arcade/preview.jpg"
+  },
+  {
     "slug": "duying-puddle",
     "code": "D01",
     "wave": "Wave 1 · 旗舰",
