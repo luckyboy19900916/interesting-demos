@@ -1,5 +1,53 @@
 const DEMOS = [
   {
+    "slug": "red-leaf-spring",
+    "code": "X01",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "红叶找春天",
+    "subtitle": "会自己站起来的纸书",
+    "stack": "Three.js · 纸艺世界来自 Papertrails（MIT）",
+    "summary": "一片红叶想找春天。点一点屏幕，跟着它走过秋天的村子、点亮夜里的路灯、在雪丛里找朋友，最后看它长成一棵大树。",
+    "controls": "点哪里走哪里，也可以按住拖着走 · 方向键 / WASD · M 键静音",
+    "metrics": "模拟手机（390×844）与桌面（1280×800）完整走完四章，没有报错；真手机还没试。",
+    "testCmd": "node demos/red-leaf-spring/verify.mjs",
+    "href": "./demos/red-leaf-spring/index.html",
+    "readme": "./demos/red-leaf-spring/README.md",
+    "thumb": "./demos/red-leaf-spring/preview.jpg"
+  },
+  {
+    "slug": "snow-river",
+    "code": "X05",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "独钓寒江雪",
+    "subtitle": "小熊猫钓上来一个塞子",
+    "stack": "Three.js · 受 @gofelixpy 的作品启发，程序自写",
+    "summary": "雪夜的江上，小熊猫在船头钓鱼。它钓上来的是江底的塞子——江水流光，螃蟹爬出来，蚌壳里藏着珍珠。",
+    "controls": "点红浮标拔塞子 · 点水面起涟漪 · 拖动转着看 · M 键静音",
+    "metrics": "模拟手机（390×780）上点、拖走通，没有报错；真手机还没试。",
+    "testCmd": "node demos/snow-river/verify.mjs",
+    "href": "./demos/snow-river/index.html",
+    "readme": "./demos/snow-river/README.md",
+    "thumb": "./demos/snow-river/preview.jpg"
+  },
+  {
+    "slug": "autumn-walk",
+    "code": "X06",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "走进秋天",
+    "subtitle": "帮秋天找回颜色",
+    "stack": "Three.js · 受 @rewind02 的可步行油画启发，程序自写",
+    "summary": "秋天的颜色丢了，林子只剩铅笔灰。找到红狐狸、黄小鸭、绿青蛙，颜色就一圈圈染回来。",
+    "controls": "按住屏幕往前走，左右拐弯 · 方向键 / WASD · M 键静音",
+    "metrics": "模拟手机（390×780）上按住屏幕走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/autumn-walk/verify.mjs",
+    "href": "./demos/autumn-walk/index.html",
+    "readme": "./demos/autumn-walk/README.md",
+    "thumb": "./demos/autumn-walk/preview.jpg"
+  },
+  {
     "slug": "duying-puddle",
     "code": "D01",
     "wave": "Wave 1 · 旗舰",
@@ -16,22 +64,6 @@ const DEMOS = [
     "thumb": "./demos/duying-puddle/preview.jpg"
   },
   {
-    "slug": "saltmarsh-papercraft",
-    "code": "D07",
-    "wave": "Wave 1 · 旗舰",
-    "waveKey": "wave1",
-    "title": "Saltmarsh 纸艺立体书",
-    "subtitle": "Tactile Three.js Pop-Up Folio",
-    "stack": "Three.js r160 (MIT) · 多铰链折纸动画 · Web Audio",
-    "summary": "平铺于温暖亚麻桌面上的立体书纸艺湿地：远处纸鹭平伏藏于折痕，行近时随距离从 3° 舒展至 88° 并伴随纸张折痕拟音，支持岸边/近景视角切换与减少动态即时折展模式。",
-    "controls": "WASD / 方向键或点击纸面移动 · `V` 切换岸边/近景视角 · 拖拽微调轨道 · 支持 `?dist=...&view=...` 复现参数",
-    "metrics": "28/28 逻辑测试通过；Live Chrome 桌面 60.0 fps / 4× CPU 移动 58.7–60.0 fps；竖屏四边留白 ≥ 21px；0 控制台报错。",
-    "testCmd": "node demos/saltmarsh-papercraft/test-logic.mjs",
-    "href": "./demos/saltmarsh-papercraft/index.html",
-    "readme": "./demos/saltmarsh-papercraft/README.md",
-    "thumb": "./demos/saltmarsh-papercraft/preview.jpg"
-  },
-  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",
@@ -46,70 +78,6 @@ const DEMOS = [
     "href": "./demos/wind-pixel-forest/index.html",
     "readme": "./demos/wind-pixel-forest/README.md",
     "thumb": "./demos/wind-pixel-forest/preview.jpg"
-  },
-  {
-    "slug": "mossbridge-watch",
-    "code": "D10",
-    "wave": "Wave 1 · 旗舰",
-    "waveKey": "wave1",
-    "title": "苔桥守望",
-    "subtitle": "Deterministic 3-Wave Tactical TD",
-    "stack": "确定性仿真核心 (`sim.mjs`) · 穷举求解器 · Feel Engine",
-    "summary": "三波次中土风微缩策略塔防：5 座桥头石台、3 种互补防御塔（苔弓速射、雾灯减速增伤、门楼重弩），内置确定性回放、败局单塔替换诊断与一键保留布防重开。",
-    "controls": "点击石台或下方布防槽选塔 · 点击开战 · 战后可一键「保留布防，只换一座塔再试」",
-    "metrics": "`solver.mjs` 24/24 断言通过；Live Chrome 桌面 60.0 fps & 4× CPU 移动 60.0 fps；0 控制台报错。",
-    "testCmd": "node demos/mossbridge-watch/solver.mjs",
-    "href": "./demos/mossbridge-watch/index.html",
-    "readme": "./demos/mossbridge-watch/README.md",
-    "thumb": "./demos/mossbridge-watch/preview.jpg"
-  },
-  {
-    "slug": "fog-harbour",
-    "code": "D02",
-    "wave": "Wave 2 · 精选",
-    "waveKey": "wave2",
-    "title": "雾里航路",
-    "subtitle": "Tidal Route Maritime Puzzle",
-    "stack": "Canvas 2D 海图 · 潮汐通路求解 · Web Audio",
-    "summary": "潮汐驱动的雾港航海解谜：在涨潮、平潮、退潮三种海况下规划渔船穿越暗礁与潮门的航线，利用潮位窗口抵达灯塔岛。",
-    "controls": "点击航标规划航线 · 切换潮位预测通路 · 按钮 ≥44×44px 适配触屏",
-    "metrics": "`test-d02.mjs` 全部通过；Live Chrome 桌面/移动 0 报错、0 裁切。",
-    "testCmd": "node demos/fog-harbour/test-d02.mjs",
-    "href": "./demos/fog-harbour/index.html",
-    "readme": "./demos/fog-harbour/README.md",
-    "thumb": "./demos/fog-harbour/preview.jpg"
-  },
-  {
-    "slug": "canyon-inspection",
-    "code": "D03",
-    "wave": "Wave 2 · 精选",
-    "waveKey": "wave2",
-    "title": "穿谷巡检",
-    "subtitle": "Alpine Canyon 4-Gate Flight",
-    "stack": "透视投影飞行仿真 · 单拇指触控盘 · Web Audio",
-    "summary": "高山峡谷四门穿行巡检：控制滑翔无人机穿越四道悬浮导引环，体验 1:1 逻辑-视觉投影一致的精准穿环手感与移动端单拇指虚拟摇杆。",
-    "controls": "WASD / 方向键或移动端单拇指操控盘控制俯仰与横滚 · `R` 重新巡检",
-    "metrics": "`test-d03.mjs` 全部通过；Live Chrome 桌面/移动实测流畅、0 报错。",
-    "testCmd": "node demos/canyon-inspection/test-d03.mjs",
-    "href": "./demos/canyon-inspection/index.html",
-    "readme": "./demos/canyon-inspection/README.md",
-    "thumb": "./demos/canyon-inspection/preview.jpg"
-  },
-  {
-    "slug": "four-window-seats",
-    "code": "D09",
-    "wave": "Wave 2 · 精选",
-    "waveKey": "wave2",
-    "title": "窗边的四个座位",
-    "subtitle": "Ghibli Tearoom Logic Puzzle",
-    "stack": "约束逻辑解谜核心 · 拖拽与键盘双控 · Web Audio",
-    "summary": "暖光茶室窗边的逻辑入座谜题：根据线索将三位小客（苔、沙丘、回声）安排到合适窗座，支持拖拽与键盘无障碍操作、防误拖保护与即时线索校验。",
-    "controls": "拖拽角色入座，或使用键盘选中角色后按座位键落座 · 支持撤销与重置",
-    "metrics": "`test-d09.mjs` 与 `solver.mjs` 全部通过；Live Chrome 桌面/移动 0 报错。",
-    "testCmd": "node demos/four-window-seats/test-d09.mjs && node demos/four-window-seats/solver.mjs",
-    "href": "./demos/four-window-seats/index.html",
-    "readme": "./demos/four-window-seats/README.md",
-    "thumb": "./demos/four-window-seats/preview.jpg"
   },
   {
     "slug": "tide-headland",
@@ -142,51 +110,14 @@ const DEMOS = [
     "href": "./demos/woodland-glimpse/index.html",
     "readme": "./demos/woodland-glimpse/README.md",
     "thumb": "./demos/woodland-glimpse/preview.jpg"
-  },
-  {
-    "slug": "folio-observatory",
-    "code": "D04 / D06 / D15",
-    "wave": "Wave 2 · 精选",
-    "waveKey": "wave2",
-    "title": "折页观察站",
-    "subtitle": "Archival Paper Accordion & Spring Micro-UI",
-    "stack": "弹簧阻尼微交互 · 档案纸折页 · WCAG AAA 对比度",
-    "summary": "融合实体纸张质感与弹簧物理的档案折页系统：支持纸张/素面皮肤切换、平滑折页展开、撤销自动滚入视口，以及严格覆盖系统 Reduce Motion 与 14.33:1 纹理纸面高对比度墨色。",
-    "controls": "点击折页展开/收起 · 切换纸面皮肤 · 支持键盘导航与撤销",
-    "metrics": "`test-logic.mjs` 全部通过；Live Chrome 桌面/移动与 Reduce Motion 实测 0 报错。",
-    "testCmd": "node demos/folio-observatory/test-logic.mjs",
-    "href": "./demos/folio-observatory/index.html",
-    "readme": "./demos/folio-observatory/README.md",
-    "thumb": "./demos/folio-observatory/preview.jpg"
-  },
-  {
-    "slug": "coastal-cairn-splat",
-    "code": "D12",
-    "wave": "Wave 2 · 精选",
-    "waveKey": "wave2",
-    "title": "原初点云匣 · 3D Gaussian Splatting",
-    "subtitle": "Original MIT Synthetic .splat + WebGL2",
-    "stack": "WebGL2 3DGS 光栅化 · 16,300 合成高斯体 · Python 生成脚本",
-    "summary": "零依赖纯 WebGL2 3D Gaussian Splatting 检视器与 100% 原创 MIT 合成 `.splat` 二进制资产（海湾石冢 16,300 个面片对齐建筑感高斯体），支持平滑与 Bayer 像素风渲染切换。",
-    "controls": "拖拽旋转轨道 · 滚轮缩放 · 切换柔和光栅 / Bayer 像素点云模式",
-    "metrics": "`splat-core.test.mjs` 与 `viewer.test.mjs` 全部通过；Live Chrome 桌面/移动 0 报错。",
-    "testCmd": "node demos/coastal-cairn-splat/tests/splat-core.test.mjs && node --experimental-vm-modules demos/coastal-cairn-splat/tests/viewer.test.mjs",
-    "href": "./demos/coastal-cairn-splat/index.html",
-    "readme": "./demos/coastal-cairn-splat/README.md",
-    "thumb": "./demos/coastal-cairn-splat/preview.jpg"
   }
 ];
 
 const grid = document.getElementById('gallery-grid');
-const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
 const lightbox = document.getElementById('lightbox');
-const guideDrawer = document.getElementById('guide-drawer');
-
-let activeFilter = 'all';
 
 function renderGrid() {
-  const items = activeFilter === 'all' ? DEMOS : DEMOS.filter(d => d.waveKey === activeFilter);
-  grid.innerHTML = items.map(d => `
+  grid.innerHTML = DEMOS.map(d => `
     <article class="folio-card" data-slug="${d.slug}">
       <button type="button" class="plate-btn" data-preview="${d.slug}" aria-label="预览 ${d.title}">
         <img class="plate-img" src="${d.thumb}" alt="${d.title} 实机预览" loading="lazy">
@@ -195,7 +126,6 @@ function renderGrid() {
         <div class="card-kicker-row">
           <span class="card-code">${d.code}</span>
           <span class="card-wave">${d.wave}</span>
-          <span class="badge-pass">PASS</span>
         </div>
         <h2 class="card-title">${d.title}</h2>
         <p class="card-subtitle">${d.subtitle}</p>
@@ -229,28 +159,11 @@ function openLightbox(slug) {
 
 function closeModals() {
   lightbox.hidden = true;
-  guideDrawer.hidden = true;
 }
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    activeFilter = btn.dataset.filter;
-    filterBtns.forEach(b => {
-      const on = b === btn;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', String(on));
-    });
-    renderGrid();
-  });
-});
 
 grid.addEventListener('click', e => {
   const trigger = e.target.closest('[data-preview]');
   if (trigger) openLightbox(trigger.dataset.preview);
-});
-
-document.getElementById('open-guide-btn').addEventListener('click', () => {
-  guideDrawer.hidden = false;
 });
 
 document.addEventListener('click', e => {
