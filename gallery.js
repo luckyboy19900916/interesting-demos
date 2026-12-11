@@ -48,6 +48,22 @@ const DEMOS = [
     "thumb": "./demos/autumn-walk/preview.jpg"
   },
   {
+    "slug": "water-koto",
+    "code": "X03",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "水琴",
+    "subtitle": "点点水面，哄月亮睡觉",
+    "stack": "Three.js · 受 @KanaWorks_AI 的水琴启发，程序自写",
+    "summary": "月亮睡不着。点点水面，涟漪荡过去叫醒荷花，六朵荷花一起唱《茉莉花》，月亮打个哈欠，盖上云被子睡着了。",
+    "controls": "点水面叫醒荷花、弹出音符，手指划过是一串音 · 1–6 键 · M 键静音",
+    "metrics": "模拟手机（390×780）上走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/water-koto/verify.mjs",
+    "href": "./demos/water-koto/index.html",
+    "readme": "./demos/water-koto/README.md",
+    "thumb": "./demos/water-koto/preview.jpg"
+  },
+  {
     "slug": "duying-puddle",
     "code": "D01",
     "wave": "Wave 1 · 旗舰",
