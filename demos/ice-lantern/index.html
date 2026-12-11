@@ -13,13 +13,25 @@ canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-h
 #title{position:fixed;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(15vw,11vh);line-height:1.1;letter-spacing:.16em;text-indent:.16em;color:#fff3ea;text-shadow:0 0 22px #0a1740,0 2px 10px #0a1740cc;pointer-events:none;transition:opacity 1s}
 #title small{display:block;margin-top:.5em;font-size:.36em;letter-spacing:.22em;text-indent:.22em;color:#ffd9cf}
 #title.gone{opacity:0}
-@media (orientation:landscape){#title{right:auto;left:5vw;bottom:8vh;text-align:left;text-indent:0}#title small{text-indent:0}}
+@media (orientation:landscape){#title{right:auto;left:5vw;bottom:8vh;text-align:left;text-indent:0;text-shadow:0 0 30px #0a1740,0 0 14px #0a1740,0 2px 8px #0a1740}#title small{text-indent:0}}
+#say{position:fixed;left:0;right:0;width:fit-content;max-width:88vw;margin:0 auto!important;bottom:calc(7vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:clamp(22px,6.2vmin,38px);line-height:1.5;letter-spacing:.06em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;color:#fff6ee;text-shadow:0 0 18px #081234,0 0 8px #081234,0 1px 4px #081234;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+#say::before{content:"";position:absolute;z-index:-1;inset:-.7em -1em;background:radial-gradient(closest-side,#06103299,#06103255 60%,transparent)}
+#say.on{opacity:1;transform:none}
+@media (orientation:landscape){#say{bottom:calc(5vh + env(safe-area-inset-bottom))}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:46px;height:46px;padding:0;border-radius:50%;color:#ffe9dc;background:#0c1c4c99;font-size:22px;line-height:46px}
+#note.off{opacity:.5;text-decoration:line-through}
+#again{position:fixed;left:50%;bottom:calc(17vh + env(safe-area-inset-bottom));transform:translateX(-50%);height:56px;padding:0 34px;border-radius:28px;color:#fff6ee;background:#d8352f;font-size:24px;letter-spacing:.12em;text-indent:.12em;box-shadow:0 4px 24px #0a174099}
+#again[hidden]{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="c" aria-label="俯看冬夜的冰湖，戴红帽子的小女孩提着灯滑冰，一只小雁跟在她身后"></canvas>
 <h1 id="title">冰上的灯<small>送小雁去找妈妈</small></h1>
+<p id="say" role="status"></p>
+<button id="again" hidden>再来一次</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

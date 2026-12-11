@@ -12,6 +12,8 @@ export const U = {
   uTime: { value: 0 }, uMirror: { value: 0 }, uTex: { value: null }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() },
   uSun: { value: v3(0, 1, 0) }, uCA: { value: v3() }, uCB: { value: v3() }, uWA: { value: v3() }, uWB: { value: v3() }, uFog: { value: v3() }, uTint: { value: v3() },
   uLamp: { value: new THREE.Vector4(0, 1.4, 0, 1) }, uReach: { value: 6 }, uMid: { value: v3() },
+  // the great lamp that is drawn on the ice at the end: where, how far it reaches, how bright
+  uHeart: { value: new THREE.Vector4(0, 0, 4, 0) },
 };
 // the hours of the day: cold shade, cold light, shade and light near the lantern, the far haze, the ice (deep, bright), what mirrored things are tinted with, where the sun or the moon stands, the lantern's strength and reach, its glow in the ice
 export const HOURS = {
@@ -25,14 +27,15 @@ export const NOISE = /* glsl */`
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
   float fbm(vec2 p) { return vn(p) * .5 + vn(p * 2.1 + 3.) * .27 + vn(p * 4.3 + 7.) * .15 + vn(p * 8.9 + 1.) * .08; }`;
 export const LIGHT = /* glsl */`
-  uniform highp sampler2D uSh; uniform mat4 uShM; uniform sampler2D uTex; uniform vec3 uSun, uCA, uCB, uWA, uWB, uFog, uTint, uMid; uniform vec4 uLamp; uniform float uTime, uReach, uMirror;
+  uniform highp sampler2D uSh; uniform mat4 uShM; uniform sampler2D uTex; uniform vec3 uSun, uCA, uCB, uWA, uWB, uFog, uTint, uMid; uniform vec4 uLamp, uHeart; uniform float uTime, uReach, uMirror;
   ${NOISE}
   float shade(vec3 P) {
     vec4 q = uShM * vec4(P, 1.); vec3 s = q.xyz / q.w * .5 + .5; vec2 e = abs(s.xy - .5); if (max(e.x, e.y) > .495 || s.z > 1.) return 1.;
     float b = s.z - .0016; float r = 1. / 2048.; float k = 0.; for (int i = 0; i < 4; i++) k += step(b, texture2D(uSh, s.xy + vec2(float(i & 1) * 2. - 1., float(i >> 1) * 2. - 1.) * r).r); return k * .25;
   }
   float brush(vec3 P) { return texture2D(uTex, P.xz * .17 + P.y * .23).r; }
-  float near(vec3 P, vec3 N, float turn) { vec3 l = uLamp.xyz - P; float d = length(l); float w = smoothstep(uReach, uReach * .22, d + (brush(P) - .5) * 1.2); w *= w * (1.6 - .6 * w); return min(w, 1.) * mix(1., smoothstep(-.25, .5, dot(N, l / d)), turn) * uLamp.w; }
+  float near(vec3 P, vec3 N, float turn) { vec3 l = uLamp.xyz - P; float d = length(l); float w = smoothstep(uReach, uReach * .22, d + (brush(P) - .5) * 1.2); w *= w * (1.6 - .6 * w); w = min(w, 1.) * mix(1., smoothstep(-.25, .5, dot(N, l / d)), turn) * uLamp.w;
+    if (uHeart.w > .001) { vec3 e = vec3(uHeart.x, .5, uHeart.y) - P; float g = length(e.xz); float v = smoothstep(uHeart.z, uHeart.z * .3, g + (brush(P) - .5) * 1.4) * mix(1., smoothstep(-.4, .4, dot(N, normalize(e))), turn) * uHeart.w; w = max(w, v); } return w; }
   vec3 lit(vec3 base, vec3 N, vec3 P, float turn) {
     float s = smoothstep(.02, .22, dot(N, uSun) + (brush(P) - .5) * .12); s = min(s, shade(P + N * .03)); float w = near(P, N, turn);
     return base * mix(mix(uCA, uCB, s), mix(uWA, uWB, max(s, turn * w)), w);
