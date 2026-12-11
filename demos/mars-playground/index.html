@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>火星游乐场</title>
+<meta name="theme-color" content="#050203">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#050203;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;bottom:calc(6.5vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(13vw,10vh);line-height:1.1;letter-spacing:.12em;text-indent:.12em;color:#ffe9cf;text-shadow:0 0 30px #ff7a2a55,0 2px 12px #000;pointer-events:none}
+#title small{display:block;margin-top:.55em;font-size:.38em;letter-spacing:.3em;text-indent:.3em;color:#f0a468}
+@media (orientation:landscape){#title{right:auto;left:5vw;bottom:8vh;text-align:left;text-indent:0}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="夜里的火星上有一个小小的游乐场，心形的灯亮着，小宇航员坐在秋千上，旁边的秋千空着"></canvas>
+<h1 id="title">火星游乐场<small>谁来陪我玩</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
