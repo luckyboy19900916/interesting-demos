@@ -14,12 +14,36 @@ canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-h
 #title.gone{opacity:0}
 #title small{display:block;margin-top:.5em;font-size:.33em;letter-spacing:.28em;text-indent:.28em;color:#ffd58a}
 @media (orientation:landscape){#title{right:auto;left:5vw;bottom:9vh;text-align:left;text-indent:0}#title small{text-indent:0}}
+#say{position:fixed;left:0;right:0;width:fit-content;max-width:88vw;margin:0 auto;bottom:calc(7vh + env(safe-area-inset-bottom));text-align:center;font-size:clamp(22px,6.2vmin,38px);line-height:1.5;letter-spacing:.06em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;color:#fff1d2;text-shadow:0 0 18px #241408,0 0 8px #241408,0 1px 4px #241408;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+#say::before{content:"";position:absolute;z-index:-1;inset:-1.1em -2.4em;background:radial-gradient(closest-side,#241408d9,#241408a6 55%,transparent)}
+#say.on{opacity:1;transform:none}
+@media (orientation:landscape){#say{bottom:calc(4vh + env(safe-area-inset-bottom))}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:46px;height:46px;padding:0;border-radius:50%;color:#fff1d2;background:#5a381899;font-size:22px;line-height:46px}
+#note.off{opacity:.5;text-decoration:line-through}
+#again{position:fixed;left:50%;bottom:calc(7vh + env(safe-area-inset-bottom));transform:translateX(-50%);height:56px;padding:0 34px;border-radius:28px;color:#3a2410;background:#ffc24a;font-size:24px;letter-spacing:.12em;text-indent:.12em;box-shadow:0 4px 24px #00000066}
+#again[hidden]{display:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;box-sizing:border-box;border:3px solid #fff6cc;border-radius:50%;box-shadow:0 0 14px #fff0a099,inset 0 0 14px #fff0a066;animation:ring 1.8s ease-out infinite}#ring::after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+#row{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top));display:flex;gap:11px;margin:0;pointer-events:none;opacity:0;transition:opacity .8s}#row.on{opacity:1}
+#row i{width:19px;height:19px;box-sizing:border-box;border-radius:3px 50% 50% 50%;transform:rotate(45deg);border:2px solid #fff1d2cc;background:#24140855;transition:background .4s,border-color .4s,transform .4s}#row i.on{background:radial-gradient(circle at 62% 62%,#ffe27a,#f0a41c 70%);border-color:#fff1d2;transform:rotate(45deg) scale(1.15)}
+#num{position:fixed;left:0;right:0;top:15vh;text-align:center;font-size:min(34vw,30vh);line-height:1;color:#ffd75a;-webkit-text-stroke:.03em #6a3a10;paint-order:stroke fill;text-shadow:0 .03em 0 #6a3a10,0 .06em .16em #2a160899;pointer-events:none;opacity:0;transform:scale(.3);transition:opacity .35s}
+#num.on{opacity:1;animation:num .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes num{from{transform:scale(.3)}to{transform:scale(1)}}
+@media (orientation:landscape){#num{top:8vh}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="c" aria-label="雾蒙蒙的松林里有一条亮亮的小路，路上散着五桶蜂蜜，戴红围巾的小熊在招手"></canvas>
 <h1 id="title">五桶蜂蜜<small>从一数到五</small></h1>
+<p id="row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
+<div id="num" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<button id="again" hidden>再来一次</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

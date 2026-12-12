@@ -7,22 +7,30 @@ export const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(see
 export const R = (a, b) => a + (b - a) * rnd();
 export const pick = (a) => a[Math.floor(rnd() * a.length)];
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-export const U = { uTime: { value: 0 }, uL: { value: V(-0.36, 0.72, 0.58).normalize() }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 } };
+export const U = { uTime: { value: 0 }, uL: { value: V(-0.36, 0.72, 0.58).normalize() }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 }, uDy: { value: null }, uDyM: { value: new THREE.Matrix4() }, uShake: { value: 0 }, uBloom: { value: 0 }, uLid: { value: 0 }, uHole: { value: new THREE.Vector4(0, 0, 1, 1) }, uEdge: { value: new THREE.Vector2(99, 99) }, uRes: { value: new THREE.Vector2(1, 1) } };
 export const NOISE = /* glsl */`
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float h3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
   float vn(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
   float fbm(vec3 p) { return vn(p) * .55 + vn(p * 2.1 + 3.) * .28 + vn(p * 4.3 + 7.) * .17; }`;
 export const LIGHT = /* glsl */`
-  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uL; uniform float uTime, uPass; ${NOISE}
-  float shade(vec3 P) { vec3 s = (uShM * vec4(P, 1.)).xyz * .5 + .5; vec2 e = abs(s.xy - .5); if (max(e.x, e.y) > .495 || s.z > 1.) return 1.; float b = s.z - .0022; float k = 0.; float a = h2(gl_FragCoord.xy) * 6.28; mat2 m = mat2(cos(a), sin(a), -sin(a), cos(a)); for (int i = 0; i < 8; i++) { float t = float(i); k += step(b, texture2D(uSh, s.xy + m * vec2(cos(t * 2.4), sin(t * 2.4)) * sqrt((t + .5) / 8.) * .0035).r); } return k / 8.; }
+  uniform highp sampler2D uSh, uDy; uniform mat4 uShM, uDyM; uniform vec4 uHole; uniform vec2 uEdge; uniform vec3 uL; uniform float uTime, uPass; ${NOISE}
+  float shade(vec3 P) { float a = h2(gl_FragCoord.xy) * 6.28; mat2 m = mat2(cos(a), sin(a), -sin(a), cos(a)); float r = 1.;
+    vec3 s = (uShM * vec4(P, 1.)).xyz * .5 + .5; vec2 e = abs(s.xy - .5); if (max(e.x, e.y) < .495 && s.z < 1.) { float k = 0.; for (int i = 0; i < 8; i++) { float t = float(i); k += step(s.z - .0022, texture2D(uSh, s.xy + m * vec2(cos(t * 2.4), sin(t * 2.4)) * sqrt((t + .5) / 8.) * .0035).r); } r = k / 8.; }
+    s = (uDyM * vec4(P, 1.)).xyz * .5 + .5; e = abs(s.xy - .5); if (max(e.x, e.y) < .49 && s.z < 1.) { float k = 0.; for (int i = 0; i < 4; i++) { float t = float(i) * 1.571; k += step(s.z - .0026, texture2D(uDy, s.xy + m * vec2(cos(t), sin(t)) * .0026).r); } r = min(r, k / 4.); } return r; }
   vec3 lit(vec3 b, vec3 N, vec3 P, float wrap) { float d = max(0., (dot(N, uL) + wrap) / (1. + wrap)); float s = shade(P + N * .04); vec3 c = b * (vec3(1.10, 1.02, .86) * d * s + mix(vec3(.24, .25, .23), vec3(.46, .46, .41), N.y * .5 + .5)); return mix(c, vec3(.43, .50, .43), smoothstep(-1.4, -8., P.z) * .55); }`;
-export const PLAIN = 0; export const STONE = 1; export const GOLD = 2; export const BARK = 3; export const FLAT = 4; export const EARTH = 5; export const WOOD = 6;
+export const PLAIN = 0; export const STONE = 1; export const GOLD = 2; export const BARK = 3; export const FLAT = 4; export const EARTH = 5; export const WOOD = 6; export const HEAD = 7;
 const VERT = 'attribute vec3 color; attribute vec2 aWhat; varying vec3 vP, vN, vC, vO; varying vec2 vW, vUv; void main() { vC = color; vW = aWhat; vUv = uv; vO = position; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }';
 export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: VERT, fragmentShader: `varying vec3 vP, vN, vC, vO; varying vec2 vW, vUv; ${LIGHT}
-  void main() { if (uPass > .5) { gl_FragColor = vec4(1.); return; } vec3 N = normalize(vN), V = normalize(cameraPosition - vP); if (dot(N, V) < 0.) N = -N; float w = vW.x; vec3 b = vC; vec3 c;
+  uniform float uLid;
+  void main() { if (uPass > .5) { gl_FragColor = vec4(1.); return; }
+    // the ground stops at the edge of the picture; what is let out of it, is let out only so far
+    if (vW.x > 4.5 && vW.x < 5.5 && (gl_FragCoord.x < uHole.x || gl_FragCoord.y < uHole.y || gl_FragCoord.x > uHole.z || gl_FragCoord.y > uHole.w)) discard; if (gl_FragCoord.y < uHole.y - (uEdge.y > 300. ? 900. : 0.) || gl_FragCoord.y > uHole.w || gl_FragCoord.x < uHole.x - uEdge.x * .6) discard;
+    // its eyes: what lies between the lower lid and where the upper one has got to
+    if (vW.x > 6.5 && uLid > .01) { vec3 e = vec3(abs(vO.x) - .54, vO.y - .13, vO.z - .96); if (dot(e, e) < .185 && e.z > .0) { float s = .10 + .10 * sqrt(max(0., 1. - e.x * e.x / .148)); float a = uLid * 1.16; if (e.y + s > 0. && e.y * cos(a) - e.z * sin(a) + s < 0.) discard; } }
+    vec3 N = normalize(vN), V = normalize(cameraPosition - vP); if (dot(N, V) < 0.) N = -N; float w = vW.x; vec3 b = vC; vec3 c;
     if (w < .5) c = lit(b, N, vP, .3);
-    else if (w < 1.5) { float ao = vW.y; float n = fbm(vO * 2.4); float f = fbm(vO * 9.); N = normalize(N + (vec3(vn(vO * 9.), vn(vO * 9. + 9.), vn(vO * 9. + 21.)) - .5) * .28); b *= .88 + .22 * n; float cr = abs(vn(vO * 2.2 + fbm(vO * 5.) * .9) - .5); b *= 1. - .40 * smoothstep(.020, .004, cr) * smoothstep(.40, .62, n); b = mix(b, vec3(.40, .42, .33), smoothstep(.50, .74, fbm(vO * 1.5 + 4.) + (N.y - .2) * .12 - ao * .16 + .10) * .55); b *= mix(.46, 1., ao); c = lit(b, N, vP, .25); c *= .95 + .10 * f; }
+    else if (w < 1.5 || w > 6.5) { float ao = vW.y; float n = fbm(vO * 2.4); float f = fbm(vO * 9.); N = normalize(N + (vec3(vn(vO * 9.), vn(vO * 9. + 9.), vn(vO * 9. + 21.)) - .5) * .28); b *= .88 + .22 * n; float cr = abs(vn(vO * 2.2 + fbm(vO * 5.) * .9) - .5); b *= 1. - .40 * smoothstep(.020, .004, cr) * smoothstep(.40, .62, n); b = mix(b, vec3(.40, .42, .33), smoothstep(.50, .74, fbm(vO * 1.5 + 4.) + (N.y - .2) * .12 - ao * .16 + .10) * .55); b *= mix(.46, 1., ao); c = lit(b, N, vP, .25); c *= .95 + .10 * f; }
     else if (w < 2.5) { float n = fbm(vO * 14.); b *= .74 + .5 * n; c = lit(b, N, vP, .15); vec3 h = normalize(uL + V); c += vec3(1., .86, .52) * pow(max(0., dot(N, h)), 14.) * .38; }
     else if (w < 3.5) { float a = vUv.x * 6.283; float n = fbm(vec3(cos(a) * 1.6, sin(a) * 1.6, vUv.y * 1.6 + vUv.x)); float f = vn(vec3(cos(a) * 6., sin(a) * 6., vUv.y * 2.4)); b *= .55 + .55 * n + .35 * f; c = lit(b, N, vP, .2); }
     else if (w < 4.5) { c = vC * vW.y; }

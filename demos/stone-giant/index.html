@@ -10,16 +10,31 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#eee2c6;overscroll-behavior:none;font-family:Book,serif}
 canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 @font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
-#title{position:fixed;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.42em;font-weight:400;font-size:min(10.4vw,5.6vh);line-height:1.1;letter-spacing:.08em;text-indent:.08em;color:#2c3b35;pointer-events:none;transition:opacity 1s}
+#title,#say{position:fixed;margin:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2c3b35;pointer-events:none}
+#title{gap:.42em;font-weight:400;font-size:min(10.4vw,5.6vh);line-height:1.1;letter-spacing:.08em;text-indent:.08em;transition:opacity 1s}
 #title.gone{opacity:0}
 #title small{font-size:.46em;letter-spacing:.24em;text-indent:.24em;color:#b24a38}
-@media (orientation:landscape){#title{font-size:min(4.2vw,9vh)}}
+#say{padding:0 5vw;text-align:center;font-size:clamp(21px,5.9vmin,40px);line-height:1.5;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;opacity:0;transition:opacity .45s}
+#say.on{opacity:1}
+@media (orientation:landscape){#title{font-size:min(4.2vw,9vh)}#say{padding:0 2.5vw;font-size:clamp(20px,3.1vw,40px)}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;width:44px;height:44px;padding:0;border-radius:50%;color:#2c3b35;background:#f2e6cce0;box-shadow:inset 0 0 0 1.5px #2c3b35;font-size:21px;line-height:44px}
+#note.off{opacity:.55;text-decoration:line-through}
+#again{position:fixed;transform:translate(-50%,-50%);height:54px;padding:0 32px;border-radius:27px;color:#fbf1dc;background:#b24a38;font-size:23px;letter-spacing:.12em;text-indent:.12em;white-space:nowrap}
+#again[hidden]{display:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;box-sizing:border-box;border:3.5px solid #fbf1dc;outline:1.5px solid #2c3b35;border-radius:50%;animation:ring 1.8s ease-out infinite}#ring::after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:0}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="c" aria-label="一幅旧版画：密林里睡着一个石头巨人，额头上开着一扇圆窗，里面是金色的钟，红衣小女孩站在梯子上，背着一把大钥匙"></canvas>
 <h1 id="title">石头巨人睡着了<small>谁来给它上发条</small></h1>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<button id="again" hidden>再来一次</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

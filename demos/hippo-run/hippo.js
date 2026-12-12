@@ -1,0 +1,35 @@
+// A small round hippopotamus, running. It looks along +x and stands on 0; about 2 high.
+import * as THREE from 'three';
+import { Kit, skin, put, V, PLAIN, SKIN, FLAT } from './kit.js';
+
+const len = Math.hypot; const smin = (a, b, k) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k * 0.25; }; const smax = (a, b, k) => -smin(-a, -b, k);
+const egg = (x, y, z, cx, cy, cz, a, b, c) => { const px = (x - cx) / a; const py = (y - cy) / b; const pz = (z - cz) / c; const l = len(px, py, pz); const g = len(px / a, py / b, pz / c); return g < 1e-6 ? -Math.min(a, b, c) : l * (l - 1) / g; }; const ball = (x, y, z, cx, cy, cz, r) => len(x - cx, y - cy, z - cz) - r;
+const stick = (x, y, z, ax, ay, az, bx, by, bz, ra, rb) => { const dx = bx - ax; const dy = by - ay; const dz = bz - az; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy + (z - az) * dz) / (dx * dx + dy * dy + dz * dz))); return len(x - ax - dx * t, y - ay - dy * t, z - az - dz * t) - (ra + (rb - ra) * t); };
+const HIDE = [0.50, 0.40, 0.56]; const PINK = [0.94, 0.56, 0.56]; const PALE = [0.80, 0.60, 0.66];
+const tint = (k, geo, at) => { k.add(geo, 0xffffff, undefined, SKIN); geo.userData.ao.forEach((a, i) => { k.wha[i * 2 + 1] = a; }); for (let i = 0; i < k.pos.length; i += 3) { const c = at(k.pos[i], k.pos[i + 1], k.pos[i + 2], k.nor[i + 1]); k.col[i] = c[0]; k.col[i + 1] = c[1]; k.col[i + 2] = c[2]; } return k; };
+const mixed = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
+/** Body, with no legs. */
+const trunk = (x, y, z) => { const m = Math.abs(z); let d = egg(x, y, z, -0.05, 1.02, 0, 1.06, 0.70, 0.70); d = smin(d, ball(x, y, z, -0.62, 1.02, 0, 0.64), 0.4); d = smin(d, ball(x, y, z, 0.62, 1.10, 0, 0.60), 0.4); return d; };
+/** Head: a long soft box of a nose, small high eyes, a mouth that opens. */
+const skull = (x, y, z) => { const m = Math.abs(z); let d = egg(x, y, z, 0.10, 0.16, 0, 0.50, 0.44, 0.46); d = smin(d, egg(x, y, z, 0.66, 0.02, 0, 0.46, 0.33, 0.50), 0.22); d = smin(d, egg(x, y, m, 0.86, 0.10, 0.27, 0.24, 0.24, 0.22), 0.14); d = smin(d, ball(x, y, m, 0.98, 0.29, 0.20, 0.085), 0.10); d = smin(d, ball(x, y, m, 0.24, 0.50, 0.24, 0.155), 0.12); d = smax(d, -egg(x, y, z, 0.86, -0.25, 0, 0.52, 0.15, 0.42), 0.06); d = smax(d, -ball(x, y, m, 1.055, 0.315, 0.20, 0.040), 0.03); return d; };
+const jaw = (x, y, z) => { let d = egg(x, y, z, 0.50, -0.30, 0, 0.44, 0.15, 0.40); d = smin(d, egg(x, y, z, 0.12, -0.14, 0, 0.30, 0.26, 0.36), 0.2); return d; };
+const leg = (front) => (x, y, z) => { let d = stick(x, y, z, 0, 0, 0, 0, -0.34, 0, 0.275, 0.23); d = smin(d, stick(x, y, z, 0, -0.34, 0, 0.03, -0.60, 0, 0.23, 0.215), 0.1); d = smin(d, egg(x, y, z, 0.07, -0.64, 0, 0.26, 0.14, 0.24), 0.08); for (const s of [-0.13, 0, 0.13]) d = smin(d, ball(x, y, z, 0.27 - Math.abs(s) * 0.4, -0.69, s, 0.075), 0.035); return d; };
+
+export function hippo() {
+  const g = new THREE.Group(); const body = new THREE.Group(); g.add(body);
+  const under = (x, y, z, ny) => mixed(HIDE, PALE, (-ny - 0.15) * 1.3); { const geo = skin(trunk, [-1.5, 0.1, -1], [1.5, 2, 1], 0.06); body.add(tint(new Kit(), geo, under).mesh()); }
+  const head = new THREE.Group(); head.position.set(1.02, 1.46, 0); body.add(head);
+  { const geo = skin(skull, [-0.65, -0.6, -0.75], [1.35, 0.9, 0.75], 0.045); head.add(tint(new Kit(), geo, (x, y, z, ny) => { let c = mixed(HIDE, PINK, Math.exp(-(((x - 0.92) * 1.5) ** 2 + ((y + 0.02) * 2.2) ** 2)) * 0.85); c = mixed(c, PINK, Math.exp(-(((x - 0.40) * 3.6) ** 2 + ((y - 0.10) * 4.4) ** 2)) * (Math.abs(z) > 0.25 ? 0.7 : 0)); return c; }).mesh()); }
+  const chin = new THREE.Group(); head.add(chin); { const geo = skin(jaw, [-0.35, -0.6, -0.6], [1.1, 0.25, 0.6], 0.045); chin.add(tint(new Kit(), geo, (x, y, z, ny) => ny > 0.35 && x > 0.15 ? [0.62, 0.16, 0.24] : mixed(HIDE, PALE, 0.35 - ny * 0.6)).mesh()); const t = new Kit(); t.ball(0.58, -0.185, 0, 0.20, 0xf07a80, PLAIN, 1, [1.25, 0.34, 1]); for (const s of [-1, 1]) t.ball(0.82, -0.13, s * 0.17, 0.062, 0xfff4dc, PLAIN, 1, [1, 1.25, 1], 10); chin.add(t.mesh()); chin.rotation.z = -0.16; }
+  const f = new Kit(); const sph = new THREE.SphereGeometry(1, 22, 16); for (const s of [-1, 1]) {
+    f.add(sph, 0xfff8ec, put(0.315, 0.545, s * 0.305, [0.120, 0.125, 0.085], 0), PLAIN); f.add(sph, 0x1c1018, put(0.358, 0.545, s * 0.350, [0.070, 0.085, 0.048]), FLAT); f.add(sph, 0xfff2d8, put(0.395, 0.580, s * 0.382, [0.026, 0.028, 0.020]), FLAT, 1.2);
+    const ear = put(-0.16, 0.60, s * 0.34, [0.105, 0.155, 0.075], 0, 0.35 * s, 0.30); f.add(sph, new THREE.Color(...HIDE), ear, SKIN); f.add(sph, new THREE.Color(...PINK), put(-0.115, 0.60, s * 0.365, [0.065, 0.100, 0.050], 0, 0.35 * s, 0.30), PLAIN);
+    f.ball(0.70, -0.16, s * 0.22, 0.052, 0xfff4dc, PLAIN, 1, [1, 1.2, 1], 10);
+    for (let i = 0; i < 3; i++) f.ball(0.90 + i * 0.05 - (i === 1 ? 0.04 : 0), 0.00 + (i - 1) * 0.07, s * (0.475 - i * 0.035), 0.014, 0x3a2236, PLAIN, 1, [1, 1, 1], 6);
+  } head.add(f.mesh());
+  const legs = [[-0.66, 0.34, 0], [-0.66, -0.34, 1], [0.60, 0.34, 1], [0.60, -0.34, 0]].map(([x, z, ph], i) => { const p = new THREE.Group(); p.position.set(x, 0.72, z); const geo = skin(leg(i > 1), [-0.45, -0.95, -0.45], [0.6, 0.4, 0.45], 0.055); p.add(tint(new Kit(), geo, (X, Y) => mixed(HIDE, [0.40, 0.30, 0.46], (-Y - 0.1) * 1.2)).mesh()); const n = new Kit(); for (const s of [-0.13, 0, 0.13]) n.ball(0.325 - Math.abs(s) * 0.4, -0.70, s, 0.036, 0xf4dcc4, PLAIN, 1, [0.7, 1, 1], 8); p.add(n.mesh()); body.add(p); return { p, ph }; });
+  const tail = new THREE.Group(); tail.position.set(-1.20, 1.18, 0); const tk = new Kit(); tk.tube([V(0, 0, 0), V(-0.16, 0.08, 0), V(-0.28, 0.02, 0)], [0.06, 0.045, 0.035], new THREE.Color(...HIDE), SKIN, 8); tk.ball(-0.30, 0.0, 0, 0.06, 0x3a2236, PLAIN, 1, [1.4, 1, 1], 8); tail.add(tk.mesh()); body.add(tail);
+  return { group: g, body, head, chin, legs, tail };
+}
+/** A small white bird that rides on it. Looks along +x, sits on 0. */
+export function egret() { const g = new THREE.Group(); const k = new Kit(); k.ball(0, 0.20, 0, 0.15, 0xfff6e8, PLAIN, 1, [1.3, 1, 0.95]); k.tube([V(0.10, 0.26, 0), V(0.17, 0.38, 0), V(0.16, 0.48, 0)], [0.075, 0.055, 0.055], 0xfff6e8, PLAIN, 10); k.ball(0.18, 0.52, 0, 0.095, 0xfff6e8, PLAIN); k.add(new THREE.ConeGeometry(0.034, 0.20, 8).rotateZ(-Math.PI / 2), 0xf09a3a, put(0.34, 0.50, 0), PLAIN); for (const s of [-1, 1]) { k.ball(0.225, 0.545, s * 0.075, 0.017, 0x1c1018, FLAT, 1, [1, 1, 1], 8); k.tube([V(0.02, 0.10, s * 0.05), V(0.02, -0.02, s * 0.05)], [0.016, 0.014], 0xf09a3a, PLAIN, 5); } k.add(new THREE.ConeGeometry(0.07, 0.26, 8).rotateZ(Math.PI / 2 + 0.25), 0xfff6e8, put(-0.24, 0.17, 0, [1, 0.6, 1]), PLAIN); g.add(k.mesh()); const wings = [-1, 1].map((s) => { const w = new THREE.Group(); w.position.set(0.02, 0.27, s * 0.12); const q = new Kit(); q.fan([V(0.10, 0, 0), V(0.14, 0.02, s * 0.22), V(0.02, 0.04, s * 0.46), V(-0.10, 0.02, s * 0.34), V(-0.18, 0, s * 0.12), V(-0.12, 0, 0)], V(0, 1, 0), 0xfff0dc, [0, 1, 5, 1, 4, 5, 1, 3, 4, 1, 2, 3], PLAIN); w.add(q.mesh()); g.add(w); return w; }); return { group: g, wings }; }

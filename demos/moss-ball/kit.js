@@ -7,17 +7,19 @@ export const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(see
 export const R = (a, b) => a + (b - a) * rnd();
 export const pick = (a) => a[Math.floor(rnd() * a.length)];
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-export const U = { uTime: { value: 0 }, uL: { value: V(-0.52, 0.78, 0.34).normalize() }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 }, uPow: { value: 1 } };
+export const U = { uTime: { value: 0 }, uL: { value: V(-0.52, 0.78, 0.34).normalize() }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 }, uPow: { value: 1 }, uKey: { value: V(1.75, 1.36, 0.86) }, uAmb: { value: V(1, 1, 1) }, uBack: { value: V(1, 1, 1) }, uFly: { value: new THREE.Vector4(0, 0, 0, 0) }, uSnow: { value: 0 }, uFresh: { value: 0 } };
 export const NOISE = /* glsl */`
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float h3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
   float vn(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
   float fbm(vec3 p) { return vn(p) * .55 + vn(p * 2.1 + 3.) * .28 + vn(p * 4.3 + 7.) * .17; }`;
 export const LIGHT = /* glsl */`
-  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uL; uniform float uTime, uPass, uPow; ${NOISE}
-  const vec3 KEY = vec3(1.75, 1.36, .86);
+  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uL, uKey, uAmb; uniform vec4 uFly; uniform float uTime, uPass, uPow, uSnow, uFresh; ${NOISE}
+  #define KEY uKey
+  #define SNOW vec3(.84, .88, .96)
+  vec3 fly(vec3 P, vec3 N) { vec3 d = uFly.xyz - P; float l = dot(d, d); return vec3(1.5, 1.22, .40) * uFly.w * (.25 + .75 * max(0., dot(N, d) / sqrt(l + 1e-4))) * .085 / (.025 + l); }
   float shade(vec3 P) { vec3 s = (uShM * vec4(P, 1.)).xyz * .5 + .5; vec2 e = abs(s.xy - .5); if (max(e.x, e.y) > .495) return 1.; float b = s.z - .0016; float k = 0.; float a = h2(gl_FragCoord.xy) * 6.28; mat2 m = mat2(cos(a), sin(a), -sin(a), cos(a)); for (int i = 0; i < 9; i++) { float t = float(i); k += step(b, texture2D(uSh, s.xy + m * vec2(cos(t * 2.4), sin(t * 2.4)) * sqrt((t + .5) / 9.) * .0026).r); } return k / 9.; }
-  vec3 around(vec3 N) { return mix(vec3(.050, .040, .030), vec3(.21, .17, .12), N.y * .5 + .5) + vec3(.13, .095, .055) * max(0., dot(N, normalize(vec3(-.9, .15, .4)))) + vec3(.030, .038, .050) * max(0., dot(N, normalize(vec3(.9, .1, .3)))); }`;
+  vec3 around(vec3 N) { return uAmb * (mix(vec3(.050, .040, .030), vec3(.21, .17, .12), N.y * .5 + .5) + vec3(.13, .095, .055) * max(0., dot(N, normalize(vec3(-.9, .15, .4)))) + vec3(.030, .038, .050) * max(0., dot(N, normalize(vec3(.9, .1, .3))))); }`;
 export const VARY = 'varying vec3 vP, vN, vC; varying vec2 vW, vUv;';
 export const BARK = 0; export const ROPE = 1; export const SKIN = 2; export const SHELL = 3; export const BEAD = 4; export const HAIR = 5; export const GLOW = 6; export const CAP = 7;
 export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: `attribute vec3 color; attribute vec2 aWhat; ${VARY} void main() { vC = color; vW = aWhat; vUv = uv; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`, fragmentShader: `${VARY} ${LIGHT}
@@ -30,7 +32,8 @@ export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms
     else if (w < 5.5) { wrap = .8; b *= .8 + .4 * vUv.y; }
     else if (w < 6.5) { gl_FragColor = vec4(vC * vW.y, 1.); return; }
     else { ks = .35; gl = 60.; wrap = .35; more = b * vec3(1.1, .5, .3) * .2 * pow(1. - max(dot(N, V), 0.), 2.); }
-    float n = dot(N, uL); float s = shade(vP + N * .015); float d = max(0., (n + wrap) / (1. + wrap)); vec3 c = b * (KEY * uPow * d * s + around(N)); c += KEY * uPow * ks * pow(max(dot(N, normalize(uL + V)), 0.), gl) * s + more * (.4 + .6 * s); c += b * KEY * .25 * pow(1. - max(dot(N, V), 0.), 3.) * max(0., n + .4) * s; gl_FragColor = vec4(c, 1.); }` });
+    if (uSnow > 0. && (w < 1.5 || w > 6.5 || (w > 4.5 && w < 5.5))) b = mix(b, SNOW, uSnow * smoothstep(.05, .55, N.y + (vn(vP * 26.) - .5) * .6));
+    float n = dot(N, uL); float s = shade(vP + N * .015); float d = max(0., (n + wrap) / (1. + wrap)); vec3 c = b * (KEY * uPow * d * s + around(N)); c += KEY * uPow * ks * pow(max(dot(N, normalize(uL + V)), 0.), gl) * s + more * (.4 + .6 * s); c += b * KEY * .25 * pow(1. - max(dot(N, V), 0.), 3.) * max(0., n + .4) * s; c += b * fly(vP, N); gl_FragColor = vec4(c, 1.); }` });
 
 const v3 = new THREE.Vector3(); const nm = new THREE.Matrix3(); const ONE = new THREE.Matrix4();
 export const put = (x = 0, y = 0, z = 0, s = 1, ry = 0, rx = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), Array.isArray(s) ? new THREE.Vector3(...s) : new THREE.Vector3(s, s, s));
