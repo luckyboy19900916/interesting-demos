@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>云上的小神社</title>
+<meta name="theme-color" content="#c8ccd0">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#c8ccd0;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;image-rendering:pixelated}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;bottom:calc(4vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(10.6vw,8.6vh);line-height:1.15;letter-spacing:.08em;text-indent:.08em;color:#24342c;text-shadow:0 0 16px #f2f4f2,0 0 6px #f2f4f2e0;pointer-events:none;transition:opacity 1s}
+#title small{display:block;margin-top:.5em;font-size:.42em;letter-spacing:.2em;text-indent:.2em;color:#4a5a50}
+@media (orientation:landscape){#title{right:auto;left:4vw;bottom:9vh;text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.2vw,11vh)}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="云海上漂着一座小岛，岛上有神社、红色的鸟居、樱花树和石灯笼，池水从岛边落下变成瀑布，一只小狐狸坐在石板路上"></canvas>
+<h1 id="title">云上的小神社<small>小狐狸在等萤火虫回家</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

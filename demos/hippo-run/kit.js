@@ -8,7 +8,8 @@ export const R = (a, b) => a + (b - a) * rnd();
 export const pick = (a) => a[Math.floor(rnd() * a.length)];
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /** `uFlip` is -1 while the world is being drawn upside down, for the water. */
-export const U = { uTime: { value: 0 }, uFlip: { value: 1 }, uSun: { value: V(0.8, 2.6, -70) } };
+/** `uSet`: 0 while the sun is up, 1 once it has gone down. */
+export const U = { uTime: { value: 0 }, uFlip: { value: 1 }, uSun: { value: V(0.8, 2.6, -70) }, uSet: { value: 0 } };
 export const NOISE = /* glsl */`
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float h3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -17,10 +18,10 @@ export const NOISE = /* glsl */`
 /** The sky: where one looks (x and y as slopes), and where the sun is in it. */
 export const SKY = /* glsl */`vec3 sky(vec2 d, vec2 s) { float y = d.y; vec3 c = mix(vec3(1.0, .62, .26), vec3(.95, .38, .20), smoothstep(-.01, .10, y)); c = mix(c, vec3(.78, .22, .28), smoothstep(.07, .20, y)); c = mix(c, vec3(.40, .13, .34), smoothstep(.16, .36, y)); c = mix(c, vec3(.17, .08, .28), smoothstep(.30, .56, y)); vec2 q = d - s; float r = length(q); c += vec3(1., .55, .16) * exp(-r * r * 90.) * .26 + vec3(.9, .36, .10) * exp(-r * 7.) * .22; return c; }`;
 export const LIGHT = /* glsl */`
-  uniform float uTime, uFlip; uniform vec3 uSun; ${NOISE}
-  vec3 air(vec3 c, vec3 P) { float f = 1. - exp(-max(0., -P.z - 2.) * .040); vec3 a = mix(vec3(.92, .44, .22), vec3(.62, .20, .28), smoothstep(0., 14., abs(P.y) + abs(P.x) * .4)); return mix(c, a, f * .92); }
+  uniform float uTime, uFlip, uSet; uniform vec3 uSun; ${NOISE}
+  vec3 air(vec3 c, vec3 P) { float f = 1. - exp(-max(0., -P.z - 2.) * .040); vec3 a = mix(vec3(.92, .44, .22), vec3(.62, .20, .28), smoothstep(0., 14., abs(P.y) + abs(P.x) * .4)); a = mix(a, vec3(.16, .10, .28), uSet * .8); return mix(c, a, f * .92); }
   // the side towards us has only what comes off the sky and the water; the edge has the sun
-  vec3 lit(vec3 b, vec3 N, vec3 P, vec3 E, float edge) { vec3 S = normalize(uSun - P); float up = N.y * uFlip; vec3 c = b * mix(vec3(.62, .40, .40), vec3(.50, .42, .66), up * .5 + .5); c += b * vec3(1.0, .52, .22) * max(0., -up) * .28; float f = 1. - max(0., dot(N, E)); float side = smoothstep(-.35, .75, dot(N, S)); c += vec3(1.35, .66, .22) * pow(f, 2.4) * (side + .22 * max(0., up)) * edge; c += b * vec3(1.5, .72, .30) * max(0., dot(N, S)) * .8; return air(c, P); }`;
+  vec3 lit(vec3 b, vec3 N, vec3 P, vec3 E, float edge) { vec3 S = normalize(uSun - P); float up = N.y * uFlip; vec3 c = b * mix(mix(vec3(.62, .40, .40), vec3(.50, .42, .66), up * .5 + .5), mix(vec3(.24, .20, .40), vec3(.30, .30, .55), up * .5 + .5), uSet); float sun = 1. - uSet * .85; c += b * vec3(1.0, .52, .22) * max(0., -up) * .28; float f = 1. - max(0., dot(N, E)); float side = smoothstep(-.35, .75, dot(N, S)); c += vec3(1.35, .66, .22) * pow(f, 2.4) * (side + .22 * max(0., up)) * edge * sun + vec3(.30, .34, .70) * pow(f, 2.4) * edge * uSet * .5; c += b * vec3(1.5, .72, .30) * max(0., dot(N, S)) * .8 * sun; return air(c, P); }`;
 export const PLAIN = 0; export const SKIN = 1; export const LEAF = 2; export const BARK = 3; export const FLAT = 4;
 const VERT = 'attribute vec3 color; attribute vec2 aWhat; varying vec3 vP, vN, vC, vO; varying vec2 vW, vUv; void main() { vC = color; vW = aWhat; vUv = uv; vO = position; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }';
 export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: VERT, fragmentShader: `varying vec3 vP, vN, vC, vO; varying vec2 vW, vUv; ${LIGHT}

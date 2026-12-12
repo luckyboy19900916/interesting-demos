@@ -10,16 +10,35 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#d9a891;overscroll-behavior:none;font-family:Book,serif}
 canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 @font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
-#title{position:fixed;left:0;right:0;bottom:calc(3.4vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(10.6vw,9vh);line-height:1.15;letter-spacing:.08em;text-indent:.08em;color:#7a2a1c;text-shadow:0 0 18px #fff1e0e6;pointer-events:none;transition:opacity 1s}
+#title,#say{position:fixed;left:0;right:0;margin:0;box-sizing:border-box;text-align:center;color:#6a2214;text-shadow:0 0 18px #fff1e0,0 0 7px #fff1e0e0;pointer-events:none}
+#title{bottom:calc(3.4vh + env(safe-area-inset-bottom));font-weight:400;font-size:min(10.6vw,9vh);line-height:1.15;letter-spacing:.08em;text-indent:.08em;transition:opacity 1s}
 #title.gone{opacity:0}
 #title small{display:block;margin-top:.5em;font-size:.44em;letter-spacing:.2em;text-indent:.2em;color:#a8573a}
-@media (orientation:landscape){#title{right:auto;left:4vw;bottom:8vh;text-align:left;text-indent:0;font-size:min(5.2vw,11vh)}#title small{text-indent:0}}
+#say{bottom:calc(4.5vh + env(safe-area-inset-bottom));min-height:3em;display:flex;align-items:center;justify-content:center;padding:0 6vw;font-size:clamp(21px,6.2vmin,40px);line-height:1.5;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;opacity:0;transition:opacity .45s}
+#say.on{opacity:1}
+@media (orientation:landscape){#title,#say{right:auto;width:36vw;left:2vw}#title{width:auto;white-space:nowrap;bottom:9vh;text-align:left;text-indent:0;font-size:min(5.2vw,11vh)}#title small{text-indent:0}#say{bottom:auto;top:0;height:100%;justify-content:flex-start;text-align:left;padding:0 0 0 2vw;font-size:clamp(20px,3.2vw,40px)}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:44px;height:44px;padding:0;border-radius:50%;color:#fff2d6;background:#7a2a1cb0;box-shadow:inset 0 0 0 1.5px #fff2d6a0;font-size:21px;line-height:44px}
+#note.off{opacity:.55;text-decoration:line-through}
+#again{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:54px;padding:0 32px;border-radius:27px;color:#fff2d6;background:#b0382a;box-shadow:0 0 30px #ffd48a90;font-size:23px;letter-spacing:.12em;text-indent:.12em;white-space:nowrap}
+#again[hidden]{display:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;box-sizing:border-box;border:3.5px solid #fff2d6;outline:1.5px solid #6a2214a0;border-radius:50%;animation:ring 1.8s ease-out infinite}#ring::after{animation-delay:.9s}
+#hand{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#hand.on{opacity:1}
+#hand i{position:absolute;top:-64px;left:-8px;width:15px;height:15px;border-left:4px solid #fff2d6;border-bottom:4px solid #fff2d6;filter:drop-shadow(0 0 3px #6a2214);opacity:0;animation:swipe 1.5s ease-in-out infinite}#hand i:nth-child(2){animation-delay:.18s}#hand i:nth-child(3){animation-delay:.36s}
+@keyframes swipe{0%{transform:translateX(44px) rotate(45deg);opacity:0}30%{opacity:1}100%{transform:translateX(-60px) rotate(45deg);opacity:0}}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:0}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="暖色的桌上放着一只圆圆的八音盒，盒面上立着一把打开的折扇，扇子上长出一枝红梅，扇脚下是一座水乡小镇"></canvas>
+<canvas id="c" aria-label="暖色的桌上放着一只圆圆的八音盒，盒面上立着一把打开的折扇，扇子上长出一枝红梅，扇脚下是一座水乡小镇，河里有一只小船"></canvas>
 <h1 id="title">转一转，江南<small>指尖一拨，小镇就醒</small></h1>
+<div id="ring" aria-hidden="true"></div>
+<div id="hand" aria-hidden="true"><i></i><i></i><i></i></div>
+<p id="say" role="status"></p>
+<button id="again" hidden>再听一遍</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>
