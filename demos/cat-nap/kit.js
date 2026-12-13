@@ -22,7 +22,7 @@ export const LIGHT = /* glsl */`
   float sky(vec3 P) { vec2 g = pane(P); float soft = .035 + max(0., P.y - uGrid.w) * .02; vec2 f = abs(fract(g) - .5); float bar = smoothstep(.5 - .03 - soft, .5 - .03 + soft * .3, max(f.x, f.y)); vec2 o = abs(g - 2.) - 2.; float out_ = smoothstep(-.02, soft * 1.5, max(o.x, o.y)); return (1. - max(bar * .92, out_)) * uSun; }
   // a tall window somewhere above the top of the picture throws its panes, leaning, across the floor there
   float panes(vec2 o) { vec2 g = vec2(o.x - o.y * .62, o.y) / vec2(1.3, 1.1); vec2 f = abs(fract(g) - .5); float bar = smoothstep(.43, .45, max(f.x, f.y)); vec2 e = abs(g - vec2(2.5, 1.5)) - vec2(2.5, 1.5); return 1. - max(bar * .9, smoothstep(-.03, .05, max(e.x, e.y))); }
-  float win(vec3 P) { vec2 G = P.xz - uL.xz / uL.y * (P.y - uGrid.w); return max(panes(G - vec2(-5.4, -7.9)), panes(G - vec2(-12.6, -3.3))) * uSun; }
+  float win(vec3 P) { vec2 G = P.xz - uL.xz / uL.y * (P.y - uGrid.w) - (uGrid.xy - vec2(-2., -2.9)); return max(panes(G - vec2(-5.4, -7.9)), panes(G - vec2(-12.6, -3.3))) * uSun; }
   float sun(vec3 P) { return max(sky(P), win(P) * .8); }
   float near(vec3 P) { vec2 o = abs(pane(P) - 2.) - 2.; float d = max(o.x, o.y); return d < 0. ? .45 : exp(-d * .9); }
   vec3 room(vec3 N, vec3 P) { vec3 a = mix(vec3(.70, .48, .38), vec3(.90, .68, .54), N.y * .5 + .5); return a * (1. + near(P) * .22 * uSun); }

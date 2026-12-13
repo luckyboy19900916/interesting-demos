@@ -1,4 +1,4 @@
-// How the stop is lit: a very little cold light from the night all round, the street lamp pouring down onto the snow (with the shadows it casts), and the small warm lantern the rabbit holds.
+// How the stop is lit: a very little cold light from the night all round, the street lamp pouring down onto the snow (with the shadows it casts), the small warm lantern the rabbit holds, and, when it comes, the bus.
 import * as THREE from 'three';
 THREE.ColorManagement.enabled = false;
 
@@ -7,7 +7,7 @@ export const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(see
 export const R = (a, b) => a + (b - a) * rnd();
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const LAMP = V(-1.05, 3.35, 0.15); export const PANEL = V(0.95, 2.18, -0.1); export const LANTERN = V(1.34, 0.6, -0.36);
-export const U = { uTime: { value: 0 }, uLamp: { value: LAMP }, uPanel: { value: PANEL }, uLan: { value: LANTERN }, uLanOn: { value: 1 }, uLampOn: { value: 1 }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 } };
+export const U = { uTime: { value: 0 }, uLamp: { value: LAMP }, uPanel: { value: PANEL }, uLan: { value: LANTERN }, uLanOn: { value: 1 }, uLampOn: { value: 1 }, uLanK: { value: 1 }, uBus: { value: V(40, 0, 2.65) }, uBusOn: { value: 0 }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 } };
 export const NOISE = /* glsl */`
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float h3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -15,13 +15,16 @@ export const NOISE = /* glsl */`
   float fbm(vec3 p) { return vn(p) * .55 + vn(p * 2.1 + 3.) * .28 + vn(p * 4.3 + 7.) * .17; }`;
 export const NIGHT = 'vec3(.115, .165, .170)';
 export const LIGHT = /* glsl */`
-  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uLamp, uLan, uPanel; uniform float uTime, uPass, uLanOn, uLampOn; ${NOISE}
+  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uLamp, uLan, uPanel, uBus; uniform float uTime, uPass, uLanOn, uLampOn, uLanK, uBusOn; ${NOISE}
   float shade(vec3 P) { vec4 q = uShM * vec4(P, 1.); vec3 s = q.xyz / q.w * .5 + .5; if (q.w <= 0. || max(abs(s.x - .5), abs(s.y - .5)) > .495) return 1.; float k = 0.; for (int i = 0; i < 5; i++) { float t = float(i); vec2 o = vec2(cos(t * 2.4), sin(t * 2.4)) * (t > 0. ? .0022 : 0.); k += step(s.z - .0004, texture2D(uSh, s.xy + o).r); } return k / 5.; }
   vec3 lit(vec3 b, vec3 N, vec3 P) {
     vec3 c = b * mix(vec3(.050, .075, .082), vec3(.085, .120, .125), N.y * .5 + .5);
     vec3 L = uLamp - P; float d = length(L); L /= d; float cone = smoothstep(.20, .62, L.y); c += b * vec3(.86, 1., .94) * max(0., dot(N, L)) * cone * 3.6 / (1. + d * d * .55) * shade(P + N * .03) * uLampOn;
     vec3 S = uPanel - P; float f = length(S); S /= f; c += b * vec3(.80, .95, .92) * (max(0., dot(N, S)) * .85 + .15) * smoothstep(.0, .5, S.y) * 1.7 / (1. + f * f * .9) * uLampOn;
-    vec3 M = uLan - P; float e = length(M); M /= e; c += b * vec3(1., .46, .18) * (max(0., dot(N, M)) * .8 + .2) * .9 / (1. + e * e * 7.) * uLanOn;
+    vec3 M = uLan - P; float e = length(M); M /= e; c += b * vec3(1., .46, .18) * (max(0., dot(N, M)) * .8 + .2) * .9 * uLanK / (1. + e * e * 7. / uLanK) * uLanOn;
+    // the bus: warm light out of its windows, and two headlights pointing the way it goes (toward -x)
+    if (uBusOn > 0.) { vec3 B = uBus + vec3(0., 1.3, 0.) - P; float bw = length(B); c += b * vec3(1., .52, .24) * (max(0., dot(N, B / bw)) * .7 + .3) * 1.5 / (1. + bw * bw * .4) * uBusOn;
+      vec3 Hp = P - (uBus + vec3(-3.1, .55, 0.)); float hd = length(Hp); vec3 Hn = Hp / hd; c += b * vec3(.86, 1., .94) * smoothstep(.80, .95, -Hn.x) * (max(0., dot(N, -Hn)) * .6 + .4) * 7. / (1. + hd * hd * .10) * uBusOn; }
     return c; }
   vec3 air(vec3 c, vec3 P) { vec3 D = P - cameraPosition; float d = length(D); vec3 f = mix(${NIGHT}, vec3(.030, .046, .050), smoothstep(.02, .30, D.y / d)); return mix(c, f, smoothstep(9., 26., d) * .9); }`;
 export const PLAIN = 0; export const SNOW = 1; export const METAL = 2; export const GLASS = 3; export const BARK = 4; export const GLOW = 5; export const FUR = 6; export const SIGN = 7;
@@ -33,7 +36,7 @@ export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms
     else if (w < 2.5) { c = lit(b, N, vP); c += b * vec3(.6, .7, .65) * pow(max(0., dot(reflect(-E, N), normalize(uLamp - vP))), 12.) * .6; }
     else if (w < 3.5) { c = lit(b, N, vP) + vec3(.02, .035, .035); c += vec3(.25, .32, .30) * pow(max(0., dot(reflect(-E, N), normalize(uLamp - vP))), 30.) * 1.4; }
     else if (w < 4.5) { b *= .7 + .5 * vn(vP * vec3(8., 2., 8.)); c = lit(b, N, vP); }
-    else if (w < 5.5) { c = b * vW.y * (w < 5.5 && vC.r > vC.g * 1.4 ? uLanOn : uLampOn); }
+    else if (w < 5.5) { c = b * mod(vW.y, 10.) * (vW.y > 10. ? 1. : vC.r > vC.g * 1.4 ? uLanOn : uLampOn); }
     else if (w < 6.5) { b *= .92 + .14 * vn(vO * 30.); c = lit(b, N, vP); float rim = pow(1. - max(0., dot(N, E)), 2.5); c += b * vec3(.20, .26, .26) * rim * .9 + b * .06; }
     else { vec2 g = vUv; float txt = step(.5, h2(floor(g * vec2(9., 7.)))) * step(.12, g.x) * step(g.x, .88) * step(.15, g.y) * step(g.y, .78); c = lit(mix(b, b * .35, txt), N, vP) + mix(b, b * .35, txt) * .22; }
     gl_FragColor = vec4(air(c, vP), 1.); }` });

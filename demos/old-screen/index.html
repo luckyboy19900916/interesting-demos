@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>旧电脑里的小芽</title>
+<meta name="theme-color" content="#27302a">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#27302a;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;image-rendering:pixelated}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;margin:0;box-sizing:border-box;text-align:center;color:#fff0d8;text-shadow:0 0 18px #27302af0,0 2px 8px #27302a;pointer-events:none;bottom:calc(4vh + env(safe-area-inset-bottom));font-weight:400;font-size:min(10.6vw,8.6vh);line-height:1.15;letter-spacing:.08em;text-indent:.08em}
+#title small{display:block;margin-top:.5em;font-size:.42em;letter-spacing:.2em;text-indent:.2em;color:#f0c8a0}
+@media (orientation:landscape){#title{right:auto;width:36vw;left:3vw;bottom:9vh;text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.2vw,11vh)}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="一小片长满灌木和干草的空地，草丛里有一台发黄的旧电脑，屏幕上有一盆小芽，一个短头发的小女孩提着黄色的小水壶站在旁边"></canvas>
+<h1 id="title">旧电脑里的小芽<small>浇浇水，小芽就长高</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

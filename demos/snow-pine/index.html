@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小红鸟和松树</title>
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f2efe8;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;margin:0;box-sizing:border-box;text-align:center;color:#3a4a78;pointer-events:none;bottom:calc(6vh + env(safe-area-inset-bottom));font-weight:400;font-size:min(10vw,8vh);line-height:1.15;letter-spacing:.1em;text-indent:.1em}
+#title small{display:block;margin-top:.6em;font-size:.4em;letter-spacing:.22em;text-indent:.22em;color:#6a7698}
+@media (orientation:landscape){#title{right:auto;width:38vw;left:5vw;bottom:auto;top:50%;transform:translateY(-50%);text-align:left;text-indent:0;white-space:nowrap;font-size:min(5vw,10vh)}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="一幅蓝色的水彩画：雪地里站着一棵小松树，枝头积着雪，一只小红鸟停在树枝上，雪花轻轻飘落"></canvas>
+<h1 id="title">小红鸟和松树<small>下雪天，小松树来了客人</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

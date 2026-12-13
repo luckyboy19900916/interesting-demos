@@ -28,7 +28,7 @@ function head(k, o) {
   // eyes
   const eye = o.eye || 'open'; const ex = 0.40; const ez = 0.02;
   for (const sd of [-1, 1]) {
-    if (eye === 'shut') { line(k, h, [[sd * ex - 0.17, ez + 0.03], [sd * ex - 0.09, ez - 0.05], [sd * ex, ez - 0.075], [sd * ex + 0.09, ez - 0.05], [sd * ex + 0.17, ez + 0.03]], 0.004, r * 0.035, o.ink || 0x2a1a16); continue; }
+    if (eye === 'shut') { line(k, h, [[sd * ex - 0.17, ez + 0.03], [sd * ex - 0.09, ez - 0.05], [sd * ex, ez - 0.075], [sd * ex + 0.09, ez - 0.05], [sd * ex + 0.17, ez + 0.03]], 0.004, r * 0.035, o.lid || o.ink || 0x2a1a16); continue; }
     disc(k, h, sd * ex, ez, 0.0, r * 0.27, 0xfaf6ee, EYE, [1, 0.3, 1.14]);
     disc(k, h, sd * ex + sd * 0.01, ez + 0.02, 0.012, r * 0.22, o.iris, EYE, [1, 0.3, 1.1]);
     disc(k, h, sd * ex + sd * 0.01, ez + 0.03, 0.022, r * (o.pupil || 0.14), 0x120e10, EYE, [1, 0.3, o.slit ? 1.6 : 1.12]);
@@ -51,15 +51,15 @@ const beans = (k, x, y, z, s) => { k.ball(x, y + s * 0.78, z + s * 0.15, s * 0.4
 /** Each cat: its shape on the rug in squares (column, row from its top-left), and how to build it, centred on that shape. */
 export const CATS = {
   // a long black cat, stretched out on its back: one square wide, four long
-  black: { o: [0.5, 2], cells: [[0, 0], [0, 1], [0, 2], [0, 3]], build(k) {
+  black: { o: [0.5, 2], cells: [[0, 0], [0, 1], [0, 2], [0, 3]], build(k, sleep) {
     const C = 0x1c1a21; const P = 5;
     ball(k, 0, 0.22, 0.10, 0.38, 0.24, 1.12, C, P); ball(k, 0, 0.27, -0.85, 0.34, 0.24, 0.40, C, P);
     for (const sd of [-1, 1]) { tail(k, [[sd * 0.30, 0.25, -0.98], [sd * 0.24, 0.38, -0.80]], 0.10, 0.09, C, P); ball(k, sd * 0.22, 0.42, -0.72, 0.11, 0.09, 0.13, C, P); tail(k, [[sd * 0.26, 0.20, 0.85], [sd * 0.30, 0.20, 1.30]], 0.11, 0.09, C, P); ball(k, sd * 0.30, 0.20, 1.36, 0.11, 0.09, 0.13, C, P); }
     tail(k, [[0, 0.12, 1.15], [0.12, 0.10, 1.52], [0.32, 0.10, 1.74], [0.22, 0.10, 1.92], [-0.08, 0.10, 1.90], [-0.30, 0.10, 1.74], [-0.36, 0.10, 1.56]], 0.085, 0.06, C, P);
-    head(k, { c: V(0, 0.30, -1.45), r: 0.40, col: C, pat: P, iris: 0xf6cc3e, pupil: 0.15, inner: 0x6a4a52, nose: 0x5a3a42, ink: 0x0a0808, whisker: 0xe8e2da, mouth: false });
+    head(k, { c: V(0, 0.30, -1.45), r: 0.40, col: C, pat: P, iris: 0xf6cc3e, pupil: 0.15, inner: 0x6a4a52, nose: 0x5a3a42, ink: 0x0a0808, lid: 0xc8b4a8, whisker: 0xe8e2da, mouth: false, eye: sleep ? 'shut' : 'open' });
   } },
   // a calico on her back with one paw stretched out to the side: a column of three and one square to the left
-  calico: { o: [1.5, 1.5], cells: [[1, 0], [0, 1], [1, 1], [1, 2]], build(k) {
+  calico: { o: [1.5, 1.5], cells: [[1, 0], [0, 1], [1, 1], [1, 2]], build(k, sleep) {
     const C = 0xf8f2ea; const P = 2;
     ball(k, 0, 0.24, 0.20, 0.42, 0.26, 0.76, C, P); ball(k, 0, 0.28, -0.55, 0.36, 0.25, 0.36, C, P);
     tail(k, [[0.25, 0.27, -0.60], [0.22, 0.42, -0.42]], 0.10, 0.09, C, P); ball(k, 0.20, 0.44, -0.36, 0.11, 0.09, 0.13, C, 0);
@@ -68,7 +68,7 @@ export const CATS = {
     tail(k, [[0.05, 0.12, 0.95], [0.28, 0.10, 1.25], [0.40, 0.10, 1.42], [0.20, 0.10, 1.47], [-0.05, 0.12, 1.40]], 0.08, 0.065, C, 2);
     // a red collar with a little bell
     k.add(new THREE.TorusGeometry(0.30, 0.04, 8, 24).rotateX(Math.PI / 2), 0xd8443e, new THREE.Matrix4().compose(V(0, 0.30, -0.80), new THREE.Quaternion(), V(1.05, 1, 0.75)), FUR, 0); k.ball(0, 0.40, -0.66, 0.065, 0xf4c84a, FUR, 0);
-    head(k, { c: V(0, 0.32, -1.08), r: 0.40, col: C, pat: P, iris: 0x7ab850, pupil: 0.15, yaw: 0.08, ink: 0x3a2018 });
+    head(k, { c: V(0, 0.32, -1.08), r: 0.40, col: C, pat: P, iris: 0x7ab850, pupil: 0.15, yaw: 0.08, ink: 0x3a2018, eye: sleep ? 'shut' : 'open' });
   } },
   // a round white cat curled up asleep: two squares by two
   snow: { o: [1, 1], cells: [[0, 0], [1, 0], [0, 1], [1, 1]], build(k) {
@@ -80,24 +80,29 @@ export const CATS = {
     head(k, { c: V(-0.35, 0.48, -0.38), r: 0.42, col: C, pat: P, yaw: -0.45, eye: 'shut', inner: 0xf4b2b4, ink: 0x4a2a20, whisker: 0xc8b8a8 });
   } },
   // a grey tabby, sleepy: head and body down one column, a long striped tail out to the side
-  tabby: { o: [1, 1], cells: [[0, 0], [1, 0], [0, 1]], build(k) {
+  tabby: { o: [1, 1], cells: [[0, 0], [1, 0], [0, 1]], build(k, sleep) {
     const C = 0xb0b0b8; const P = 1;
     ball(k, -0.5, 0.26, 0.42, 0.42, 0.28, 0.62, C, P);
     for (const x of [-0.66, -0.34]) ball(k, x, 0.22, -0.12, 0.11, 0.09, 0.14, 0xf2eee8, 0);
     tail(k, [[-0.30, 0.14, 0.95], [0.08, 0.13, 0.98], [0.42, 0.13, 0.66], [0.55, 0.13, 0.18], [0.50, 0.13, -0.30], [0.30, 0.13, -0.62]], 0.12, 0.085, C, P);
-    head(k, { c: V(-0.50, 0.34, -0.55), r: 0.40, col: C, pat: P, yaw: 0.25, eye: 'sleepy', iris: 0x9ac86a, pupil: 0.13, ink: 0x2a2228 });
+    head(k, { c: V(-0.50, 0.34, -0.55), r: 0.40, col: C, pat: P, yaw: 0.25, eye: sleep ? 'shut' : 'sleepy', iris: 0x9ac86a, pupil: 0.13, ink: 0x2a2228 });
   } },
   // a little ginger kitten, one square, sitting up with big round eyes
-  kit: { o: [0.5, 0.5], cells: [[0, 0]], build(k) {
+  kit: { o: [0.5, 0.5], cells: [[0, 0]], build(k, sleep) {
     const C = 0xf6a64a; const P = 3;
     ball(k, 0, 0.28, 0.26, 0.26, 0.26, 0.30, C, P);
     for (const sd of [-1, 1]) ball(k, sd * 0.13, 0.12, 0.08, 0.08, 0.07, 0.10, 0xfaf0e2, 0);
     tail(k, [[0.12, 0.10, 0.50], [0.36, 0.10, 0.48], [0.46, 0.10, 0.22], [0.40, 0.10, 0.02]], 0.07, 0.055, C, P);
-    head(k, { c: V(0, 0.52, -0.12), r: 0.34, col: C, pat: P, iris: 0x5ab0e0, pupil: 0.16, ink: 0x4a2010, whisker: 0xfff8ee });
+    head(k, { c: V(0, 0.52, -0.12), r: 0.34, col: C, pat: P, iris: 0x5ab0e0, pupil: 0.16, ink: 0x4a2010, whisker: 0xfff8ee, eye: sleep ? 'shut' : 'open' });
   } },
 };
 
-/** A cat as its own little group, so it can breathe and move about. */
+/** A cat as its own little group, so it can breathe and move about; built twice, awake and asleep, and one of the two is shown. */
 export function cat(name) {
-  const k = new Kit(); CATS[name].build(k); const g = new THREE.Group(); const m = k.mesh(0.018); g.add(m); g.userData = { name, body: m, cells: CATS[name].cells, o: CATS[name].o }; return g;
+  const make = (sleep) => { const k = new Kit(); CATS[name].build(k, sleep); return k.mesh(0.018); };
+  const g = new THREE.Group(); const body = new THREE.Group(); g.add(body); const awake = make(false); body.add(awake); let asleep = awake;
+  if (name !== 'snow') { asleep = make(true); asleep.visible = false; body.add(asleep); }
+  g.userData = { name, body, awake, asleep, cells: CATS[name].cells, o: CATS[name].o, squash: 0 }; return g;
 }
+/** Shut a cat's eyes, or open them. */
+export function doze(c, v = true) { const u = c.userData; if (u.asleep === u.awake) return; u.awake.visible = !v; u.asleep.visible = v; }

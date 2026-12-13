@@ -79,7 +79,7 @@ export function water() {
     fragmentShader: `varying vec3 vP; varying vec2 vU; uniform float uFall; ${LIGHT} void main() { if (uPass > .5) { gl_FragColor = vec4(1.); return; } vec3 E = normalize(cameraPosition - vP); vec3 c;
       if (uFall < .5) { float n = fbm(vec3(vP.xz * 2.2 + uTime * .12, uTime * .2)); float r = vn(vec3(vP.xz * 9. - uTime * .3, uTime)); vec3 deep = vec3(.16, .40, .42), shallow = vec3(.36, .66, .62); c = mix(deep, shallow, n) * (shade(vP) * .45 + .55); c += vec3(.75, .85, .88) * smoothstep(.72, .9, r) * .35; c = mix(c, vec3(.70, .80, .84), pow(1. - max(0., E.y), 3.) * .5); }
       else { float x = vU.x * 46.; float s = vn(vec3(x, vU.y * 3. - uTime * 2.2, 1.)) * .6 + vn(vec3(x * 2.3, vU.y * 7. - uTime * 3.4, 2.)) * .4; c = mix(vec3(.22, .52, .54), vec3(.78, .90, .90), smoothstep(.45, .85, s)); c = mix(c, vec3(.92, .96, .96), smoothstep(.12, .0, vU.y) * .7); c *= .8 + .2 * shade(vP); }
-      gl_FragColor = vec4(air(c, vP, cameraPosition), 1.); }` });
+      c *= mix(vec3(1.), vec3(.30, .36, .60), uNight); gl_FragColor = vec4(air(c, vP, cameraPosition), 1.); }` });
   // the surface, kept inside the edge of the island
   const pond = new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2); const p = pond.attributes.position; for (let i = 0; i < p.count; i++) { let x = POND.x + p.getX(i) * POND.r * 1.02; let z = POND.z + p.getZ(i) * POND.r * 0.82; const a = Math.atan2(z, x); const r = Math.hypot(x, z); const e = edge(a) - 0.06; if (r > e) { x *= e / r; z *= e / r; } p.setXYZ(i, x, POND.y, z); }
   const m = new THREE.Mesh(pond, mat.clone()); m.material.uniforms = { ...U, uFall: { value: 0 } }; g.add(m);
