@@ -10,15 +10,31 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#1c1824;overscroll-behavior:none;font-family:Book,serif}
 canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;image-rendering:pixelated}
 @font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
-#title{position:fixed;left:0;right:0;margin:0;box-sizing:border-box;text-align:center;color:#fff0d8;text-shadow:0 0 18px #1c1824f0,0 2px 8px #1c1824;pointer-events:none;bottom:calc(4vh + env(safe-area-inset-bottom));font-weight:400;font-size:min(10.6vw,8.6vh);line-height:1.15;letter-spacing:.08em;text-indent:.08em}
+#title,#say{position:fixed;left:0;right:0;margin:0;box-sizing:border-box;text-align:center;color:#fff0d8;text-shadow:0 0 18px #1c1824f0,0 2px 8px #1c1824;pointer-events:none}
+#title{bottom:calc(4vh + env(safe-area-inset-bottom));font-weight:400;font-size:min(10.6vw,8.6vh);line-height:1.15;letter-spacing:.08em;text-indent:.08em;transition:opacity 1s}
+#title.gone{opacity:0}
 #title small{display:block;margin-top:.5em;font-size:.42em;letter-spacing:.2em;text-indent:.2em;color:#f0c8a0}
-@media (orientation:landscape){#title{right:auto;width:36vw;left:3vw;bottom:9vh;text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.2vw,11vh)}#title small{text-indent:0}}
+#say{bottom:calc(4.5vh + env(safe-area-inset-bottom));min-height:3em;display:flex;align-items:center;justify-content:center;padding:0 6vw;font-size:clamp(21px,6.2vmin,40px);line-height:1.5;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;opacity:0;transition:opacity .45s}
+#say.on{opacity:1}
+@media (orientation:landscape){#title,#say{right:auto;width:36vw;left:3vw}#title{bottom:9vh;text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.2vw,11vh)}#title small{text-indent:0}#say{bottom:auto;top:0;height:100%;justify-content:flex-start;text-align:left;padding:0 0 0 1vw;font-size:clamp(18px,2.8vw,36px);word-break:normal;line-break:strict}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:44px;height:44px;padding:0;border-radius:50%;color:#fff0d8;background:#1c1824a0;box-shadow:inset 0 0 0 1.5px #fff0d880;font-size:21px;line-height:44px}
+#note.off{opacity:.55;text-decoration:line-through}
+#again{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:54px;padding:0 32px;border-radius:27px;color:#2a1c10;background:#ffc070;box-shadow:0 0 30px #ffa04080;font-size:23px;letter-spacing:.12em;text-indent:.12em;white-space:nowrap}
+#again[hidden]{display:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-30px;top:-30px;width:60px;height:60px;box-sizing:border-box;border:3px solid #fff4e0;outline:1.5px solid #1c1824a0;border-radius:50%;animation:ring 1.8s ease-out infinite}#ring::after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:0}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="傍晚，火山脚下的小镇，一条发光的岩浆河从山崖上落下，绕过小岛，穿过石桥，房子的窗户一扇扇亮着，一只小红龙提着小火灯站在桥上"></canvas>
+<canvas id="c" aria-label="傍晚，火山脚下的小镇，一条发光的岩浆河从山崖上落下，绕过小岛，穿过石桥，一只小红龙提着小灯笼站在桥上"></canvas>
 <h1 id="title">借一点火<small>小火龙给每家送火种</small></h1>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<button id="again" hidden>再看一遍</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

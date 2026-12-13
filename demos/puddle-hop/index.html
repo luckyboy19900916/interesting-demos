@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>水洼那边</title>
+<meta name="theme-color" content="#0e1219">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0e1219;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;image-rendering:pixelated}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;top:calc(7vh + env(safe-area-inset-top));margin:0;text-align:center;font-weight:400;font-size:min(11vw,8.4vh);line-height:1.15;letter-spacing:.14em;text-indent:.14em;color:#eef2f6;text-shadow:0 2px 0 #0b0e13,0 0 18px #0b0e13;pointer-events:none;transition:opacity 1.2s}
+#title small{display:block;margin-top:.6em;font-size:.40em;letter-spacing:.24em;text-indent:.24em;color:#ffc878}
+#title.gone{opacity:0}
+@media (orientation:landscape){#title{right:auto;left:5vw;top:calc(6vh + env(safe-area-inset-top));text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.4vw,11vh)}#title small{text-indent:0}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="下雨的夜里，一条关了门的老街，只有便利店亮着；一个穿黄雨衣的小女孩站在一大片水洼边上往下看，水洼里映出的却是另一条街：挂满灯笼的夜市、月亮、一头慢慢游过的鲸鱼，还有一个朝她招手的女孩。"></canvas>
+<h1 id="title">水洼那边<small>跳进水洼，去灯笼街玩</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

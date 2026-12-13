@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>鸟妈妈回家</title>
+<meta name="theme-color" content="#16302e">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#16302e;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;top:calc(7vh + env(safe-area-inset-top));margin:0;text-align:center;font-weight:400;font-size:min(11vw,8.4vh);line-height:1.15;letter-spacing:.14em;text-indent:.14em;color:#eef2f6;text-shadow:0 1px 2px #0c1c1a,0 0 22px #0c1c1a;pointer-events:none;transition:opacity 1.2s}
+#title small{display:block;margin-top:.6em;font-size:.40em;letter-spacing:.24em;text-indent:.24em;color:#fff0c0}
+#title.gone{opacity:0}
+@media (orientation:landscape){#title{right:auto;left:5vw;top:calc(6vh + env(safe-area-inset-top));text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.4vw,11vh)}#title small{text-indent:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="躺在高高的榉树下往上看：阳光一道一道穿过树叶照下来，低处的树枝上有一个鸟窝，三只小鸟探出头张着嘴，鸟妈妈张开翅膀在光里飞回来。"></canvas>
+<h1 id="title">鸟妈妈回家<small>阳光里，小鸟在等妈妈</small></h1>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

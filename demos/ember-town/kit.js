@@ -7,9 +7,9 @@ export const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(see
 export const R = (a, b) => a + (b - a) * rnd();
 export const pick = (a) => a[Math.floor(rnd() * a.length)];
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-/** uOn: a switch for each group of lights (0 is always on). uLP/uLK: warm lights on the ground (lava, the fire, lamps). */
-export const U = { uTime: { value: 0 }, uL: { value: V(-0.72, 0.6, 0.2).normalize() }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 }, uDusk: { value: 1 },
-  uOn: { value: new Array(16).fill(1) }, uLP: { value: Array.from({ length: 12 }, () => V(0, -99, 0)) }, uLK: { value: new Array(12).fill(0) } };
+/** uOn: a switch for each group of lights (0 is always on). uLP/uLK: warm lights on the ground (lava, the fire, lamps). uNight: from evening (0) to night (1). */
+export const U = { uTime: { value: 0 }, uL: { value: V(-0.72, 0.6, 0.2).normalize() }, uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uPass: { value: 0 }, uDusk: { value: 1 }, uNight: { value: 0 },
+  uOn: { value: new Array(24).fill(1) }, uLP: { value: Array.from({ length: 12 }, () => V(0, -99, 0)) }, uLK: { value: new Array(12).fill(0) } };
 export const NOISE = /* glsl */`
   float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float h3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -18,12 +18,13 @@ export const NOISE = /* glsl */`
   // cells for lava crust: x is the distance to the nearest crack, y an id for the plate
   vec2 cells(vec2 p) { vec2 i = floor(p), f = fract(p); float d1 = 9., d2 = 9.; float id = 0.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y); vec2 o = vec2(h2(i + g), h2(i + g + 17.)) * .8 + .1; float d = length(g + o - f); if (d < d1) { d2 = d1; d1 = d; id = h2(i + g + 3.); } else if (d < d2) d2 = d; } return vec2(d2 - d1, id); }`;
 export const LIGHT = /* glsl */`
-  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uL; uniform float uTime, uPass, uDusk; uniform float uOn[16]; uniform vec3 uLP[12]; uniform float uLK[12]; ${NOISE}
+  uniform highp sampler2D uSh; uniform mat4 uShM; uniform vec3 uL; uniform float uTime, uPass, uDusk, uNight; uniform float uOn[24]; uniform vec3 uLP[12]; uniform float uLK[12]; ${NOISE}
   float shade(vec3 P) { vec3 s = (uShM * vec4(P, 1.)).xyz * .5 + .5; vec2 e = abs(s.xy - .5); if (max(e.x, e.y) > .495 || s.z > 1.) return 1.; float k = 0.; float a = h2(gl_FragCoord.xy) * 6.28; mat2 m = mat2(cos(a), sin(a), -sin(a), cos(a)); for (int i = 0; i < 6; i++) { float t = float(i); k += step(s.z - .0016, texture2D(uSh, s.xy + m * vec2(cos(t * 2.4), sin(t * 2.4)) * sqrt((t + .5) / 6.) * .0018).r); } return k / 6.; }
   vec3 warm(vec3 b, vec3 N, vec3 P) { vec3 c = vec3(0.); for (int i = 0; i < 12; i++) { if (uLK[i] <= 0.) continue; vec3 L = uLP[i] - P; float e = length(L); c += b * vec3(1., .46, .16) * uLK[i] * (max(0., dot(N, L / e)) * .75 + .25) / (1. + e * e * 1.1); } return c; }
   vec3 lit(vec3 b, vec3 N, vec3 P, float wrap) { float d = max(0., (dot(N, uL) + wrap) / (1. + wrap)); float s = shade(P + N * .05);
     vec3 sun = mix(vec3(1.25, 1.12, .92), vec3(1.30, .70, .38), uDusk); vec3 sky = mix(mix(vec3(.30, .30, .36), vec3(.52, .54, .62), N.y * .5 + .5), mix(vec3(.24, .19, .30), vec3(.46, .40, .58), N.y * .5 + .5), uDusk);
-    return b * (sun * d * s + sky) + warm(b, N, P); }`;
+    sun *= 1. - uNight * .92; sky = mix(sky, mix(vec3(.07, .07, .15), vec3(.15, .16, .30), N.y * .5 + .5), uNight);
+    return b * (sun * d * s + sky) + warm(b, N, P) * (1. + uNight * .5); }`;
 export const PLAIN = 0; export const LAND = 1; export const ROCK = 2; export const WOOD = 3; export const WALL = 4; export const ROOF = 5; export const GLOW = 6; export const LAVA = 7; export const WATER = 8; export const SCALE = 9; export const STONE = 10;
 const VERT = 'attribute vec3 color; attribute vec2 aWhat; varying vec3 vP, vN, vC, vO; varying vec2 vW, vUv; void main() { vC = color; vW = aWhat; vUv = uv; vO = position; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }';
 export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: VERT, fragmentShader: `varying vec3 vP, vN, vC, vO; varying vec2 vW, vUv; ${LIGHT}
@@ -54,7 +55,7 @@ export const paint = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms
       float hot = fbm(vec3(p * 1.3, uTime * .25)); vec3 glow = mix(vec3(1.2, .27, .05), vec3(1.9, .9, .2), smoothstep(.5, .85, hot));
       vec3 dark = mix(vec3(.20, .07, .05), vec3(.40, .13, .06), cl.y); float edge = smoothstep(.0, .14, min(vUv.x, 1. - vUv.x));
       c = mix(glow, dark, crust * edge); c = mix(vec3(1.2, .3, .06), c, smoothstep(.0, .05, min(vUv.x, 1. - vUv.x))); }
-    else if (w < 8.5) { float f = pow(1. - max(0., dot(N, E)), 3.); float r = vn(vec3(vP.xz * 3. + uTime * .3, uTime * .5)); vec3 sky = mix(vec3(.62, .70, .82), vec3(.92, .62, .52), uDusk); c = mix(b * (.75 + .3 * r), sky, .25 + f * .5); c = lit(c, N, vP, .5) * .55 + c * .35; }
+    else if (w < 8.5) { float f = pow(1. - max(0., dot(N, E)), 3.); float r = vn(vec3(vP.xz * 3. + uTime * .3, uTime * .5)); vec3 sky = mix(mix(vec3(.62, .70, .82), vec3(.92, .62, .52), uDusk), vec3(.12, .14, .28), uNight); c = mix(b * (.75 + .3 * r), sky, .25 + f * .5); c = lit(c, N, vP, .5) * .55 + c * .35; }
     else if (w < 9.5) { float n = vn(vO * 40.); b *= .86 + .24 * n; float rim = pow(1. - max(0., dot(N, E)), 2.5); c = lit(b, N, vP, .45) + b * vec3(1., .6, .3) * rim * .35; }
     else { vec2 q = vP.xz * 2.6 + vec2(vP.y * 1.7, 0.); vec2 i = floor(q + vec2(0., floor(q.x) * .5)); vec2 f = fract(q + vec2(0., floor(q.x) * .5)); float gap = smoothstep(.05, .12, min(min(f.x, 1. - f.x), min(f.y, 1. - f.y))); b *= (.78 + .3 * h2(i)) * (.55 + .45 * gap); c = lit(b, N, vP, .3); }
     gl_FragColor = vec4(c, 1.); }` });
