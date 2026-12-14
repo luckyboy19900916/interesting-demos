@@ -1,6 +1,7 @@
 // 鸟妈妈回家 — lying under tall beeches, looking up: sunlight comes down through the leaves in long rays,
 // a nest sits on a low branch with three chicks peeking over the rim, and their mother glides home through the light.
 import * as THREE from 'three';
+import * as sound from './sound.js';
 
 const Q = new URLSearchParams(location.search);
 const STILL = Q.has('still');
@@ -19,14 +20,16 @@ camera.position.copy(EYE);
 const SUN = V(.2, 1, -.42).normalize();
 const U = {
   uSun: { value: SUN }, uEye: { value: EYE }, uOcc: { value: 0 }, uTime: { value: 0 },
+  uLit: { value: 1 }, uDusk: { value: 0 }, uNight: { value: 0 }, uCloud: { value: .45 },
   uFog: { value: new THREE.Color('#1c3836') }, uHaze: { value: new THREE.Color('#a8c0b0') },
 };
 const COMMON = /* glsl */`
-uniform vec3 uSun, uEye, uFog, uHaze; uniform float uOcc, uTime;
+uniform vec3 uSun, uEye, uFog, uHaze; uniform float uOcc, uTime, uLit, uDusk, uNight, uCloud;
 vec3 fogged(vec3 c, vec3 wp) {
   vec3 d = wp - uEye; float dist = length(d); vec3 dir = d / dist;
   float f = 1. - exp(-dist * .022);
-  vec3 fc = mix(uFog, uHaze, pow(max(dot(dir, uSun), 0.), 40.));
+  vec3 haze = mix(uHaze, vec3(.86,.62,.42), uDusk) * mix(1., .16, uNight) * mix(.72, 1., uLit);
+  vec3 fc = mix(uFog * mix(1., .35, uNight), haze, pow(max(dot(dir, uSun), 0.), 40.));
   return mix(c, fc, f * .7);
 }`;
 
@@ -37,9 +40,17 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(150, 32, 16), new THREE.Shad
   fragmentShader: COMMON + `varying vec3 vP;
   void main(){
     vec3 dir = normalize(vP - uEye); float d = max(dot(dir, uSun), 0.);
-    vec3 c = mix(vec3(.46,.62,.62), vec3(.92,.94,.84), smoothstep(.7, 1., d));
-    c += vec3(1.,.96,.84) * (pow(d, 60.) * .9 + smoothstep(.9975, .9992, d) * 2.);
-    if (uOcc > .5) c = vec3(1.,.95,.82) * (pow(d, 18.) * 1.5 + smoothstep(.996, .999, d) * 3. + .03);
+    // a small cloud that can sit in front of the sun: when it does, the rays go out by themselves
+    vec2 p = dir.xz - uSun.xz - vec2(uCloud, 0.); float cl = 0.;
+    for (int i = 0; i < 7; i++) { float fi = float(i); vec2 o = vec2(fi * .075 - .225, sin(fi * 2.3) * .03 + step(1.5, fi) * step(fi, 4.5) * .04); cl = max(cl, smoothstep(.12 + .025 * sin(fi * 5.), .05, length((p - o) * vec2(1., 1.4)))); }
+    float sunK = (1. - cl * .93) * mix(.2, 1., uLit);
+    vec3 sunc = mix(vec3(1.,.96,.84), vec3(1.,.68,.38), uDusk) * (1. - uNight);
+    vec3 skyc = mix(mix(vec3(.46,.62,.62), vec3(.60,.50,.44), uDusk), vec3(.03,.05,.09), uNight);
+    vec3 c = mix(skyc, mix(vec3(.92,.94,.84), vec3(.96,.74,.52), uDusk), smoothstep(.7, 1., d) * (1. - uNight));
+    c += sunc * (pow(d, 60.) * .9 + smoothstep(.9975, .9992, d) * 2.) * sunK;
+    vec3 cloudc = mix(vec3(.80,.82,.80), vec3(.86,.62,.50), uDusk) * mix(1., .1, uNight) + sunc * pow(d, 30.) * cl * (1. - cl) * 3.;
+    c = mix(c, cloudc, cl * .96);
+    if (uOcc > .5) c = sunc * (pow(d, 18.) * 1.5 + smoothstep(.996, .999, d) * 3. + .03) * sunK * mix(1., .65, uDusk);
     gl_FragColor = vec4(c, 1.);
   }`,
 }));
@@ -60,7 +71,7 @@ const barkMat = new THREE.ShaderMaterial({
     float sky = n.y * .5 + .5;
     vec3 c = base * mix(vec3(.03,.05,.05), vec3(.22,.30,.30), sky);
     vec3 v = normalize(uEye - vP); float rim = pow(1. - max(dot(n, v), 0.), 3.);
-    c += vec3(.9,.86,.6) * rim * max(dot(n, uSun) + .2, 0.) * .3;
+    c += vec3(.9,.86,.6) * rim * max(dot(n, uSun) + .2, 0.) * .3 * uLit * (1. - uNight);
     gl_FragColor = vec4(fogged(c, vP), 1.);
   }`,
 });
@@ -123,9 +134,9 @@ const leafMat = new THREE.ShaderMaterial({
     if (abs(p.x) > w * sqrt(max(0., 1. - pow(p.y / .5, 2.))) + .01) discard;
     if (uOcc > .5) { gl_FragColor = vec4(0.,0.,0.,1.); return; }
     vec3 dir = normalize(vP - uEye); float through = pow(max(dot(dir, uSun), 0.), 70.);
-    vec3 dark = mix(vec3(.010,.028,.022), vec3(.028,.058,.026), vT), lit = mix(vec3(.50,.62,.14), vec3(.80,.80,.22), vT);
-    float sky = abs(normalize(vN).y) * .5 + .3;
-    vec3 c = dark * (.6 + sky * .8) + lit * through * 1.5 + vec3(.10,.16,.04) * pow(max(dot(dir, uSun), 0.), 16.) * .6 * vT;
+    vec3 dark = mix(vec3(.010,.028,.022), vec3(.028,.058,.026), vT), lit = mix(mix(vec3(.50,.62,.14), vec3(.80,.80,.22), vT), vec3(.95,.55,.18), uDusk * .7);
+    float sky = abs(normalize(vN).y) * .5 + .3, L = (.16 + .84 * uLit) * (1. - uNight);
+    vec3 c = dark * (.6 + sky * .8) * mix(1., .5, uNight) + lit * through * 1.5 * L + vec3(.10,.16,.04) * pow(max(dot(dir, uSun), 0.), 16.) * .6 * vT * L;
     c *= 1. - smoothstep(.0, .5, abs(p.x)) * .25; c += .025 * (1. - smoothstep(0., .02, abs(p.x)));
     gl_FragColor = vec4(fogged(c, vP), 1.);
   }`,
@@ -151,7 +162,7 @@ const plain = (col, glow = 0) => new THREE.ShaderMaterial({
   fragmentShader: COMMON + `uniform vec3 uC; uniform float uG; varying vec3 vP, vN;
   void main(){ if (uOcc > .5) { gl_FragColor = vec4(0.,0.,0.,1.); return; }
     vec3 n = normalize(vN), v = normalize(uEye - vP); float sky = n.y * .5 + .5, rim = pow(1. - max(dot(n, v), 0.), 2.5);
-    vec3 c = uC * mix(.35, 1.05, sky) + vec3(1.,.9,.6) * rim * (.25 + uG) + uC * uG * .4;
+    vec3 c = (uC * mix(.35, 1.05, sky) + vec3(1.,.9,.6) * rim * (.25 + uG) + uC * uG * .4) * mix(.8, 1., uLit) * mix(1., .45, uNight);
     gl_FragColor = vec4(fogged(c, vP), 1.); }`,
 });
 const nest = new THREE.Group(); nest.position.copy(NEST); scene.add(nest);
@@ -170,11 +181,11 @@ const nest = new THREE.Group(); nest.position.copy(NEST); scene.add(nest);
     const c = new THREE.Group(), toEye = Math.atan2(EYE.z - NEST.z, EYE.x - NEST.x), a = toEye + (k - 1) * .62;
     c.position.set(Math.cos(a) * .28, .02, Math.sin(a) * .28); c.scale.setScalar(1.55);
     const head = new THREE.Mesh(new THREE.SphereGeometry(.085, 16, 12), fluff); c.add(head);
-    for (const sx of [-1, 1]) { const e2 = new THREE.Mesh(new THREE.SphereGeometry(.013, 8, 6), eye); e2.position.set(sx * .04, -.01, .07); c.add(e2); }
+    const eyes = []; for (const sx of [-1, 1]) { const e2 = new THREE.Mesh(new THREE.SphereGeometry(.013, 8, 6), eye); e2.position.set(sx * .04, -.01, .07); c.add(e2); eyes.push(e2); }
     const up = new THREE.Mesh(new THREE.ConeGeometry(.034, .07, 10), beak); up.rotation.x = Math.PI * .5 + .45; up.position.set(0, -.035, .085); c.add(up);
     const lo = new THREE.Mesh(new THREE.ConeGeometry(.03, .06, 10), beak); lo.rotation.x = Math.PI * .5 + 1.25; lo.position.set(0, -.065, .07); c.add(lo);
     const gape = new THREE.Mesh(new THREE.SphereGeometry(.024, 8, 6), mouth); gape.position.set(0, -.055, .07); c.add(gape);
-    nest.add(c); c.lookAt(EYE); c.rotateX(.35); chicks.push(c);
+    nest.add(c); c.lookAt(EYE); c.rotateX(.35); c.userData = { lo, gape, eyes, lo0: lo.rotation.x, q0: c.quaternion.clone() }; chicks.push(c);
   }
   nest.userData.chicks = chicks;
 }
@@ -189,7 +200,7 @@ const featherMat = new THREE.ShaderMaterial({
     vec3 dir = normalize(vP - uEye); float through = pow(max(dot(dir, uSun), 0.), 8.);
     float bar = .5 + .5 * sin(length(vQ) * 46.);
     float tipw = smoothstep(.55, .8, length(vQ) / .85);
-    vec3 c = uC * (.45 + bar * .3) + vec3(.95,.62,.30) * (through * .06 + tipw * through * .5);
+    vec3 c = (uC * (.45 + bar * .3) + vec3(.95,.62,.30) * (through * .06 + tipw * through * .5) * uLit) * mix(1., .45, uNight);
     gl_FragColor = vec4(fogged(c, vP), 1.); }`,
 });
 function wing(side) {
@@ -206,6 +217,8 @@ const wL = wing(-1), wR = wing(1); bird.add(wL, wR);
   const head = new THREE.Mesh(new THREE.SphereGeometry(.075, 14, 10), plain('#4a3220', 0)); head.position.set(0, .02, -.27); bird.add(head);
   const t = new THREE.Shape(); t.moveTo(-.04, 0); t.lineTo(-.16, .26); t.quadraticCurveTo(0, .32, .16, .26); t.lineTo(.04, 0);
   const tg = new THREE.ShapeGeometry(t); tg.rotateX(Math.PI / 2); const tail = new THREE.Mesh(tg, featherMat); tail.position.z = .16; bird.add(tail); }
+{ const bk = new THREE.Mesh(new THREE.ConeGeometry(.026, .08, 8), plain('#d8b048', .3)); bk.rotation.x = -Math.PI / 2; bk.position.set(0, .0, -.35); bird.add(bk);
+  const worm = new THREE.Mesh(new THREE.TorusGeometry(.035, .011, 6, 12, Math.PI * 1.3), plain('#e07a6a', .4)); worm.position.set(.0, -.02, -.4); worm.rotation.set(.3, 0, .5); bird.add(worm); bird.userData.worm = worm; }
 bird.scale.setScalar(1.25);
 
 // ------------------------------------------------------------------ motes in the light
@@ -214,12 +227,13 @@ for (let i = 0; i < NM; i++) { mp.set([R(-6, 6), R(2, 16), R(-12, 2)], i * 3); m
 const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(mp, 3)); mg.setAttribute('aS', new THREE.BufferAttribute(ms, 1));
 const motes = new THREE.Points(mg, new THREE.ShaderMaterial({
   uniforms: { ...U, uPx: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  vertexShader: `attribute float aS; uniform float uPx; varying float vA; uniform vec3 uSun, uEye; uniform float uTime;
+  vertexShader: `attribute float aS; uniform float uPx; varying float vA; uniform vec3 uSun, uEye; uniform float uTime, uLit, uNight;
   void main(){ vec3 p = position + vec3(sin(uTime * .2 + aS * 30.) * .4, sin(uTime * .13 + aS * 9.) * .3, cos(uTime * .17 + aS * 20.) * .4);
     vec4 mv = viewMatrix * modelMatrix * vec4(p,1.); gl_Position = projectionMatrix * mv;
-    vA = (.25 + .75 * pow(max(dot(normalize(p - uEye), uSun), 0.), 4.)) * (.4 + .6 * fract(aS * 7.));
-    gl_PointSize = min(uPx * (1.5 + aS * 2.5) * 6. / -mv.z, 5. * uPx); }`,
-  fragmentShader: `uniform float uOcc; varying float vA; void main(){ if (uOcc > .5) discard; float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vec3(1.,.95,.8) * vA * smoothstep(.5, .1, d), 1.); }`,
+    vA = (.25 + .75 * pow(max(dot(normalize(p - uEye), uSun), 0.), 4.)) * (.4 + .6 * fract(aS * 7.)) * (.3 + .7 * uLit);
+    vA = mix(vA, smoothstep(.55, 1., sin(uTime * 1.7 + aS * 40.)) * 1.4 * step(.55, fract(aS * 3.)), uNight);
+    gl_PointSize = min(uPx * (1.5 + aS * 2.5) * 6. / -mv.z * (1. + uNight * 1.2), 6. * uPx); }`,
+  fragmentShader: `uniform float uOcc, uNight; varying float vA; void main(){ if (uOcc > .5) discard; float d = length(gl_PointCoord - .5); gl_FragColor = vec4(mix(vec3(1.,.95,.8), vec3(.72,1.,.32), uNight) * vA * smoothstep(.5, .1, d), 1.); }`,
 }));
 motes.frustumCulled = false; scene.add(motes);
 
@@ -235,14 +249,16 @@ const rayMat = new THREE.ShaderMaterial({
     gl_FragColor = vec4(s / 30., 1.); }`,
 });
 const finalMat = new THREE.ShaderMaterial({
-  uniforms: { tMain: { value: null }, tRay: { value: null }, uTime: { value: 0 } },
+  uniforms: { tMain: { value: null }, tRay: { value: null }, uTime: { value: 0 }, uDusk: U.uDusk, uNight: U.uNight },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-  fragmentShader: `uniform sampler2D tMain, tRay; uniform float uTime; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tMain, tRay; uniform float uTime, uDusk, uNight; varying vec2 vUv;
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
   void main(){ vec3 c = texture2D(tMain, vUv).rgb; vec3 r = texture2D(tRay, vUv).rgb;
-    c += r * vec3(1.,.93,.76) * 1.7;
+    c += r * mix(vec3(1.,.93,.76), vec3(1.,.66,.36), uDusk) * 1.7;
     c = c / (1. + c * .18);                                   // soft shoulder
     c = mix(c, c * vec3(.86,1.,1.02), .5);                    // teal shadows, like the film
+    c *= mix(vec3(1.), vec3(1.06,.88,.70), uDusk * (1. - uNight));
+    c *= mix(vec3(1.), vec3(.46,.54,.76), uNight);
     float v = smoothstep(1.1, .3, length((vUv - .5) * vec2(1., 1.1))); c *= mix(.45, 1., v);
     c += (h(vUv * 911. + uTime) - .5) * .018;
     gl_FragColor = vec4(pow(max(c, 0.), vec3(1. / 2.2)), 1.); }`,
@@ -259,21 +275,117 @@ function size() {
 }
 addEventListener('resize', size); size();
 
-// ------------------------------------------------------------------ the picture: where we look, where the mother flies
+// ------------------------------------------------------------------ where we look
 const LOOK = V(.15, 11.5, -5.2);
-function frame(t) {
-  U.uTime.value = t; finalMat.uniforms.uTime.value = t;
-  const a = innerWidth / innerHeight;
-  camera.position.copy(EYE); camera.lookAt(a < 1 ? LOOK : V(.15, 10.5, -6.4));
-  // the mother glides a slow loop in the light, then (later) comes down to the nest
-  const ang = t * .22 + 1.0, c = V(.6, 7.6, -4.4), p = V(c.x + Math.cos(ang) * 1.4, c.y + Math.sin(ang * 2) * .2, c.z + Math.sin(ang) * .9);
-  bird.position.copy(p);
-  { // she flies along her loop with her belly toward us, the way a bird overhead is seen
-    const f = V(-Math.sin(ang + .1) * 1.4, 0, Math.cos(ang + .1) * .9).normalize(), up = p.clone().sub(EYE).normalize();
-    up.addScaledVector(f, -up.dot(f)).normalize(); const x = up.clone().cross(f.clone().negate());
-    bird.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, up, f.clone().negate())); bird.rotateZ(Math.sin(ang) * .12); }
-  const flap = Math.sin(t * 5) * .5 * (.5 + .5 * Math.sin(t * .7)); wL.rotation.z = flap * .6 + .08; wR.rotation.z = -flap * .6 - .08;
-  for (const [k, ch] of nest.userData.chicks.entries()) ch.position.y = .02 + Math.max(0, Math.sin(t * 6 + k * 2)) * .02;
+function look() { camera.position.copy(EYE); camera.lookAt(innerWidth < innerHeight ? LOOK : V(.15, 10.5, -6.4)); camera.updateMatrixWorld(); }
+function spot(p) { look(); const v = p.clone().project(camera); return [(v.x * .5 + .5) * innerWidth, (.5 - v.y * .5) * innerHeight]; }
+
+// ------------------------------------------------------------------ the mother: circling, leaving, coming home, feeding, keeping them warm
+const sm = (t) => t * t * (3 - 2 * t), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const PERCH = NEST.clone().add(V(-.36, .3, .06)), COVER = NEST.clone().add(V(0, .32, .08)), FAR = V(4, 38, -26), HIGH = V(.9, 9.2, -5.6);   // seen from below, she has to sit a little high and in front, or the branch hides her
+const AWAY = V(NEST.x - EYE.x, 0, NEST.z - EYE.z).normalize();   // from us toward the nest, along the ground
+const chicks = nest.userData.chicks, chickAt = (k) => chicks[k].getWorldPosition(V());
+const B = { mode: 'loop', u: 0, from: V(), lean: 0, k: -1 };
+const M4 = new THREE.Matrix4();
+/** A bird overhead, flying along f with her belly toward us. */
+function bellyUp(p, f) { const up = p.clone().sub(EYE).normalize(); up.addScaledVector(f, -up.dot(f)).normalize(); const x = up.clone().cross(f.clone().negate()); return new THREE.Quaternion().setFromRotationMatrix(M4.makeBasis(x, up, f.clone().negate())); }
+/** Sitting level, head toward a point. */
+function sitting(p, toward) { const f = toward.clone().sub(p); f.y = 0; f.normalize(); const up = V(0, 1, 0), x = up.clone().cross(f.clone().negate()); return new THREE.Quaternion().setFromRotationMatrix(M4.makeBasis(x, up, f.clone().negate())); }
+function orbit(t, c, r) { const ang = t * .22 + 1.0; return [V(c.x + Math.cos(ang) * r * 1.4, c.y + Math.sin(ang * 2) * .2, c.z + Math.sin(ang) * r * .9), V(-Math.sin(ang + .1) * 1.4, 0, Math.cos(ang + .1) * .9).normalize(), ang]; }
+const bez = (a, b, c, d, u) => { const v = 1 - u; return a.clone().multiplyScalar(v * v * v).addScaledVector(b, 3 * v * v * u).addScaledVector(c, 3 * v * u * u).addScaledVector(d, u * u * u); };
+const C1 = V(3.4, 10, -6.5), C2 = PERCH.clone().add(V(1.5, 1.0, -.9));
+function poseBird(t) {
+  let p, q, s = 1.25, fold = 0, flare = 0, droop = 0, bank = 0, flap = Math.sin(t * 5) * .5 * (.5 + .5 * Math.sin(t * .7));
+  bird.visible = B.mode !== 'away'; if (!bird.visible) return;
+  if (B.mode === 'loop' || B.mode === 'leave') {
+    const [o, f, ang] = orbit(t, V(.6, 7.6, -4.4), 1); p = o; q = bellyUp(p, f); bank = Math.sin(ang) * .12;
+    if (B.mode === 'leave') { const u = sm(B.u); p.lerp(FAR, u * u); s = 1.25 * (1 - u * .4); flap = Math.sin(t * 9) * .6; }
+  } else if (B.mode === 'high') {
+    const [o, f, ang] = orbit(t * 1.3, HIGH, 1.5), u = sm(B.u); p = FAR.clone().lerp(o, u); q = bellyUp(p, u < 1 ? o.clone().sub(FAR).normalize().lerp(f, u).normalize() : f); bank = Math.sin(ang) * .15;
+  } else if (B.mode === 'fly') {
+    const u = B.u, e = sm(u); p = bez(B.from, C1, C2, PERCH, e);
+    const f = bez(B.from, C1, C2, PERCH, Math.min(1, e + .01)).sub(p); if (f.lengthSq() < 1e-8) f.copy(AWAY); f.normalize();
+    q = bellyUp(p, f).slerp(sitting(PERCH, NEST), sm(clamp((u - .76) / .24, 0, 1)));
+    s = 1.25 + .2 * sm(clamp((u - .55) / .45, 0, 1)); flap = u < .62 ? Math.sin(t * 8) * .6 : Math.sin(t * 3) * .12;
+    flare = .55 * sm(clamp((u - .8) / .1, 0, 1)); fold = sm(clamp((u - .93) / .07, 0, 1));
+  } else if (B.mode === 'perch') {
+    p = PERCH.clone(); const at = B.k >= 0 ? chickAt(B.k) : NEST; if (B.lean > 0) p.lerp(at.clone().add(V(0, .16, 0)), .42 * B.lean); q = sitting(p, at); s = 1.45; fold = 1;
+  } else {   // 'cover'
+    const u = sm(B.u); p = PERCH.clone().lerp(COVER, u); p.y += Math.sin(u * Math.PI) * .25; q = sitting(PERCH, NEST).slerp(sitting(COVER, COVER.clone().sub(AWAY)), u); s = 1.45; fold = 1 - u; droop = u;
+  }
+  bird.position.copy(p); bird.quaternion.copy(q); if (bank) bird.rotateZ(bank); if (B.mode === 'perch' && B.lean > 0) bird.rotateX(-.55 * B.lean); bird.scale.setScalar(s);
+  const fz = mix(mix(flap * .6 + .08, -.9, flare), .14, fold);
+  wL.rotation.z = mix(fz, .8, droop); wR.rotation.z = -wL.rotation.z; wL.scale.x = wR.scale.x = mix(mix(1, .3, fold), .85, droop);
+  bird.userData.worm.visible = S.worm > 0 && (B.mode === 'perch' || (B.mode === 'fly' && B.u > .3));
+}
+
+// ------------------------------------------------------------------ the story's state
+const S = { cloud: .45, dusk: 0, night: 0, cheep: [-9, -9, -9], full: [0, 0, 0], sleep: 0, worm: 0 };
+let time = 0, tale = null, rest = null, over = false, rounds = 0;
+const cover = () => !tale && !over;
+const lit = () => .26 + .74 * sm(clamp((S.cloud - .05) / .2, 0, 1));
+function poseChicks(t) {
+  for (const [k, c] of chicks.entries()) {
+    const ud = c.userData, a = time - S.cheep[k], ch = a >= 0 && a < 1.3 ? Math.sin(a / 1.3 * Math.PI) : 0, awake = 1 - S.sleep;
+    c.position.y = .02 + Math.max(0, Math.sin(t * 6 + k * 2)) * .02 * awake * (S.full[k] ? .4 : 1) + ch * .035 * Math.abs(Math.sin(a * 22));
+    ud.gape.scale.setScalar(1 + ch * 1.1); ud.lo.rotation.x = ud.lo0 + ch * .55;
+    c.quaternion.copy(ud.q0); c.rotateX(-ch * .25 + S.sleep * .3);
+    for (const e of ud.eyes) e.scale.y = Math.max(.12, 1 - S.sleep);
+  }
+}
+
+// ------------------------------------------------------------------ words, and things to press
+const $ = (id) => document.getElementById(id);
+const line = $('say'); let hush = 0; function say(text, s = 0) { line.textContent = text; line.classList.add('on'); hush = s; } const quiet = () => { line.classList.remove('on'); hush = 0; };
+let goal = null, patience = 0, wait = .6;
+function* press(at, w = 1.0) { goal = at; patience = 0; wait = w; yield () => !goal; sound.pop(); }
+function* tween(T, f) { let t = 0, was = time; while (t < 1) { t = Math.min(1, t + (time - was) / T); was = time; f(t); yield .001; } }
+const NESTAT = () => NEST.clone().add(V(0, .05, .1)), SUNAT = () => EYE.clone().addScaledVector(SUN, 60), BIRDAT = () => bird.position.clone(), CHICK = (k) => () => chickAt(k);
+function* feed(k, line2) {
+  B.k = k; yield* tween(.55, (t) => { B.lean = sm(t); }); S.cheep[k] = time; S.worm--; sound.feed(k); say(line2);
+  yield .5; yield* tween(.6, (t) => { B.lean = 1 - sm(t); }); S.full[k] = 1; B.k = -1;
+}
+function reset() { Object.assign(S, { cloud: .45, dusk: 0, night: 0, cheep: [-9, -9, -9], full: [0, 0, 0], sleep: 0, worm: 0 }); Object.assign(B, { mode: 'loop', u: 0, lean: 0, k: -1 }); }
+function* tell() {
+  over = false; const again = rounds++ > 0, skip = again ? 0 : +(Q.get('act') || 0); $('title').classList.add('gone'); goal = null; reset(); sound.song(1);
+  if (skip < 1) {
+    B.mode = 'leave'; sound.wings(6); say('鸟妈妈飞出去找虫子了。'); yield* tween(2.8, (t) => { B.u = t; }); B.mode = 'away';
+    say('三只小鸟在窝里，等呀等。'); yield 2.8;
+    say('小鸟饿了，点点鸟窝。'); yield* press(NESTAT); S.cheep = [time, time + .15, time + .3]; sound.cheep(3);
+    say('叽叽！叽叽！妈妈快回来！'); yield 2.8;
+    say('一朵云飘过来，遮住了太阳。'); yield* tween(3.0, (t) => { S.cloud = mix(.45, 0, sm(t)); });
+    say('林子里一下子暗了。点点太阳，请云让一让。'); yield* press(SUNAT); sound.shine(); sound.song(2);
+    say('阳光一道一道照下来。'); yield* tween(2.6, (t) => { S.cloud = mix(0, .45, sm(t)); }); yield 1.0;
+  } else { B.mode = 'away'; sound.song(2); }
+  if (skip < 2) {
+    B.mode = 'high'; B.u = 0; S.worm = 3; say('看，光里飞来一只鸟！'); yield* tween(3.0, (t) => { B.u = t; });
+    say('是鸟妈妈吗？点点她。'); yield* press(BIRDAT); sound.call(); yield .5; S.cheep = [time, time + .2, time + .1]; sound.cheep(3);
+    say('是妈妈！她转着圈飞下来。'); B.from = bird.position.clone(); B.mode = 'fly'; B.u = 0; sound.wings(10); yield* tween(5.0, (t) => { B.u = t; });
+    B.mode = 'perch'; sound.land(); sound.song(3); say('鸟妈妈回家了！她叼回来三条小虫。'); yield 3.0;
+    say('先喂喂哪一只？点它。'); yield* press(CHICK(2)); yield* feed(2, '啊呜！');
+    say('再喂喂这一只。'); yield* press(CHICK(1)); yield* feed(1, '啊呜！');
+    say('最小的那只，嘴张得最大。'); yield* press(CHICK(0)); yield* feed(0, '啊呜！');
+    say('大家都吃饱了。'); yield 2.4;
+  } else { B.mode = 'perch'; S.full = [1, 1, 1]; sound.song(3); }
+  say('太阳下山了，光变成了金色。'); yield* tween(5.5, (t) => { S.dusk = sm(t); });
+  say('点点鸟妈妈，天要黑了。'); yield* press(BIRDAT); sound.hush(); B.mode = 'cover'; B.u = 0; yield* tween(1.6, (t) => { B.u = t; });
+  say('鸟妈妈张开翅膀，把小鸟盖得暖暖的。'); yield* tween(3.6, (t) => { S.night = sm(t); S.sleep = sm(clamp(t * 1.4 - .3, 0, 1)); });
+  say('萤火虫亮起来了。晚安，小鸟。'); sound.chime(); yield 3.4; sound.song(0); over = true; quiet(); yield .4; $('again').hidden = false;
+}
+const begin = () => { tale = tell(); rest = null; };
+function on_(dt) { if (!tale) return; if (typeof rest === 'number') { rest -= dt; if (rest > 0) return; } else if (rest && !rest()) return; const r = tale.next(); if (r.done) tale = null; else rest = r.value; }
+$('again').addEventListener('click', () => { $('again').hidden = true; quiet(); begin(); });
+const mark = $('ring'), auto = Q.has('auto');
+function step(dt) {
+  time += dt; patience += dt; if (hush > 0 && (hush -= dt) <= 0) quiet(); on_(dt);
+  if (auto) { if (!tale && !over && time > 2) begin(); if (goal && patience > 1.4) goal = null; }
+  U.uTime.value = time; finalMat.uniforms.uTime.value = time; U.uCloud.value = S.cloud; U.uLit.value = lit(); U.uDusk.value = S.dusk; U.uNight.value = S.night;
+  poseBird(time); poseChicks(time);
+  sound.dark(S.night); sound.tick();
+  const gl = goal && patience > wait ? goal() : null; mark.classList.toggle('on', !!gl); if (gl) { const [x, y] = spot(gl); mark.style.transform = `translate(${x}px,${y}px)`; }
+}
+function draw() {
+  look();
   const sp = EYE.clone().addScaledVector(SUN, 100).project(camera); rayMat.uniforms.uSunUV.value.set(sp.x * .5 + .5, sp.y * .5 + .5);
   // pass 1: the bright sky behind black shapes; pass 2: blur it toward the sun
   U.uOcc.value = 1; renderer.setRenderTarget(rtOcc); renderer.render(scene, camera);
@@ -281,11 +393,26 @@ function frame(t) {
   renderer.setRenderTarget(rtMain); renderer.render(scene, camera);
   quad.material = finalMat; finalMat.uniforms.tMain.value = rtMain.texture; finalMat.uniforms.tRay.value = rtRay.texture; renderer.setRenderTarget(null); renderer.render(postScene, postCam);
 }
-let t0 = performance.now();
-function loop(now) {
-  const t = STILL ? 4 : (now - t0) / 1000;
-  frame(t); window.__FRAME__ = (window.__FRAME__ || 0) + 1;
-  if (STILL && window.__FRAME__ >= 2) return;   // a still picture: draw it and rest
-  requestAnimationFrame(loop);
+
+// ------------------------------------------------------------------ a finger
+function tap(cx, cy) {
+  if (cover()) { begin(); return; }
+  const far = (p) => { const [a, b] = spot(p); return Math.hypot(cx - a, cy - b); }, near = Math.max(64, Math.min(innerWidth, innerHeight) * .18);
+  if (goal && far(goal()) < near) { goal = null; return; }
+  for (const k of [0, 1, 2]) if (far(chickAt(k)) < 30 && S.sleep < .5) { S.cheep[k] = time; sound.cheep(1); return; }
+  if (bird.visible && far(bird.position) < 50) { sound.call(.6); return; }
 }
+canvas.addEventListener('pointerup', (e) => tap(e.clientX, e.clientY));
+const button = $('note'); let offNow = false; function toggle() { offNow = !offNow; sound.wake(); sound.mute(offNow); button.classList.toggle('off', offNow); button.setAttribute('aria-pressed', String(!offNow)); } button.addEventListener('click', toggle);
+addEventListener('keydown', (e) => { if (e.code === 'KeyM' && !e.repeat) toggle(); if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && document.activeElement?.tagName !== 'BUTTON') { sound.wake(); if (cover()) begin(); else goal = null; } });
+
+let last = 0;
+function loop(now) {
+  requestAnimationFrame(loop); const dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now;
+  if (STILL && window.__FRAME__ >= 2 && !tale) return;   // a still picture of the cover: draw it and rest
+  step(STILL && !tale ? 0 : dt); draw(); window.__FRAME__ = (window.__FRAME__ || 0) + 1;
+}
+if (STILL) time = 4;
+await document.fonts.load('24px Book', '鸟').catch(() => {});
 requestAnimationFrame(loop);
+window.__WALK__ = { step, draw, renderer, info: renderer.info, begin, sound, S, B, spot: (...a) => spot(Array.isArray(a[0]) ? V(...a[0]) : V(...a)), get goal() { const g = goal && patience > wait ? goal() : null; return g ? [g.x, g.y, g.z] : null; }, get over() { return over; }, get said() { return line.classList.contains('on') ? line.textContent : ''; } };

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>星期六去野餐</title>
+<meta name="theme-color" content="#a8c8bb">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./ll.css">
+<style>
+@font-face{font-family:"Kevin Sans";src:url(./fonts/KevinSans-Regular.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:"Kevin Sans";src:url(./fonts/KevinSans-Bold.woff2) format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ll-desk)}
+body{font-family:"Kevin Sans",Book,serif;color:var(--ll-ink);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#desk{position:fixed;inset:0;touch-action:manipulation}
+#desk::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgb(255 255 255 / .16) 1px,transparent 1px),linear-gradient(to bottom,rgb(255 255 255 / .16) 1px,transparent 1px);background-size:22px 22px}
+#page{position:absolute;left:0;top:0;transform-origin:0 0;z-index:1}
+.card{position:absolute;border-radius:var(--radius);box-sizing:border-box}
+.card>*{position:absolute}
+.ink{position:absolute;pointer-events:none;overflow:visible}
+.tx{white-space:nowrap;line-height:1;letter-spacing:.02em}
+.sm{font-size:12px;color:var(--ll-ink-soft)}
+.md{font-size:16px}
+.lg{font-size:19px}
+.done{color:var(--ll-pencil-text)}
+.stk{overflow:visible;filter:var(--ll-drop-sticker)}
+.tape{overflow:visible;z-index:3}
+#head{position:absolute;text-align:center}
+#head h1{margin:0;font-weight:400;font-family:Book,serif;font-size:34px;letter-spacing:.14em;text-indent:.14em;line-height:1.2}
+#head small{display:block;margin-top:6px;font-family:Book,serif;font-size:14px;letter-spacing:.2em;text-indent:.2em;color:var(--ll-ink-soft)}
+</style>
+</head>
+<body>
+<div id="desk" aria-label="薄荷绿的桌面上摊着一页手绘的小本子：要带的东西清单打了两个勾，天气卡上是一颗小雨滴，牛皮纸上贴着狐狸、青蛙、小蜜蜂和小乌龟的贴纸，日历上圈着星期六，野餐垫上坐着小兔，最下面是一个大大的橙色“出发！”按钮。">
+  <div id="page"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

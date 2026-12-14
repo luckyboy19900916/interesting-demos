@@ -39,12 +39,14 @@
 | [借一点火](./demos/ember-town/README.md) | <img src="./demos/ember-town/preview.jpg" width="160" alt="借一点火"> | 互动绘本 | Three.js · 受 @danjan_design 的 Ember Forge 小镇启发 | [启动页面](./demos/ember-town/index.html) · [说明](./demos/ember-town/README.md) |
 | [旧电脑里的小芽](./demos/old-screen/README.md) | <img src="./demos/old-screen/preview.jpg" width="160" alt="旧电脑里的小芽"> | 互动绘本 | Three.js · 受 @eddietree 的复古像素林中场景启发 | [启动页面](./demos/old-screen/index.html) · [说明](./demos/old-screen/README.md) |
 | [小红鸟和松树](./demos/snow-pine/README.md) | <img src="./demos/snow-pine/preview.jpg" width="160" alt="小红鸟和松树"> | 互动绘本 | Three.js · 受 @madebywild 的水彩树启发 | [启动页面](./demos/snow-pine/index.html) · [说明](./demos/snow-pine/README.md) |
-| [渡影](./demos/duying-puddle/README.md) (`D01`) | <img src="./demos/duying-puddle/preview.jpg" width="160" alt="渡影"> | Wave 1 · 旗舰 | WebGL2 · 自研水洼反射着色器 · Web Audio | [启动页面](./demos/duying-puddle/index.html) · [说明](./demos/duying-puddle/README.md) |
+| [水洼那边](./demos/puddle-hop/README.md) | <img src="./demos/puddle-hop/preview.jpg" width="160" alt="水洼那边"> | 互动绘本 | Canvas 像素 · 用 OpenPixel 水洼倒影的 MIT 画法 | [启动页面](./demos/puddle-hop/index.html) · [说明](./demos/puddle-hop/README.md) |
+| [风来了](./demos/pinwheel-wind/README.md) | <img src="./demos/pinwheel-wind/preview.jpg" width="160" alt="风来了"> | 互动绘本 | Canvas 像素 · 受 SpriteCook 风中像素树教程启发 | [启动页面](./demos/pinwheel-wind/index.html) · [说明](./demos/pinwheel-wind/README.md) |
+| [鸟妈妈回家](./demos/beech-nest/README.md) | <img src="./demos/beech-nest/preview.jpg" width="160" alt="鸟妈妈回家"> | 互动绘本 | Three.js · 受 @threejs 分享的榉林作品启发 | [启动页面](./demos/beech-nest/index.html) · [说明](./demos/beech-nest/README.md) |
 | [风中像素林](./demos/wind-pixel-forest/README.md) (`D14`) | <img src="./demos/wind-pixel-forest/preview.jpg" width="160" alt="风中像素林"> | Wave 1 · 旗舰 | Canvas 2D 整数像素渲染 · 有向阵风物理 · Web Audio | [启动页面](./demos/wind-pixel-forest/index.html) · [说明](./demos/wind-pixel-forest/README.md) |
 | [候潮 · 岬角观察室](./demos/tide-headland/README.md) (`D08 / D13`) | <img src="./demos/tide-headland/preview.jpg" width="160" alt="候潮 · 岬角观察室"> | Wave 2 · 精选 | 厚涂三联画混合 · 静谧天气叠加 · Web Audio | [启动页面](./demos/tide-headland/index.html) · [说明](./demos/tide-headland/README.md) |
 | [林间一瞥](./demos/woodland-glimpse/README.md) (`D05`) | <img src="./demos/woodland-glimpse/preview.jpg" width="160" alt="林间一瞥"> | Wave 2 · 精选 | WebGL2 2D 网格凝视变形 + Canvas 2D 回退 · Web Audio | [启动页面](./demos/woodland-glimpse/index.html) · [说明](./demos/woodland-glimpse/README.md) |
 
-**已下架，代码还在：**[Saltmarsh 纸艺立体书](./demos/saltmarsh-papercraft/README.md)、[苔桥守望](./demos/mossbridge-watch/README.md)、[雾里航路](./demos/fog-harbour/README.md)、[穿谷巡检](./demos/canyon-inspection/README.md)、[窗边的四个座位](./demos/four-window-seats/README.md)、[折页观察站](./demos/folio-observatory/README.md)、[原初点云匣 · 3D Gaussian Splatting](./demos/coastal-cairn-splat/README.md)。
+**已下架，代码还在：**[渡影](./demos/duying-puddle/README.md)、[Saltmarsh 纸艺立体书](./demos/saltmarsh-papercraft/README.md)、[苔桥守望](./demos/mossbridge-watch/README.md)、[雾里航路](./demos/fog-harbour/README.md)、[穿谷巡检](./demos/canyon-inspection/README.md)、[窗边的四个座位](./demos/four-window-seats/README.md)、[折页观察站](./demos/folio-observatory/README.md)、[原初点云匣 · 3D Gaussian Splatting](./demos/coastal-cairn-splat/README.md)。
 
 ## 共享零依赖模块（`shared/`）
 

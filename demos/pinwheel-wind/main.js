@@ -3,7 +3,7 @@
 // tutorial "Pixel art trees that move in the wind"; every picture here is drawn by this code.
 
 const Q = new URLSearchParams(location.search);
-const STILL = Q.has('still');
+import * as sound from './sound.js';
 
 // ------------------------------------------------------------------ tiny pixel kit
 const fl = Math.floor, rd = Math.round, PI = Math.PI;
@@ -197,43 +197,58 @@ function flowers(cx, cy, n, col, seed) {
     things.push({ S, y, sway: (t, g) => leafStep(t, g, (x - 100) / 46 + hash(k, 3, seed), .8) });
   }
 }
-
-// one leaf clump's step: whole pixels only, the wave travels left to right
+// one leaf clump's step: whole pixels only, the wave travels left to right. With no wind at all (IDLE low) the leaves hold still.
+let IDLE = .6;
 function leafStep(t, g, ph, amp) {
-  const u = t * .9 - ph, a = Math.sin(u * 2 * PI) * .5 + .5, A = (.6 + g * 1.9) * amp;
+  const u = t * .9 - ph, a = Math.sin(u * 2 * PI) * .5 + .5, A = (IDLE + g * 1.9) * amp;
   return [rd(a * A), rd(a * A) >= 2 ? -1 : 0];
 }
 
 // ------------------------------------------------------------------ the hedgehog and its pinwheel
-const HOG = { x: 206, y: 238 };
+const HOG = { x: 206, y: 238, lift: 0, jump: 0, hop: -9, pose: 'stand', ruff: 0 };
+const RED = RAMP(['#8a2018', '#c8382a', '#e85a40']), WHT = RAMP(['#b8ac90', '#e6dcc4', '#fbf4e2']), INK = C('#140e0a'), STICK = [C('#a07a48'), C('#8a6a40')];
 function hog(t, spin) {
-  const S = sprite(HOG.x - 16, HOG.y - 40, 34, 44), o = C('#140e0a'), X = HOG.x, Y = HOG.y;
-  // body: a round brown cushion, spines bristling along the back
-  for (let j = -16; j <= 0; j++) for (let i = -13; i <= 10; i++) {
-    const nx = (i + 1.5) / 11.5, ny = (j + 7) / 8.5, e = nx * nx + ny * ny; if (e > 1) continue;
-    sp(S, X + i, Y + j, ramp(BARK, .62 - nx * .22 - ny * .3 + (((i + j) & 1) ? .08 : -.06), X + i, Y + j));
+  const X = HOG.x, Y = HOG.y, S = sprite(X - 16, Y - 40, 42, 44), o = INK, ruff = HOG.ruff > .45;
+  let px = X + 10, top = Y - 30;
+  if (HOG.pose !== 'curl') {
+    // body: a round brown cushion, spines bristling along the back (they stand up in a strong wind)
+    for (let j = -16; j <= 0; j++) for (let i = -13; i <= 10; i++) {
+      const nx = (i + 1.5) / 11.5, ny = (j + 7) / 8.5, e = nx * nx + ny * ny; if (e > 1) continue;
+      sp(S, X + i, Y + j, ramp(BARK, .62 - nx * .22 - ny * .3 + (((i + j) & 1) ? .08 : -.06), X + i, Y + j));
+    }
+    for (let k = 0; k <= 16; k++) {
+      const a = PI * (1.02 + k / 16 * .9), cx = X - 1.5 + Math.cos(a) * 11.5, cy = Y - 7 + Math.sin(a) * 8.5, n = 3 + (ruff && ((k + fl(t * 8)) & 1) ? 1 : 0);
+      for (let r = 0; r < n; r++) sp(S, cx + Math.cos(a - .5) * r, cy + Math.sin(a - .5) * r, ramp(BARK, k & 1 ? .2 : .55, k, r));
+    }
+    // face: pale, nose to the right
+    for (let j = -11; j <= 0; j++) for (let i = 2; i <= 13; i++) { const e = ((i - 7) / 5.6) ** 2 + ((j + 5) / 4.6) ** 2; if (e < 1) sp(S, X + i, Y + j, ramp(DIRT, 1.05 - e * .35 - (j + 5) * .03, X + i, Y + j)); }
+    sp(S, X + 13, Y - 6, o); sp(S, X + 14, Y - 6, o); sp(S, X + 13, Y - 5, o);
+    sp(S, X + 8, Y - 8, o); sp(S, X + 8, Y - 7, o); sp(S, X + 9, Y - 8, C('#f4f0e0')); sp(S, X + 9, Y - 4, C('#e09080')); sp(S, X + 10, Y - 4, C('#e09080'));
+    sp(S, X + 4, Y - 11, ramp(DIRT, .6, 0, 0)); sp(S, X + 5, Y - 11, ramp(DIRT, .75, 1, 0));
+    for (const fx of [-6, -5, 4, 5]) sp(S, X + fx, Y + 1, o);
+    // paw up, holding the stick
+    for (let y = top; y <= Y - 6; y++) sp(S, px, y, STICK[y & 1]);
+    for (const [ix, iy] of [[6, -6], [7, -7], [8, -8], [9, -9], [9, -10], [10, -10]]) sp(S, X + ix, Y + iy, ramp(DIRT, .8, ix, iy));
+  } else {
+    // curled up asleep: a round spiny ball with only the nose peeking out; the pinwheel stands in the grass beside it
+    for (let j = -13; j <= 0; j++) for (let i = -12; i <= 11; i++) {
+      const nx = (i + .5) / 11.5, ny = (j + 6.5) / 7, e = nx * nx + ny * ny; if (e > 1) continue;
+      sp(S, X + i, Y + j, ramp(BARK, .6 - nx * .2 - ny * .32 + (((i + j) & 1) ? .08 : -.06), X + i, Y + j));
+    }
+    for (let k = 0; k <= 22; k++) {
+      const a = PI * (.92 + k / 22 * 1.16), cx = X + .5 + Math.cos(a) * 11.5, cy = Y - 6.5 + Math.sin(a) * 7;
+      for (let r = 0; r < 3; r++) sp(S, cx + Math.cos(a - .4) * r, cy + Math.sin(a - .4) * r, ramp(BARK, k & 1 ? .2 : .55, k, r));
+    }
+    for (const [i, j] of [[8, -3], [9, -3], [8, -2], [9, -2]]) sp(S, X + i, Y + j, ramp(DIRT, .9, i, j)); sp(S, X + 10, Y - 3, o);
+    px = X + 17; top = Y - 22;
+    for (let y = top; y <= Y; y++) sp(S, px, y, STICK[y & 1]);
   }
-  for (let k = 0; k <= 16; k++) {
-    const a = PI * (1.02 + k / 16 * .9), cx = X - 1.5 + Math.cos(a) * 11.5, cy = Y - 7 + Math.sin(a) * 8.5;
-    for (let r = 0; r < 3; r++) sp(S, cx + Math.cos(a - .5) * r, cy + Math.sin(a - .5) * r, ramp(BARK, k & 1 ? .2 : .55, k, r));
-  }
-  // face: pale, nose to the right
-  for (let j = -11; j <= 0; j++) for (let i = 2; i <= 13; i++) { const e = ((i - 7) / 5.6) ** 2 + ((j + 5) / 4.6) ** 2; if (e < 1) sp(S, X + i, Y + j, ramp(DIRT, 1.05 - e * .35 - (j + 5) * .03, X + i, Y + j)); }
-  sp(S, X + 13, Y - 6, o); sp(S, X + 14, Y - 6, o); sp(S, X + 13, Y - 5, o);
-  sp(S, X + 8, Y - 8, o); sp(S, X + 8, Y - 7, o); sp(S, X + 9, Y - 8, C('#f4f0e0')); sp(S, X + 9, Y - 4, C('#e09080')); sp(S, X + 10, Y - 4, C('#e09080'));
-  sp(S, X + 4, Y - 11, ramp(DIRT, .6, 0, 0)); sp(S, X + 5, Y - 11, ramp(DIRT, .75, 1, 0));
-  for (const fx of [-6, -5, 4, 5]) sp(S, X + fx, Y + 1, o);
-  // paw up, holding the stick
-  const px = X + 10, top = Y - 30;
-  for (let y = top; y <= Y - 6; y++) sp(S, px, y, C(y & 1 ? '#a07a48' : '#8a6a40'));
-  for (const [ix, iy] of [[6, -6], [7, -7], [8, -8], [9, -9], [9, -10], [10, -10]]) sp(S, X + ix, Y + iy, ramp(DIRT, .8, ix, iy));
   // pinwheel: four folded blades, red and cream
-  const red = RAMP(['#8a2018', '#c8382a', '#e85a40']), wht = RAMP(['#b8ac90', '#e6dcc4', '#fbf4e2']);
   for (let j = -8; j <= 8; j++) for (let i = -8; i <= 8; i++) {
     const r = Math.hypot(i, j); if (r < .6 || r > 8) continue;
     const th = ((Math.atan2(j, i) - spin) % (2 * PI) + 2 * PI) % (2 * PI), b = fl(th / (PI / 2)), u = (th % (PI / 2)) / (PI / 2);
     if (r > 7.6 * (1 - u * .62)) continue;
-    sp(S, px + i, top + j, ramp(b & 1 ? wht : red, u > .66 ? .1 : .6 + (1 - r / 8) * .4, i, j));
+    sp(S, px + i, top + j, ramp(b & 1 ? WHT : RED, u > .66 ? .1 : .6 + (1 - r / 8) * .4, i, j));
   }
   sp(S, px, top, C('#f0c040'));
   // outline everything so the little one stands off the path
@@ -244,50 +259,215 @@ function hog(t, spin) {
 }
 
 // ------------------------------------------------------------------ drifting specks of light
+const SPECK = [C('#e8d070'), C('#fff4b0')];
 function specks(O, t, g) {
   for (let i = 0; i < 38; i++) {
     const x0 = hash(i, 1, 91) * WW, y0 = hash(i, 2, 91) * WH, x = (x0 + t * (3 + g * 26) + Math.sin(t * .7 + i) * 6) % WW, y = y0 + Math.sin(t * .5 + i * 1.7) * 5;
     const X = fl(x) - VX, Y = fl(y) - VY; if (X < 0 || Y < 0 || X >= O.w || Y >= O.h) continue;
-    O.d[Y * O.w + X] = (i % 3) ? C('#e8d070') : C('#fff4b0');
+    O.d[Y * O.w + X] = SPECK[i % 3 ? 0 : 1];
   }
 }
 
-// ------------------------------------------------------------------ build and draw
-paintGround(); wood(); oak(); pine(); birch();
+// ------------------------------------------------------------------ build: every tree, bush and flower bed gets a name, so it can be shaken alone
+const build = (tag, f) => { const n = things.length; f(); for (let i = n; i < things.length; i++) things[i].tag = tag; };
+paintGround(); wood();
+build('oak', oak); build('pine', () => pine()); build('birch', birch);
 // the edges of the clearing, seen when the phone is turned sideways
-tree(56, 196, 54, 120, 34, .2, 300); tree(372, 170, 376, 98, 32, .5, 320); pine({ x: 92, y: 290 }, 150, .85, 7); pine({ x: 400, y: 296 }, 170, .8, 13);
-bush(150, 288, 22, COOL, 101, .06); bush(30, 262, 18, COOL, 106, .02); bush(330, 252, 14, WARM, 107, -.04); bush(108, 226, 10, COOL, 108, .06); bush(320, 120, 12, COOL, 109, .02); bush(132, 270, 14, WARM, 102, -.02); bush(240, 190, 11, COOL, 103, .1); bush(186, 96, 12, COOL, 104, 0); bush(290, 286, 18, COOL, 105, .04);
-rock(184, 254, 13, 8, 111); rock(318, 218, 10, 6, 113); rock(70, 252, 8, 5, 114); rock(242, 232, 7, 5, 112);
-flowers(172, 230, 6, '#4a6ad8', 121); flowers(300, 240, 5, '#c84a34', 126); flowers(120, 250, 5, '#e0c040', 127); flowers(350, 200, 4, '#f0eee0', 128); flowers(238, 214, 5, '#e0c040', 122); flowers(222, 276, 5, '#c84a34', 123); flowers(182, 188, 4, '#f0eee0', 124); flowers(262, 160, 4, '#4a6ad8', 125);
+build('edge0', () => tree(56, 196, 54, 120, 34, .2, 300)); build('edge1', () => tree(372, 170, 376, 98, 32, .5, 320)); build('edge2', () => pine({ x: 92, y: 290 }, 150, .85, 7)); build('edge3', () => pine({ x: 400, y: 296 }, 170, .8, 13));
+[[150, 288, 22, COOL, 101, .06], [30, 262, 18, COOL, 106, .02], [330, 252, 14, WARM, 107, -.04], [108, 226, 10, COOL, 108, .06], [320, 120, 12, COOL, 109, .02], [132, 270, 14, WARM, 102, -.02], [240, 190, 11, COOL, 103, .1], [186, 96, 12, COOL, 104, 0], [290, 286, 18, COOL, 105, .04]]
+  .forEach((b, i) => build('bush' + i, () => bush(...b)));
+build('rock', () => { rock(184, 254, 13, 8, 111); rock(318, 218, 10, 6, 113); rock(70, 252, 8, 5, 114); rock(242, 232, 7, 5, 112); });
+const BEDS = [[172, 230, 6, '#4a6ad8', 121], [300, 240, 5, '#c84a34', 126], [120, 250, 5, '#e0c040', 127], [350, 200, 4, '#f0eee0', 128], [238, 214, 5, '#e0c040', 122], [222, 276, 5, '#c84a34', 123], [182, 188, 4, '#f0eee0', 124], [262, 160, 4, '#4a6ad8', 125]];
+BEDS.forEach((b, i) => build('flower' + i, () => flowers(...b)));
+for (const th of things) th.wy = th.S.y + th.S.h * .5;
+for (const c of CANOPY) c.wy = c.S.y + c.S.h * .5;
 things.sort((a, b) => a.y - b.y);
 
+// ------------------------------------------------------------------ page
+const $ = (id) => document.getElementById(id);
 let O = null, VX = 0, VY = 0;
-const cv = document.getElementById('c'), g2 = cv.getContext('2d');
+const cv = $('c'), g2 = cv.getContext('2d');
 function fit() {
   const a = innerWidth / innerHeight; let w, h;
   if (a < 1) { h = WH; w = clamp(rd(h * a), 120, WW); VX = rd(212 - w / 2); VY = 0; }
-  else { w = 400; h = Math.min(WH, rd(w / a)); VX = rd(212 - w / 2); VY = clamp(58, 0, WH - h); }
+  else { w = 400; h = Math.min(WH, rd(w / a)); VX = rd(212 - w / 2); VY = clamp(246 - h, 0, WH - h); }   // sideways: keep the hedgehog clear of the bottom edge
   O = FB(w, h); cv.width = w; cv.height = h; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
 }
 fit(); addEventListener('resize', fit);
+function spot(x, y) { return [(x - VX + .5) * innerWidth / O.w, (y - VY + .5) * innerHeight / O.h]; }
 
+// ------------------------------------------------------------------ the wind
+const sm = (t) => t * t * (3 - 2 * t);
+const S = { breeze: 0, wind: 0, front: -1, shake: {}, omega: 0, spin: 0, dusk: 0, night: 0, P: [], drops: [], z: -1, acc: 0 };
+let time = 0, tale = null, rest = null, over = false, rounds = 0;
+const cover = () => !tale && !over;
 function gust(t) { const p = (t % 9) / 9; return p < .5 ? Math.sin(p / .5 * PI) ** 2 : 0; }
-function draw(t) {
-  const g = gust(t);
+/** How hard the wind blows at this height in the picture. It comes from the far end of the path, so the far trees move first. */
+function windAt(y, tag) {
+  if (cover()) return gust(time);
+  let g = S.breeze;
+  if (S.front >= 0) { const reach = (time - S.front) * 80 - (y - 20); g += S.wind * sm(clamp(reach / 70, 0, 1)) * (.72 + .28 * Math.sin(time * 1.3 - y * .03)); }
+  const sh = S.shake[tag]; if (sh != null) { const a = time - sh; if (a >= 0 && a < 2.4) g += 1.5 * Math.min(1, a * 4) * (1 - a / 2.4) ** 1.5; }
+  return g;
+}
+
+// ------------------------------------------------------------------ leaves and petals in the air, an acorn and a pine cone
+const LEAF = ['#e8d070', '#d8c050', '#b8cc58', '#f0e098', '#a8c050', '#e0a848'].map(C), PETAL = ['#f4d040', '#e04a38', '#6a8af0', '#fbf6e8', '#f07a58', '#f0a0c0'].map(C), BLACK = C('#000000');
+const pick = (A) => A[fl(Math.random() * A.length)];
+function swirl(n, cx, cy) { for (let i = 0; i < n; i++) S.P.push({ k: 1, cx, cy, th: Math.random() * 2 * PI, r: 6 + Math.random() * 22, w: 2.2 + Math.random() * 1.6, c: Math.random() < .6 ? pick(PETAL) : pick(LEAF), t0: time + Math.random() * .5, rise: 0, x: cx, y: cy, ph: Math.random() * 6 }); }
+function drop(kind, x0, y0, x1, y1) { S.drops.push({ kind, x: x0, y: y0, sx: (x1 - x0) / .8, vy: 0, gy: y1, n: 0, done: false }); }
+function particles(dt) {
+  const g = S.front >= 0 ? S.wind : 0;
+  if (!cover() && g > .2 && S.P.length < 70) { S.acc += dt * g * 14; while (S.acc > 1) { S.acc--; S.P.push({ k: 0, x: VX - 6 + Math.random() * O.w * .8, y: VY + 10 + Math.random() * Math.min(O.h * .45, 120), vx: 10, vy: 0, c: pick(LEAF), ph: Math.random() * 6 }); } }
+  for (const p of S.P) {
+    if (p.k === 1) {
+      if (time < p.t0) continue;
+      p.th += p.w * dt; p.r += dt * 2.5; p.rise += dt * 5; p.x = p.cx + Math.cos(p.th) * p.r; p.y = p.cy + Math.sin(p.th) * p.r * .45 - p.rise;
+      if (time - p.t0 > 4.2) { p.k = 0; p.vx = 30; p.vy = 0; }
+      continue;
+    }
+    const w = windAt(p.y, '');
+    p.vx += ((12 + 44 * w) - p.vx) * Math.min(1, dt * 1.5); p.vy += ((9 + Math.sin(time * 3 + p.ph) * 16) - p.vy) * Math.min(1, dt * 3);
+    p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+  S.P = S.P.filter((p) => p.k === 1 || (p.x < VX + O.w + 6 && p.y < VY + O.h + 6));
+  for (const d of S.drops) {
+    if (d.done) continue; d.vy += 260 * dt; d.y += d.vy * dt; d.x += d.sx * dt;
+    if (d.y >= d.gy) { d.y = d.gy; sound.tok(d.kind, d.n); if (d.n < 2 && d.vy > 50) { d.vy *= -.32; d.sx *= .5; d.n++; } else d.done = true; }
+  }
+}
+const put = (O, x, y, c) => { if (x >= 0 && y >= 0 && x < O.w && y < O.h) O.d[y * O.w + x] = c; };
+// small pictures as rows of letters, drawn with a dark outline so they stand off the grass and the path
+function pic(rows, cols) {
+  const h = rows.length, w = rows[0].length, px = [], set = new Set();
+  rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.') { px.push([i - (w >> 1), j - h + 1, C(cols[ch])]); set.add((i + 1) + ',' + (j + 1)); } }));
+  const edge = []; for (let j = 0; j <= h + 1; j++) for (let i = 0; i <= w + 1; i++) if (!set.has(i + ',' + j) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => set.has((i + a) + ',' + (j + b)))) edge.push([i - 1 - (w >> 1), j - 1 - h + 1]);
+  return { px, edge };
+}
+const ACORN = pic(['..s..', '.cCc.', 'cCcCc', '.bLb.', '.bbd.', '..d..'], { s: '#3a2414', c: '#56361e', C: '#7a5630', b: '#b8884a', L: '#e8c080', d: '#8a6234' });
+const CONE = pic(['..c..', '.cCc.', 'cCcCc', '.CcC.', 'cCcCc', '.cCc.', '..c..'], { c: '#4a2e18', C: '#a07444' });
+function bits(O) {
+  for (const d of S.drops) { const X = rd(d.x) - VX, Y = rd(d.y) - VY, P = d.kind === 'acorn' ? ACORN : CONE; for (const [x, y] of P.edge) put(O, X + x, Y + y, INK); for (const [x, y, c] of P.px) put(O, X + x, Y + y, c); }
+  for (const p of S.P) {   // a leaf or a petal: two by two, one corner darker, turning as it flutters
+    if (p.k === 1 && time < p.t0) continue; const X = rd(p.x) - VX, Y = rd(p.y) - VY, dark = mixC(p.c, BLACK, .35), f = fl(time * 6 + p.ph) & 3;
+    put(O, X, Y, f === 0 ? dark : p.c); put(O, X + 1, Y, f === 1 ? dark : p.c); put(O, X + 1, Y + 1, f === 2 ? dark : p.c); put(O, X, Y + 1, f === 3 ? dark : p.c);
+  }
+}
+
+// ------------------------------------------------------------------ evening, night, fireflies, and a sleepy z
+function grade(O) {
+  const d = S.dusk, n = S.night; if (d < .005 && n < .005) return;
+  const R = lerp(1, .98, d) * lerp(1, .42, n), G = lerp(1, .87, d) * lerp(1, .50, n), B = lerp(1, .72, d) * lerp(1, .80, n), ar = 14 * d * (1 - n), ag = 4 * d * (1 - n), ab = 10 * n, D = O.d;
+  for (let i = 0; i < D.length; i++) { const v = D[i]; D[i] = pack(Math.min(255, (v & 255) * R + ar) | 0, Math.min(255, ((v >> 8) & 255) * G + ag) | 0, Math.min(255, ((v >> 16) & 255) * B + ab) | 0); }
+}
+const FLY = C('#f6ffb0'), HALO = C('#c8e060'), ZC = C('#eef2f6'), ZZ = ['1111', '0010', '0100', '1111'];
+function flies(O) {
+  if (S.night < .3) return;
+  for (let i = 0; i < 18; i++) {
+    const x = 120 + hash(i, 1, 5) * 200 + Math.sin(time * .4 + i * 2.1) * 14, y = 140 + hash(i, 2, 5) * 120 + Math.sin(time * .55 + i) * 8, on = Math.sin(time * 1.6 + i * 1.3) * .5 + .5;
+    if (on * S.night < .35) continue; const X = rd(x) - VX, Y = rd(y) - VY;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = X + dx, yy = Y + dy; if (xx >= 0 && yy >= 0 && xx < O.w && yy < O.h) O.d[yy * O.w + xx] = mixC(O.d[yy * O.w + xx], HALO, .45); }
+    put(O, X, Y, FLY);
+  }
+}
+function zzz(O) {
+  if (S.z < 0) return;
+  for (let i = 0; i < 3; i++) {
+    if (time - S.z < i * .6) continue; const a = ((time - S.z) / 1.8 + i / 3) % 1, X = rd(HOG.x - 2 - a * 12) - VX, Y = rd(HOG.y - 18 - a * 22) - VY;   // up and away from the pinwheel
+    ZZ.forEach((row, j) => { for (let k = 0; k < 4; k++) if (row[k] === '1') put(O, X + k, Y + j, ZC); });
+  }
+}
+
+function draw() {
+  const t = fl(time * 8) / 8;   // the clumps step at 8 per second, like hand-drawn frames
   for (let y = 0; y < O.h; y++) O.d.set(GROUND.d.subarray((y + VY) * WW + VX, (y + VY) * WW + VX + O.w), y * O.w);
-  for (const c of CANOPY) { const [dx] = leafStep(t, g * .6, c.ph, .6); stamp(O, c.S, dx, 0); }
-  const H = hog(t, t * (1.2 + g * 9));
-  let hogDone = false;
-  for (const th of things) { if (!hogDone && th.y > HOG.y) { stamp(O, H, 0, 0); hogDone = true; } const [dx, dy] = th.sway(t, g); stamp(O, th.S, dx, dy); }
-  if (!hogDone) stamp(O, H, 0, 0);
-  specks(O, t, g);
+  for (const c of CANOPY) { const [dx] = leafStep(t, windAt(c.wy, 'wood') * .6, c.ph, .6); stamp(O, c.S, dx, 0); }
+  const H = hog(t, S.spin), lift = -rd(HOG.lift); let done = false;
+  for (const th of things) { if (!done && th.y > HOG.y) { stamp(O, H, 0, lift); done = true; } const [dx, dy] = th.sway(t, windAt(th.wy, th.tag)); stamp(O, th.S, dx, dy); }
+  if (!done) stamp(O, H, 0, lift);
+  bits(O);
+  if (S.night < .6) specks(O, t, cover() ? gust(time) : S.wind);
+  grade(O); flies(O); zzz(O);
+  g2.putImageData(O.im, 0, 0);
 }
-let t = 0, last = performance.now();
-function frame(now) {
-  t += Math.min(.1, (now - last) / 1000); last = now;
-  // the clumps step at 8 per second, like hand-drawn frames
-  draw(STILL ? 2.2 : fl(t * 8) / 8); g2.putImageData(O.im, 0, 0);
-  window.__FRAME__ = (window.__FRAME__ || 0) + 1;
-  requestAnimationFrame(frame);
+
+// ------------------------------------------------------------------ words, and things to press
+const line = $('say'); let hush = 0; function say(text, s = 0) { line.textContent = text; line.classList.add('on'); hush = s; } const quiet = () => { line.classList.remove('on'); hush = 0; };
+let goal = null, patience = 0, wait = .6;
+function* press(at, w = 1.0) { goal = at; patience = 0; wait = w; yield () => !goal; sound.pop(); }
+function* tween(T, f) { let t = 0, was = time; while (t < 1) { t = Math.min(1, t + (time - was) / T); was = time; f(t); yield .001; } }
+const OAKAT = () => [OAK.cx + 6, OAK.cy - 6], PINEAT = () => [PINEP.x - 4, 186], BIRCHAT = () => [BIRCHP.x, 92];
+const HOGAT = () => [HOG.x, HOG.y - 9 - HOG.lift], WHEEL = () => [HOG.x + 10, HOG.y - 30 - HOG.lift], BLOOM = () => [238, 211];
+function reset() {
+  Object.assign(S, { breeze: 0, wind: 0, front: -1, shake: {}, dusk: 0, night: 0, P: [], drops: [], z: -1, acc: 0 });
+  Object.assign(HOG, { pose: 'stand', jump: 0, hop: -9, lift: 0 }); sound.again();
 }
-requestAnimationFrame(frame);
+function* tell() {
+  over = false; const again = rounds++ > 0, skip = again ? 0 : +(Q.get('act') || 0); $('title').classList.add('gone'); goal = null; reset(); sound.song(1);
+  if (skip < 1) {
+    say('小刺猬做了一个风车。'); yield 2.8;
+    say('可是今天一点风也没有，叶子一动也不动。'); yield 3.2;
+    say('帮它吹一口气吧。'); yield* press(WHEEL); sound.blow(); S.omega = 10;
+    say('呼——风车转了几圈，又停了。'); yield 3.4;
+    say('去问问大橡树：风去哪儿了？'); yield* press(OAKAT); S.shake.oak = time; sound.rustle(1);
+    say('大橡树摇摇叶子：“风去山那边玩啦。”'); yield .5; drop('acorn', OAK.cx + 16, OAK.cy + 30, HOG.x - 24, HOG.y + 2); yield 1.3; sound.squeak(); yield 1.9;
+    say('再问问松树。'); yield* press(PINEAT); S.shake.pine = time; sound.rustle(.9);
+    say('松树说：“快回来啦，你听——”'); yield .4; drop('cone', PINEP.x - 8, 210, PINEP.x - 22, HOG.y + 2); yield 2.8;
+  } else { drop('acorn', HOG.x - 24, HOG.y + 2, HOG.x - 24, HOG.y + 2); drop('cone', PINEP.x - 22, HOG.y + 2, PINEP.x - 22, HOG.y + 2); }
+  if (skip < 2) {
+    say('远处的白桦树，叶子沙沙地响起来。'); S.shake.birch = time; S.shake.wood = time + .3; sound.rustle(.5); yield 1.6;
+    say('点点白桦树，请风过来。'); yield* press(BIRCHAT);
+    S.front = time; sound.whoosh(); say('风来了！'); yield* tween(3.2, (t) => { S.wind = sm(t); });
+    say('风车呼呼地转，八音盒唱起了歌。'); yield 3.6;
+    say('把风车举高一点！'); yield* press(HOGAT); sound.song(2);
+    say('小刺猬跳呀跳，风车转得更快了。'); let hops = 0; yield* tween(3.2, (t) => { HOG.jump = Math.abs(Math.sin(t * PI * 4)) * 5; if (fl(t * 4) >= hops) { hops++; sound.hop(); } }); HOG.jump = 0;
+    say('小花也想跳舞。'); yield* press(BLOOM); S.shake.flower4 = time; swirl(40, HOG.x + 2, HOG.y - 16); sound.petals(1); sound.song(3);
+    say('花瓣和叶子，跟着风转圈圈。'); yield 4.4;
+  } else { S.front = time - 10; S.wind = 1; sound.song(3); }
+  say('太阳下山了，风也玩累了。'); yield* tween(6.0, (t) => { S.dusk = sm(t); S.wind = lerp(1, .35, t); });
+  say('风车越转越慢。'); yield* tween(4.0, (t) => { S.night = t * .5; S.wind = lerp(.35, .1, t); });
+  say('摸摸小刺猬，该睡觉了。'); yield* press(HOGAT); sound.yawn(); yield* tween(1.2, (t) => { S.wind = lerp(.1, 0, t); });
+  HOG.pose = 'curl'; S.z = time; say('小刺猬缩成一个小球，风车插在身边。'); yield* tween(3.4, (t) => { S.night = lerp(.5, 1, t); });
+  say('晚安，风。明天再来玩。'); sound.chime(); yield 3.6; over = true; quiet(); yield .4; $('again').hidden = false;
+}
+const begin = () => { tale = tell(); rest = null; };
+function on_(dt) { if (!tale) return; if (typeof rest === 'number') { rest -= dt; if (rest > 0) return; } else if (rest && !rest()) return; const r = tale.next(); if (r.done) tale = null; else rest = r.value; }
+$('again').addEventListener('click', () => { $('again').hidden = true; quiet(); begin(); });
+const mark = $('ring'), auto = Q.has('auto');
+function step(dt) {
+  time += dt; patience += dt; if (hush > 0 && (hush -= dt) <= 0) quiet(); on_(dt);
+  if (auto) { if (!tale && !over && time > 2) begin(); if (goal && patience > 1.4) goal = null; }
+  IDLE = cover() ? .6 : .12 + .48 * clamp(S.wind, 0, 1);
+  const h = time - HOG.hop; HOG.lift = h >= 0 && h < .45 ? Math.sin(h / .45 * PI) * 5 : HOG.jump;
+  HOG.ruff = windAt(HOG.y - 20, 'hog');
+  // the pinwheel turns with the wind at the hedgehog, a breath makes it spin and run down
+  const target = cover() ? 1.2 + gust(time) * 9 : HOG.pose === 'curl' ? 0 : 13 * HOG.ruff * (1 + HOG.lift * .05);
+  S.omega += (target - S.omega) * (1 - Math.exp(-dt * (target > S.omega ? 2.2 : .6))); S.spin += S.omega * dt;
+  sound.speed(cover() ? 0 : S.omega / 11); sound.air(cover() ? .3 : clamp(S.breeze + S.wind * .9, 0, 1.2)); sound.dark(S.night); sound.tick();
+  particles(dt);
+  const gl = goal && patience > wait ? goal() : null; mark.classList.toggle('on', !!gl); if (gl) { const [x, y] = spot(...gl); mark.style.transform = `translate(${x}px,${y}px)`; }
+}
+
+// ------------------------------------------------------------------ a finger
+function tap(cx, cy) {
+  if (cover()) { begin(); return; }
+  const far = (p) => { const [a, b] = spot(...p); return Math.hypot(cx - a, cy - b); }, near = Math.max(64, Math.min(innerWidth, innerHeight) * .18);
+  if (goal && far(goal()) < near) { goal = null; return; }
+  if (far(WHEEL()) < 36 && HOG.pose !== 'curl') { S.omega = Math.max(S.omega, 8); sound.blow(.6); return; }
+  if (far(HOGAT()) < 44) { if (HOG.pose !== 'curl') { HOG.hop = time; sound.squeak(); } return; }
+  const wx = cx / innerWidth * O.w + VX, wy = cy / innerHeight * O.h + VY;
+  for (let i = things.length - 1; i >= 0; i--) {
+    const th = things[i], s = th.S, X = fl(wx) - s.x, Y = fl(wy) - s.y;
+    if (th.tag === 'rock' || X < 0 || Y < 0 || X >= s.w || Y >= s.h || !s.d[Y * s.w + X]) continue;
+    S.shake[th.tag] = time; if (th.tag.startsWith('flower')) { swirl(5, wx, wy - 2); sound.petals(.5); } else sound.rustle(.6); return;
+  }
+}
+cv.addEventListener('pointerup', (e) => tap(e.clientX, e.clientY));
+const button = $('note'); let offNow = false; function toggle() { offNow = !offNow; sound.wake(); sound.mute(offNow); button.classList.toggle('off', offNow); button.setAttribute('aria-pressed', String(!offNow)); } button.addEventListener('click', toggle);
+addEventListener('keydown', (e) => { if (e.code === 'KeyM' && !e.repeat) toggle(); if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && document.activeElement?.tagName !== 'BUTTON') { sound.wake(); if (cover()) begin(); else goal = null; } });
+
+let last = 0;
+function loop(now) { requestAnimationFrame(loop); const dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now; step(dt); draw(); window.__FRAME__ = (window.__FRAME__ || 0) + 1; }
+await document.fonts.load('24px Book', '风').catch(() => {});
+requestAnimationFrame(loop);
+window.__WALK__ = { step, draw, renderer: { render() {} }, info: {}, begin, sound, S, spot: (x, y) => spot(x, y), get goal() { const gl = goal && patience > wait ? goal() : null; return gl ? [gl[0], gl[1]] : null; }, get over() { return over; }, get said() { return line.classList.contains('on') ? line.textContent : ''; } };
