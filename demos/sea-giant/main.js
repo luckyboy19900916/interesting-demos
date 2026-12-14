@@ -1,6 +1,9 @@
 // 海上的大个子 — a stormy night at sea: a gentle giant built from shipwreck timber and stone stands in the waves,
 // half a broken boat on his head and an orange gem in his chest; a child in a white raincoat waits on the nearest post.
+// The storm puts his heart out. The child hops across the posts and gives it a little of the lantern's light; he wakes,
+// lifts the child up, and lights the way home for a little boat that is lost. Then the clouds open and he sleeps, still glowing.
 import * as THREE from 'three';
+import * as sound from './sound.js';
 
 const Q = new URLSearchParams(location.search);
 const STILL = Q.has('still');
@@ -26,8 +29,11 @@ const coreLight = new THREE.PointLight('#ff9a3c', 26, 16, 1.6); coreLight.positi
 const KID = V(1.25, 1.02, 4.1);
 const lantern = new THREE.PointLight('#ffcf70', 1.6, 4, 1.8); scene.add(lantern);
 const flash = new THREE.DirectionalLight('#cfe0ff', 0); flash.position.set(4, 20, -10); scene.add(flash);
+const fill = new THREE.DirectionalLight('#8ea4cc', .5); fill.position.set(3, 5, 10); scene.add(fill);
 
-const U = { uTime: { value: 0 }, uFlash: { value: 0 }, uCore: { value: CORE }, uCoreK: { value: 1 }, uFog: { value: FOG } };
+const MOON = V(-.298, .326, -.897).normalize();
+moon.position.copy(MOON).multiplyScalar(14);
+const U = { uTime: { value: 0 }, uFlash: { value: 0 }, uCore: { value: CORE }, uCoreK: { value: 1 }, uFog: { value: FOG }, uSea: { value: 1 }, uRain: { value: 1 }, uClear: { value: 0 }, uMoon: { value: MOON } };
 
 // ------------------------------------------------------------------ painted textures (made here, no image files)
 function canvasTex(w, h, paint, repeat = [1, 1]) {
@@ -75,7 +81,7 @@ const glow = (color, size, op = 1) => { const s = new THREE.Sprite(new THREE.Spr
 const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false, uniforms: U,
   vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.); }`,
-  fragmentShader: `uniform float uTime, uFlash; uniform vec3 uFog; varying vec3 vD;
+  fragmentShader: `uniform float uTime, uFlash, uClear; uniform vec3 uFog, uMoon; varying vec3 vD;
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
   float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++){ s += a * n(p); p = p * 2.03 + 7.1; a *= .5; } return s; }
@@ -85,10 +91,15 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.Shad
     vec2 p = d.xz / (d.y + .25) * 1.6 + vec2(uTime * .03, uTime * .012);
     float cl = fbm(p); float cl2 = fbm(p * 2.1 + 3.);
     vec3 cloud = mix(vec3(.10,.17,.26), vec3(.24,.32,.42), cl2);
-    c = mix(c, cloud, smoothstep(.38, .75, cl) * smoothstep(-.05, .2, d.y));
-    // a soft patch where the moon hides behind the clouds
-    float m = max(dot(d, normalize(vec3(-.45, .5, -.75))), 0.);
-    c += vec3(.35,.45,.6) * pow(m, 30.) * (1. - smoothstep(.4, .8, cl) * .7) * .8;
+    // when the storm is over, stars come out between the last clouds
+    vec2 sp = d.xz / (d.y + .3) * 110.; float st = step(.994, h(floor(sp))) * smoothstep(.05, .3, d.y) * (.5 + .5 * sin(uTime * 2. + h(floor(sp) + 3.) * 30.));
+    c += vec3(.8,.85,1.) * st * uClear * .9;
+    float cover = smoothstep(.38 + uClear * .3, .75 + uClear * .3, cl) * (1. - uClear * .55);
+    c = mix(c, cloud * (1. - uClear * .25), cover * smoothstep(-.05, .2, d.y));
+    // the moon: a soft patch behind the clouds, and when they open, a round bright moon
+    float m = max(dot(d, uMoon), 0.);
+    c += vec3(.35,.45,.6) * pow(m, 30.) * (1. - cover * .7) * (.8 - uClear * .35) + vec3(.3,.36,.5) * pow(m, 400.) * uClear * .8;
+    c += vec3(1., .96, .84) * smoothstep(.9997, .99978, m) * mix(.3, .95, uClear) * (1. - cover * (1. - uClear) * .8);
     c += vec3(.55,.62,.8) * uFlash * (.25 + cl2 * .8) * smoothstep(-.1, .3, d.y);
     c = mix(uFog * (1. + uFlash * .6), c, smoothstep(-.02, .16, d.y));
     gl_FragColor = vec4(c, 1.);
@@ -101,17 +112,17 @@ const WAVES = [[1, .25, .2, .75], [.6, .9, .14, 1.2], [-.4, 1, .09, 2.1], [.9, -
 const seaGeo = new THREE.PlaneGeometry(160, 160, 260, 260); seaGeo.rotateX(-Math.PI / 2);
 const sea = new THREE.Mesh(seaGeo, new THREE.ShaderMaterial({
   uniforms: U, fog: false,
-  vertexShader: `uniform float uTime; varying vec3 vP; varying vec3 vN; varying float vH;
+  vertexShader: `uniform float uTime, uSea; varying vec3 vP; varying vec3 vN; varying float vH;
   const int NW = ${WAVES.length};
   vec4 W[NW] = vec4[NW](${WAVES.map((w) => `vec4(${w.map((x) => x.toFixed(3)).join(',')})`).join(',')});
   void main(){
     vec3 p = position; float hgt = 0.; vec2 g = vec2(0.);
-    float fade = 1. - smoothstep(30., 70., length(p.xz));
+    float fade = (1. - smoothstep(30., 70., length(p.xz))) * uSea;
     for (int i = 0; i < NW; i++){ vec2 dir = normalize(W[i].xy); float k = W[i].w, a = W[i].z * fade;
       float ph = dot(dir, p.xz) * k + uTime * sqrt(9.8 * k) * .55; hgt += a * sin(ph); g += a * k * cos(ph) * dir; }
     p.y += hgt; vH = hgt; vN = normalize(vec3(-g.x, 1., -g.y));
     vP = (modelMatrix * vec4(p, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.); }`,
-  fragmentShader: `uniform float uTime, uFlash, uCoreK; uniform vec3 uCore, uFog; varying vec3 vP; varying vec3 vN; varying float vH;
+  fragmentShader: `uniform float uTime, uFlash, uCoreK, uClear; uniform vec3 uCore, uFog, uMoon; varying vec3 vP; varying vec3 vN; varying float vH;
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
   void main(){
@@ -126,10 +137,9 @@ const sea = new THREE.Mesh(seaGeo, new THREE.ShaderMaterial({
     vec3 L = uCore - vP; float dl = length(L); L /= dl;
     float sp = pow(max(dot(reflect(-L, N), V), 0.), 24.);
     c += vec3(1., .55, .2) * (sp * 1.6 + .35 / (1. + dl * dl * .1)) * uCoreK;
-    vec3 M = normalize(vec3(-.45, .5, -.75));
-    c += vec3(.5, .62, .8) * pow(max(dot(reflect(-M, N), V), 0.), 60.) * .6;
+    c += vec3(.5, .62, .8) * pow(max(dot(reflect(-uMoon, N), V), 0.), 60. + uClear * 140.) * (.6 - uClear * .15);
     float fn = n(vP.xz * 2.2 + uTime * .4) * .6 + n(vP.xz * 6.1 - uTime * .3) * .4;
-    float foam = smoothstep(.2, .34, vH + (fn - .5) * .3) * smoothstep(.45, .75, fn);
+    float foam = smoothstep(.2, .34, vH + (fn - .5) * .3) * smoothstep(.45, .75, fn) * (1. - uClear * .6);
     c = mix(c, vec3(.55, .65, .72), foam * .6);
     c += vec3(.4, .5, .65) * uFlash * (.2 + fr);
     float dist = length(vP - cameraPosition);
@@ -141,7 +151,7 @@ scene.add(sea);
 function waveAt(x, z, t) {
   let y = 0;
   for (const [dx, dz, a, k] of WAVES) { const l = Math.hypot(dx, dz); y += a * Math.sin((dx / l * x + dz / l * z) * k + t * Math.sqrt(9.8 * k) * .55); }
-  return y;
+  return y * U.uSea.value;
 }
 
 // ------------------------------------------------------------------ helpers for building blocky things
@@ -222,7 +232,8 @@ const arms = [-1, 1].map((s) => {
   add(arm, new THREE.BoxGeometry(1.2, .2, 1.2), moss, [s * .25, .66, 0]);
   weed(arm, [s * .9, -.5, .76], 1.1); weed(arm, [s * .3, -.6, .76], .8, .3); weed(arm, [s * .7, -2.2, .7], 1.2, -.2);
   barnacles(arm, [s * .8, -3.8, 1.71], [.4, .3], 9);
-  return { arm, fist };
+  const perch = new THREE.Object3D(); perch.position.set(s * .8, -3.46, 1.0); arm.add(perch);   // where a child can stand on the fist
+  return { arm, fist, perch };
 });
 // a chain hanging from the right wrist down into the water
 const linkGeo = new THREE.TorusGeometry(.13, .04, 6, 10);
@@ -286,10 +297,37 @@ const beam = add(tower, beamGeo, new THREE.ShaderMaterial({
   vertexShader: `varying float vL; varying vec3 vN, vV; void main(){ vL = clamp(position.x / 20., 0., 1.); vec4 w = modelMatrix * vec4(position, 1.); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `varying float vL; varying vec3 vN, vV; void main(){ float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.5); gl_FragColor = vec4(vec3(1., .94, .7) * .16 * (1. - vL) * (1. - vL) * edge, 1.); }`,
 }), [0, 6.7, 0]);
-const boat = new THREE.Group(); boat.position.set(-11, 0, -14); scene.add(boat);
-add(boat, blockGeo(1.6, .4, .6, 1.2, .02), wood, [0, .1, 0]);
-add(boat, new THREE.CylinderGeometry(.03, .03, 1.2, 4), wood, [0, .8, 0]);
-const boatGlow = glow('#ffd070', 1.4, .9); boatGlow.position.set(.5, .6, 0); boat.add(boatGlow);
+const boat = new THREE.Group(); boat.scale.setScalar(1.5); scene.add(boat);
+const paint = new THREE.MeshStandardMaterial({ color: '#2f6a8a', roughness: .7 });
+add(boat, blockGeo(1.7, .42, .66, 1.25, .02), paint, [0, .12, 0]);
+add(boat, new THREE.BoxGeometry(1.9, .07, .86), wood, [0, .36, 0]);
+add(boat, blockGeo(.36, .3, .5, .9, .01), paint, [.86, .3, 0], [0, 0, .35]);
+add(boat, new THREE.BoxGeometry(.5, .38, .5), new THREE.MeshStandardMaterial({ color: '#e8e0d0', roughness: .8 }), [-.35, .58, 0]);
+add(boat, new THREE.BoxGeometry(.62, .07, .62), red, [-.35, .8, 0]);
+add(boat, new THREE.BoxGeometry(.04, .14, .3), new THREE.MeshStandardMaterial({ color: '#ffe8a8', emissive: '#ffc860', emissiveIntensity: 2 }), [-.1, .6, 0]);
+add(boat, new THREE.CylinderGeometry(.03, .035, 1.3, 5), wood, [.3, 1.0, 0]);
+const sailor = new THREE.Group(); sailor.position.set(.45, .4, .05); boat.add(sailor);
+add(sailor, new THREE.ConeGeometry(.12, .32, 8), new THREE.MeshStandardMaterial({ color: '#f0c030', roughness: .6 }), [0, .16, 0]);
+add(sailor, new THREE.SphereGeometry(.08, 10, 8), new THREE.MeshStandardMaterial({ color: '#f0c8a8', roughness: .8 }), [0, .38, 0]);
+add(sailor, new THREE.CylinderGeometry(.05, .14, .07, 10), new THREE.MeshStandardMaterial({ color: '#f0c030', roughness: .6 }), [0, .45, 0]);
+const boatLamp = add(boat, new THREE.BoxGeometry(.1, .12, .1), new THREE.MeshStandardMaterial({ color: '#ffe0a0', emissive: '#ffb040', emissiveIntensity: 2.5 }), [.3, 1.55, 0]);
+const boatGlow = glow('#ffd070', 1.6, .9); boatGlow.position.set(.3, 1.55, 0); boat.add(boatGlow);
+// the way the lost boat comes home along the giant's light: from far out on the left to the posts
+const BOAT_PATH = new THREE.QuadraticBezierCurve3(V(-9.5, 0, -9), V(-7.5, 0, -.5), V(-3.2, 0, 1.4));
+
+// ------------------------------------------------------------------ the heart's light thrown across the sea, like a lighthouse
+const heartBeamGeo = new THREE.ConeGeometry(2.2, 1, 24, 1, true); heartBeamGeo.translate(0, -.5, 0); heartBeamGeo.rotateX(-Math.PI / 2);
+const heartBeam = new THREE.Mesh(heartBeamGeo, new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, uniforms: { uK: { value: 0 } },
+  vertexShader: `varying float vL; varying vec3 vN, vV; void main(){ vL = clamp(position.z, 0., 1.); vec4 w = modelMatrix * vec4(position, 1.); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `uniform float uK; varying float vL; varying vec3 vN, vV; void main(){ float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.3); gl_FragColor = vec4(vec3(1., .66, .3) * .75 * uK * pow(1. - vL * .85, 1.6) * edge, 1.); }`,
+}));
+heartBeam.visible = false; scene.add(heartBeam);
+const spark = new THREE.Group(); scene.add(spark); spark.visible = false;
+const sparks = [0, 1, 2, 3].map((i) => { const g = glow(i ? '#ffc060' : '#fff0c0', i ? .6 - i * .1 : .9, i ? .7 - i * .15 : 1); spark.add(g); return g; });
+const spray = [];
+for (let i = 0; i < 40; i++) { const g = glow('#cfe0f0', .22, 0); g.material.blending = THREE.NormalBlending; scene.add(g); spray.push({ g, v: V(), life: 0 }); }
+function splash(at, n = 24, up = 3) { let k = 0; for (const p of spray) { if (p.life > 0) continue; p.g.position.copy(at); p.v.set(R(-1.4, 1.4), R(up * .5, up), R(-1.4, 1.4)); p.life = 1; if (++k >= n) break; } }
 
 // ------------------------------------------------------------------ white water where the waves break around things
 const foamTex = canvasTex(128, 128, (g, w) => {
@@ -323,61 +361,232 @@ const rain = new THREE.LineSegments(rainGeo, new THREE.ShaderMaterial({
   vertexShader: `uniform float uTime; attribute float tip; varying float vA;
   void main(){ vec3 p = position; p.y = mod(p.y - uTime * 14., 16.); p.x += p.y * .18 + tip * .07; p.y += tip * .45;
     vec4 mv = viewMatrix * vec4(p, 1.); vA = (1. - tip * .7) * clamp(1. - (-mv.z) / 26., 0., 1.); gl_Position = projectionMatrix * mv; }`,
-  fragmentShader: `uniform float uFlash; varying float vA; void main(){ gl_FragColor = vec4(vec3(.62,.72,.85) + uFlash * .4, vA * .38); }`,
+  fragmentShader: `uniform float uFlash, uRain; varying float vA; void main(){ gl_FragColor = vec4(vec3(.62,.72,.85) + uFlash * .4, vA * .38 * uRain); }`,
 }));
 rain.frustumCulled = false; scene.add(rain);
 
-// ------------------------------------------------------------------ framing: the whole giant up top, the child at the bottom
-const EYE = V(), LOOK = V();
+// ------------------------------------------------------------------ where the camera stands for each part of the story
+// [eye, look, fov] for a tall phone and for a wide screen
+const SHOTS = {
+  wide: { p: [V(2.6, 2.4, 12.2), V(-.2, 3.4, -3), 56], l: [V(4.6, 2.6, 13.5), V(-.8, 3.6, -3), 38] },
+  posts: { p: [V(2.4, 2.8, 11), V(-.2, 2.6, -2.4), 56], l: [V(4.2, 2.8, 12.5), V(-.6, 3.2, -2.6), 38] },
+  near: { p: [V(1.6, 3.4, 9.6), V(-.4, 3.5, -3), 56], l: [V(3.4, 3.4, 11.2), V(-.8, 3.7, -3), 38] },
+  boat: { p: [V(3.6, 3.4, 14.2), V(-5.2, 2.4, -5), 64], l: [V(3.4, 3.2, 14.5), V(-3.6, 2.8, -4), 42] },
+};
+const EYE = V(), LOOK = V(), eyeNow = V(), lookNow = V(); let fovNow = 56, shot = 'wide', snap = true;
+let tall = true;
 function size() {
   const w = innerWidth, h = innerHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-  camera.aspect = w / h;
-  if (w < h) { camera.fov = 56; EYE.set(2.6, 2.4, 12.2); LOOK.set(-.2, 3.4, -3); }
-  else { camera.fov = 38; EYE.set(4.6, 2.6, 13.5); LOOK.set(-.8, 3.6, -3); }
-  camera.updateProjectionMatrix();
+  camera.aspect = w / h; tall = w < h; snap = true;
 }
 addEventListener('resize', size); size();
-let drag = 0, dragTo = 0, down = null;
-canvas.addEventListener('pointerdown', (e) => { down = e.clientX; });
-addEventListener('pointermove', (e) => { if (down !== null) { dragTo = Math.max(-1, Math.min(1, dragTo + (e.clientX - down) / innerWidth * 2)); down = e.clientX; } });
-addEventListener('pointerup', () => { down = null; });
+
+// ------------------------------------------------------------------ the story's state
+const S = {
+  heart: 1,       // how bright the gem is
+  eyes: 1,        // eyes open
+  awake: 1,       // head up
+  lean: 0,        // bending forward to reach the posts
+  reach: 0,       // how far the left hand has come to the posts (0: resting in the sea)
+  lift: 0,        // and then up, to in front of his face
+  look: 0,        // head turned toward the boat
+  beam: 0,        // the light thrown to the boat
+  boat: 0,        // how far along its way home the boat is
+  lost: 1,        // the boat's lamp blinking for help
+  storm: 1,       // 1: rain, waves, lightning; 0: calm and clear
+  post: 0, hop: null, onHand: false, face: -.8,   // where the child is
+  spark: -1,      // the lantern's light on its way to the gem
+};
+const HOME = () => ({ heart: 1, eyes: 1, awake: 1, lean: 0, reach: 0, lift: 0, look: 0, beam: 0, boat: 0, lost: 1, storm: 1, post: 0, hop: null, onHand: false, face: -.8, spark: -1 });
+const postTop = (i) => V(POSTS[i][0], POSTS[i][2] + .02, POSTS[i][1]);
+const gemAt = () => gem.getWorldPosition(V());
+const lampAt = () => lamp.getWorldPosition(V());
+const perchAt = () => arms[0].fist.getWorldPosition(V()).add(V(0, .66, 0));
+const boatAt = () => boat.position.clone().add(V(0, .9, 0));
+// the left arm swings from the shoulder so that the fist points where it should
+const ARM0 = arms[0].fist.position.clone().normalize();
+const qArm = new THREE.Quaternion(), qReach = new THREE.Quaternion(), qLift = new THREE.Quaternion();
+function aim(q, world) {
+  const a = arms[0].arm; const sh = a.getWorldPosition(V());
+  const to = world.clone().sub(sh); body.updateMatrixWorld(); const inv = new THREE.Matrix4().copy(body.matrixWorld).invert();
+  to.transformDirection(inv); q.setFromUnitVectors(ARM0, to.normalize());
+}
 
 // ------------------------------------------------------------------ the loop
-let time = 0, last = performance.now(), nextBolt = 3;
-function frame(t) {
-  const dt = Math.min(.05, (t - last) / 1000); last = t;
-  step(dt); draw();
-  if (!STILL) requestAnimationFrame(frame);
-}
+let time = 0, nextBolt = 2.5, boltOn = true;
 function step(dt) {
-  time += dt; U.uTime.value = time;
-  // lightning: two quick flashes now and then
+  time += dt; U.uTime.value = time; patience += dt;
+  if (hush > 0 && (hush -= dt) <= 0) quiet();
+  on_(dt);
+  // lightning: two quick flashes now and then, and thunder after; none once the storm is over
   const since = time - nextBolt;
-  let f = 0; if (since > 0) { f = Math.max(0, 1 - since * 7) + Math.max(0, .7 - Math.abs(since - .28) * 9); if (since > .7) nextBolt = time + R(6, 11); }
+  let f = 0; if (since > 0) { f = Math.max(0, 1 - since * 7) + Math.max(0, .7 - Math.abs(since - .28) * 9); if (since > .7) { nextBolt = time + R(6, 11); if (boltOn) sound.thunder(R(.4, 1)); } }
+  if (!boltOn || S.storm < .5) f = 0;
   U.uFlash.value = f; flash.intensity = f * 3;
-  const breathe = Math.sin(time * .8);
-  body.position.y = breathe * .04; head.rotation.z = Math.sin(time * .5) * .03;
+  U.uSea.value = .35 + .65 * S.storm; U.uRain.value = S.storm; U.uClear.value = 1 - S.storm;
+  hemi.intensity = 1.25 + (1 - S.storm) * .15; moon.intensity = 1.5 + (1 - S.storm) * .5; fill.intensity = .45 + 1.0 * (1 - S.heart);
+  sound.weather(S.storm);
+  // the giant breathes; his heart and eyes glow as bright as they are lit
+  const breathe = Math.sin(time * (.6 + .2 * S.awake));
+  body.position.y = breathe * .04;
+  body.rotation.x = S.lean * .42;
+  head.rotation.x = (1 - S.awake) * .32 - S.lean * .15; head.rotation.y = S.look * .5; head.rotation.z = Math.sin(time * .5) * .03 * S.awake;
   gem.rotation.y = Math.sin(time * .7) * .08;
   const pulse = .85 + .15 * Math.sin(time * 2.2);
-  gemGlow.material.opacity = .75 * pulse; coreLight.intensity = 24 * pulse;
+  gem.material.emissiveIntensity = .12 + 2.1 * S.heart; gem.material.color.setRGB(.45 + .55 * S.heart, .4 + .35 * S.heart, .3 + .01 * S.heart);
+  gemGlow.material.opacity = .75 * pulse * S.heart; gemGlow2.material.opacity = S.heart; coreLight.intensity = 24 * pulse * S.heart; U.uCoreK.value = S.heart;
+  eyeMat.emissiveIntensity = .05 + 2.95 * S.eyes; for (const e of eyes) e.userData.glow.material.opacity = .8 * S.eyes;
+  eyeMat.color.setRGB(.25 + .75 * S.eyes, .22 + .66 * S.eyes, .2 + .3 * S.eyes);
+  // the left hand: out to the posts, then up to his face
+  aim(qReach, V(-.75, .1, -1.7)); aim(qLift, V(-2.1, 2.7, -1.6));
+  qArm.identity().slerp(qReach, S.reach).slerp(qLift, S.lift); arms[0].arm.quaternion.copy(qArm);
   for (const w of weeds) w.rotation.z = Math.sin(time * 1.4 + w.userData.ph) * .18;
-  scarf.rotation.z = -.3 + Math.sin(time * 9) * .25;
-  const ky = posts[0].userData.top + .02;
-  kid.position.y = ky + Math.abs(Math.sin(time * 1.2)) * .0;
-  lamp.rotation.z = Math.sin(time * 2.4) * .2;
+  scarf.rotation.z = -.3 + Math.sin(time * 9) * .25 * (.4 + .6 * S.storm);
+  // the child: on a post, in the air between two, or standing on the giant's hand
+  giant.updateMatrixWorld(true);
+  if (S.hop) { const { a, b, t } = S.hop; const p = a.clone().lerp(b, t); p.y += Math.sin(Math.PI * t) * (.9 + Math.abs(b.y - a.y) * .5); kid.position.copy(p); }
+  else if (S.onHand) kid.position.copy(perchAt());
+  else kid.position.copy(postTop(S.post));
+  const turn = ((S.face - kid.rotation.y) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; kid.rotation.y += turn * Math.min(1, dt * 8);
+  lamp.rotation.z = Math.sin(time * 2.4) * .2 * (.4 + .6 * S.storm);
   lamp.getWorldPosition(lantern.position);
-  boat.position.y = waveAt(boat.position.x, boat.position.z, time) * .6 + .05; boat.rotation.z = Math.sin(time * 1.3) * .12;
+  // the lantern's light flying to the gem
+  if (S.spark >= 0) {
+    spark.visible = true; const a = lampAt(), b = gemAt().add(V(0, 0, .2));
+    sparks.forEach((g, i) => { const t = Math.max(0, S.spark - i * .05); const p = a.clone().lerp(b, t); p.y += Math.sin(Math.PI * t) * 1.2; p.x += Math.sin(t * 9) * .15 * (1 - t); g.position.copy(p); });
+  } else spark.visible = false;
+  // the boat: lost out in the dark, then home along the light
+  const bp = BOAT_PATH.getPoint(S.boat), bt = BOAT_PATH.getTangent(Math.min(.999, S.boat));
+  boat.position.set(bp.x, waveAt(bp.x, bp.z, time) * .6 + .05, bp.z);
+  boat.rotation.set(0, Math.atan2(-bt.z, bt.x) * (S.boat > .98 ? 1 : 1), Math.sin(time * 1.3) * .12 * (.4 + .6 * S.storm));
+  const blink = S.lost ? (Math.sin(time * 5) > .2 ? 1 : .15) : 1; boatGlow.material.opacity = .9 * blink; boatLamp.material.emissiveIntensity = 2.5 * blink;
+  sailor.rotation.z = S.lost ? 0 : Math.max(0, Math.sin(time * 6)) * .3;
+  if (S.beam > 0) {
+    heartBeam.visible = true; const g = gemAt().add(V(0, 0, .25)); heartBeam.position.copy(g); const to = boatAt(); heartBeam.lookAt(to);
+    heartBeam.scale.set(1, 1, g.distanceTo(to) * 1.15); heartBeam.material.uniforms.uK.value = S.beam * pulse;
+  } else heartBeam.visible = false;
   beam.rotation.y = time * .5;
-  for (const f of foams) { f.position.y = waveAt(f.position.x, f.position.z, time) + .03; f.rotation.z = time * .1 + f.userData.ph; f.material.opacity = .55 + .2 * Math.sin(time * 1.7 + f.userData.ph); }
+  for (const f of foams) { f.position.y = waveAt(f.position.x, f.position.z, time) + .03; f.rotation.z = time * .1 + f.userData.ph; f.material.opacity = (.55 + .2 * Math.sin(time * 1.7 + f.userData.ph)) * (.4 + .6 * S.storm); }
+  for (const p of spray) { if (p.life <= 0) { p.g.material.opacity = 0; continue; } p.life -= dt * .9; p.v.y -= 9.8 * dt; p.g.position.addScaledVector(p.v, dt); p.g.material.opacity = Math.max(0, p.life) * .8; if (p.g.position.y < -.2) p.life = 0; }
+  // the camera moves gently to each part of the story
+  const [e, l, fv] = SHOTS[shot][tall ? 'p' : 'l']; const k = snap ? 1 : Math.min(1, dt * 1.4); snap = false;
+  eyeNow.lerp(e, k); lookNow.lerp(l, k); fovNow += (fv - fovNow) * k;
   drag += (dragTo - drag) * Math.min(1, dt * 4);
+  if (auto && !tale && !over && time > 2) begin();
+  if (auto && goal && patience > 1.4) goal = null;
+  const gl = goal && patience > wait ? spotOf(goal()) : null; mark.classList.toggle('on', !!gl); if (gl) mark.style.transform = `translate(${gl[0]}px,${gl[1]}px)`;
+  sound.play();
 }
 function draw() {
-  camera.position.copy(EYE).applyAxisAngle(V(0, 1, 0), drag * .18);
-  camera.lookAt(LOOK); camera.updateMatrixWorld();
+  camera.fov = fovNow; camera.updateProjectionMatrix();
+  camera.position.copy(eyeNow).sub(lookNow).applyAxisAngle(V(0, 1, 0), drag * .16).add(lookNow);
+  camera.lookAt(lookNow); camera.updateMatrixWorld();
   renderer.render(scene, camera);
 }
+/** Where a point in the world shows on the screen. */
+function spotOf(p) { const v = p.clone().project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }
+
+// ------------------------------------------------------------------ the story
+const $ = (id) => document.getElementById(id);
+const line = $('say'); let hush = 0;
+function say(text, s = 0) { line.textContent = text; line.classList.add('on'); hush = s; }
+const quiet = () => line.classList.remove('on');
+let tale = null, rest = null, over = false, rounds = 0;
+let goal = null, patience = 0, wait = .6;
+function* press(at, w = 1.0) { goal = at; patience = 0; wait = w; yield () => !goal; sound.pop(); }
+function* tween(T, f) { let t = 0, was = time; while (t < 1) { t = Math.min(1, t + (time - was) / T); was = time; f(t); yield .001; } }
+const ease = (t) => t * t * (3 - 2 * t);
+function* hop(to, onHand = false) {
+  const a = kid.position.clone(); const b = onHand ? perchAt() : postTop(to);
+  S.face = Math.atan2(b.x - a.x, b.z - a.z); sound.hop(); S.hop = { a, b, t: 0 };
+  yield* tween(.62, (t) => { S.hop.t = t; if (onHand) S.hop.b = perchAt(); });
+  S.hop = null; S.onHand = onHand; if (!onHand) S.post = to; sound.land(); splash(kid.position.clone(), 6, 1.4);
+}
+const faceGiant = () => { const p = kid.position; S.face = Math.atan2(-p.x, GIANT.z - p.z); };
+const faceCamera = () => { const p = kid.position; S.face = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); };
+
+function* tell() {
+  over = false; const again = rounds++ > 0; const skip = again ? 0 : +(Q.get('act') || 0);
+  $('title').classList.add('gone'); goal = null; Object.assign(S, HOME()); boltOn = true; shot = 'wide';
+  sound.song(1); sound.weather(1);
+  if (skip < 1) {
+    say('暴风雨的夜里，海上站着一个大个子。'); yield 3.2;
+    say('轰隆隆！'); nextBolt = time; boltOn = true; yield .25; sound.thunder(1.2);
+    yield* tween(1.8, (t) => { S.heart = Math.max(0, 1 - t * 1.2) * (t < .8 ? .6 + .4 * Math.sin(t * 40) : 1); S.eyes = 1 - ease(t); S.awake = 1 - ease(t); });
+    S.heart = 0; sound.fizz(); sound.song(1, true);
+    say('雨把他心里的光浇灭了，他睡着了。'); yield 3.2;
+    say('提着灯的小孩说：我去把光送给他。'); faceGiant(); shot = 'posts'; yield 3.0;
+    for (const [i, line_] of [[1, '点点下一根木桩，跳过去。'], [2, '再跳一根。']]) { say(line_); yield* press(() => postTop(i)); yield* hop(i); yield .3; }
+    say('哗——一个大浪打过来！'); splash(postTop(2).add(V(.4, -.4, .4)), 30, 4); sound.wave(); yield 1.0;
+    say('小孩抓紧了灯，站得稳稳的。'); yield 2.2;
+    for (const [i, line_] of [[3, '跳！'], [4, '最后一根！']]) { say(line_); yield* press(() => postTop(i), .8); yield* hop(i); yield .3; }
+    faceGiant();
+  } else { S.heart = 0; S.eyes = 0; S.awake = 0; S.post = 4; shot = 'posts'; faceGiant(); sound.song(1, true); }
+  if (skip < 2) {
+    say('点点大个子的心，把灯里的光送给他。'); yield* press(gemAt);
+    sound.spark(); S.spark = 0; yield* tween(1.3, (t) => { S.spark = t; }); S.spark = -1;
+    sound.ignite(); yield* tween(2.2, (t) => { S.heart = ease(t) * (1 + .3 * Math.sin(t * 30) * (1 - t)); });
+    S.heart = 1; sound.song(1);
+    say('他的心亮起来了！'); yield 1.6;
+    sound.rumble(); yield* tween(2.0, (t) => { S.eyes = ease(Math.min(1, t * 1.4)); S.awake = ease(t); });
+    say('大个子醒了。'); sound.voice(); yield 2.4;
+    say('他弯下腰，把手伸过来。'); shot = 'near'; sound.water(); yield* tween(2.4, (t) => { S.lean = ease(t); S.reach = ease(t); });
+    say('点点他的手，跳上去。'); yield* press(() => perchAt());
+    yield* hop(0, true); faceGiant();
+    sound.rumble(.6); sound.water(); yield* tween(2.6, (t) => { S.lean = 1 - ease(t); S.lift = ease(t); });
+    say('大个子把小孩托到胸前，轻轻地说：谢谢你。'); sound.voice(); sound.song(2); yield 3.4;
+  } else { S.heart = 1; S.eyes = 1; S.awake = 1; S.lift = 1; S.reach = 1; S.onHand = true; shot = 'near'; faceGiant(); sound.song(2); }
+  if (skip < 3) {
+    say('看，远处有一条小船迷路了。'); shot = 'boat'; sound.horn(); yield 3.0;
+    say('点点小船，给它照照路。'); yield* press(boatAt);
+    sound.beam(); yield* tween(1.6, (t) => { S.look = ease(t); S.beam = ease(t); });
+    S.lost = 0; sound.horn(); say('大个子心里的光，照亮了回家的路。'); sound.song(3);
+    yield* tween(7.0, (t) => { S.boat = ease(t); S.look = 1 - .7 * ease(Math.max(0, t - .4) / .6); });
+    say('小船回来了！船上的人挥挥手。'); sound.horn(); yield 2.8;
+    yield* tween(1.4, (t) => { S.beam = 1 - t; S.look = .3 * (1 - t); });
+  } else { S.boat = 1; S.lost = 0; sound.song(3); }
+  shot = 'wide';
+  say('点点天上的乌云，让月亮出来。'); yield* press(() => camera.position.clone().addScaledVector(MOON, 60), 1.2);
+  sound.clear(); boltOn = false; yield* tween(4.0, (t) => { S.storm = 1 - ease(t); });
+  say('雨停了，月亮出来了。'); yield 2.8;
+  say('大个子把小孩送回木桩上。'); sound.water(); yield* tween(2.4, (t) => { S.lift = 1 - ease(t); S.lean = ease(t) * .9; });
+  yield* hop(4); shot = 'posts'; yield .2;
+  yield* tween(2.0, (t) => { S.lean = .9 * (1 - ease(t)); S.reach = 1 - ease(t); });
+  say('小孩一根一根跳回来，回头挥挥手。'); yield* hop(3); yield .15; yield* hop(2); faceCamera(); sound.giggle(); yield 1.6;
+  sound.song(1, true); say('晚安，大个子。'); yield* tween(3.0, (t) => { S.eyes = 1 - ease(t); S.awake = 1 - ease(t) * .6; S.heart = 1 - .3 * ease(t); });
+  say('他睡着了，心里的光一直亮着。'); sound.chime(); yield 3.6;
+  sound.song(0); over = true; quiet(); yield .4; $('again').hidden = false;
+}
+const begin = () => { tale = tell(); rest = null; };
+function on_(dt) { if (!tale) return; if (typeof rest === 'number') { rest -= dt; if (rest > 0) return; } else if (rest && !rest()) return; const r = tale.next(); if (r.done) tale = null; else rest = r.value; }
+$('again').addEventListener('click', () => { $('again').hidden = true; quiet(); begin(); });
+const mark = $('ring'), auto = Q.has('auto');
+
+// ------------------------------------------------------------------ a finger: tap to go on, drag a little to look around
+let drag = 0, dragTo = 0, down = null, moved = 0;
+canvas.addEventListener('pointerdown', (e) => { down = e.clientX; moved = 0; });
+addEventListener('pointermove', (e) => { if (down !== null) { const d = e.clientX - down; moved += Math.abs(d); dragTo = Math.max(-1, Math.min(1, dragTo + d / innerWidth * 2)); down = e.clientX; } });
+canvas.addEventListener('pointerup', (e) => { down = null; if (moved < 12) tap(e.clientX, e.clientY); });
+function tap(cx, cy) {
+  if (!tale && !over) { begin(); return; }
+  const near = Math.max(64, Math.min(innerWidth, innerHeight) * .16); const far = (p) => { const [a, b] = spotOf(p); return Math.hypot(cx - a, cy - b); };
+  if (goal && far(goal()) < near) { goal = null; return; }
+  if (far(gemAt()) < near * .8) { sound.hum(); return; }
+  if (far(kid.position.clone().add(V(0, .5, 0))) < near * .6) { sound.giggle(); return; }
+  if (far(boatAt()) < near * .7) { sound.horn(); return; }
+}
+const button = $('note'); let offNow = false; function toggle() { offNow = !offNow; sound.wake(); sound.mute(offNow); button.classList.toggle('off', offNow); button.setAttribute('aria-pressed', String(!offNow)); } button.addEventListener('click', toggle);
+addEventListener('keydown', (e) => { if (e.code === 'KeyM' && !e.repeat) toggle(); if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && document.activeElement?.tagName !== 'BUTTON') { sound.wake(); if (!tale && !over) begin(); else goal = null; } });
+
+let last = performance.now();
+function frame(t) { const dt = Math.min(.05, (t - last) / 1000); last = t; step(dt); draw(); if (!STILL) requestAnimationFrame(frame); window.__FRAME__ = (window.__FRAME__ || 0) + 1; }
+await document.fonts.load('24px Book', '海').catch(() => {});
 if (STILL) { for (let i = 0; i < 60; i++) step(1 / 30); draw(); }
 else requestAnimationFrame(frame);
-window.__WALK__ = { step, draw, renderer, scene, camera, U };
+window.__WALK__ = {
+  step, draw, renderer, scene, camera, U, begin, sound, S, info: renderer.info,
+  spot: (x, y) => [x, y], get goal() { const gl = goal && patience > wait ? spotOf(goal()) : null; return gl; },
+  get over() { return over; }, get said() { return line.classList.contains('on') ? line.textContent : ''; },
+};

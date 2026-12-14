@@ -26,15 +26,57 @@ body{font-family:"Kevin Sans",Book,serif;color:var(--ll-ink);-webkit-tap-highlig
 .done{color:var(--ll-pencil-text)}
 .stk{overflow:visible;filter:var(--ll-drop-sticker)}
 .tape{overflow:visible;z-index:3}
-#head{position:absolute;text-align:center}
+#head{position:absolute;text-align:center;transition:opacity .8s}
 #head h1{margin:0;font-weight:400;font-family:Book,serif;font-size:34px;letter-spacing:.14em;text-indent:.14em;line-height:1.2}
 #head small{display:block;margin-top:6px;font-family:Book,serif;font-size:14px;letter-spacing:.2em;text-indent:.2em;color:var(--ll-ink-soft)}
+#head.wide{text-align:left}#head.wide h1{font-size:28px;text-indent:0;display:inline-block}#head.wide small{display:inline-block;margin-left:14px;text-indent:0}
+#page.story #head{opacity:0}
+#cards{position:absolute;left:0;top:0;width:100%;height:100%}
+#shade{position:absolute;left:-3000px;top:-3000px;width:7000px;height:7000px;pointer-events:none;mix-blend-mode:multiply;opacity:0;z-index:5}
+#fx{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
+.fly{position:absolute;left:0;top:0;width:0;height:0;z-index:4}
+.fly>.stk,#bal>*{position:absolute}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;box-shadow:0 0 6px #fff6d8;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.zz{position:absolute;font-family:"Kevin Sans",sans-serif;font-weight:700;color:#fbf6e9;opacity:0;animation:zz 2.4s ease-out infinite}
+@keyframes zz{0%{translate:0 0;opacity:0}20%{opacity:1}100%{translate:16px -42px;opacity:0}}
+#say{position:absolute;margin:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;font-family:Book,serif;font-size:22px;line-height:1.45;letter-spacing:.05em;color:var(--ll-ink);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;pointer-events:none;opacity:0;transition:opacity .45s,color .6s;z-index:7}
+#say.wide{justify-content:flex-start;text-align:left;padding:0}
+#say.on{opacity:1}
+#say.dark{color:#fbf6e9;text-shadow:0 0 10px #10183a,0 0 3px #10183a}
+.draw{animation:draw .5s ease-out both}
+@keyframes draw{from{clip-path:inset(-30% 100% -30% -30%)}to{clip-path:inset(-30% -30% -30% -30%)}}
+.pop{animation:pop .55s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{scale:0}to{scale:1}}
+.hop{animation:hop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes hop{from{translate:0 40px;opacity:0}to{translate:0 0;opacity:1}}
+.bump{animation:bump .35s ease-out}
+@keyframes bump{0%{scale:1}40%{scale:1.22}100%{scale:1}}
+.nudge{animation:nudge .5s ease-out}
+@keyframes nudge{0%{rotate:0deg}30%{rotate:-1.6deg}65%{rotate:1.2deg}100%{rotate:0deg}}
+.slide{animation:slide .35s ease-out both}
+@keyframes slide{from{translate:-16px 0}to{translate:0 0}}
+.rise{animation:rise 2.6s ease-out both}
+@keyframes rise{0%{translate:0 0;opacity:0;scale:.5}15%{opacity:1;scale:1}100%{translate:0 -100px;opacity:0}}
+.press{scale:.95;transition:scale .12s}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:Book,serif}
+#snd{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:40px;height:40px;padding:0;border-radius:50%;color:var(--ll-ink);background:#fbf6e9d0;box-shadow:inset 0 0 0 1.5px #2a242060,0 1px 3px #0002;font-size:19px;line-height:40px;z-index:9}
+#snd.off{opacity:.55;text-decoration:line-through}
+#again{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:54px;padding:0 32px;border-radius:8px;color:var(--ll-ink);background:var(--ll-marker);box-shadow:inset 0 0 0 2px var(--ll-ink),0 4px 0 #2a242040,0 0 30px #fbf6e9a0;font-size:23px;letter-spacing:.12em;text-indent:.12em;white-space:nowrap;z-index:9}
+#again[hidden]{display:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:8}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-28px;top:-28px;width:56px;height:56px;box-sizing:border-box;border:3px solid #2c4f9e;outline:2px solid #fbf6e9c0;border-radius:50%;animation:ring 1.8s ease-out infinite}#ring::after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:0}}
 </style>
 </head>
 <body>
-<div id="desk" aria-label="薄荷绿的桌面上摊着一页手绘的小本子：要带的东西清单打了两个勾，天气卡上是一颗小雨滴，牛皮纸上贴着狐狸、青蛙、小蜜蜂和小乌龟的贴纸，日历上圈着星期六，野餐垫上坐着小兔，最下面是一个大大的橙色“出发！”按钮。">
+<div id="desk" role="application" aria-label="薄荷绿的桌面上摊着一页手绘的小本子：要带的东西清单打了两个勾，天气卡上是一颗小雨滴，牛皮纸上贴着狐狸、青蛙、小蜜蜂和小乌龟的贴纸，日历上圈着星期六，野餐垫上坐着小兔，最下面是一个大大的橙色“出发！”按钮。">
   <div id="page"></div>
 </div>
+<div id="ring" aria-hidden="true"></div>
+<button id="again" hidden>再看一遍</button>
+<button id="snd" aria-label="声音" aria-pressed="true">♪</button>
 <script type="module" src="./main.js"></script>
 </body>
 </html>
