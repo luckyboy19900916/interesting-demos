@@ -45,8 +45,10 @@
 | [驮着家的老乌龟](demos/turtle-house/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
 | [飞机眨眨眼](demos/dusk-plane/) | [@@threejs](https://x.com/threejs/status/2132083257214980548) | 无 |
 | [圆盘里的小池塘](demos/deer-pond/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
+| [对面也有一颗心](demos/cocoa-window/) | [@@okno_studio](https://x.com/okno_studio/status/2132098641103831457) | 无 |
+| [小红点去哪儿](demos/red-dot/) | [@@notjazii](https://x.com/notjazii/status/2131490904997515461) | 无 |
 
-合计 **37 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
+合计 **39 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
 
 ## 最早的 11 个作品
 

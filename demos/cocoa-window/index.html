@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070f24">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'unsafe-inline'">
+  <title>对面也有一颗心</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family:Book; src:url(./fonts/book.woff2) format('woff2'); font-display:swap }
+    html,body { margin:0; height:100%; overflow:hidden; overscroll-behavior:none; background:#070f24; font:normal 16px Book,serif; color:#fff0d1; user-select:none; -webkit-user-select:none }
+    canvas { display:block; width:100%; height:100%; touch-action:none }
+    h1,p { position:fixed; left:0; right:0; text-align:center; margin:0; font-weight:400; text-shadow:0 1px 4px #060e21,0 0 14px #060e21; pointer-events:none; transition:opacity .55s }
+    h1 { top:max(6.2vh,52px,env(safe-area-inset-top)); font-size:min(8.8vw,5.4vh); line-height:1.2; letter-spacing:.11em; text-indent:.11em }
+    small { display:block; margin-top:.42em; color:#c1daef; font-size:.48em; letter-spacing:.18em; text-indent:.18em }
+    p { top:max(6vh,54px); min-height:3em; padding:0 6%; display:grid; place-items:center; text-wrap:balance; white-space:pre-line; line-height:1.5; letter-spacing:.05em; font-size:clamp(18px,5.8vmin,38px); opacity:0 }
+    .gone { opacity:0 }
+    #say.on { opacity:1 }
+    button { position:fixed; border:0; font:inherit; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent }
+    #note { right:max(14px,env(safe-area-inset-right)); top:max(14px,env(safe-area-inset-top)); width:44px; height:44px; border-radius:50%; background:#101d36b0; color:#ffecc7; box-shadow:inset 0 0 0 1.5px #adcae380; font:21px/44px serif }
+    #note[aria-pressed=false] { opacity:.6; text-decoration:line-through }
+    .cover { --lift:max(0px,calc(68px + max(5vh,env(safe-area-inset-bottom)) - var(--below-cup))) }
+    canvas,#ring { transition:transform .45s ease }
+    .cover canvas,.cover #ring { transform:translateY(calc(-1 * var(--lift))); transition:none }
+    canvas { box-shadow:0 100px #171416 }
+    #begin { transform:translate(-50%,calc(31px - var(--lift))); min-height:44px; padding:0 12px; background:none; color:#fff2ce; font-size:clamp(20px,6vmin,30px); letter-spacing:.1em; text-indent:.1em; white-space:nowrap; text-shadow:0 1px 5px #120d0b }
+    #again { left:50%; top:72%; transform:translate(-50%,-50%); padding:0 30px; height:52px; border-radius:26px; font-size:23px; letter-spacing:.12em; text-indent:.12em; background:#ffc47c; color:#261e2d; box-shadow:0 0 30px #ffac5466; white-space:nowrap }
+    #ring { position:fixed; width:0; height:0; pointer-events:none }
+    #ring::before,#ring::after { content:""; position:absolute; left:-30px; top:-30px; width:60px; height:60px; border-radius:50%; border:2.5px solid #fff5cf; box-shadow:0 0 9px #ffb855, inset 0 0 7px #ffbd65; outline:1px solid #121c3880; box-sizing:border-box; animation:pulse 1.9s ease-out infinite }
+    #ring::after { animation-delay:-.95s }
+    .cover #ring::before { border-width:4px; outline:2px solid #101728bd; animation:breathe 1.9s ease-in-out infinite }
+    @keyframes breathe { 0%,100% { transform:scale(.94) } 50% { transform:scale(1.05) } }
+    #ring.call::before,#ring.call::after { animation-duration:1.35s }
+    @keyframes pulse { 0% { transform:scale(.46); opacity:0 } 24% { opacity:1 } 100% { transform:scale(1.24); opacity:0 } }
+    .still * { transition:none }
+    .still #ring::before,.still #ring::after { animation:none }
+    .still #ring::before { transform:scale(.94) }
+    .still #ring::after { transform:scale(1.15); opacity:.36 }
+    @media (orientation:landscape) {
+      h1 { top:auto; left:auto; right:5vw; bottom:11vh; text-align:left; font-size:min(4vw,7.7vh); text-indent:0 }
+      small { text-indent:0 }
+      p { left:auto; right:8vw; width:29vw; text-align:left; place-items:center start; padding:0; top:4vh; font-size:min(2.25vw,5.2vh) }
+      #again { left:79%; top:78%; font-size:min(23px,4vw); padding:0 1em }
+    }
+  </style>
+  <script defer src="./sound.js"></script>
+  <script defer src="./scene.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <canvas id="c" role="img" aria-label="雪夜，小熊坐在窗台上，爪子旁是一杯热可可。街灯暗着，对面楼里只有一扇窗亮着黄光。"></canvas>
+  <h1 id="title">对面也有一颗心<small>小熊和一扇亮着的窗</small></h1>
+  <div id="ring" aria-hidden="true" hidden></div>
+  <p id="say" role="status"></p>
+  <button id="note" aria-label="声音" aria-pressed="true">♪</button>
+  <button id="begin" hidden>点一点，开始</button>
+  <button id="again" hidden>再看一遍</button>
+</body>
+</html>

@@ -592,6 +592,38 @@ const DEMOS = [
     "thumb": "./demos/deer-pond/preview.jpg"
   },
   {
+    "slug": "cocoa-window",
+    "code": "X40",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "对面也有一颗心",
+    "subtitle": "小熊和一扇亮着的窗",
+    "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @okno_studio 的雪夜窗景启发",
+    "summary": "雪落了一整晚，小熊守着一杯热可可，望着对面唯一亮着的小窗。热气爬上玻璃，小熊在雾上画出一颗心；街灯亮了，小兔从对面的窗探出身子招手。小熊敲敲玻璃，小兔也敲了两下，大心里多了一颗小黄心。",
+    "controls": "跟着光圈点 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/cocoa-window/verify.mjs",
+    "href": "./demos/cocoa-window/index.html",
+    "readme": "./demos/cocoa-window/README.md",
+    "thumb": "./demos/cocoa-window/preview.jpg"
+  },
+  {
+    "slug": "red-dot",
+    "code": "X41",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "小红点去哪儿",
+    "subtitle": "它想找个地方住下来",
+    "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @notjazii 的动效短片启发",
+    "summary": "米白纸上住着一个小红点，它想找个地方安家。点一点，纸翻开，后面藏着雪山和湖；小红点飞上天变成太阳，纸船顺着红光漂来，花里飞出一只蝴蝶，翅膀上刚好少了一个点。太阳把小红点送过去，小红点找到家啦。",
+    "controls": "跟着光圈点 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/red-dot/verify.mjs",
+    "href": "./demos/red-dot/index.html",
+    "readme": "./demos/red-dot/README.md",
+    "thumb": "./demos/red-dot/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",
