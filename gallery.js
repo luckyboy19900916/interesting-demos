@@ -528,6 +528,22 @@ const DEMOS = [
     "thumb": "./demos/sky-fish/preview.jpg"
   },
   {
+    "slug": "blossom-tram",
+    "code": "X36",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "开进花树的电车",
+    "subtitle": "车顶上睡着一只小狐狸",
+    "stack": "Three.js · 受 @pradeepXkapoor 的高斯泼溅小场景启发，程序自写",
+    "summary": "很久以前，一辆红色小电车开上山停在这里，旁边长出一棵大花树，整座小山浮在半空。摇摇铃铛、摇摇花树，花瓣落在车顶小狐狸的鼻子上，它打个喷嚏醒了。带它去看小溪流下水阶、小鱼跳出水面；天黑了打开车灯，车窗一格一格亮起来，小狐狸在亮窗下睡着了。",
+    "controls": "跟着光圈点 · 点小狐狸、铃铛、花树会动一动 · 手指拖动转小山 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/blossom-tram/verify.mjs",
+    "href": "./demos/blossom-tram/index.html",
+    "readme": "./demos/blossom-tram/README.md",
+    "thumb": "./demos/blossom-tram/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",
