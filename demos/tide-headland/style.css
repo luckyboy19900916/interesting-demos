@@ -53,21 +53,7 @@ kbd { font: inherit; }
 body .x28-corner-pill { opacity: .9; background: #13272cc9; }
 body .x28-corner-pill[data-pos="top-right"] { top: max(27px, env(safe-area-inset-top)); right: max(28px, env(safe-area-inset-right)); }
 @media (max-width: 700px) and (min-height: 521px) {
-  #stage-root {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    padding-top: calc(88px + env(safe-area-inset-top));
-    background: linear-gradient(180deg, #132329 0%, #1c3138 50%, #101d22 100%);
-  }
-  #shore {
-    width: 100%;
-    height: clamp(296px, calc(100dvh - 264px), 600px);
-    border-block: 1px solid #e4e7d524;
-    box-shadow: 0 18px 48px #08121670;
-    background-size: cover;
-  }
+  #shore { background-size: cover; }
   .gallery-title { top: max(18px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); gap: 9px; padding: 6px 10px; height: 52px; }
   h1 { font-size: 24px; letter-spacing: .12em; }
   .title-notes { padding-left: 9px; }
@@ -102,3 +88,8 @@ body .x28-corner-pill[data-pos="top-right"] { top: max(27px, env(safe-area-inset
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 [data-reduced-motion="true"] *, body:has([data-reduced-motion="true"]) .x28-corner-pill, body:has([data-reduced-motion="true"]) .x28-corner-btn { transition: none; animation: none; }
+
+/* 2026-12-14: no control panel; the picture fills the screen on phones too, and dragging sideways is the only control */
+.passage-panel, .gallery-caption, #material { display: none !important; }
+.keyboard-hint { display: block !important; bottom: calc(18px + env(safe-area-inset-bottom)); font-size: 12px; padding: 6px 14px; border-radius: 999px; background: #13272c99; }
+@media (hover: none) { .keyboard-hint .keys { display: none; } }

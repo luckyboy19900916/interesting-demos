@@ -11,7 +11,7 @@ for (const [width, height] of [[390, 844], [1280, 720], [1280, 900]]) {
   const camera = { x: 230, velocity: 0 };
   resizeCamera(camera, width, height);
   const visibleW = camera.visibleNativeWidth;
-  const expectedScale = width / height < 1.1 ? width / 480 : Math.max(width / 480, height / 270);
+  const expectedScale = Math.max(width / 480, height / 270);   // every viewport is covered
   assert.equal(camera.scale, expectedScale);
   assert.equal(visibleW, Math.min(480, width / camera.scale));
   for (const x of [-100, 0, 84, 230, 408, 480, 600]) {
@@ -32,9 +32,8 @@ for (const [width, height] of [[390, 844], [1280, 720], [1280, 900]]) {
   stepCamera(camera, { intensity: 0, pan: 0 }, 0, true);
   assert.equal(camera.x, visibleW < 360 ? 230 : 240);
   if (width === 390 && height === 844) {
-    assert.equal(visibleW, 480, 'portrait phone keeps full clearing visible (zero over-crop)');
-    assert.equal(camera.x, 240);
-    assert.ok(84 >= camera.x - visibleW / 2 && 214 >= camera.x - visibleW / 2 && 408 <= camera.x + visibleW / 2, 'oak, birch, spruce all in frame on 390x844');
+    assert.ok(visibleW < 140, 'portrait phone is covered edge to edge; the camera pans with the wind');
+    assert.equal(camera.x, 230);
   }
   if (height === 900) {
     assert.equal(visibleW, 384);
@@ -67,7 +66,7 @@ async function setup(search, width = 390, height = 844, typedOM = false) {
   const window = element(), canvas = element(), body = { dataset: {} };
   const stage = { ...element(), clientWidth: width, clientHeight: height, getBoundingClientRect: () => ({ left: 0, width }) };
   canvas.parentElement = stage;
-  const scale = width / height < 1.1 ? width / 480 : Math.max(width / 480, height / 270);
+  const scale = Math.max(width / 480, height / 270);
   let typedOffset = 0;
   if (typedOM) canvas.attributeStyleMap = { set(name, value) {
     assert.equal(name, 'transform'); typedOffset = value[1].x.value;
@@ -113,8 +112,9 @@ for (const alias of ['dir', 'wind']) {
   const app = await setup(`?t=1.70&${alias}=east&freeze=1`);
   assert.equal(app.state().phase, 'east-entering');
   assert.equal(app.body.dataset.phase, 'east-entering');
-  assert.equal(app.state().cameraX, 240);
-  assert.equal(app.state().visibleNativeWidth, 480);
+  const vw = app.state().visibleNativeWidth;
+  assert.ok(vw < 140, 'portrait phone is covered; only part of the clearing shows');
+  assert.ok(app.state().cameraX > 240 && app.state().cameraX <= 480 - vw / 2, 'frozen east front: camera has panned east');
   app.step(60);
   assert.equal(app.state().time, 1.7);
   assert.equal(app.calls.renders, 1, 'frozen frame does not redraw');
@@ -135,13 +135,13 @@ for (const alias of ['dir', 'wind']) {
   app.key('m'); assert.equal(app.muted(), true);
   app.key('r'); app.step(180);
   assert.equal(app.state().phase, 'calm');
-  assert.equal(app.state().cameraX, 240);
+  assert.ok(Math.abs(app.state().cameraX - 230) < 40, 'calm: camera drifts back to the middle of the clearing');
   assert.equal(app.state().gusts.length, 0);
 }
 const reduced = await setup('?reducedMotion=1', 390, 844, true);
 assert.equal(reduced.state().playing, false);
 reduced.click(300); reduced.step();
-assert.equal(reduced.state().cameraX, 240, 'portrait phone keeps full clearing centered');
+{ const vw = reduced.state().visibleNativeWidth; const x = reduced.state().cameraX; assert.ok(x >= vw / 2 && x <= 480 - vw / 2, 'portrait camera stays inside the clearing'); }
 assert.equal(reduced.state().time, 1.7);
 const rect = reduced.canvas.getBoundingClientRect();
 reduced.canvas.emit('pointerdown', { isPrimary: true, button: 0, pointerId: 2, clientX: 200, clientY: 300 });

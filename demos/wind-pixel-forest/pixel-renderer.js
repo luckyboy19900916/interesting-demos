@@ -214,7 +214,7 @@ export async function createPixelRenderer(canvas, { forceCanvas2D = false } = {}
   function resize() {
     const width = canvas.parentElement.clientWidth, height = canvas.parentElement.clientHeight;
     const aspect = width / Math.max(1, height);
-    const scale = aspect < 1.1 ? width / W : Math.max(width / W, height / H);
+    const scale = Math.max(width / W, height / H);   // cover the screen in every orientation (2026-12-14: no letterbox on phones)
     canvas.width = W; canvas.height = H;
     canvas.style.width = `${W * scale}px`; canvas.style.height = `${H * scale}px`;
     if (gl) gl.viewport(0, 0, W, H); else ctx.imageSmoothingEnabled = false;

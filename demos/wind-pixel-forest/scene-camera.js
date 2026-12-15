@@ -8,8 +8,8 @@ export function clampCameraX(x, visibleWidth) {
 // Caller owns this mutable record; resizing and stepping allocate no objects.
 export function resizeCamera(camera, width, height) {
   const aspect = width / Math.max(1, height);
-  // Narrow portrait viewports fit the full clearing width so oak, birch, and spruce stay readable together.
-  camera.scale = aspect < 1.1 ? width / NATIVE_W : Math.max(width / NATIVE_W, height / NATIVE_H);
+  // Every viewport is covered; narrow portrait screens show part of the clearing and the camera follows the wind across it.
+  camera.scale = Math.max(width / NATIVE_W, height / NATIVE_H);
   camera.visibleNativeWidth = Math.min(NATIVE_W, width / camera.scale);
   camera.x = clampCameraX(camera.visibleNativeWidth >= NATIVE_W - 0.5 ? NATIVE_W / 2 : camera.x, camera.visibleNativeWidth);
   camera.velocity = 0;
