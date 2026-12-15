@@ -55,6 +55,7 @@
 | [对面也有一颗心](./demos/cocoa-window/README.md) | <img src="./demos/cocoa-window/preview.jpg" width="160" alt="对面也有一颗心"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 @okno_studio 的雪夜窗景启发 | [启动页面](./demos/cocoa-window/index.html) · [说明](./demos/cocoa-window/README.md) |
 | [小红点去哪儿](./demos/red-dot/README.md) | <img src="./demos/red-dot/preview.jpg" width="160" alt="小红点去哪儿"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 @notjazii 的动效短片启发 | [启动页面](./demos/red-dot/index.html) · [说明](./demos/red-dot/README.md) |
 | [小狐狸，看这里](./demos/fox-face/README.md) | <img src="./demos/fox-face/preview.jpg" width="160" alt="小狐狸，看这里"> | 互动绘本 | WebGL 网格变形 · 插画由 OpenAI 图像模型生成 · 参照 Mesh Avatar Studio | [启动页面](./demos/fox-face/index.html) · [说明](./demos/fox-face/README.md) |
+| [小狗陪我回家](./demos/walk-home/README.md) | <img src="./demos/walk-home/preview.jpg" width="160" alt="小狗陪我回家"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 Getting There 启发 | [启动页面](./demos/walk-home/index.html) · [说明](./demos/walk-home/README.md) |
 | [风中像素林](./demos/wind-pixel-forest/README.md) (`D14`) | <img src="./demos/wind-pixel-forest/preview.jpg" width="160" alt="风中像素林"> | Wave 1 · 旗舰 | Canvas 2D 整数像素渲染 · 有向阵风物理 · Web Audio | [启动页面](./demos/wind-pixel-forest/index.html) · [说明](./demos/wind-pixel-forest/README.md) |
 | [候潮 · 岬角观察室](./demos/tide-headland/README.md) (`D08 / D13`) | <img src="./demos/tide-headland/preview.jpg" width="160" alt="候潮 · 岬角观察室"> | Wave 2 · 精选 | 厚涂三联画混合 · 静谧天气叠加 · Web Audio | [启动页面](./demos/tide-headland/index.html) · [说明](./demos/tide-headland/README.md) |
 

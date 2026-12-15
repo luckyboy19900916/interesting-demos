@@ -640,6 +640,22 @@ const DEMOS = [
     "thumb": "./demos/fox-face/preview.jpg"
   },
   {
+    "slug": "walk-home",
+    "code": "X43",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "小狗陪我回家",
+    "subtitle": "外婆家到我家，一路走回去",
+    "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 Getting There 互动绘本启发",
+    "summary": "傍晚，小禾和小狗豆包从外婆家走回家。豆包带路穿过竹林，踩着三块踏石过小溪，吹散山坡上的蒲公英，走到村口敲敲门，妈妈张开手臂迎出来。四章四幅整页插画，每章一个动作。",
+    "controls": "跟着光圈点 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/walk-home/verify.mjs",
+    "href": "./demos/walk-home/index.html",
+    "readme": "./demos/walk-home/README.md",
+    "thumb": "./demos/walk-home/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",

@@ -48,8 +48,9 @@
 | [对面也有一颗心](demos/cocoa-window/) | [@@okno_studio](https://x.com/okno_studio/status/2132098641103831457) | 无 |
 | [小红点去哪儿](demos/red-dot/) | [@@notjazii](https://x.com/notjazii/status/2131490904997515461) | 无 |
 | [小狐狸，看这里](demos/fox-face/) | [@@pengx17](https://x.com/pengx17/status/2127683513046769783) | 无 |
+| [小狗陪我回家](demos/walk-home/) | [@@8x8x8_x](https://x.com/8x8x8_x/status/2129486005183074763) | 无 |
 
-合计 **40 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
+合计 **41 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
 
 ## 最早的 11 个作品
 
