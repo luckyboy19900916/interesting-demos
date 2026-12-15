@@ -544,6 +544,38 @@ const DEMOS = [
     "thumb": "./demos/blossom-tram/preview.jpg"
   },
   {
+    "slug": "turtle-house",
+    "code": "X37",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "驮着家的老乌龟",
+    "subtitle": "背上有一扇圆圆的木门",
+    "stack": "Three.js · 受 @pradeepXkapoor 的高斯泼溅小场景启发，程序自写",
+    "summary": "竹林边趴着一只很老很老的乌龟，背上驮着一座红色小房子，房顶长出一棵红叶树。叫醒它，敲敲壳上的圆木门，小老鼠探出头来说早上好；摇落红叶，叶子在池塘里变成小船；天黑了点亮灯笼，跟小老鼠说晚安。",
+    "controls": "跟着光圈点 · 点老乌龟会眨眼 · 手指拖动转小岛 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/turtle-house/verify.mjs",
+    "href": "./demos/turtle-house/index.html",
+    "readme": "./demos/turtle-house/README.md",
+    "thumb": "./demos/turtle-house/preview.jpg"
+  },
+  {
+    "slug": "dusk-plane",
+    "code": "X38",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "飞机眨眨眼",
+    "subtitle": "雨停了，小桃在巷口等爸爸",
+    "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @threejs 转发的雨后小巷启发",
+    "summary": "雨刚停的傍晚，穿黄雨衣的小桃在巷口等爸爸下班。点亮路灯，跳进水洼，叫醒墙头的小猫；天上飞过一架飞机，小桃挥手，飞机眨眨灯；巷子尽头亮起一盏小灯，是爸爸骑车回来了。",
+    "controls": "跟着光圈点 · 点水洼、小桃、小猫都有反应 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/dusk-plane/verify.mjs",
+    "href": "./demos/dusk-plane/index.html",
+    "readme": "./demos/dusk-plane/README.md",
+    "thumb": "./demos/dusk-plane/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",
