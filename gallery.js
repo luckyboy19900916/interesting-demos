@@ -480,6 +480,22 @@ const DEMOS = [
     "thumb": "./demos/star-tunnel/preview.jpg"
   },
   {
+    "slug": "snow-angels",
+    "code": "X33",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "雪地里长出了翅膀",
+    "subtitle": "两个小伙伴，在路灯下的雪地里",
+    "stack": "Canvas 像素 · 受 @dmitri_builds 的雪天使像素动画启发，程序自写",
+    "summary": "下雪的晚上，红红和蓝蓝躺在路灯下金黄的雪地里。帮她们一个一个划雪天使，再点亮路灯，让落下来的雪变成金色。两个人拉着手站起来，回头一看，雪地上留下了两对翅膀；旁边的雪人也挥挥树枝手。",
+    "controls": "跟着光圈点 · 点小伙伴和雪人会动一动 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/snow-angels/verify.mjs",
+    "href": "./demos/snow-angels/index.html",
+    "readme": "./demos/snow-angels/README.md",
+    "thumb": "./demos/snow-angels/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",

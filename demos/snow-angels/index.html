@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>雪地里长出了翅膀</title>
+<meta name="theme-color" content="#0d1119">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1119;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;image-rendering:pixelated}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;bottom:calc(9vh + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:400;font-size:min(10vw,7.6vh);line-height:1.2;letter-spacing:.12em;text-indent:.12em;color:#f5dc92;text-shadow:0 0 18px #0d1119,0 0 6px #0d1119;pointer-events:none;transition:opacity 1s}
+#title small{display:block;margin-top:.7em;font-size:.40em;letter-spacing:.22em;text-indent:.22em;color:#c9b07a}
+#title.gone{opacity:0}
+#say{position:fixed;left:0;right:0;bottom:calc(7vh + env(safe-area-inset-bottom));margin:0;box-sizing:border-box;min-height:3em;display:flex;align-items:center;justify-content:center;padding:0 7vw;text-align:center;color:#f6e7bd;text-shadow:0 0 14px #0d1119,0 0 5px #0d1119,0 1px 2px #0d1119;font-size:clamp(20px,5.6vmin,36px);line-height:1.5;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;pointer-events:none;opacity:0;transition:opacity .45s}
+#say.on{opacity:1}
+@media (orientation:landscape){#title{right:auto;left:4vw;bottom:9vh;text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.2vw,10vh)}#title small{text-indent:0}#say{right:auto;left:3vw;width:34vw;bottom:auto;top:8vh;justify-content:flex-start;text-align:left;padding:0;font-size:clamp(18px,2.7vw,34px)}}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:44px;height:44px;padding:0;border-radius:50%;color:#f5dc92;background:#1b2230b0;box-shadow:inset 0 0 0 1.5px #c9b07a80;font-size:21px;line-height:44px}
+#note.off{opacity:.55;text-decoration:line-through}
+#again{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:54px;padding:0 32px;border-radius:27px;color:#0d1119;background:#e9c25a;box-shadow:0 0 30px #e9c25a80;font-size:23px;letter-spacing:.12em;text-indent:.12em;white-space:nowrap}
+#again[hidden]{display:none}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;left:-30px;top:-30px;width:60px;height:60px;box-sizing:border-box;border:3px solid #fff1c4;outline:1.5px solid #0d1119a0;border-radius:50%;animation:ring 1.8s ease-out infinite}#ring::after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.45);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#ring::before,#ring::after{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="下雪的夜里，一盏双头路灯把一大片雪地照得金黄；穿红衣服和蓝衣服的两个小伙伴仰面躺在雪里，旁边有一个戴红帽子的小雪人，远处停着落满雪的车和松树"></canvas>
+<h1 id="title">雪地里长出了翅膀<small>两个小伙伴，在路灯下的雪地里</small></h1>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<button id="again" hidden>再看一遍</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
