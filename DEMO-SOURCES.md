@@ -47,8 +47,9 @@
 | [圆盘里的小池塘](demos/deer-pond/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
 | [对面也有一颗心](demos/cocoa-window/) | [@@okno_studio](https://x.com/okno_studio/status/2132098641103831457) | 无 |
 | [小红点去哪儿](demos/red-dot/) | [@@notjazii](https://x.com/notjazii/status/2131490904997515461) | 无 |
+| [小狐狸，看这里](demos/fox-face/) | [@@pengx17](https://x.com/pengx17/status/2127683513046769783) | 无 |
 
-合计 **39 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
+合计 **40 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
 
 ## 最早的 11 个作品
 
@@ -64,7 +65,7 @@
 | [穿谷巡检](demos/canyon-inspection/) | D03 | 项目帖：[Keraunos / @yugen_matuni](https://x.com/yugen_matuni/status/2120109639803265059) | [Keraunos 原作](https://keraunos.yugen-matsuni.chatgpt.site/)，借鉴网页峡谷飞行。 |
 | [窗边的四个座位](demos/four-window-seats/) | D09 | **未确认**项目帖 | [Catomino 的 Steam 页面](https://store.steampowered.com/app/4303380/)。参考排座约束，不是视觉复刻。 |
 | [候潮 · 岬角观察室](demos/tide-headland/) | D08 / D13 | D08 厚涂参考：[@rewind02 帖 1](https://x.com/rewind02/status/2122298720955830563) · [帖 2](https://x.com/rewind02/status/2121216070375612527)。D13 天气与氛围参考：[@NegativeVibrat1](https://x.com/NegativeVibrat1/status/2126838376523309238) · [@elyradream](https://x.com/elyradream/status/2126498813661913532) · [@purelivn](https://x.com/purelivn/status/2126321608860037351) · [@BilalGreyrat](https://x.com/BilalGreyrat/status/2124884777501172045) | 两组参考合为一个 Demo；海岬与三种天气是本仓自己的画面。 |
-| [林间一瞥](demos/woodland-glimpse/) | D05 | **未确认**项目帖 | [Mesh Avatar Studio](https://github.com/shinshin86/mesh-avatar-studio) · [原项目体验入口](https://shinshin86.github.io/mesh-avatar-studio/play/)。借鉴凝视与网格变形，不使用其角色素材。 |
+| [林间一瞥](demos/woodland-glimpse/)（已下架，由《小狐狸，看这里》替换） | D05 | **未确认**项目帖 | [Mesh Avatar Studio](https://github.com/shinshin86/mesh-avatar-studio) · [原项目体验入口](https://shinshin86.github.io/mesh-avatar-studio/play/)。借鉴凝视与网格变形，不使用其角色素材。 |
 | [折页观察站](demos/folio-observatory/) | D04 / D06 / D15 | D15 微交互参考：[@lxfater](https://x.com/lxfater/status/2122615741568733237) · [@KanaWorks_AI](https://x.com/KanaWorks_AI/status/2111461426657423588) · [@guanmo_ai](https://x.com/guanmo_ai/status/2125922208421978615) · [@Kubai087](https://x.com/Kubai087/status/2119831380276523207)。D04 和 D06 各自的 X 项目帖未确认。 | D04：[Kinetics](https://kinetics.colorion.co/)；D06：[Looseleaf](https://kevintngo.github.io/looseleaf/) · [源码](https://github.com/kevintngo/looseleaf)。三组参考合为一个纸面交互试验。 |
 | [原初点云匣](demos/coastal-cairn-splat/) | D12 | 相关帖：[@BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2123340518125916209) · [@thomas_guilcher](https://x.com/thomas_guilcher/status/2123191800701870122) · [@suemaruuuuuuX](https://x.com/suemaruuuuuuX/status/2124144043366244744) | 点云、像素风及 2.5D 属于不同方向的参考。帖子不证明采用同一技术；本仓点云为程序合成。 |
 

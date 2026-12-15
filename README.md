@@ -54,13 +54,13 @@
 | [圆盘里的小池塘](./demos/deer-pond/README.md) | <img src="./demos/deer-pond/preview.jpg" width="160" alt="圆盘里的小池塘"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 @pradeepXkapoor 的高斯泼溅小场景启发 | [启动页面](./demos/deer-pond/index.html) · [说明](./demos/deer-pond/README.md) |
 | [对面也有一颗心](./demos/cocoa-window/README.md) | <img src="./demos/cocoa-window/preview.jpg" width="160" alt="对面也有一颗心"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 @okno_studio 的雪夜窗景启发 | [启动页面](./demos/cocoa-window/index.html) · [说明](./demos/cocoa-window/README.md) |
 | [小红点去哪儿](./demos/red-dot/README.md) | <img src="./demos/red-dot/preview.jpg" width="160" alt="小红点去哪儿"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 @notjazii 的动效短片启发 | [启动页面](./demos/red-dot/index.html) · [说明](./demos/red-dot/README.md) |
+| [小狐狸，看这里](./demos/fox-face/README.md) | <img src="./demos/fox-face/preview.jpg" width="160" alt="小狐狸，看这里"> | 互动绘本 | WebGL 网格变形 · 插画由 OpenAI 图像模型生成 · 参照 Mesh Avatar Studio | [启动页面](./demos/fox-face/index.html) · [说明](./demos/fox-face/README.md) |
 | [风中像素林](./demos/wind-pixel-forest/README.md) (`D14`) | <img src="./demos/wind-pixel-forest/preview.jpg" width="160" alt="风中像素林"> | Wave 1 · 旗舰 | Canvas 2D 整数像素渲染 · 有向阵风物理 · Web Audio | [启动页面](./demos/wind-pixel-forest/index.html) · [说明](./demos/wind-pixel-forest/README.md) |
 | [候潮 · 岬角观察室](./demos/tide-headland/README.md) (`D08 / D13`) | <img src="./demos/tide-headland/preview.jpg" width="160" alt="候潮 · 岬角观察室"> | Wave 2 · 精选 | 厚涂三联画混合 · 静谧天气叠加 · Web Audio | [启动页面](./demos/tide-headland/index.html) · [说明](./demos/tide-headland/README.md) |
-| [林间一瞥](./demos/woodland-glimpse/README.md) (`D05`) | <img src="./demos/woodland-glimpse/preview.jpg" width="160" alt="林间一瞥"> | Wave 2 · 精选 | WebGL2 2D 网格凝视变形 + Canvas 2D 回退 · Web Audio | [启动页面](./demos/woodland-glimpse/index.html) · [说明](./demos/woodland-glimpse/README.md) |
 
 **只有源码、不进展厅：**[洛杉矶雨夜](./demos/rain-in-la/README.md)（Three.js 复刻 Eddie Lee 的雨夜街景运镜；纹理取自原片，原片不能再分发，要自备合法副本在本地构建）。
 
-**已下架，代码还在：**[渡影](./demos/duying-puddle/README.md)、[Saltmarsh 纸艺立体书](./demos/saltmarsh-papercraft/README.md)、[苔桥守望](./demos/mossbridge-watch/README.md)、[雾里航路](./demos/fog-harbour/README.md)、[穿谷巡检](./demos/canyon-inspection/README.md)、[窗边的四个座位](./demos/four-window-seats/README.md)、[折页观察站](./demos/folio-observatory/README.md)、[原初点云匣 · 3D Gaussian Splatting](./demos/coastal-cairn-splat/README.md)。
+**已下架，代码还在：**[林间一瞥](./demos/woodland-glimpse/README.md)（由《小狐狸，看这里》替换）、[渡影](./demos/duying-puddle/README.md)、[Saltmarsh 纸艺立体书](./demos/saltmarsh-papercraft/README.md)、[苔桥守望](./demos/mossbridge-watch/README.md)、[雾里航路](./demos/fog-harbour/README.md)、[穿谷巡检](./demos/canyon-inspection/README.md)、[窗边的四个座位](./demos/four-window-seats/README.md)、[折页观察站](./demos/folio-observatory/README.md)、[原初点云匣 · 3D Gaussian Splatting](./demos/coastal-cairn-splat/README.md)。
 
 ## 共享零依赖模块（`shared/`）
 

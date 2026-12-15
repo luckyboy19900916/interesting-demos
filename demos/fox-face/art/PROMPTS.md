@@ -1,0 +1,41 @@
+# 插画生成记录
+
+全部使用内置 imagegen 生成。没有使用任何原作画面，也没有使用 Mesh Avatar Studio 的素材。狐狸、两幅森林和浆果分别从文字独立生成。闭眼版唯一的输入图是本次制作的 `art/fox.png`。以下为交付各图所用的提示原文。
+
+狐狸和浆果均启用透明背景。用 ImageMagick 等比缩放狐狸至 976 × 976，在四周各留 24 px 透明边距。浆果等比缩至 128 × 128。两张透明素材导出时用 `-channel A -level 3%,97%` 清除低透明度杂点。两幅背景直接使用各自的原尺寸图。
+
+闭眼生成结果等比缩放到 1024 × 1024，向右、向下各移 2 px 对准眼睛。只通过两处柔边圆形蒙版取用生成的闭眼区域，合回睁眼底图。蒙版中心分别为 (375, 398) 和 (603, 398)，半径 58 px，羽化参数为 `-blur 9x3`。
+
+## fox.png
+
+```text
+Use case: illustration-story. Original picture-book art for children aged 3–6. Soft hand-painted matte gouache over watercolor washes, a little colored-pencil hatching, tactile fine paper grain within the paint, simple expressive shapes with delicate irregular brush edges, no heavy outlines. A cozy woodland evening, warm apricot-orange light from the upper left, soft periwinkle blue-violet shadows. No photorealism, no 3D, no lettering, frames, symbols, logos or watermarks.
+Square 1024 × 1024 PNG, genuinely transparent background. ONE entire tiny red fox cub, isolated, sitting tall facing perfectly straight toward us. A lovable, curious toddler with warm marmalade orange fur, pale buttercream cheek tufts, chin and fluffy chest bib, dark cocoa paw tips and ear tips, peach-pink inner ears. Little brushed tufts of fur. Absolutely symmetrical upright head and body, head level. Big rounded head (cheeks to crown about 45% of canvas height), two fully upright pointed triangular fox ears, both ear tips well inside frame. The two wide OPEN eyes are matching perfectly circular deep dark brown discs with NO visible eye whites at all. In EACH eye the circular black pupil sits EXACTLY in the geometric center of the round eye surrounded by an even, narrow ring of warm walnut brown iris, a small ivory glint at 10 o'clock. Both eyes look directly straight ahead in parallel, no inward gaze, no cross-eyes. Clear orange fur above each eye. A small shiny dark button nose and a simple fine upturned CLOSED smile. Short straight front legs with the two visible front paws touching side by side. One luxuriant plume of orange tail growing from the viewer's RIGHT haunch curls around to the front on the right, with a big soft cream tip beside the right paw. Keep both paws, chest and face completely clear. Fit the full silhouette with breathing room all around, roughly 90% of image height. Clean alpha contour, no white stroke or halo. No ground, cast shadow, scenery, objects, clothing, accessories, collar, scarf or hat.
+```
+
+## fox-closed.png
+
+```text
+Use case: precise-object-edit. Input image 1 is the exact edit target, a transparent square painted fox cub. Return the IDENTICAL entire illustration on the same transparent canvas, with exactly one tiny local change: BOTH EYES are now gently CLOSED in a happy blink. Replace each open eye with a single simple gently arched dark warm brown curved line like ∩, about 9% of the canvas wide, tapering to fine ends with no lashes. Its midpoint should be at the original eye center. Fill in the former eye discs with the adjacent matching orange fur above and cream cheek fur below, preserving the existing soft gouache texture. No irises, no pupils and no whites remain. Preserve the two existing eyebrows above. All pixels outside the two eye regions must remain unchanged. Do not reframe, rescale or shift. Preserve head and body proportions, silhouette, ears, nose, closed smiling mouth, fur, feet, tail, colors, lighting and all margins exactly. No additions. No text. True transparent background.
+```
+
+## forest.png
+
+```text
+Use case: illustration-story. Original picture-book art for children aged 3–6. Soft hand-painted matte gouache over watercolor washes, a little colored-pencil hatching, tactile fine paper grain within the paint, simple expressive shapes with delicate irregular brush edges, no heavy outlines. A cozy woodland evening, warm apricot-orange light from the upper left, soft periwinkle blue-violet shadows. No photorealism, no 3D, no lettering, frames, symbols, logos or watermarks.
+A vertical portrait 2:3 illustration, 1024 × 1536 pixels, composed for a phone. Stump width approximately 57% of the picture width. Full bleed, richly illustrated twilight forest clearing, seen from a small child's eye level. A broad LOW old tree stump in the lower center with a softly elliptical flat top carpeted with short luminous sage-green moss, clear and entirely EMPTY to seat a character later. Center the top at 52% across and 78% down the image. Keep the entire area above it calm, open and softly lit without crossing branches. At left, separated from the stump, one low bush of deep teal oval leaves bearing a clear cluster of round, ripe vermilion red berries with tiny pale glints, centered about 16% across and 69% down. In open indigo sky in the upper right (about 78% across, 17% down), one distinct slender warm ivory crescent moon. A few tiny pinprick stars. Soft peach fading to lavender at the distant horizon. Tall slender tree trunks framing the edges, distant layered blue-violet trees receding in a veil of pale mist, fern fronds and tiny warm wildflowers at the bottom corners. Dappled dusk light on the moss, inviting, safe, quiet and magical. Simplify background detail to give depth. No animals, creatures, birds, insects or people anywhere. No paths of text, no buildings, no artificial blur or padded borders.
+```
+
+## forest-wide.png
+
+```text
+Use case: illustration-story. Original picture-book art for children aged 3–6. Soft hand-painted matte gouache over watercolor washes, a little colored-pencil hatching, tactile fine paper grain within the paint, simple expressive shapes with delicate irregular brush edges, no heavy outlines. A cozy woodland evening, warm apricot-orange light from the upper left, soft periwinkle blue-violet shadows. No photorealism, no 3D, no lettering, frames, symbols, logos or watermarks.
+A panoramic horizontal landscape 3:2 illustration, 1536 × 1024 pixels, composed across the full spread. Stump width approximately 34% of the picture width. Full bleed, richly illustrated twilight forest clearing, seen from a small child's eye level. A broad LOW old tree stump in the lower center with a softly elliptical flat top carpeted with short luminous sage-green moss, clear and entirely EMPTY to seat a character later. Center the top at 52% across and 78% down the image. Keep the entire area above it calm, open and softly lit without crossing branches. At left, separated from the stump, one low bush of deep teal oval leaves bearing a clear cluster of round, ripe vermilion red berries with tiny pale glints, centered about 16% across and 69% down. In open indigo sky in the upper right (about 78% across, 17% down), one distinct slender warm ivory crescent moon. A few tiny pinprick stars. Soft peach fading to lavender at the distant horizon. Tall slender tree trunks framing the edges, distant layered blue-violet trees receding in a veil of pale mist, fern fronds and tiny warm wildflowers at the bottom corners. Dappled dusk light on the moss, inviting, safe, quiet and magical. Simplify background detail to give depth. No animals, creatures, birds, insects or people anywhere. No paths of text, no buildings, no artificial blur or padded borders.
+```
+
+## berry.png
+
+```text
+Use case: illustration-story. Original picture-book art for children aged 3–6. Soft hand-painted matte gouache over watercolor washes, a little colored-pencil hatching, tactile fine paper grain within the paint, simple expressive shapes with delicate irregular brush edges, no heavy outlines. A cozy woodland evening, warm apricot-orange light from the upper left, soft periwinkle blue-violet shadows. No photorealism, no 3D, no lettering, frames, symbols, logos or watermarks.
+Square transparent PNG. One isolated round plump ripe woodland berry, bright vermilion red with a tiny creamy glint on the upper left, crimson shaded underside and one single short stem bearing EXACTLY ONE small oval deep teal-green leaf with a painted center vein, angled to the upper right. Delightfully simple and readable at 128 × 128 pixels. Centered, filling about 86% of the canvas, neatly cut out on genuine transparency. No other fruit or leaves, no face, no branch, no ground shadow, no glow, no white edge or sticker border.
+```

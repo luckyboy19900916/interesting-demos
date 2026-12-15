@@ -624,6 +624,22 @@ const DEMOS = [
     "thumb": "./demos/red-dot/preview.jpg"
   },
   {
+    "slug": "fox-face",
+    "code": "X42",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "小狐狸，看这里",
+    "subtitle": "点一点，叫醒它",
+    "stack": "WebGL 网格变形 · 插画由 OpenAI 图像模型按文字生成 · 参照 Mesh Avatar Studio 的做法",
+    "summary": "天快黑了，小狐狸坐在树桩上打瞌睡。叫醒它，它的眼睛跟着你的手指转；月亮出来了它抬头看，喂它一颗红浆果，挠挠耳朵，看萤火虫绕着它转圈圈，最后打个大哈欠睡着了。一张插画铺在网格上，眨眼、转头、抖耳朵都是实时变形。",
+    "controls": "跟着光圈点 · 手指移动它会跟着看 · 点它的脸会眨眼 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/fox-face/verify.mjs",
+    "href": "./demos/fox-face/index.html",
+    "readme": "./demos/fox-face/README.md",
+    "thumb": "./demos/fox-face/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",
@@ -654,22 +670,6 @@ const DEMOS = [
     "href": "./demos/tide-headland/index.html",
     "readme": "./demos/tide-headland/README.md",
     "thumb": "./demos/tide-headland/preview.jpg"
-  },
-  {
-    "slug": "woodland-glimpse",
-    "code": "D05",
-    "wave": "Wave 2 · 精选",
-    "waveKey": "wave2",
-    "title": "林间一瞥",
-    "subtitle": "2D Mesh Gaze-Warp Twilight Owl",
-    "stack": "WebGL2 2D 网格凝视变形 + Canvas 2D 回退 · Web Audio",
-    "summary": "暮色林间伫立的猫头鹰肖像：随指针或触控凝视位置产生柔和的 2D 网格视差变形与呼吸微动，萤火灯笼在林间缓游，提供 WebGL2 主路径与 Canvas 2D 等价回退。",
-    "controls": "移动指针或触控引导猫头鹰凝视 · 支持减少动态与 WebGL/Canvas2D 路径切换",
-    "metrics": "`test-logic.mjs` 全部通过；WebGL2 与 Canvas 2D 双路径实测 0 报错。",
-    "testCmd": "node demos/woodland-glimpse/test-logic.mjs",
-    "href": "./demos/woodland-glimpse/index.html",
-    "readme": "./demos/woodland-glimpse/README.md",
-    "thumb": "./demos/woodland-glimpse/preview.jpg"
   }
 ];
 
