@@ -576,6 +576,22 @@ const DEMOS = [
     "thumb": "./demos/dusk-plane/preview.jpg"
   },
   {
+    "slug": "deer-pond",
+    "code": "X39",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "圆盘里的小池塘",
+    "subtitle": "小鹿每天清早都来这里",
+    "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @pradeepXkapoor 的高斯泼溅小场景启发",
+    "summary": "清早的松树林起了雾，高高的大圆盘接了一夜雨，变成小池塘。小鹿来找两条小鱼，一红一橙。踩踩水，叫出小鱼，点亮雾里的太阳，把叶子放进池塘，小鱼合力把叶子小船推到小鹿鼻尖，小鹿低头碰碰它们。",
+    "controls": "跟着光圈点 · 点水面会起波纹 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/deer-pond/verify.mjs",
+    "href": "./demos/deer-pond/index.html",
+    "readme": "./demos/deer-pond/README.md",
+    "thumb": "./demos/deer-pond/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",

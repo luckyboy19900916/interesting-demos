@@ -44,8 +44,9 @@
 | [开进花树的电车](demos/blossom-tram/) | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
 | [驮着家的老乌龟](demos/turtle-house/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
 | [飞机眨眨眼](demos/dusk-plane/) | [@@threejs](https://x.com/threejs/status/2132083257214980548) | 无 |
+| [圆盘里的小池塘](demos/deer-pond/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
 
-合计 **36 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
+合计 **37 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
 
 ## 最早的 11 个作品
 
