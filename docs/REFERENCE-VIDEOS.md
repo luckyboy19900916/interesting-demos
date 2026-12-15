@@ -47,3 +47,26 @@
 | 人像星点光效 | [X](https://x.com/threejs/status/2130589511877075097) | `threejs-study-2130589511877075097.mp4` | 720×720 / 22.4 | 2.0 | `c3ccdf9ae6f0f767771a8647b5b5f3c39601392b36346fbba5a022fcd5cd2957` |
 | 雪景水晶球 | [X](https://x.com/threejs/status/2130242796368077168) | `threejs-sketch-2130242796368077168.mp4` | 480×270 / 76.8 | 1.8 | `46a5a6e979e840312e908f4b7db003278711684e2fa348dea0a543b042766e76` |
 | 《银翼杀手 2049》雪中台阶 | [X](https://x.com/apekshik/status/2129654356014239902) | `blade-runner-scene-2129654356014239902.mp4` | 720×720 / 24.0 | 2.2 | `317b688a702cd0b67426b50db4750dbcb0bd10eec1f95258512f418337814d03` |
+
+## 2026-12-14：第四批 16 段参考视频
+
+13 条候选，从 X 书签和喜欢里整理，按原帖 ID 与前两批查重。存放在本机 `demo-references/interesting-demos-x-20261214/` 目录，同目录有 `SHA256SUMS`，2026-12-14 复核全部一致。仍不提交视频本身。
+
+| 文件名 | 原帖 | 时长 | 尺寸 / 帧率 | MiB | SHA-256 |
+| --- | --- | ---: | --- | ---: | --- |
+| `1cat-product-motion-2131518065456353403-2131517287186530304.mp4` | [@summerZzzTvT](https://x.com/summerZzzTvT/status/2131518065456353403) | 60.02 s | 1920×1080 / 60.00 | 33.2 | `4dbe9a42042cd1b7c8d0c9da15726d0fa9c921000aa137ab1ca0c113bae80dc2` |
+| `astra-code-motion-2131490904997515461-2131489280434585601.mp4` | [@notjazii](https://x.com/notjazii/status/2131490904997515461) | 15.00 s | 1920×1080 / 60.00 | 14.6 | `29d93d87709553134dc2eb0191fc1b95f3992ca6c4102a1bc94c874af7ebe427` |
+| `astra-gaussian-splats-2132203912140562936-2132112633994293248.mp4` | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 12.00 s | 1080×1080 / 60.00 | 6.0 | `47396ae652d249a6d4dd6abb6534e86857ad868dd878044996b62c27785da2cd` |
+| `astra-gaussian-splats-2132203912140562936-2132112634027855873.mp4` | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 12.00 s | 1080×1080 / 60.00 | 5.4 | `0eeb914c5398b82fb1f8e1b136d2eadf4c1f1c7907eba365f6966c308aa7a8db` |
+| `astra-gaussian-splats-2132203912140562936-2132112714432643072.mp4` | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 12.00 s | 1080×1080 / 60.00 | 7.2 | `aae7cbcf3d388185427178fb2fee19a74eba2e37541f01c3e0bab5570923d391` |
+| `astra-gaussian-splats-2132203912140562936-2132112715414208512.mp4` | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 12.00 s | 1080×1080 / 60.00 | 6.4 | `dfe4b4e79a98df529319824b1a69c8ebb7e8499986272943b1808f7d9bcc2e86` |
+| `canvas-pixel-moments-2132137216394838165-2132128232933621760.mp4` | [@dmitri_builds](https://x.com/dmitri_builds/status/2132137216394838165) | 16.00 s | 1024×1024 / 60.00 | 9.8 | `347897e4f635f43dbe2618585c3508eba4a6be4eade94da4725ce59c37d98042` |
+| `hot-cocoa-window-2132098641103831457-2132098305433743360.mp4` | [@okno_studio](https://x.com/okno_studio/status/2132098641103831457) | 16.07 s | 720×1280 / 30.00 | 1.2 | `771ab05757571a3dcbe3f7bc76cab647e79ca546abdfdd428d9d7e605001e962` |
+| `ink-dragon-2131519395314925694-2131507674412142592.mp4` | [@j4kcdq](https://x.com/j4kcdq/status/2131519395314925694) | 20.00 s | 3840×2160 / 60.00 | 64.1 | `b675daff21344d7a10ae2c2b681c82309ff3b9bed6cfea666e962d9ec6f26139` |
+| `neon-tokyo-threejs-2131518975896932835-2131518887040520192.mp4` | [@crtvTeknologist](https://x.com/crtvTeknologist/status/2131518975896932835) | 20.00 s | 1920×1080 / 30.00 | 12.6 | `0e670c02fc6d046b3139c9c491b34487198e9d8d4991d761fbc1ad7eb85c515d` |
+| `pelagia-windkeeper-four-seasons-2131673191697531071-2131666904309993472.mp4` | [@FerretOutAi](https://x.com/FerretOutAi/status/2131673191697531071) | 24.00 s | 2560×1440 / 60.00 | 30.0 | `ddeeb91056af5ff8b76b558248c920fc954ee0f0f9ae23b31af973124c196f68` |
+| `pixel-rain-alley-2131336473244803182-2131336339723313153.mp4` | [@BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2131336473244803182) | 8.00 s | 960×960 / 60.00 | 2.0 | `4e9c35cf66c7bb410da9a6116cadd152c64c6e6414ee5b4d566449b79a52aaef` |
+| `threejs-showcase-a-2131765727652950151-2131676259318939648.mp4` | [@threejs](https://x.com/threejs/status/2131765727652950151) | 30.00 s | 1920×1080 / 30.00 | 33.3 | `cc2cf39b72e18e29847386e5dfd42da426377b6aafce687967d3cf43e0848cb4` |
+| `threejs-showcase-b-2132083257214980548-2132063135528067072.mp4` | [@threejs](https://x.com/threejs/status/2132083257214980548) | 20.00 s | 1920×1080 / 60.00 | 16.0 | `e065e84ac05560e6fac85b9578519bc0a16a02bddcf29d0b7932e79f3b449b9f` |
+| `threejs-showcase-c-2131325591328854525-2131317993481064448.mp4` | [@threejs](https://x.com/threejs/status/2131325591328854525) | 20.00 s | 1024×1024 / 30.00 | 13.1 | `06a0e8476a3aa69f4d0d5d96071b46f5753d3c47a42d014d801dfc47bedda86c` |
+| `your-move-chief-2131059364152868938-2131015465824845824.mp4` | [@apekshik](https://x.com/apekshik/status/2131059364152868938) | 287.50 s | 720×720 / 30.00 | 32.5 | `0f587cdc4f37bd1f7b9601f7f5b04a30e9456fe2714feaa9e828c53e67487164` |
