@@ -496,6 +496,38 @@ const DEMOS = [
     "thumb": "./demos/snow-angels/preview.jpg"
   },
   {
+    "slug": "singing-fruit",
+    "code": "X34",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "一串会唱歌的果子",
+    "subtitle": "洞里的水面上，谁在唱歌",
+    "stack": "Three.js · 受 @threejs 转发的红光洞窟启发，改成不吓人的果子，程序自写",
+    "summary": "山洞里的水面上，垂着一串睡着的大果子。小小的豆豆在水里喊一声，帮它一颗一颗叫醒大果子，每醒一颗，歌里就多一个声部。点点水面，歌声传到山洞深处，远处的果子也亮了。最后细茎垂下来，把豆豆接回果串上它的位置：一串果子，一个也不少。",
+    "controls": "跟着光圈点 · 点果子和豆豆会动一动 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/singing-fruit/verify.mjs",
+    "href": "./demos/singing-fruit/index.html",
+    "readme": "./demos/singing-fruit/README.md",
+    "thumb": "./demos/singing-fruit/preview.jpg"
+  },
+  {
+    "slug": "sky-fish",
+    "code": "X35",
+    "wave": "互动绘本",
+    "waveKey": "book",
+    "title": "天上的大鱼",
+    "subtitle": "谁还没有睡着呀",
+    "stack": "Three.js · 受 @crtvTeknologist 的浮空城市小场景启发，程序自写",
+    "summary": "夜里，一座小城浮在半空。灯一盏一盏关了，天上游来一条会发光的大鱼，它在找还没睡着的小朋友。帮它点亮铁塔，找到还亮着的窗：是小米。小米坐上大鱼，绕着小城飞一大圈，尾巴撒下星星；最后大鱼送她回家睡觉。",
+    "controls": "跟着光圈点 · 点大鱼、铁塔、小塔会动一动 · 手指拖动转小城 · M 键静音",
+    "metrics": "模拟手机竖屏和横屏都走完全程，没有报错；真手机还没试。",
+    "testCmd": "node demos/sky-fish/verify.mjs",
+    "href": "./demos/sky-fish/index.html",
+    "readme": "./demos/sky-fish/README.md",
+    "thumb": "./demos/sky-fish/preview.jpg"
+  },
+  {
     "slug": "wind-pixel-forest",
     "code": "D14",
     "wave": "Wave 1 · 旗舰",

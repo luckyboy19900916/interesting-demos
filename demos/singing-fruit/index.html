@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>一串会唱歌的果子</title>
+<meta name="theme-color" content="#140a12">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#140a12;overscroll-behavior:none;font-family:Book,serif}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+@font-face{font-family:Book;src:url(./fonts/book.woff2) format('woff2');font-display:block}
+#title{position:fixed;left:0;right:0;top:calc(7vh + env(safe-area-inset-top));margin:0;text-align:center;font-weight:400;font-size:min(9vw,8.4vh);line-height:1.15;letter-spacing:.14em;text-indent:.14em;color:#eef2f6;text-shadow:0 1px 2px #1a0a14,0 0 22px #1a0a14;pointer-events:none;transition:opacity 1.2s}
+#title small{display:block;margin-top:.6em;font-size:.40em;letter-spacing:.24em;text-indent:.24em;color:#ffd6a0}
+#title.gone{opacity:0}
+#say{position:fixed;left:0;right:0;top:calc(6vh + env(safe-area-inset-top));margin:0;box-sizing:border-box;min-height:3em;display:flex;align-items:center;justify-content:center;padding:0 7vw;text-align:center;color:#eef2f6;text-shadow:0 0 14px #1a0a14,0 0 5px #1a0a14,0 1px 2px #1a0a14;font-size:clamp(20px,5.8vmin,38px);line-height:1.5;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;pointer-events:none;opacity:0;transition:opacity .45s}
+#say.on{opacity:1}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+#note{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:44px;height:44px;padding:0;border-radius:50%;color:#eef2f6;background:#140a12b0;box-shadow:inset 0 0 0 1.5px #c8a89880;font-size:21px;line-height:44px}
+#note.off{opacity:.55;text-decoration:line-through}
+#again{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:54px;padding:0 32px;border-radius:27px;color:#1a1408;background:#fff0c0;box-shadow:0 0 30px #fff0c080;font-size:23px;letter-spacing:.12em;text-indent:.12em;white-space:nowrap}
+#again[hidden]{display:none}
+#again{top:auto;bottom:calc(13vh + env(safe-area-inset-bottom));transform:translateX(-50%)}
+#ring{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}#ring.on{opacity:1}
+#ring::before,#ring::after{content:"";position:absolute;border-radius:50%;box-sizing:border-box}#ring::before{left:calc(var(--d,76px)/-2);top:calc(var(--d,76px)/-2);width:var(--d,76px);height:var(--d,76px);border:5px solid #fffbe8;box-shadow:0 0 0 3px #1a0a14c0,inset 0 0 0 2px #1a0a1490,0 0 18px #fff8d0b0;animation:breathe 1.6s ease-in-out infinite}#ring::after{left:calc(var(--d,76px)/-2);top:calc(var(--d,76px)/-2);width:var(--d,76px);height:var(--d,76px);border:3px solid #fff8e0;animation:ring 1.6s ease-out infinite}@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media (orientation:landscape){#title{right:auto;left:5vw;top:calc(6vh + env(safe-area-inset-top));text-align:left;text-indent:0;white-space:nowrap;font-size:min(5.4vw,11vh)}#title small{text-indent:0}#say{right:auto;left:4vw;width:42vw;top:5vh;justify-content:flex-start;text-align:left;padding:0;font-size:clamp(18px,2.8vw,36px)}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="一个很深的山洞，底下是一片静静的水。头顶横着一根根藤，藤上垂着几颗水滴形的大果子，果皮上有一格一格的网纹，里面透着暖暖的金光；水面上漂着一颗圆圆的小果子，有眼睛，有笑脸。果子的光倒映在水里，碎成一段一段。"></canvas>
+<h1 id="title">一串会唱歌的果子<small>洞里的水面上，谁在唱歌</small></h1>
+<div id="ring" aria-hidden="true"></div>
+<p id="say" role="status"></p>
+<button id="again" hidden>再看一遍</button>
+<button id="note" aria-label="声音" aria-pressed="true">♪</button>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

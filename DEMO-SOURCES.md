@@ -39,8 +39,10 @@
 | [海上的大个子](demos/sea-giant/) | [@chongdashu 的 Tidebreaker](https://x.com/chongdashu/status/2109452512160039063) · [原作](https://tidebreaker.vercel.app/) | 无 |
 | [星星隧道](demos/star-tunnel/) | [@yugen_matuni 的 Keraunos](https://x.com/yugen_matuni/status/2120109639803265059) · [原作](https://keraunos.yugen-matsuni.chatgpt.site/) | 无 |
 | [雪地里长出了翅膀](demos/snow-angels/) | [@dmitri_builds](https://x.com/dmitri_builds/status/2132137216394838165) | 无 |
+| [一串会唱歌的果子](demos/singing-fruit/) | [@threejs](https://x.com/threejs/status/2131325591328854525) | 无 |
+| [天上的大鱼](demos/sky-fish/) | [@crtvTeknologist](https://x.com/crtvTeknologist/status/2131518975896932835) | 无 |
 
-合计 **31 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
+合计 **33 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
 
 ## 最早的 11 个作品
 
