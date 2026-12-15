@@ -58,6 +58,8 @@
 | [候潮 · 岬角观察室](./demos/tide-headland/README.md) (`D08 / D13`) | <img src="./demos/tide-headland/preview.jpg" width="160" alt="候潮 · 岬角观察室"> | Wave 2 · 精选 | 厚涂三联画混合 · 静谧天气叠加 · Web Audio | [启动页面](./demos/tide-headland/index.html) · [说明](./demos/tide-headland/README.md) |
 | [林间一瞥](./demos/woodland-glimpse/README.md) (`D05`) | <img src="./demos/woodland-glimpse/preview.jpg" width="160" alt="林间一瞥"> | Wave 2 · 精选 | WebGL2 2D 网格凝视变形 + Canvas 2D 回退 · Web Audio | [启动页面](./demos/woodland-glimpse/index.html) · [说明](./demos/woodland-glimpse/README.md) |
 
+**只有源码、不进展厅：**[洛杉矶雨夜](./demos/rain-in-la/README.md)（Three.js 复刻 Eddie Lee 的雨夜街景运镜；纹理取自原片，原片不能再分发，要自备合法副本在本地构建）。
+
 **已下架，代码还在：**[渡影](./demos/duying-puddle/README.md)、[Saltmarsh 纸艺立体书](./demos/saltmarsh-papercraft/README.md)、[苔桥守望](./demos/mossbridge-watch/README.md)、[雾里航路](./demos/fog-harbour/README.md)、[穿谷巡检](./demos/canyon-inspection/README.md)、[窗边的四个座位](./demos/four-window-seats/README.md)、[折页观察站](./demos/folio-observatory/README.md)、[原初点云匣 · 3D Gaussian Splatting](./demos/coastal-cairn-splat/README.md)。
 
 ## 共享零依赖模块（`shared/`）
