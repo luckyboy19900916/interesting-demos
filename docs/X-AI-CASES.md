@@ -1,12 +1,87 @@
 # X 案例：AI 方法、互动作品和工具
 
-复查日期：2026-12-10。重新翻到 X「历史」页的书签、喜欢两栏不再出现新帖，筛出 **81 条**可入库的公开案例或线索，其中 **65 条**在下方旧档没有。合并后本页覆盖 **95 条去重 X 帖**；数量指帖子，不是作品数量。不含删帖、不可访问帖子或历史页不展示的活动。
+## 2026-12-21 增量复查
+
+复查 X 历史页的书签和喜欢，回溯至与 12 月 14 日归档重叠的部分。精选 41 条公开作品、视觉参考和制作方法，另补录 18 条已存视频的来源。全页按帖子 ID 去重共 162 条。可从 Changing Seasons 和 AllWeatherJS 开始，对照同一场景如何通过配色、光照和降水切换季节。以下名称用于检索，账号指发帖人，工具效果和素材许可未独立验证。
+
+[视频文件与校验值](REFERENCE-VIDEOS.md#2026-12-21-参考视频)按文件计数。像素四季和铅笔村落各有两个帖子指向同一段视频，每组只存一份。AllWeatherJS 仅核实 10 秒演示，其他附件未确认。仅链接表示本批未存视频。
+
+| 案例或观察点 | 发帖账号 | 本机对照 |
+| --- | --- | ---: |
+| [Silverveil Rise](https://x.com/TimpersHD/status/2134761097886322789) | @TimpersHD | 1 段 |
+| [暖光俯视场景](https://x.com/Howaboua/status/2134753528682066344) | @Howaboua | 1 段 |
+| [廊灯自动点亮](https://x.com/danjan_design/status/2134706898624553308) | @danjan_design | 1 段 |
+| [Agent 技能清单](https://x.com/Ethanm876/status/2134670175542915301) | @Ethanm876 | 1 段 |
+| [像素四季（转帖）](https://x.com/Untethered_X/status/2134621413566726337) | @Untethered_X | 1 段 |
+| [Scrolltide 网页提示词](https://x.com/amananimates/status/2134502817381667026) | @amananimates | 1 段 |
+| [下雪的日子](https://x.com/poti1990/status/2134584383629877630) | @poti1990 | 仅链接 |
+| [六个设计参考站](https://x.com/amananimates/status/2134659833383342471) | @amananimates | 1 段 |
+| [日暮候车](https://x.com/animel7316/status/2134294504811413957) | @animel7316 | 仅链接 |
+| [按钮、卡片与加载动效组件](https://x.com/maarcoofdezz/status/2134624283674677252) | @maarcoofdezz | 1 段 |
+| [八个 UI 库](https://x.com/aymenpursue/status/2134604759067922504) | @aymenpursue | 1 段 |
+| [App 界面转场](https://x.com/heyyashd/status/2134552519028380153) | @heyyashd | 1 段 |
+| [八个文字动效库](https://x.com/awe0_io/status/2134542691224727647) | @awe0_io | 1 段 |
+| [Astra 与 3D AI Studio 美术指导](https://x.com/NotInYourFeed/status/2134495254732484918) | @NotInYourFeed | 1 段 |
+| [Changing Seasons 像素四季](https://x.com/xikhar/status/2134340421425995878) | @xikhar | 1 段 |
+| [用首屏模板名称描述新手引导](https://x.com/UT_Codex/status/2129755874763980985) | @UT_Codex | 2 段 |
+| [设计师资源目录](https://x.com/maarcoofdezz/status/2134103539345441095) | @maarcoofdezz | 1 段 |
+| [App 微交互参考库](https://x.com/serhanbaydi/status/2133928907711582608) | @serhanbaydi | 1 段 |
+| [Muse 网页风格参考](https://x.com/dariosolenne/status/2134290350441173488) | @dariosolenne | 1 段 |
+| [有声 UI 迭代](https://x.com/guanmo_ai/status/2134139157538644035) | @guanmo_ai | 1 段 |
+| [蓝调站台场景](https://x.com/indg_VR/status/2134271306002731511) | @indg_VR | 1 段 |
+| [Babylon.js 体积雾](https://x.com/deltakosh/status/2134011727012614211) | @deltakosh | 1 段 |
+| [CottageCore 环境氛围](https://x.com/deltakosh/status/2134091982553362532) | @deltakosh | 1 段 |
+| [Blender 霓虹城市动画](https://x.com/DM_Arts_/status/2134143294183809382) | @DM_Arts_ | 1 段 |
+| [加油站配乐短片](https://x.com/84Aleha/status/2133982672468783225) | @84Aleha | 2 段 |
+| [铅笔线稿村落](https://x.com/Untethered_X/status/2134072028403736933) | @Untethered_X | 1 段 |
+| [Three.js 天气系统 AllWeatherJS](https://x.com/BeyondTheBoxCN/status/2133728960865607732) | @BeyondTheBoxCN | 1 段 |
+| [动效组件与提示词](https://x.com/dariosolenne/status/2133575016956772547) | @dariosolenne | 1 段 |
+| [雨中孤站](https://x.com/cfenghub/status/2133879697905775048) | @cfenghub | 1 段 |
+| [羊群风暴事件](https://x.com/artem_sini39436/status/2133647301402898731) | @artem_sini39436 | 1 段 |
+| [网页转 Mac 动态壁纸](https://x.com/op7418/status/2133430276089110748) | @op7418 | 2 段 |
+| [雪景短片](https://x.com/Blackwhitejk50/status/2133212497817505979) | @Blackwhitejk50 | 1 段 |
+| [像素小岛雷雨](https://x.com/littlelilis/status/2133279478034162102) | @littlelilis | 1 段 |
+| [像素独立游戏开发](https://x.com/0zkBrewer/status/2132916964871864355) | @0zkBrewer | 1 段 |
+| [夜间巡游](https://x.com/kala_ys/status/2132949140401483928) | @kala_ys | 1 段 |
+| [错过末班车](https://x.com/Vixit_art/status/2132861549119500406) | @Vixit_art | 1 段 |
+| [冬日神社](https://x.com/noireservoir/status/2132936754164605038) | @noireservoir | 1 段 |
+| [Rainforest 雨林网页](https://x.com/threejs/status/2132688524872921504) | @threejs | 1 段 |
+| [Great Wave 编辑器主题](https://x.com/rodydavis/status/2134475423778320607) | @rodydavis | 仅链接 |
+| [游戏视觉风格检索词](https://x.com/katsedi10/status/2134129095378375140) | @katsedi10 | 仅链接 |
+| [独立游戏光照与分层配色](https://x.com/noahduck283/status/2134247995185254813) | @noahduck283 | 仅链接 |
+
+### 从视频档补录的出处
+
+| 参考 | 视频帖 |
+| --- | --- |
+| Getting There 绘本 | [@Rubzem](https://x.com/Rubzem/status/2127489547328233732) |
+| 像素风 3D 点云 | [@JungleSilicon](https://x.com/JungleSilicon/status/2123198696867373386) |
+| 字符画湖畔四季 | [@0xrinx](https://x.com/0xrinx/status/2130774970662006792) |
+| 复古像素林中场景 | [@eddietree](https://x.com/eddietree/status/2123920955353538711) |
+| 雨夜城市与地铁剖面 | [@diegocabezas01](https://x.com/diegocabezas01/status/2129638501801144751) |
+| 1Cat 产品动效 | [@summerZzzTvT](https://x.com/summerZzzTvT/status/2131518065456353403) |
+| Astra 代码动效 | [@notjazii](https://x.com/notjazii/status/2131490904997515461) |
+| 高斯泼溅四组样片 | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) |
+| Canvas 像素片段 | [@dmitri_builds](https://x.com/dmitri_builds/status/2132137216394838165) |
+| 窗前热可可 | [@okno_studio](https://x.com/okno_studio/status/2132098641103831457) |
+| 水墨龙 | [@j4kcdq](https://x.com/j4kcdq/status/2131519395314925694) |
+| Three.js 霓虹东京 | [@crtvTeknologist](https://x.com/crtvTeknologist/status/2131518975896932835) |
+| Pelagia 四季 | [@FerretOutAi](https://x.com/FerretOutAi/status/2131673191697531071) |
+| 像素雨巷 | [@BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2131336473244803182) |
+| Three.js 展示 A | [@threejs](https://x.com/threejs/status/2131765727652950151) |
+| Three.js 展示 B | [@threejs](https://x.com/threejs/status/2132083257214980548) |
+| Three.js 展示 C | [@threejs](https://x.com/threejs/status/2131325591328854525) |
+| Your Move Chief | [@apekshik](https://x.com/apekshik/status/2131059364152868938) |
+
+## 2026-12-10 复查记录
+
+复查日期：2026-12-10。重新翻到 X「历史」页的书签、喜欢两栏不再出现新帖，筛出 **81 条**可入库的公开案例或线索，其中 **65 条**在下方旧档没有。当日合并后覆盖 **95 条去重 X 帖**；数量指帖子，不是作品数量。不含删帖、不可访问帖子或历史页不展示的活动。
 
 **证据口径**：本轮表格为历史页实见；模型、工序和作者关系按原帖自述或转述标明，未做独立复验。只展示公开帖子与可复用观察，不存账户信息、互动记录、素材或截图。旧档的部分帖子只保留链接，不保证当前可打开。
 
 **接收规则**：独立可玩、能对照、许可清楚的作品才考虑进 `interesting-demos`；能复跑、能解释何时不用的方法才考虑进 `agent-skills`；工具先验证实际收益，不随索引安装。[交接与放行标准](HANDOFF.md) · [展厅来源对应表](../DEMO-SOURCES.md)
 
-## 本轮优先看三个
+## 12 月 10 日优先看三个
 
 - **作品质量怎么比**：[雨夜东京四模型同题](https://x.com/teddyaisi/status/2130089981582700990)。参考它的同题设计，补上同一镜头和输入，比较整段而非挑一张最好看的图。
 - **互动绘本怎么做厚**：[Getting There](https://x.com/8x8x8_x/status/2129486005183074763)。优先复用每章靠一个动作推进同一故事，而不是每页都加一种手势。
