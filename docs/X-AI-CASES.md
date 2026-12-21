@@ -1,6 +1,8 @@
 # X 案例：AI 方法、互动作品和工具
 
-[按 App、游戏、绘本和制作方法查找](X-BY-USE.md) · [按文件查视频](REFERENCE-VIDEOS.md)
+[按 App 开发和游戏开发查找](X-BY-USE.md) · [按文件查视频](REFERENCE-VIDEOS.md)
+
+本页保留历次 162 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 165 条。
 
 ## 2026-12-21 增量复查
 

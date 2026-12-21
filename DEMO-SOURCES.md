@@ -1,8 +1,10 @@
 # 展厅作品的灵感来源与 X 链接
 
-分两部分：展厅里的 30 本互动绘本，以及最早收录的 11 个作品（其中 8 个已从展厅下架，见 [规划](docs/PLAN.md)）。每个作品的说明里有更详细的「受谁启发、用了谁的东西」。参考作品、GitHub 和 X 账号不等同于素材授权或参与本仓开发；对外介绍时写「受 ×× 启发」，不要把参考帖写成本仓的发布帖。
+[按开发任务查找](docs/X-BY-USE.md) · [仅源码的《洛杉矶雨夜》来源与许可](demos/rain-in-la/README.md#来源与素材)
 
-## 30 本互动绘本
+分两部分：展厅里的 41 本互动绘本，以及最早收录的 11 个作品（其中 9 个已从展厅下架，见 [规划](docs/PLAN.md)）。每个作品的说明里有更详细的「受谁启发、用了谁的东西」。参考作品、GitHub 和 X 账号不等同于素材授权或参与本仓开发；对外介绍时写「受 ×× 启发」，不要把参考帖写成本仓的发布帖。
+
+## 41 本互动绘本
 
 「搬来的代码与素材」只列来自参考原作一方的东西；多数作品用到的 three.js（MIT）和霞鹜文楷子集（OFL）不重复列出。写「无」的作品只对照了原作的画面或视频，程序和画面都是本仓自己写的。
 
@@ -42,19 +44,19 @@
 | [一串会唱歌的果子](demos/singing-fruit/) | [@threejs](https://x.com/threejs/status/2131325591328854525) | 无 |
 | [天上的大鱼](demos/sky-fish/) | [@crtvTeknologist](https://x.com/crtvTeknologist/status/2131518975896932835) | 无 |
 | [开进花树的电车](demos/blossom-tram/) | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
-| [驮着家的老乌龟](demos/turtle-house/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
-| [飞机眨眨眼](demos/dusk-plane/) | [@@threejs](https://x.com/threejs/status/2132083257214980548) | 无 |
-| [圆盘里的小池塘](demos/deer-pond/) | [@@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
-| [对面也有一颗心](demos/cocoa-window/) | [@@okno_studio](https://x.com/okno_studio/status/2132098641103831457) | 无 |
-| [小红点去哪儿](demos/red-dot/) | [@@notjazii](https://x.com/notjazii/status/2131490904997515461) | 无 |
-| [小狐狸，看这里](demos/fox-face/) | [@@pengx17](https://x.com/pengx17/status/2127683513046769783) | 无 |
-| [小狗陪我回家](demos/walk-home/) | [@@8x8x8_x](https://x.com/8x8x8_x/status/2129486005183074763) | 无 |
+| [驮着家的老乌龟](demos/turtle-house/) | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
+| [飞机眨眨眼](demos/dusk-plane/) | [@threejs](https://x.com/threejs/status/2132083257214980548) | 无 |
+| [圆盘里的小池塘](demos/deer-pond/) | [@pradeepXkapoor](https://x.com/pradeepXkapoor/status/2132203912140562936) | 无 |
+| [对面也有一颗心](demos/cocoa-window/) | [@okno_studio](https://x.com/okno_studio/status/2132098641103831457) | 无 |
+| [小红点去哪儿](demos/red-dot/) | [@notjazii](https://x.com/notjazii/status/2131490904997515461) | 无 |
+| [小狐狸，看这里](demos/fox-face/) | [@pengx17](https://x.com/pengx17/status/2127683513046769783) | 无 |
+| [小狗陪我回家](demos/walk-home/) | [@8x8x8_x](https://x.com/8x8x8_x/status/2129486005183074763) | 无 |
 
 合计 **41 本**，X 链接取自各作品说明；[规划](docs/PLAN.md) 里记的帖子编号有几处是转发帖或同作者的另一条帖。
 
 ## 最早的 11 个作品
 
-「项目帖」指收藏记录中明确对应具名参考作品的 X 帖；「相关帖」是当时收藏的风格、机制或技术参考，不一定是参考作品的发布帖。「未确认」表示目前没有足够证据把某条 X 帖对应到该项目。下列 X 地址来自已整理的 X-28 收藏记录；部分已在本次复查中比对，未逐条确认目前均可公开打开。仍在展厅的是《风中像素林》《候潮》《林间一瞥》三个。另见 [X 案例索引](docs/X-AI-CASES.md)。参考作品、GitHub 和 X 账号不等同于素材授权或参与本仓开发。
+「项目帖」指收藏记录中明确对应具名参考作品的 X 帖；「相关帖」是当时收藏的风格、机制或技术参考，不一定是参考作品的发布帖。「未确认」表示目前没有足够证据把某条 X 帖对应到该项目。下列 X 地址来自已整理的 X-28 收藏记录；部分已在本次复查中比对，未逐条确认目前均可公开打开。仍在展厅的是《风中像素林》《候潮》两个。另见 [X 案例索引](docs/X-AI-CASES.md)。参考作品、GitHub 和 X 账号不等同于素材授权或参与本仓开发。
 
 | 展厅作品 | 参考编号 | 对应 X 链接 | 参考项目或补充说明 |
 | --- | --- | --- | --- |

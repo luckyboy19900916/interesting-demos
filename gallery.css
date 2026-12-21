@@ -364,3 +364,30 @@ body {
   .masthead { padding: 20px 14px 16px; }
   .gallery-main { padding: 18px 14px 32px; }
 }
+
+.library-nav, .library-nav label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.library-nav select {
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px;
+}
+.library-info { margin-bottom: 20px; }
+.library-info p { margin: 6px 0; }
+.library-info summary { cursor: pointer; padding: 6px 0; }
+.library-info summary, .library-info a, #lb-references a, .skill-tags { color: var(--accent); }
+.library-info details, #lb-references { font-size: .91rem; line-height: 1.9; }
+.skill-tags { font-size: .78rem; margin: 0 0 12px; }
+@media (max-width: 600px) {
+  .library-nav label { width: 100%; }
+  .library-nav select { flex: 1; min-width: 0; }
+}

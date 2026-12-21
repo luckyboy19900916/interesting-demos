@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发参考 · 本机视频</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:4vh auto;padding:0 18px;background:#142122;color:#f6f4ef;font:16px/1.7 system-ui}
+h1{margin:0;font-size:1.7rem}p,small{color:#bdcfcb}a{color:#9ae6d2}form{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+select,input{font:inherit;font-size:15px;background:#203533;color:white;border:1px solid #526663;border-radius:8px;padding:8px;max-width:100%}input{flex:1;min-width:min(100%,240px)}
+option{background:#142122}input::placeholder{color:#bdcfcb}ul{list-style:none;padding:0}li{border-top:1px solid #40534e;padding:16px 0;overflow-wrap:anywhere}li>a:first-child{display:block;font-weight:650;font-size:1.1rem}small{display:block}
+</style>
+<h1>本机参考视频</h1>
+<p>点击片名播放本机文件，点击账号打开 X 来源。仅供内部对照。关联作品包括技术与风格参考。</p>
+<form onsubmit="return false">
+<select aria-label="一级分类" id="track"><option value="">不限方向</option></select>
+<select aria-label="二级分类" id="topic"></select>
+<select aria-label="共用能力" id="skill"><option value="">全部标签</option></select>
+<input type="search" placeholder="搜索片名、作品、账号或帖子 ID" aria-label="搜索">
+</form>
+<output></output>
+<ul></ul>
+<script>
+const {tracks,topics,skills,works,posts,clips} = /*CATALOG*/;
+const track = document.querySelector('#track');
+const topic = document.querySelector('#topic');
+const skill = document.querySelector('#skill');
+const search = document.querySelector('input');
+for (const [key,name] of Object.entries(tracks)) track.add(new Option(name,key));
+for (const tag of skills) skill.add(new Option(tag,tag));
+function render() {
+  const list = document.querySelector('ul');
+  list.replaceChildren();
+  for (const clip of clips) {
+    const refs = clip.sources.map(id => posts[id]);
+    const [, , key] = refs[0];
+    const [parent,name] = topics[key];
+    const tags = [...new Set(refs.flatMap(r => r[3]))];
+    const demos = [...new Set(refs.flatMap(r => r[4]))].map(s => works[s][0]);
+    if (track.value && parent !== track.value || topic.value && key !== topic.value ||
+        skill.value && !tags.includes(skill.value)) continue;
+    const title = refs.map(r => r[1]).join(' / ');
+    const text = [title,clip.file,...clip.links,...demos,...tags].join(' ').toLowerCase();
+    if (!text.includes(search.value.trim().toLowerCase())) continue;
+    const row = document.createElement('li');
+    const play = document.createElement('a');
+    play.href = clip.path;
+    play.textContent = title;
+    row.append(play,tracks[parent] + ' / ' + name + '　');
+    clip.links.forEach((href,i) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = '@' + refs[i][0];
+      row.append(link,' ');
+    });
+    for (const line of [demos.join(' · '),tags.join(' · '),clip.file].filter(Boolean)) {
+      const info = document.createElement('small');
+      info.textContent = line;
+      row.append(info);
+    }
+    list.append(row);
+  }
+  document.querySelector('output').textContent = list.children.length ?
+    list.children.length + ' / ' + clips.length + ' 段' : '没有匹配视频。可清空搜索或切换方向。';
+}
+function updateTopics(){
+  topic.replaceChildren(new Option('全部细分方向',''));
+  for(const [key,[parent,name]] of Object.entries(topics)){
+    if (!track.value || track.value === parent) topic.add(new Option(name,key));
+  }
+  render();
+}
+track.onchange = updateTopics;
+topic.onchange = skill.onchange = search.oninput = render;
+updateTopics();
+</script>
+</html>

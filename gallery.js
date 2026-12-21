@@ -1,8 +1,9 @@
+import { topics, works, posts, tracks, skills } from './catalog.mjs';
+
 const DEMOS = [
   {
     "slug": "red-leaf-spring",
     "code": "X01",
-    "categories": ["互动绘本"],
     "title": "红叶找春天",
     "subtitle": "会自己站起来的纸书",
     "stack": "Three.js · 纸艺世界来自 Papertrails（MIT）",
@@ -17,7 +18,6 @@ const DEMOS = [
   {
     "slug": "snow-river",
     "code": "X05",
-    "categories": ["互动绘本"],
     "title": "独钓寒江雪",
     "subtitle": "小熊猫钓上来一个塞子",
     "stack": "Three.js · 受 @gofelixpy 的作品启发，程序自写",
@@ -32,7 +32,6 @@ const DEMOS = [
   {
     "slug": "autumn-walk",
     "code": "X06",
-    "categories": ["小游戏", "互动绘本"],
     "title": "走进秋天",
     "subtitle": "帮秋天找回颜色",
     "stack": "Three.js · 受 @rewind02 的可步行油画启发，程序自写",
@@ -47,7 +46,6 @@ const DEMOS = [
   {
     "slug": "water-koto",
     "code": "X03",
-    "categories": ["App", "互动绘本"],
     "title": "水琴",
     "subtitle": "点点水面，哄月亮睡觉",
     "stack": "Three.js · 受 @KanaWorks_AI 的水琴启发，程序自写",
@@ -62,7 +60,6 @@ const DEMOS = [
   {
     "slug": "record-town",
     "code": "X07",
-    "categories": ["App", "互动绘本"],
     "title": "唱片小镇",
     "subtitle": "种几座房子，写一首歌",
     "stack": "Three.js · 受 @Rainandust 的 Nocturne 启发，程序自写",
@@ -77,7 +74,6 @@ const DEMOS = [
   {
     "slug": "rain-store",
     "code": "X08",
-    "categories": ["小游戏", "互动绘本"],
     "title": "雨夜便利店",
     "subtitle": "下雨了，小动物来躲雨",
     "stack": "Three.js · 受 @BilalGreyrat 的便利店启发，程序自写",
@@ -92,7 +88,6 @@ const DEMOS = [
   {
     "slug": "last-train",
     "code": "X09",
-    "categories": ["互动绘本"],
     "title": "末班地铁",
     "subtitle": "送小兔子去外婆家",
     "stack": "Three.js · 受 @diegocabezas01 的城市剖面启发，程序自写",
@@ -107,7 +102,6 @@ const DEMOS = [
   {
     "slug": "neon-arcade",
     "code": "X10",
-    "categories": ["小游戏", "互动绘本"],
     "title": "星光游戏厅",
     "subtitle": "抓个娃娃，送给淋雨的小动物",
     "stack": "Three.js · 受 @teddyaisi 的雨夜东京街机启发，程序自写",
@@ -122,7 +116,6 @@ const DEMOS = [
   {
     "slug": "moon-boat",
     "code": "X11",
-    "categories": ["小游戏", "互动绘本"],
     "title": "月亮船",
     "subtitle": "送月亮回天上",
     "stack": "Three.js · 受 JungleSilicon 的像素点云启发，程序自写",
@@ -137,7 +130,6 @@ const DEMOS = [
   {
     "slug": "ice-lantern",
     "code": "X12",
-    "categories": ["小游戏", "互动绘本"],
     "title": "冰上的灯",
     "subtitle": "送小雁去找妈妈",
     "stack": "Three.js · 受 @Ravine_Studios 的 The North Shore 启发，程序自写",
@@ -152,7 +144,6 @@ const DEMOS = [
   {
     "slug": "snow-globe",
     "code": "X13",
-    "categories": ["互动绘本"],
     "title": "摇一摇",
     "subtitle": "水晶球里的四季",
     "stack": "Three.js · 受 @threejs 转发的雪景水晶球启发，程序自写",
@@ -167,7 +158,6 @@ const DEMOS = [
   {
     "slug": "mars-playground",
     "code": "X14",
-    "categories": ["互动绘本"],
     "title": "火星游乐场",
     "subtitle": "谁来陪我玩",
     "stack": "Three.js · 受 @apekshik 的太空游乐场启发，程序自写",
@@ -182,7 +172,6 @@ const DEMOS = [
   {
     "slug": "moss-ball",
     "code": "X15",
-    "categories": ["互动绘本"],
     "title": "小蜗牛的星球",
     "subtitle": "走一圈，要一个秋天",
     "stack": "Three.js · 受 @cfenghub 的枫叶苔球启发，程序自写",
@@ -197,7 +186,6 @@ const DEMOS = [
   {
     "slug": "honey-path",
     "code": "X16",
-    "categories": ["小游戏", "互动绘本"],
     "title": "五桶蜂蜜",
     "subtitle": "从一数到五",
     "stack": "Three.js · 受 @Zedumoff 的厚涂森林启发，程序自写",
@@ -212,7 +200,6 @@ const DEMOS = [
   {
     "slug": "stone-giant",
     "code": "X17",
-    "categories": ["小游戏", "互动绘本"],
     "title": "石头巨人睡着了",
     "subtitle": "谁来给它上发条",
     "stack": "Three.js · 受 @threejs 展示的作品启发，程序自写",
@@ -227,7 +214,6 @@ const DEMOS = [
   {
     "slug": "hush-castle",
     "code": "X18",
-    "categories": ["小游戏", "互动绘本"],
     "title": "嘘，小王子睡着了",
     "subtitle": "别让小怪兽吵醒他",
     "stack": "Three.js · 受 @sunset_evm 的微缩塔防启发，程序自写",
@@ -242,7 +228,6 @@ const DEMOS = [
   {
     "slug": "hippo-run",
     "code": "X19",
-    "categories": ["小游戏", "互动绘本"],
     "title": "太阳，等等我",
     "subtitle": "小河马追着跑",
     "stack": "Three.js · 受 @jony_palino 的河马跑步动画启发，程序自写",
@@ -257,7 +242,6 @@ const DEMOS = [
   {
     "slug": "paper-fan",
     "code": "X20",
-    "categories": ["互动绘本"],
     "title": "转一转，江南",
     "subtitle": "指尖一拨，小镇就醒",
     "stack": "Three.js · 受 @Rainandust 的唱片机水乡启发，程序自写",
@@ -272,7 +256,6 @@ const DEMOS = [
   {
     "slug": "cloud-shrine",
     "code": "X21",
-    "categories": ["互动绘本"],
     "title": "云上的小神社",
     "subtitle": "小狐狸在等萤火虫回家",
     "stack": "Three.js · 受 @noireservoir 的 Niwa 浮岛启发，程序自写",
@@ -287,7 +270,6 @@ const DEMOS = [
   {
     "slug": "cat-nap",
     "code": "X22",
-    "categories": ["小游戏", "互动绘本"],
     "title": "小猫挤一挤",
     "subtitle": "谁都想睡在太阳底下",
     "stack": "Three.js · 受 @IndieGameJoe 分享的猫咪排座玩法启发，程序自写",
@@ -302,7 +284,6 @@ const DEMOS = [
   {
     "slug": "last-bus",
     "code": "X23",
-    "categories": ["互动绘本"],
     "title": "等末班车",
     "subtitle": "小兔在雪里等妈妈回家",
     "stack": "Three.js · 受 @AnasAbdin 的八色像素画启发，程序自写",
@@ -317,7 +298,6 @@ const DEMOS = [
   {
     "slug": "ember-town",
     "code": "X24",
-    "categories": ["互动绘本"],
     "title": "借一点火",
     "subtitle": "小火龙给每家送火种",
     "stack": "Three.js · 受 @danjan_design 的 Ember Forge 小镇启发，程序自写",
@@ -332,7 +312,6 @@ const DEMOS = [
   {
     "slug": "old-screen",
     "code": "X25",
-    "categories": ["互动绘本"],
     "title": "旧电脑里的小芽",
     "subtitle": "浇浇水，小芽就长高",
     "stack": "Three.js · 受 @eddietree 的复古像素林中场景启发，程序自写",
@@ -347,7 +326,6 @@ const DEMOS = [
   {
     "slug": "snow-pine",
     "code": "X26",
-    "categories": ["互动绘本"],
     "title": "小红鸟和松树",
     "subtitle": "下雪天，小松树来了客人",
     "stack": "Three.js · 受 @madebywild 的水彩树启发，程序自写",
@@ -362,7 +340,6 @@ const DEMOS = [
   {
     "slug": "puddle-hop",
     "code": "X27",
-    "categories": ["互动绘本"],
     "title": "水洼那边",
     "subtitle": "跳进水洼，去灯笼街玩",
     "stack": "Canvas 像素 · 用 OpenPixel 水洼倒影的 MIT 画法",
@@ -377,7 +354,6 @@ const DEMOS = [
   {
     "slug": "pinwheel-wind",
     "code": "X28",
-    "categories": ["互动绘本"],
     "title": "风来了",
     "subtitle": "小刺猬举着风车等风",
     "stack": "Canvas 像素 · 受 SpriteCook 风中像素树教程启发，画面程序自画",
@@ -392,7 +368,6 @@ const DEMOS = [
   {
     "slug": "beech-nest",
     "code": "X29",
-    "categories": ["互动绘本"],
     "title": "鸟妈妈回家",
     "subtitle": "阳光里，小鸟在等妈妈",
     "stack": "Three.js · 受 @threejs 分享的榉林作品启发，程序自写",
@@ -407,7 +382,6 @@ const DEMOS = [
   {
     "slug": "picnic-list",
     "code": "X30",
-    "categories": ["互动绘本"],
     "title": "星期六去野餐",
     "subtitle": "小兔把要带的东西一样样打勾",
     "stack": "网页 · 用 Looseleaf 的 MIT 手绘引擎（Kevin Ngo）",
@@ -422,7 +396,6 @@ const DEMOS = [
   {
     "slug": "sea-giant",
     "code": "X31",
-    "categories": ["互动绘本"],
     "title": "海上的大个子",
     "subtitle": "下雨的夜里，去点亮他的心",
     "stack": "Three.js · 受 @chongdashu 的 Tidebreaker 启发，程序自写",
@@ -437,7 +410,6 @@ const DEMOS = [
   {
     "slug": "star-tunnel",
     "code": "X32",
-    "categories": ["互动绘本"],
     "title": "星星隧道",
     "subtitle": "小熊开着飞船，穿过大圆环回家",
     "stack": "Three.js · 受 @yugen_matuni 的 Keraunos 启发，程序自写",
@@ -452,7 +424,6 @@ const DEMOS = [
   {
     "slug": "snow-angels",
     "code": "X33",
-    "categories": ["互动绘本"],
     "title": "雪地里长出了翅膀",
     "subtitle": "两个小伙伴，在路灯下的雪地里",
     "stack": "Canvas 像素 · 受 @dmitri_builds 的雪天使像素动画启发，程序自写",
@@ -467,7 +438,6 @@ const DEMOS = [
   {
     "slug": "singing-fruit",
     "code": "X34",
-    "categories": ["互动绘本"],
     "title": "一串会唱歌的果子",
     "subtitle": "洞里的水面上，谁在唱歌",
     "stack": "Three.js · 受 @threejs 转发的红光洞窟启发，改成不吓人的果子，程序自写",
@@ -482,7 +452,6 @@ const DEMOS = [
   {
     "slug": "sky-fish",
     "code": "X35",
-    "categories": ["互动绘本"],
     "title": "天上的大鱼",
     "subtitle": "谁还没有睡着呀",
     "stack": "Three.js · 受 @crtvTeknologist 的浮空城市小场景启发，程序自写",
@@ -497,7 +466,6 @@ const DEMOS = [
   {
     "slug": "blossom-tram",
     "code": "X36",
-    "categories": ["互动绘本"],
     "title": "开进花树的电车",
     "subtitle": "车顶上睡着一只小狐狸",
     "stack": "Three.js · 受 @pradeepXkapoor 的高斯泼溅小场景启发，程序自写",
@@ -512,7 +480,6 @@ const DEMOS = [
   {
     "slug": "turtle-house",
     "code": "X37",
-    "categories": ["互动绘本"],
     "title": "驮着家的老乌龟",
     "subtitle": "背上有一扇圆圆的木门",
     "stack": "Three.js · 受 @pradeepXkapoor 的高斯泼溅小场景启发，程序自写",
@@ -527,7 +494,6 @@ const DEMOS = [
   {
     "slug": "dusk-plane",
     "code": "X38",
-    "categories": ["互动绘本"],
     "title": "飞机眨眨眼",
     "subtitle": "雨停了，小桃在巷口等爸爸",
     "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @threejs 转发的雨后小巷启发",
@@ -542,7 +508,6 @@ const DEMOS = [
   {
     "slug": "deer-pond",
     "code": "X39",
-    "categories": ["互动绘本"],
     "title": "圆盘里的小池塘",
     "subtitle": "小鹿每天清早都来这里",
     "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @pradeepXkapoor 的高斯泼溅小场景启发",
@@ -557,7 +522,6 @@ const DEMOS = [
   {
     "slug": "cocoa-window",
     "code": "X40",
-    "categories": ["互动绘本"],
     "title": "对面也有一颗心",
     "subtitle": "小熊和一扇亮着的窗",
     "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @okno_studio 的雪夜窗景启发",
@@ -572,7 +536,6 @@ const DEMOS = [
   {
     "slug": "red-dot",
     "code": "X41",
-    "categories": ["互动绘本"],
     "title": "小红点去哪儿",
     "subtitle": "它想找个地方住下来",
     "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 @notjazii 的动效短片启发",
@@ -587,7 +550,6 @@ const DEMOS = [
   {
     "slug": "fox-face",
     "code": "X42",
-    "categories": ["互动绘本"],
     "title": "小狐狸，看这里",
     "subtitle": "点一点，叫醒它",
     "stack": "WebGL 网格变形 · 插画由 OpenAI 图像模型按文字生成 · 参照 Mesh Avatar Studio 的做法",
@@ -602,7 +564,6 @@ const DEMOS = [
   {
     "slug": "walk-home",
     "code": "X43",
-    "categories": ["互动绘本"],
     "title": "小狗陪我回家",
     "subtitle": "外婆家到我家，一路走回去",
     "stack": "Canvas 2D · 插画由 OpenAI 图像模型按文字生成 · 受 Getting There 互动绘本启发",
@@ -617,7 +578,6 @@ const DEMOS = [
   {
     "slug": "wind-pixel-forest",
     "code": "D14",
-    "categories": ["App"],
     "title": "风中像素林",
     "subtitle": "Directional Gust Pixel Woodland",
     "stack": "Canvas 2D 整数像素渲染 · 有向阵风物理 · Web Audio",
@@ -632,7 +592,6 @@ const DEMOS = [
   {
     "slug": "tide-headland",
     "code": "D08 / D13",
-    "categories": ["App"],
     "title": "候潮 · 岬角观察室",
     "subtitle": "Quiet-Weather Painterly Triptych",
     "stack": "厚涂三联画混合 · 静谧天气叠加 · Web Audio",
@@ -646,17 +605,43 @@ const DEMOS = [
   }
 ];
 
-const categories = { all: '全部', app: 'App', game: '小游戏', book: '互动绘本' };
 const filters = document.getElementById('categories');
+const topic = document.getElementById('topic');
+const skill = document.getElementById('skill');
 const grid = document.getElementById('gallery-grid');
 const lightbox = document.getElementById('lightbox');
+const references = document.getElementById('references');
+const sources = Object.entries(posts);
+const postLink = ([id, [account, title]]) =>
+  `<a href="https://x.com/${account}/status/${id}" target="_blank" rel="noopener">${title} ↗</a>`;
 
 function renderGrid() {
-  const active = Object.hasOwn(categories, location.hash.slice(1)) ? location.hash.slice(1) : 'all';
-  for (const link of filters.children) {
-    link.setAttribute('aria-current', String(link.hash === '#' + active));
-  }
-  const visible = active === 'all' ? DEMOS : DEMOS.filter(d => d.categories.includes(categories[active]));
+  const [key, section, tag] = location.hash.slice(1).split('/');
+  const track = key === 'app' ? 'app' : 'game';
+  const selected = key === 'book' ? 'book' : topics[section]?.[0] === track ? section : '';
+  const options = Object.entries(topics).filter(([, [parent]]) => parent === track);
+  topic.replaceChildren(new Option('全部方向', ''), ...options.map(([id, [, label]]) => new Option(label, id)));
+  topic.value = selected;
+  skill.value = skills[tag] ? tag : '';
+  for (const link of filters.children) link.setAttribute('aria-current', String(link.hash === '#' + track));
+
+  const accepts = (ids, tags) => ids.some(id => selected ? id === selected : topics[id][0] === track)
+    && (!skill.value || tags.includes(skills[skill.value]));
+  const visible = DEMOS.filter(d => {
+    const [, , ids, tags] = works[d.slug];
+    return accepts(ids, tags);
+  });
+  const related = sources.filter(([, [, , id, tags]]) => accepts([id], tags));
+  const gaps = options.filter(([id]) => !selected || id === selected);
+  document.getElementById('results').textContent =
+    `${selected ? topics[selected][2] : tracks[track]} · ${visible.length} 件上架作品 · ${related.length} 条 X 参考`;
+  references.open = !visible.length;
+  references.querySelector('summary').textContent = '查看 X 参考与待补清单';
+  references.querySelector('div').innerHTML = gaps.map(([id, [, name, , priority, gap]]) => {
+    const links = related.filter(([, post]) => post[2] === id);
+    return `<h3>${name}</h3><p>${priority} 待补 · ${gap}</p>
+      <p>${links.map(postLink).join('　') || '当前筛选下暂无 X 参考'}</p>`;
+  }).join('');
   grid.innerHTML = visible.map(d => `
     <article class="folio-card" data-slug="${d.slug}">
       <button type="button" class="plate-btn" data-preview="${d.slug}" aria-label="预览 ${d.title}">
@@ -665,12 +650,13 @@ function renderGrid() {
       <div class="card-body">
         <div class="card-kicker-row">
           <span class="card-code">${d.code}</span>
-          <span class="card-wave">${d.categories.join(' · ')}</span>
+          <span class="card-wave">${works[d.slug][2].filter(id => topics[id][0] === track).map(id => topics[id][1]).join(' · ')}</span>
         </div>
         <h2 class="card-title">${d.title}</h2>
         <p class="card-subtitle">${d.subtitle}</p>
         <p class="card-desc">${d.summary}</p>
         <p class="card-stack">${d.stack}</p>
+        <p class="skill-tags">${works[d.slug][3].join("　")}</p>
         <div class="card-actions">
           <a class="btn-primary" href="${d.href}" target="_blank" rel="noopener">启动体验 ↗</a>
           <button type="button" class="btn-secondary" data-preview="${d.slug}">详情预览</button>
@@ -683,7 +669,7 @@ function renderGrid() {
 function openLightbox(slug) {
   const d = DEMOS.find(x => x.slug === slug);
   if (!d) return;
-  document.getElementById('lb-kicker').textContent = `${d.code} · ${d.categories.join(' · ')} · ${d.stack}`;
+  document.getElementById('lb-kicker').textContent = `${d.code} · ${works[slug][2].map(id => topics[id][1]).join(' · ')} · ${d.stack}`;
   document.getElementById('lb-title').textContent = `${d.title} — ${d.subtitle}`;
   const img = document.getElementById('lb-img');
   img.src = d.thumb;
@@ -694,6 +680,8 @@ function openLightbox(slug) {
   document.getElementById('lb-cmd').textContent = d.testCmd;
   document.getElementById('lb-readme').href = d.readme;
   document.getElementById('lb-launch').href = d.href;
+  const links = sources.filter(([, post]) => post[4].includes(slug));
+  document.getElementById('lb-references').innerHTML = links.length ? 'X 来源与参考 · ' + links.map(postLink).join('　') : '';
   lightbox.hidden = false;
 }
 
@@ -714,9 +702,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeModals();
 });
 
-for (const [key, label] of Object.entries(categories)) {
-  const count = key === 'all' ? DEMOS.length : DEMOS.filter(d => d.categories.includes(label)).length;
-  filters.insertAdjacentHTML('beforeend', `<a class="pill" href="#${key}">${label} ${count}</a>`);
+for (const [key, label] of Object.entries(tracks)) {
+  filters.insertAdjacentHTML('beforeend', `<a class="pill" href="#${key}">${label}</a>`);
 }
+skill.add(new Option('全部标签', ''));
+skills.forEach((label, index) => skill.add(new Option(label, index)));
+topic.onchange = skill.onchange = () => {
+  const track = filters.querySelector('[aria-current="true"]').hash;
+  location.hash = track + '/' + topic.value + (skill.value ? '/' + skill.value : '');
+};
 window.addEventListener('hashchange', renderGrid);
 renderGrid();

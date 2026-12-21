@@ -12,13 +12,21 @@
       <div class="masthead-kicker">INTERESTING DEMOS</div>
       <h1>有意思的 Demo</h1>
       <p class="masthead-lead">
-        把 X 上有意思的作品一个个做出来。点开就能玩，手机、电脑都行。
+        按开发任务找作品，打开预览查看操作、技术和参考来源。
       </p>
-      <nav id="categories" class="filter-pills" aria-label="按作品类型筛选"></nav>
+      <div class="library-nav">
+        <nav id="categories" class="filter-pills" aria-label="开发方向"></nav>
+        <label>细分方向 <select id="topic"></select></label>
+        <label>共用能力 <select id="skill"></select></label>
+      </div>
     </div>
   </header>
 
   <main class="gallery-main">
+    <div class="library-info">
+      <p id="results" role="status"></p>
+      <details id="references"><summary></summary><div></div></details>
+    </div>
     <section id="gallery-grid" class="gallery-grid" aria-label="作品目录"></section>
   </main>
 
@@ -40,6 +48,7 @@
       <div class="modal-body">
         <img id="lb-img" class="lb-image" alt="">
         <p id="lb-summary" class="lb-summary"></p>
+        <div id="lb-references"></div>
         <div class="lb-meta">
           <div><strong>交互操作：</strong><span id="lb-controls"></span></div>
           <div><strong>实测验证：</strong><span id="lb-metrics"></span></div>
