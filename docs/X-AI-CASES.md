@@ -2,7 +2,24 @@
 
 [按 App 开发和游戏开发查找](X-BY-USE.md) · [按文件查视频](REFERENCE-VIDEOS.md)
 
-本页保留历次 223 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 226 条。
+本页保留历次 233 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 236 条。
+
+## 2026-12-21 十项在线实测
+
+补查上轮未新增案例的 [10 个方向](GAPS.md)，含 App 4 项和游戏 6 项。每项均实际操作作者提供的网页。[本机视频](REFERENCE-VIDEOS.md#2026-12-21-十项实测视频)搜 `-trial-`，录像来自 X 原帖，实测结果单列。日期为 2026 年北京时间。模型与分工按作者说明，未从托管域名推断模型。
+
+| 方向 | 发布 | X 原帖与在线入口 | 桌面实测与待验证项 |
+| --- | --- | --- | --- |
+| P1 音效与音乐 | 12-20 | [Brain Riot with OIIA 节奏演奏 · 未注明模型](https://x.com/CChang9909/status/2134563546742878481) · [在线体验](https://brain-riot-with-oiia.crystal323.chatgpt.site/) | 选择我來彈，按 D D D F D 后显示 5 / 154 并提示下一键 D。验证了按键与谱面反馈，未验证听感及分层配乐。 |
+| P1 关卡与成长 | 11-05 | [10 Seconds to Live 时间循环解谜 · 作者称 AI 制作，未注明版本](https://x.com/0x_mott/status/2118017334598124009) · [在线体验](https://10-seconds-to-live-kennethprintings-5733.vercel.app/) | 进入 21 关中的第一关，移动后按 R 回溯，倒计时重置、回声从 0 变为 1 并进入第二轮。未实测连续三关和存档恢复。 |
+| P1 角色与动画 | 12-21 | [MicroDuck 滑板跳跃与空中特技 · Astra 6.3](https://x.com/asub927/status/2134876932911305030) · [在线体验](https://microduck.ribbedglove1024.chatgpt.site/) | 从 Quick play 进入 Turbo Skatepark。推进、跳跃并按 F，看到碰撞提示，随后在 55 米处显示 1/2 特技、650 分。未测战斗受击中断。 |
+| P0 UI 视觉设计 | 12-15 | [Nitro UI Kit 主题切换 · 未注明模型](https://x.com/NekenaRayane/status/2132554970406723970) · [在线体验](https://nitro-ui-kit.dev) | 在组件库网站把 Theme 从 System 改为 Dark、Light，再恢复 System，逐次确认选中值。原生动态字号和禁用态仍待联测。 |
+| P1 情绪与氛围 | 11-22 | [Pocket World 冬日篝火 · 未注明模型](https://x.com/cipherwrk/status/2124465696025547212) · [在线体验](https://pocket-world1.vercel.app/) | 从夏日晴天下午切换至冬季，选择降雪与篝火机位，确认 Winter、Snow、Bonfire 生效。未测助眠定时、后台恢复或耗电。 |
+| P1 AI 与角色陪伴 | 12-21 | [Anderswelt 角色语速与表情 · Astra 6.3 搭建](https://x.com/BenitodiLorenzo/status/2134761108313698448) · [在线体验](https://anderswelt-schamanenfeuer.equallyric132.chatgpt.site/) | 在 Voice & movement 将语速和口型幅度从 100% 调至 95%，关闭呼吸与视线后全部恢复。未开麦，打断、离线文字与记忆管理未验证。 |
+| P1 数据与信息展示 | 12-10 | [Arc 基准数据下钻 · Neon 与 Opus 用于实验](https://x.com/gauravisnotme/status/2130748996767699362) · [在线体验](https://gauravjain14.github.io/inference-autoresearch/) | 进入 Benchmarks，筛选 Qwen4 后从 9 项变成 4 项，图表切换至表格，再返回图表打开 Sparse attention 的延迟明细。未验证日期范围与空结果。帖文未说明前端制作模型。 |
+| P1 镜头与运镜 | 12-21 | [ÁMBAR 城市与灯船运镜 · GPT-6.3](https://x.com/xyzpixels/status/2134860610647298402) · [在线体验](https://t9t9.github.io/Ambar/?lang=en) | 从 Golden Bridge 的角色视角按 T 进入城市巡游，B 切换灯船，再按 B 返回桥面。未验证障碍物避让。 |
+| P1 互动叙事与绘本 | 12-21 | [Last Commit 选章与续读 · Astra 6.3 用于预告片](https://x.com/Shuyang9/status/2134713385057190123) · [在线体验](https://shuyangl.com/last-commit/en/) | 从五章目录选第二章 Signal，按 B 打开剧情消息，刷新后选择 Continue 回到第二章并看到消息提示。尚未对照不同分支的存档。游戏本体制作模型未注明。 |
+| P0 操作与手感 | 12-14 | [月蚀东京 突进斩与冷却 · Fable 5.2 初版，Astra 6.3 重制](https://x.com/shimao0114/status/2132393786018038029) · [在线体验](https://eclipse-tokyo-afterglow.funnypenny1.chatgpt.site/) | 从操作指南进入 Quick Start，在东京湾按 E 突进、J 斩击，观察到 E 显示 6.5 秒冷却。未验证输入缓冲、加速度和命中停顿联调。 |
 
 ## 2026-12-21 交互复查
 

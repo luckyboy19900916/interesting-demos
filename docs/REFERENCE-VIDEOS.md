@@ -214,3 +214,22 @@
 | [Mechanized Wonder 菜单与设置 · 未注明模型](https://x.com/lycaFenrir/status/2134667656225784302) | `P2-review-hud-lycaFenrir-2134667656225784302-2134666047420801024.mp4` | 44.6 | 1280×720 | 5.5 | `e731b84a13a9ac192ef0d4ed1b0f7d65ec2ccce1ddc6dc90ea71457b9910e4b1` |
 | [多人地图部署与在线对局 · Astra 6.3](https://x.com/ctnicholasdev/status/2133212898059301289) | `P2-review-engine-ctnicholasdev-2133212898059301289-2133212874155945984.mp4` | 25.9 | 1080×720 | 2.9 | `345f047fa2fdc894f9df35ace218b26995bf0aadccf79233e1e44cf834accb56` |
 | [Sundown 航行天气与昼夜变化 · Astra 6.3](https://x.com/itsfazley/status/2133952219859070995) | `P1-review-fx-itsfazley-2133952219859070995-2133883688845029376.mp4` | 48.7 | 1304×720 | 12.6 | `919e316d500025058424a2d657d8c1068011b5a690a30ee4a6025e16b9490300` |
+
+## 2026-12-21 十项实测视频
+
+[原帖与在线实测](X-AI-CASES.md#2026-12-21-十项在线实测) · [开发分类](X-BY-USE.md)
+
+新增 10 段原帖视频，位于 `demo-references/interesting-demos-x-20261221/`，仅供本机参考，未取得再分发授权。
+
+| X 参考 | 文件名 | 秒 | 尺寸 | MiB | SHA-256 |
+| --- | --- | ---: | --- | ---: | --- |
+| [Brain Riot with OIIA 节奏演奏 · 未注明模型](https://x.com/CChang9909/status/2134563546742878481) | `P1-trial-sound-CChang9909-2134563546742878481-2134563441268674560.mp4` | 73.6 | 1280×720 | 12.8 | `057b0f1ba55165f5dc9695ad511a3b4578e56e2ca78d63c6c4a8a05b28accf9f` |
+| [10 Seconds to Live 时间循环解谜 · 作者称 AI 制作，未注明版本](https://x.com/0x_mott/status/2118017334598124009) | `P1-trial-level-0x_mott-2118017334598124009-2118016487327662080.mp4` | 20.7 | 1490×720 | 1.1 | `b22dc14e22623a08153aa7d8193bc132771b92fdcaf5382a22abe592f44e4694` |
+| [MicroDuck 滑板跳跃与空中特技 · Astra 6.3](https://x.com/asub927/status/2134876932911305030) | `P1-trial-character-asub927-2134876932911305030-2134875673122488320.mp4` | 58.2 | 1280×720 | 12.4 | `4fdea12712d92c50004123f1ea3c9a830a561fdd54972f3b303a232822b233ca` |
+| [Nitro UI Kit 主题切换 · 未注明模型](https://x.com/NekenaRayane/status/2132554970406723970) | `P0-trial-ui-NekenaRayane-2132554970406723970-2132554871488323585.mp4` | 27.4 | 1280×720 | 1.1 | `4ade71d58a59c3695551b5da8f2ce07b7b2f09ac6863e32a9df2010bfc5f8913` |
+| [Pocket World 冬日篝火 · 未注明模型](https://x.com/cipherwrk/status/2124465696025547212) | `P1-trial-mood-cipherwrk-2124465696025547212-2124465581118337024.mp4` | 58.7 | 1452×720 | 10.8 | `20874e4db83fd8682680d54e2ad9354eecf6926965720e9f95efdf383a73be2b` |
+| [Anderswelt 角色语速与表情 · Astra 6.3 搭建](https://x.com/BenitodiLorenzo/status/2134761108313698448) | `P1-trial-companion-BenitodiLorenzo-2134761108313698448-2134760699515564032.mp4` | 94.0 | 1338×720 | 8.5 | `2d27d58bedbc1bfe3266a230f12fa591b5b91aa8a4d91487bd9ac8f6c0ad0b9c` |
+| [Arc 基准数据下钻 · Neon 与 Opus 用于实验](https://x.com/gauravisnotme/status/2130748996767699362) | `P1-trial-data-gauravisnotme-2130748996767699362-2130748970943361024.mp4` | 52.5 | 1280×720 | 1.8 | `e03cbd570efc3dbfcbafe7d8f070dfa1780a6ed0c3926765bddfb607f8ba2c10` |
+| [ÁMBAR 城市与灯船运镜 · GPT-6.3](https://x.com/xyzpixels/status/2134860610647298402) | `P1-trial-camera-xyzpixels-2134860610647298402-2134860401963839488.mp4` | 20.0 | 1280×720 | 5.0 | `60c40db52c5cdb659d8360d419871d89a3e459d8d40575acf53dd51870bcf899` |
+| [Last Commit 选章与续读 · Astra 6.3 用于预告片](https://x.com/Shuyang9/status/2134713385057190123) | `P1-trial-book-Shuyang9-2134713385057190123-2134713173425225728.mp4` | 18.0 | 320×568 | 1.0 | `d8f4b687478977cd11dff77f00a4b5b324164df28ac1d9d0dbd1b212400ec12b` |
+| [月蚀东京 突进斩与冷却 · Fable 5.2 初版，Astra 6.3 重制](https://x.com/shimao0114/status/2132393786018038029) | `P0-trial-feel-shimao0114-2132393786018038029-2132393254075428865.mp4` | 35.7 | 1280×720 | 8.3 | `d71d28a288e52f52413f725cac681fd017eb2ed2695efe46a666745fdff2b777` |
