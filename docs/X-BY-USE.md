@@ -2,7 +2,7 @@
 
 [App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
 
-53 个 Demo 目录，43 件上架。共 201 条 X 帖、119 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
+53 个 Demo 目录，43 件上架。共 215 条 X 帖、133 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
 
 同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。只有展厅里的作品提供试玩，缺少原帖时保留上游链接。
 
@@ -163,6 +163,9 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [HanziPeek 锁屏查词 · 未注明模型 · @graceglabs](https://x.com/graceglabs/status/2134212505207795926) | — | 技术实现 | `P2-device-graceglabs-2134212505207795926-2134212475742724096.mp4` |
+| [Aivi 睡眠组件与实时活动 · 未注明模型 · @getaivi](https://x.com/getaivi/status/2134661595879907331) | — | 技术实现 | `P2-device-getaivi-2134661595879907331-2134661579018784769.mp4` |
+| [AirTap 双屏壁纸设置 · Fable 5.2 与 Astra 6.3 操作对照 · @onAirTap](https://x.com/onAirTap/status/2133611591086096822) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-device-onAirTap-2133611591086096822-2133611566264180736.mp4` |
 | [跨腕端辅助交互 · @Muse](https://x.com/Muse/status/2119919277692383330) | — | 技术实现 | — |
 
 ### 完整产品流程
@@ -173,6 +176,9 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Stripe 订阅报告与取消 · Opus 5.5 与 GPT-6.2 Sol · @EnvolDev](https://x.com/EnvolDev/status/2132614109124599902) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-flow-EnvolDev-2132614109124599902-2132506016533426176.mp4` |
+| [Focuster 日历接入与首条任务 · Astra 6.3 重做，Opus 5.5 参与前版 · @hexsprite](https://x.com/hexsprite/status/2133201227987259823) | — | AI 制作流程 · 动画制作 | `P2-flow-hexsprite-2133201227987259823-2133065244356329472.mp4` |
+| [Expo 登录校验与个人资料 · 未注明模型 · @PythoSalaf](https://x.com/PythoSalaf/status/2124621167063634104) | — | 动画制作 · 技术实现 · 工程质量 | `P2-flow-PythoSalaf-2124621167063634104-2124620658529165312.mp4` |
 | [现代 Web 技能指导 · @don_tech1](https://x.com/don_tech1/status/2121060480714469728) | — | 工程质量 · 技术实现 | — |
 | [手机指令分派开发代理 · @showheyohtaki](https://x.com/showheyohtaki/status/2117086292022309161) | — | 工程质量 · 技术实现 · AI 制作流程 | — |
 | [桌面代理远程开发 · @antigravity](https://x.com/antigravity/status/2123476398601908551) | — | 工程质量 · 技术实现 · AI 制作流程 | — |
@@ -368,7 +374,12 @@
 
 **已下架**　[苔桥守望](../demos/mossbridge-watch/README.md) · [穿谷巡检](../demos/canyon-inspection/README.md)
 
-暂无以此为主要用途的 X 参考。
+| X 参考 | 相关作品 | 共用标签 | 本机视频 |
+| --- | --- | --- | --- |
+| [塔防建造、升级与结算 · Opus 5.5 · @artificialgent](https://x.com/artificialgent/status/2131159677245517849) | — | 美术资产 · AI 制作流程 · 技术实现 | `P2-hud-artificialgent-2131159677245517849-2131159518243336192.mp4` |
+| [四款 Claude 塔防布局对照 · 含 Opus 5.5 和 Fable 5.2 · @Web3Sadiia](https://x.com/Web3Sadiia/status/2134270157358825792) | — | 美术资产 · AI 制作流程 | `P2-hud-Web3Sadiia-2134270157358825792-2134270134873374720.mp4` |
+| [塔防与生存游戏的状态栏 · Fable 5.2 与 Astra 6.3 · @AdamHoltererer](https://x.com/AdamHoltererer/status/2132161766297640992) | — | 美术资产 · AI 制作流程 | `P2-hud-AdamHoltererer-2132161766297640992-2132161719682125824.mp4` |
+| [法术背包拖放排序 · 未注明模型 · @StormIsleProduc](https://x.com/StormIsleProduc/status/2126239667955851311) | — | 技术实现 | `P2-hud-StormIsleProduc-2126239667955851311-2126239639807905792.mp4` |
 
 ### 互动叙事与绘本
 
@@ -409,6 +420,10 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [HELIOS STATION 浏览器实景运行 · Gemini Helium · @ai_for_success](https://x.com/ai_for_success/status/2133966732952043903) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-engine-ai_for_success-2133966732952043903-2133966560012500998.mp4` |
+| [Ridge of Fate 从轨道到地面 · Opus 5.5 与 Astra 6.3 · @Korivash](https://x.com/Korivash/status/2133067365868827095) | — | AI 制作流程 · 技术实现 | `P2-engine-Korivash-2133067365868827095-2133067163850158080.mp4` |
+| [THE IRONY 场景内存档终端 · 未注明模型 · @IRONY_the_game](https://x.com/IRONY_the_game/status/2132554396475203629) | — | 美术资产 · 技术实现 | `P2-engine-IRONY_the_game-2132554396475203629-2132554118556426240.mp4` |
+| [Steam Deck 云存档测试中的档案选择 · 未注明模型 · @ReSpin_Game](https://x.com/ReSpin_Game/status/2134242893443338592) | — | 技术实现 · 工程质量 | `P2-engine-ReSpin_Game-2134242893443338592-2134242145481428992.mp4` |
 | [Fable 游戏制作案例 · @BilalGreyrat](https://x.com/BilalGreyrat/status/2122022106653147253) | — | 技术实现 · 工程质量 | — |
 | [游戏开发 Skills 候选目录 · @awe0_io](https://x.com/awe0_io/status/2125406446187843953) | — | 技术实现 · 工程质量 | — |
 | [Tidebreaker 分阶段做游戏 · @chongdashu](https://x.com/chongdashu/status/2109452512160039063) | [海上的大个子](../demos/sea-giant/README.md) · [雾里航路](../demos/fog-harbour/README.md) | 技术实现 · 工程质量 | — |

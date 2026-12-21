@@ -171,3 +171,26 @@
 | [像素视觉小说的对白与换景 · Fable 5.2](https://x.com/cryptowluha/status/2128612954425942030) | `P1-book-cryptowluha-2128612954425942030-2128609445538050048.mp4` | 42.2 | 1920×1080 | 26.0 | `d2ff4ee4a4035b992774305dacdcc7fb59f0cd443b2a011f3de5353e9762da0e` |
 | [圣诞雪景球音乐盒 · Gemini Helium](https://x.com/devloperhs/status/2134358495701143691) | `P1-sound-devloperhs-2134358495701143691-2134358349567401984.mp4` | 56.4 | 1920×1080 | 61.1 | `0456249b99569c1541182e73c58eb6a24a64d4ce0e6b4a1dec4fd6bf55d3e99b` |
 | [OpenPiano 钢琴演奏 · Opus 5.5](https://x.com/juanbeniteza/status/2133568659427590447) | `P1-sound-juanbeniteza-2133568659427590447-2133568616209530880.mp4` | 21.5 | 1280×720 | 2.1 | `266387bd46f2b2f05702976abd05f603544841b625443f1f01e85415b0d35355` |
+
+## 2026-12-21 P2 专项视频
+
+[检索记录与观察点](X-AI-CASES.md#2026-12-21-p2-专项检索) · [开发分类](X-BY-USE.md)
+
+新增 14 段，保存在 `demo-references/interesting-demos-x-20261221/`。每帖一段，仅供本机参考，未取得再分发授权。
+
+| X 参考 | 文件名 | 秒 | 尺寸 | MiB | SHA-256 |
+| --- | --- | ---: | --- | ---: | --- |
+| [HanziPeek 锁屏查词 · 未注明模型](https://x.com/graceglabs/status/2134212505207795926) | `P2-device-graceglabs-2134212505207795926-2134212475742724096.mp4` | 15.0 | 480×852 | 0.5 | `faf31677f8ce4bc8cef7a083fbcfc1ae167ad2a0fe84056e5ed9d4af4a2f7b2d` |
+| [Aivi 睡眠组件与实时活动 · 未注明模型](https://x.com/getaivi/status/2134661595879907331) | `P2-device-getaivi-2134661595879907331-2134661579018784769.mp4` | 48.8 | 720×720 | 1.4 | `008129b12c4b69420319e7e12bf975e30da42eeaba4e54aa1067b76ec21fc042` |
+| [AirTap 双屏壁纸设置 · Fable 5.2 与 Astra 6.3 操作对照](https://x.com/onAirTap/status/2133611591086096822) | `P2-device-onAirTap-2133611591086096822-2133611566264180736.mp4` | 60.0 | 480×852 | 2.6 | `9dbc30c4ba5a540b11b3d28ec9ab4c0eee77d282756bf751ca5dbe5b5f78d61c` |
+| [Stripe 订阅报告与取消 · Opus 5.5 与 GPT-6.2 Sol](https://x.com/EnvolDev/status/2132614109124599902) | `P2-flow-EnvolDev-2132614109124599902-2132506016533426176.mp4` | 20.0 | 810×720 | 0.4 | `6576f345e984def8c727e34d43310e9905bcbdd407331c1401030220d74189f4` |
+| [Focuster 日历接入与首条任务 · Astra 6.3 重做，Opus 5.5 参与前版](https://x.com/hexsprite/status/2133201227987259823) | `P2-flow-hexsprite-2133201227987259823-2133065244356329472.mp4` | 26.7 | 960×720 | 1.2 | `2a913b26da228e64d71d2dd9ac6f9bf15a559636e599721a0f475050e12b6c0c` |
+| [Expo 登录校验与个人资料 · 未注明模型](https://x.com/PythoSalaf/status/2124621167063634104) | `P2-flow-PythoSalaf-2124621167063634104-2124620658529165312.mp4` | 200.3 | 1372×720 | 13.4 | `21c3acef8291e4f90338da6517eca1869aeafb600929cd243914eb73902e3b20` |
+| [塔防建造、升级与结算 · Opus 5.5](https://x.com/artificialgent/status/2131159677245517849) | `P2-hud-artificialgent-2131159677245517849-2131159518243336192.mp4` | 25.0 | 1280×720 | 3.6 | `aa3c72175270afc9da705933a39d662aeea78167303820ac99c79b423dda65b8` |
+| [四款 Claude 塔防布局对照 · 含 Opus 5.5 和 Fable 5.2](https://x.com/Web3Sadiia/status/2134270157358825792) | `P2-hud-Web3Sadiia-2134270157358825792-2134270134873374720.mp4` | 12.0 | 720×960 | 1.4 | `6d1227e2bb83f9012e14de56b24b9fd608756ba429635ad95f56fa96c0b2d591` |
+| [塔防与生存游戏的状态栏 · Fable 5.2 与 Astra 6.3](https://x.com/AdamHoltererer/status/2132161766297640992) | `P2-hud-AdamHoltererer-2132161766297640992-2132161719682125824.mp4` | 48.1 | 720×900 | 3.5 | `92dc59b091d2c3d23d131f14dcb08136bb286172ef6261dba175bc28a9af7355` |
+| [法术背包拖放排序 · 未注明模型](https://x.com/StormIsleProduc/status/2126239667955851311) | `P2-hud-StormIsleProduc-2126239667955851311-2126239639807905792.mp4` | 25.0 | 1058×610 | 1.9 | `9c1493035453de823ba9058889ba97277b6349e7f7a815cc32a05efb099e0812` |
+| [HELIOS STATION 浏览器实景运行 · Gemini Helium](https://x.com/ai_for_success/status/2133966732952043903) | `P2-engine-ai_for_success-2133966732952043903-2133966560012500998.mp4` | 35.5 | 1280×720 | 9.4 | `3402a48cc26377be3f75afac67367bc164b99822dc459068a90fc22eda150d43` |
+| [Ridge of Fate 从轨道到地面 · Opus 5.5 与 Astra 6.3](https://x.com/Korivash/status/2133067365868827095) | `P2-engine-Korivash-2133067365868827095-2133067163850158080.mp4` | 151.5 | 1280×720 | 28.8 | `b2bb577cc49c9c48ed3019a0f9d86b125201139a5c88895d7e8d05e19c26c364` |
+| [THE IRONY 场景内存档终端 · 未注明模型](https://x.com/IRONY_the_game/status/2132554396475203629) | `P2-engine-IRONY_the_game-2132554396475203629-2132554118556426240.mp4` | 15.3 | 1280×720 | 1.2 | `902728b35f19c6ab592d6722bc4f8888366e0204125ca38db650b2c847a82cfa` |
+| [Steam Deck 云存档测试中的档案选择 · 未注明模型](https://x.com/ReSpin_Game/status/2134242893443338592) | `P2-engine-ReSpin_Game-2134242893443338592-2134242145481428992.mp4` | 22.1 | 480×852 | 0.8 | `950523be5d18e06e15654f248ce9bc9bb1d25d7b9b8651965d2c34041f22517e` |
