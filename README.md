@@ -13,28 +13,36 @@
 
 ## 展厅里的作品
 
+启动后可在展厅顶部筛选，地址末尾的 `#app`、`#game`、`#book` 可直接打开对应分类。43 件作品按体验方式打标签，同一件可以出现在多个分类中。
+
+- **App · 4 件**　用《唱片小镇》《水琴》作曲、弹奏，或在《风中像素林》《候潮》里调风、看海。
+- **小游戏 · 10 件**　有具体操作目标，比如抓娃娃、摆放小猫、滑冰绕圈或找回齿轮。
+- **互动绘本 · 41 件**　用动作推进故事，包含上面部分能玩、能创作的绘本。
+
+[按 App、游戏和绘本查 X 参考](docs/X-BY-USE.md) · [参考视频与校验值](docs/REFERENCE-VIDEOS.md)
+
 | 作品 | 预览 | 分组 | 技术 | 入口 |
 | --- | --- | --- | --- | --- |
 | [红叶找春天](./demos/red-leaf-spring/README.md) | <img src="./demos/red-leaf-spring/preview.jpg" width="160" alt="红叶找春天"> | 互动绘本 | Three.js · 纸艺世界来自 Papertrails（MIT） | [启动页面](./demos/red-leaf-spring/index.html) · [说明](./demos/red-leaf-spring/README.md) |
 | [独钓寒江雪](./demos/snow-river/README.md) | <img src="./demos/snow-river/preview.jpg" width="160" alt="独钓寒江雪"> | 互动绘本 | Three.js · 受 @gofelixpy 的作品启发 | [启动页面](./demos/snow-river/index.html) · [说明](./demos/snow-river/README.md) |
-| [走进秋天](./demos/autumn-walk/README.md) | <img src="./demos/autumn-walk/preview.jpg" width="160" alt="走进秋天"> | 互动绘本 | Three.js · 受 @rewind02 的作品启发 | [启动页面](./demos/autumn-walk/index.html) · [说明](./demos/autumn-walk/README.md) |
-| [水琴](./demos/water-koto/README.md) | <img src="./demos/water-koto/preview.jpg" width="160" alt="水琴"> | 互动绘本 | Three.js · 受 @KanaWorks_AI 的作品启发 | [启动页面](./demos/water-koto/index.html) · [说明](./demos/water-koto/README.md) |
-| [唱片小镇](./demos/record-town/README.md) | <img src="./demos/record-town/preview.jpg" width="160" alt="唱片小镇"> | 互动绘本 | Three.js · 受 @Rainandust 的作品启发 | [启动页面](./demos/record-town/index.html) · [说明](./demos/record-town/README.md) |
-| [雨夜便利店](./demos/rain-store/README.md) | <img src="./demos/rain-store/preview.jpg" width="160" alt="雨夜便利店"> | 互动绘本 | Three.js · 受 @BilalGreyrat 的作品启发 | [启动页面](./demos/rain-store/index.html) · [说明](./demos/rain-store/README.md) |
+| [走进秋天](./demos/autumn-walk/README.md) | <img src="./demos/autumn-walk/preview.jpg" width="160" alt="走进秋天"> | 小游戏 · 互动绘本 | Three.js · 受 @rewind02 的作品启发 | [启动页面](./demos/autumn-walk/index.html) · [说明](./demos/autumn-walk/README.md) |
+| [水琴](./demos/water-koto/README.md) | <img src="./demos/water-koto/preview.jpg" width="160" alt="水琴"> | App · 互动绘本 | Three.js · 受 @KanaWorks_AI 的作品启发 | [启动页面](./demos/water-koto/index.html) · [说明](./demos/water-koto/README.md) |
+| [唱片小镇](./demos/record-town/README.md) | <img src="./demos/record-town/preview.jpg" width="160" alt="唱片小镇"> | App · 互动绘本 | Three.js · 受 @Rainandust 的作品启发 | [启动页面](./demos/record-town/index.html) · [说明](./demos/record-town/README.md) |
+| [雨夜便利店](./demos/rain-store/README.md) | <img src="./demos/rain-store/preview.jpg" width="160" alt="雨夜便利店"> | 小游戏 · 互动绘本 | Three.js · 受 @BilalGreyrat 的作品启发 | [启动页面](./demos/rain-store/index.html) · [说明](./demos/rain-store/README.md) |
 | [末班地铁](./demos/last-train/README.md) | <img src="./demos/last-train/preview.jpg" width="160" alt="末班地铁"> | 互动绘本 | Three.js · 受 @diegocabezas01 的作品启发 | [启动页面](./demos/last-train/index.html) · [说明](./demos/last-train/README.md) |
-| [星光游戏厅](./demos/neon-arcade/README.md) | <img src="./demos/neon-arcade/preview.jpg" width="160" alt="星光游戏厅"> | 互动绘本 | Three.js · 受 @teddyaisi 的作品启发 | [启动页面](./demos/neon-arcade/index.html) · [说明](./demos/neon-arcade/README.md) |
-| [月亮船](./demos/moon-boat/README.md) | <img src="./demos/moon-boat/preview.jpg" width="160" alt="月亮船"> | 互动绘本 | Three.js · 受 JungleSilicon 的作品启发 | [启动页面](./demos/moon-boat/index.html) · [说明](./demos/moon-boat/README.md) |
-| [冰上的灯](./demos/ice-lantern/README.md) | <img src="./demos/ice-lantern/preview.jpg" width="160" alt="冰上的灯"> | 互动绘本 | Three.js · 受 @Ravine_Studios 的作品启发 | [启动页面](./demos/ice-lantern/index.html) · [说明](./demos/ice-lantern/README.md) |
+| [星光游戏厅](./demos/neon-arcade/README.md) | <img src="./demos/neon-arcade/preview.jpg" width="160" alt="星光游戏厅"> | 小游戏 · 互动绘本 | Three.js · 受 @teddyaisi 的作品启发 | [启动页面](./demos/neon-arcade/index.html) · [说明](./demos/neon-arcade/README.md) |
+| [月亮船](./demos/moon-boat/README.md) | <img src="./demos/moon-boat/preview.jpg" width="160" alt="月亮船"> | 小游戏 · 互动绘本 | Three.js · 受 JungleSilicon 的作品启发 | [启动页面](./demos/moon-boat/index.html) · [说明](./demos/moon-boat/README.md) |
+| [冰上的灯](./demos/ice-lantern/README.md) | <img src="./demos/ice-lantern/preview.jpg" width="160" alt="冰上的灯"> | 小游戏 · 互动绘本 | Three.js · 受 @Ravine_Studios 的作品启发 | [启动页面](./demos/ice-lantern/index.html) · [说明](./demos/ice-lantern/README.md) |
 | [摇一摇](./demos/snow-globe/README.md) | <img src="./demos/snow-globe/preview.jpg" width="160" alt="摇一摇"> | 互动绘本 | Three.js · 受 @threejs 转发 的作品启发 | [启动页面](./demos/snow-globe/index.html) · [说明](./demos/snow-globe/README.md) |
 | [火星游乐场](./demos/mars-playground/README.md) | <img src="./demos/mars-playground/preview.jpg" width="160" alt="火星游乐场"> | 互动绘本 | Three.js · 受 @apekshik 的作品启发 | [启动页面](./demos/mars-playground/index.html) · [说明](./demos/mars-playground/README.md) |
 | [小蜗牛的星球](./demos/moss-ball/README.md) | <img src="./demos/moss-ball/preview.jpg" width="160" alt="小蜗牛的星球"> | 互动绘本 | Three.js · 受 @cfenghub 的作品启发 | [启动页面](./demos/moss-ball/index.html) · [说明](./demos/moss-ball/README.md) |
-| [五桶蜂蜜](./demos/honey-path/README.md) | <img src="./demos/honey-path/preview.jpg" width="160" alt="五桶蜂蜜"> | 互动绘本 | Three.js · 受 @Zedumoff 的作品启发 | [启动页面](./demos/honey-path/index.html) · [说明](./demos/honey-path/README.md) |
-| [石头巨人睡着了](./demos/stone-giant/README.md) | <img src="./demos/stone-giant/preview.jpg" width="160" alt="石头巨人睡着了"> | 互动绘本 | Three.js · 受 @threejs 展示的作品启发 | [启动页面](./demos/stone-giant/index.html) · [说明](./demos/stone-giant/README.md) |
-| [嘘，小王子睡着了](./demos/hush-castle/README.md) | <img src="./demos/hush-castle/preview.jpg" width="160" alt="嘘，小王子睡着了"> | 互动绘本 | Three.js · 受 @sunset_evm 的微缩塔防启发 | [启动页面](./demos/hush-castle/index.html) · [说明](./demos/hush-castle/README.md) |
-| [太阳，等等我](./demos/hippo-run/README.md) | <img src="./demos/hippo-run/preview.jpg" width="160" alt="太阳，等等我"> | 互动绘本 | Three.js · 受 @jony_palino 的河马跑步动画启发 | [启动页面](./demos/hippo-run/index.html) · [说明](./demos/hippo-run/README.md) |
+| [五桶蜂蜜](./demos/honey-path/README.md) | <img src="./demos/honey-path/preview.jpg" width="160" alt="五桶蜂蜜"> | 小游戏 · 互动绘本 | Three.js · 受 @Zedumoff 的作品启发 | [启动页面](./demos/honey-path/index.html) · [说明](./demos/honey-path/README.md) |
+| [石头巨人睡着了](./demos/stone-giant/README.md) | <img src="./demos/stone-giant/preview.jpg" width="160" alt="石头巨人睡着了"> | 小游戏 · 互动绘本 | Three.js · 受 @threejs 展示的作品启发 | [启动页面](./demos/stone-giant/index.html) · [说明](./demos/stone-giant/README.md) |
+| [嘘，小王子睡着了](./demos/hush-castle/README.md) | <img src="./demos/hush-castle/preview.jpg" width="160" alt="嘘，小王子睡着了"> | 小游戏 · 互动绘本 | Three.js · 受 @sunset_evm 的微缩塔防启发 | [启动页面](./demos/hush-castle/index.html) · [说明](./demos/hush-castle/README.md) |
+| [太阳，等等我](./demos/hippo-run/README.md) | <img src="./demos/hippo-run/preview.jpg" width="160" alt="太阳，等等我"> | 小游戏 · 互动绘本 | Three.js · 受 @jony_palino 的河马跑步动画启发 | [启动页面](./demos/hippo-run/index.html) · [说明](./demos/hippo-run/README.md) |
 | [转一转，江南](./demos/paper-fan/README.md) | <img src="./demos/paper-fan/preview.jpg" width="160" alt="转一转，江南"> | 互动绘本 | Three.js · 受 @Rainandust 的唱片机水乡启发 | [启动页面](./demos/paper-fan/index.html) · [说明](./demos/paper-fan/README.md) |
 | [云上的小神社](./demos/cloud-shrine/README.md) | <img src="./demos/cloud-shrine/preview.jpg" width="160" alt="云上的小神社"> | 互动绘本 | Three.js · 受 @noireservoir 的 Niwa 浮岛启发 | [启动页面](./demos/cloud-shrine/index.html) · [说明](./demos/cloud-shrine/README.md) |
-| [小猫挤一挤](./demos/cat-nap/README.md) | <img src="./demos/cat-nap/preview.jpg" width="160" alt="小猫挤一挤"> | 互动绘本 | Three.js · 受 @IndieGameJoe 的猫咪排座玩法启发 | [启动页面](./demos/cat-nap/index.html) · [说明](./demos/cat-nap/README.md) |
+| [小猫挤一挤](./demos/cat-nap/README.md) | <img src="./demos/cat-nap/preview.jpg" width="160" alt="小猫挤一挤"> | 小游戏 · 互动绘本 | Three.js · 受 @IndieGameJoe 的猫咪排座玩法启发 | [启动页面](./demos/cat-nap/index.html) · [说明](./demos/cat-nap/README.md) |
 | [等末班车](./demos/last-bus/README.md) | <img src="./demos/last-bus/preview.jpg" width="160" alt="等末班车"> | 互动绘本 | Three.js · 受 @AnasAbdin 的八色像素画启发 | [启动页面](./demos/last-bus/index.html) · [说明](./demos/last-bus/README.md) |
 | [借一点火](./demos/ember-town/README.md) | <img src="./demos/ember-town/preview.jpg" width="160" alt="借一点火"> | 互动绘本 | Three.js · 受 @danjan_design 的 Ember Forge 小镇启发 | [启动页面](./demos/ember-town/index.html) · [说明](./demos/ember-town/README.md) |
 | [旧电脑里的小芽](./demos/old-screen/README.md) | <img src="./demos/old-screen/preview.jpg" width="160" alt="旧电脑里的小芽"> | 互动绘本 | Three.js · 受 @eddietree 的复古像素林中场景启发 | [启动页面](./demos/old-screen/index.html) · [说明](./demos/old-screen/README.md) |
@@ -56,8 +64,8 @@
 | [小红点去哪儿](./demos/red-dot/README.md) | <img src="./demos/red-dot/preview.jpg" width="160" alt="小红点去哪儿"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 @notjazii 的动效短片启发 | [启动页面](./demos/red-dot/index.html) · [说明](./demos/red-dot/README.md) |
 | [小狐狸，看这里](./demos/fox-face/README.md) | <img src="./demos/fox-face/preview.jpg" width="160" alt="小狐狸，看这里"> | 互动绘本 | WebGL 网格变形 · 插画由 OpenAI 图像模型生成 · 参照 Mesh Avatar Studio | [启动页面](./demos/fox-face/index.html) · [说明](./demos/fox-face/README.md) |
 | [小狗陪我回家](./demos/walk-home/README.md) | <img src="./demos/walk-home/preview.jpg" width="160" alt="小狗陪我回家"> | 互动绘本 | Canvas 2D · 插画由 OpenAI 图像模型生成 · 受 Getting There 启发 | [启动页面](./demos/walk-home/index.html) · [说明](./demos/walk-home/README.md) |
-| [风中像素林](./demos/wind-pixel-forest/README.md) (`D14`) | <img src="./demos/wind-pixel-forest/preview.jpg" width="160" alt="风中像素林"> | Wave 1 · 旗舰 | Canvas 2D 整数像素渲染 · 有向阵风物理 · Web Audio | [启动页面](./demos/wind-pixel-forest/index.html) · [说明](./demos/wind-pixel-forest/README.md) |
-| [候潮 · 岬角观察室](./demos/tide-headland/README.md) (`D08 / D13`) | <img src="./demos/tide-headland/preview.jpg" width="160" alt="候潮 · 岬角观察室"> | Wave 2 · 精选 | 厚涂三联画混合 · 静谧天气叠加 · Web Audio | [启动页面](./demos/tide-headland/index.html) · [说明](./demos/tide-headland/README.md) |
+| [风中像素林](./demos/wind-pixel-forest/README.md) (`D14`) | <img src="./demos/wind-pixel-forest/preview.jpg" width="160" alt="风中像素林"> | App | Canvas 2D 整数像素渲染 · 有向阵风物理 · Web Audio | [启动页面](./demos/wind-pixel-forest/index.html) · [说明](./demos/wind-pixel-forest/README.md) |
+| [候潮 · 岬角观察室](./demos/tide-headland/README.md) (`D08 / D13`) | <img src="./demos/tide-headland/preview.jpg" width="160" alt="候潮 · 岬角观察室"> | App | 厚涂三联画混合 · 静谧天气叠加 · Web Audio | [启动页面](./demos/tide-headland/index.html) · [说明](./demos/tide-headland/README.md) |
 
 **只有源码、不进展厅：**[洛杉矶雨夜](./demos/rain-in-la/README.md)（Three.js 复刻 Eddie Lee 的雨夜街景运镜；纹理取自原片，原片不能再分发，要自备合法副本在本地构建）。
 
