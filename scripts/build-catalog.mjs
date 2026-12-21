@@ -45,23 +45,23 @@ const index = [
   '# 按开发任务查 Demo、X 案例和视频', '',
   '[App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)', '',
   `${slugs.length} 个 Demo 目录，${listed.length} 件上架。共 ${cases.length} 条 X 帖、${clips.length} 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。`, '',
-  '同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。只有展厅里的作品提供试玩，缺少原帖时保留上游链接。', '',
+  '同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。在线体验链接前往作者站点，缺少原帖时保留上游链接。', '',
   '共用标签用于检索可研究的能力，不证明原作者采用了某种工具。' + skills.join(' · '), '',
   '可玩原作示例 · [Getting There](https://tesana.com/game/getting-there/play) · [独钓寒江雪](https://felixpy.com/vitrine/scenes/three-snowy-river) · [水彩树](https://tree.by.wild.builders/) · [榉林](https://akella.github.io/codevember-2026/24/)', ''
 ];
-const gaps = ['# 待补案例清单', '', '[返回分类索引](X-BY-USE.md) · [P0 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p1-专项检索) · [P2 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p2-专项检索) · [现有制作计划](PLAN.md)', '',
+const gaps = ['# 待补案例清单', '', '[返回分类索引](X-BY-USE.md) · [P0 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p1-专项检索) · [P2 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p2-专项检索) · [交互复查](X-AI-CASES.md#2026-12-21-交互复查) · [现有制作计划](PLAN.md)', '',
   '优先找可完整体验的案例。App 先收原生界面、导航和可中断转场，游戏先收能反复重开的一局与可调手感。流程工具只作开发参考，不计作完整产品样例。', '',
   'P0 先补核心操作，P1 补完整体验，P2 补系统接入和交付。数字只统计已上架 Demo、主分类下的 X 帖与去重视频，不能据此判断某项能力已完整实现。以下是收集和制作建议，不改变现有立项与授权限制。', ''];
 for (const [track, label] of Object.entries(tracks)) {
   const group = sections.filter(([, t]) => t[0] === track);
   index.push('## ' + label, '', group.map(([, [, name]]) => '[' + name + '](#' + name.toLowerCase().replaceAll(' ', '-') + ')').join(' · '), '');
-  gaps.push('## ' + label, '', '| 优先级 | 方向 | 上架 / X / 视频 | 还需补齐的可观察体验 |','| --- | --- | --- | --- |');
-  for (const [key, [, name, focus, priority, gap]] of group) {
+  gaps.push('## ' + label, '', '| 优先级 | 方向 | 上架 / X / 视频 | 已有证据 | 仍需完整验证 |','| --- | --- | --- | --- | --- |');
+  for (const [key, [, name, focus, priority, gap, evidence]] of group) {
     const demos = slugs.filter(s => works[s][2].includes(key));
     const refs = cases.filter(([, p]) => p[2] === key);
     const videos = clips.filter(c => c.sources.some(id => posts[id][2] === key));
     const count = demos.filter(s => works[s][1] === '展厅').length;
-    gaps.push(`| ${priority} | [${name}](X-BY-USE.md#${name.toLowerCase().replaceAll(' ', '-')}) | ${count} / ${refs.length} / ${videos.length} | ${gap} |`);
+    gaps.push(`| ${priority} | [${name}](X-BY-USE.md#${name.toLowerCase().replaceAll(' ', '-')}) | ${count} / ${refs.length} / ${videos.length} | ${evidence} | ${gap} |`);
     index.push('### ' + name, '', focus + ' · ' + priority + ' 待补：' + gap + '。', '');
     for (const state of ['展厅', '已下架', '仅源码']) {
       const matches = demos.filter(s => works[s][1] === state);
@@ -70,9 +70,9 @@ for (const [track, label] of Object.entries(tracks)) {
     if (!count) index.push('暂无上架 Demo。', '');
     if (!refs.length) index.push('暂无以此为主要用途的 X 参考。', '');
     else index.push('| X 参考 | 相关作品 | 共用标签 | 本机视频 |', '| --- | --- | --- | --- |');
-    for (const [id, [account, title, , tags, linked]] of refs) {
+    for (const [id, [account, title, , tags, linked, live]] of refs) {
       const files = videos.filter(c => c.sources.includes(id)).map(c => '`' + c.file + '`');
-      index.push(`| [${title} · @${account}](${url(id)}) | ${linked.map(demo).join(' · ') || '—'} | ${tags.join(' · ')} | ${files.join('<br>') || '—'} |`);
+      index.push(`| [${title} · @${account}](${url(id)}) | ${linked.map(demo).concat(live ? ['[在线体验](' + live + ')'] : []).join(' · ') || '—'} | ${tags.join(' · ')} | ${files.join('<br>') || '—'} |`);
     }
     if (refs.length) index.push('');
   }

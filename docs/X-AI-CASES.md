@@ -2,7 +2,27 @@
 
 [按 App 开发和游戏开发查找](X-BY-USE.md) · [按文件查视频](REFERENCE-VIDEOS.md)
 
-本页保留历次 212 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 215 条。
+本页保留历次 223 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 226 条。
+
+## 2026-12-21 交互复查
+
+复查 [20 个待补方向](GAPS.md)，新增 11 条 X 参考，覆盖 10 个方向。[本机视频](REFERENCE-VIDEOS.md#2026-12-21-交互复查视频)搜 `-review-`，也可用 `P0-review-`、`P1-review-`、`P2-review-` 分开查。日期为北京时间，模型由发帖人标注。在线体验均为作者站外入口，未纳入本仓展厅。
+
+**建议先试**　TreeGen 的创建与撤销、Formula Start 的抢跑重试、Flappy Modiji 的暂停与结算都在桌面浏览器实际操作过。Bone2D 仅确认访客编辑界面，火车场景仅确认载入，多人地图链接来自作者，未联机验证。其余依据帖文和视频抽帧。没有一项覆盖对应清单的全部条件，保留完整验收目标。
+
+| 优先级与方向 | 发布 | X 原帖与体验入口 | 已观察到的操作与限制 |
+| --- | --- | --- | --- |
+| P0 交互动效 | 12-09 | [动效中途反向输入 · 未注明模型](https://x.com/emilkowalski/status/2130408379206033658) | 对照菜单展开和选项切换中重复输入的响应。可用于检查跳帧与重置，未同时覆盖手势取消和减弱动态效果。 |
+| P0 核心玩法 | 12-20 | [Formula Start 起跑与首弯 · Astra 6.3](https://x.com/nitzanwilnai/status/2134471794023391685) · [在线体验](https://nitzan.games/play/formula-start) | 实测第一场抢跑提前 2.32 秒，按 R 重试后等熄灯再起步，车速升至 56 km/h，退出后出现 DNF、重试和回放。未跑出获胜成绩。 |
+| P0 页面与导航 | 12-17 | [Onda 选址叫车到车辆抵达 · Opus 5.5](https://x.com/flowwitkingsley/status/2133331321695146208) | 作者用 SwiftUI 和 SceneKit 制作。录像可跟随选址、下单、车辆接近和抵达，未见首次引导与返回原滚动位置。 |
+| P1 光影与特效 | 12-18 | [Sundown 航行天气与昼夜变化 · Astra 6.3](https://x.com/itsfazley/status/2133952219859070995) | 同一艘船从落日航行到阴雨和夜间，画面可见设置面板。未测天气强度与低端设备帧耗。 |
+| P1 创意交互 | 12-16 | [TreeGen Studio 场景编辑器 · Astra 6.3 与 Fable 5.2](https://x.com/SamGCoder/status/2132991409074704815) · [在线体验](https://samg-coder.github.io/ProcThreeTree/?view=scene) | 桌面实测创建相机、撤销、重做，对象数 1 → 2 → 1 → 2。导出 ZIP 通过完整性检查，含 scene.glb、带 Camera 的 scene.json 和网页入口。仍缺触屏实测。 |
+| P1 场景与世界 | 12-20 | [Trestle & Timber 季节与时段 · Astra 6.3](https://x.com/thejsnode/status/2134398098067640321) · [在线体验](https://trestle-and-timber.angelrod.workers.dev/) | 录像展示雪地铁路。实测进入 Alder Creek，看到白昼、黄昏、夜间和十二月控件。切换超时，未确认变化与帧耗。 |
+| P2 完整产品流程 | 12-08 | [Bone2D 访客编辑与保存入口 · 未注明模型](https://x.com/liuliangsir/status/2130003840040898798) · [在线体验](https://bone2d.cloud/demo) | 实测公开演示载入骨骼动画项目，明确提示访客改动不保存并提供注册入口。作者称支持云保存和版本管理，未注册或验证登录恢复。 |
+| P2 游戏 UI | 12-20 | [Flappy Modiji 暂停与换难度重开 · Gemini Helium](https://x.com/NitinNotNeutral/status/2134344278264758654) · [在线体验](https://flappy-modiji-v2.vercel.app) | 实测 Easy 模式起飞、P 暂停、恢复、失败结算，改选 Normal 后再玩回到准备页。可对照奖牌、管道和金币统计。未覆盖背包与商店。 |
+| P2 游戏 UI | 12-20 | [Mechanized Wonder 菜单与设置 · 未注明模型](https://x.com/lycaFenrir/status/2134667656225784302) | 录像展示主菜单、设置与驾驶舱。作者提及暂停、本地化和手柄支持，未实测手柄与触控切换。 |
+| P2 游戏工程 | 12-16 | [多人地图部署与在线对局 · Astra 6.3](https://x.com/ctnicholasdev/status/2133212898059301289) · [在线体验](https://lblcks.io/FdRosUC) | 录像展示地图上多方行动，作者提供在线入口。未测试双端同步、弱网断线与重连。 |
+| P2 系统与设备能力 | 12-16 | [三维住宅平面图接入 HomeKit · Opus 5.5](https://x.com/philfreo/status/2133066072471351784) | 录像展示外景转入分房视图和点选房间。作者说明可控制灯与风扇，未连接真实设备或验证拒绝授权。 |
 
 ## 2026-12-21 P2 专项检索
 

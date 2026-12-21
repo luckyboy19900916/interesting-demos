@@ -51,6 +51,12 @@ function render() {
       link.href = href;
       link.textContent = '@' + refs[i][0];
       row.append(link,' ');
+      if (refs[i][5]) {
+        const live = document.createElement('a');
+        live.href = refs[i][5];
+        live.textContent = '在线体验';
+        row.append(live,' ');
+      }
     });
     for (const line of [demos.join(' · '),tags.join(' · '),clip.file].filter(Boolean)) {
       const info = document.createElement('small');

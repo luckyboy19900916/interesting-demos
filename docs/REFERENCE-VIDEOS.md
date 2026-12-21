@@ -194,3 +194,23 @@
 | [Ridge of Fate 从轨道到地面 · Opus 5.5 与 Astra 6.3](https://x.com/Korivash/status/2133067365868827095) | `P2-engine-Korivash-2133067365868827095-2133067163850158080.mp4` | 151.5 | 1280×720 | 28.8 | `b2bb577cc49c9c48ed3019a0f9d86b125201139a5c88895d7e8d05e19c26c364` |
 | [THE IRONY 场景内存档终端 · 未注明模型](https://x.com/IRONY_the_game/status/2132554396475203629) | `P2-engine-IRONY_the_game-2132554396475203629-2132554118556426240.mp4` | 15.3 | 1280×720 | 1.2 | `902728b35f19c6ab592d6722bc4f8888366e0204125ca38db650b2c847a82cfa` |
 | [Steam Deck 云存档测试中的档案选择 · 未注明模型](https://x.com/ReSpin_Game/status/2134242893443338592) | `P2-engine-ReSpin_Game-2134242893443338592-2134242145481428992.mp4` | 22.1 | 480×852 | 0.8 | `950523be5d18e06e15654f248ce9bc9bb1d25d7b9b8651965d2c34041f22517e` |
+
+## 2026-12-21 交互复查视频
+
+[原帖与体验记录](X-AI-CASES.md#2026-12-21-交互复查) · [开发分类](X-BY-USE.md)
+
+新增 11 段，位于 `demo-references/interesting-demos-x-20261221/`。文件名包含 `-review-`，仅供本机参考，未取得再分发授权。
+
+| X 参考 | 文件名 | 秒 | 尺寸 | MiB | SHA-256 |
+| --- | --- | ---: | --- | ---: | --- |
+| [Onda 选址叫车到车辆抵达 · Opus 5.5](https://x.com/flowwitkingsley/status/2133331321695146208) | `P0-review-nav-flowwitkingsley-2133331321695146208-2133331283631579136.mp4` | 52.1 | 320×488 | 0.9 | `f90a5e26545afd1fc92e7fdd054c01e7aa251dff5550e7d0c6009a688e84e8f2` |
+| [动效中途反向输入 · 未注明模型](https://x.com/emilkowalski/status/2130408379206033658) | `P0-review-motion-emilkowalski-2130408379206033658-2130408271420788736.mp4` | 17.5 | 1280×720 | 0.5 | `6267b12355464cbc4eff07e958aa94f3279c2113de538a8121d3d7ad5cf095c9` |
+| [TreeGen Studio 场景编辑器 · Astra 6.3 与 Fable 5.2](https://x.com/SamGCoder/status/2132991409074704815) | `P1-review-creative-SamGCoder-2132991409074704815-2132990647334486016.mp4` | 260.5 | 1280×720 | 25.5 | `aff2f14b339e6209f7f159729241161249b3ac986d6771a808544e981b16f543` |
+| [三维住宅平面图接入 HomeKit · Opus 5.5](https://x.com/philfreo/status/2133066072471351784) | `P2-review-device-philfreo-2133066072471351784-2133064133000011776.mp4` | 57.0 | 992×720 | 4.6 | `9c9b591bd7b323e74bdb0631935ad3af86e98381089c7a6564966c9a561fcaf2` |
+| [Bone2D 访客编辑与保存入口 · 未注明模型](https://x.com/liuliangsir/status/2130003840040898798) | `P2-review-flow-liuliangsir-2130003840040898798-2130003686646824960.mp4` | 33.8 | 1280×720 | 2.3 | `7925dfb9a65740ae509386fbc3745383c03691700cda72fdeaa7c433ece4f959` |
+| [Formula Start 起跑与首弯 · Astra 6.3](https://x.com/nitzanwilnai/status/2134471794023391685) | `P0-review-play-nitzanwilnai-2134471794023391685-2134471271878623233.mp4` | 52.0 | 1280×720 | 10.6 | `062a573a0e8e84558e2adf704face1c3b04d7501260a1c314caca99600e703e2` |
+| [Trestle & Timber 季节与时段 · Astra 6.3](https://x.com/thejsnode/status/2134398098067640321) | `P1-review-world-thejsnode-2134398098067640321-2134398046611881984.mp4` | 30.0 | 1732×720 | 5.6 | `ae9e7ae192bc863f2b71135eeb4318dbbce676326a28d0476afea104b4b0496b` |
+| [Flappy Modiji 暂停与换难度重开 · Gemini Helium](https://x.com/NitinNotNeutral/status/2134344278264758654) | `P2-review-hud-NitinNotNeutral-2134344278264758654-2134343984088793088.mp4` | 33.9 | 1280×720 | 4.3 | `cdd2f72ab5797a4a85376b3379b2b6da1db6592e87e1c342e23ff2b455ce859b` |
+| [Mechanized Wonder 菜单与设置 · 未注明模型](https://x.com/lycaFenrir/status/2134667656225784302) | `P2-review-hud-lycaFenrir-2134667656225784302-2134666047420801024.mp4` | 44.6 | 1280×720 | 5.5 | `e731b84a13a9ac192ef0d4ed1b0f7d65ec2ccce1ddc6dc90ea71457b9910e4b1` |
+| [多人地图部署与在线对局 · Astra 6.3](https://x.com/ctnicholasdev/status/2133212898059301289) | `P2-review-engine-ctnicholasdev-2133212898059301289-2133212874155945984.mp4` | 25.9 | 1080×720 | 2.9 | `345f047fa2fdc894f9df35ace218b26995bf0aadccf79233e1e44cf834accb56` |
+| [Sundown 航行天气与昼夜变化 · Astra 6.3](https://x.com/itsfazley/status/2133952219859070995) | `P1-review-fx-itsfazley-2133952219859070995-2133883688845029376.mp4` | 48.7 | 1304×720 | 12.6 | `919e316d500025058424a2d657d8c1068011b5a690a30ee4a6025e16b9490300` |

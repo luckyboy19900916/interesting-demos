@@ -2,9 +2,9 @@
 
 [App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
 
-53 个 Demo 目录，43 件上架。共 215 条 X 帖、133 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
+53 个 Demo 目录，43 件上架。共 226 条 X 帖、144 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
 
-同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。只有展厅里的作品提供试玩，缺少原帖时保留上游链接。
+同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。在线体验链接前往作者站点，缺少原帖时保留上游链接。
 
 共用标签用于检索可研究的能力，不证明原作者采用了某种工具。美术资产 · 动画制作 · AI 制作流程 · 声音设计 · 技术实现 · 工程质量
 
@@ -50,6 +50,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Onda 选址叫车到车辆抵达 · Opus 5.5 · @flowwitkingsley](https://x.com/flowwitkingsley/status/2133331321695146208) | — | 美术资产 · 动画制作 · AI 制作流程 · 技术实现 | `P0-review-nav-flowwitkingsley-2133331321695146208-2133331283631579136.mp4` |
 | [Mockup Studio 从引导进入首页 · @redizeuz](https://x.com/redizeuz/status/2110770212039479513) | — | 美术资产 · 动画制作 | `P0-nav-redizeuz-2110770212039479513-2110769842789720064.mp4` |
 | [专辑网格与详情缩放返回 · @1998design](https://x.com/1998design/status/1952065168135082069) | — | 动画制作 · 技术实现 | `P0-nav-1998design-1952065168135082069-1952065101948928000.mp4` |
 | [大图切换后定位到当前缩略图 · @artur_bien](https://x.com/artur_bien/status/2075701234887950383) | — | 动画制作 · 技术实现 | `P0-nav-artur_bien-2075701234887950383-2075701079199608832.mp4` |
@@ -67,6 +68,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [动效中途反向输入 · 未注明模型 · @emilkowalski](https://x.com/emilkowalski/status/2130408379206033658) | — | 动画制作 · 技术实现 · 工程质量 | `P0-review-motion-emilkowalski-2130408379206033658-2130408271420788736.mp4` |
 | [径向菜单中途反向展开 · @alcu1n](https://x.com/alcu1n/status/2095489462331420699) | — | 动画制作 · 技术实现 | `P0-motion-alcu1n-2095489462331420699-2095489265195184128.mp4` |
 | [底部面板展开中接手拖转 · @philipcdavis](https://x.com/philipcdavis/status/1516445200213716996) | — | 动画制作 · 技术实现 | `P0-motion-philipcdavis-1516445200213716996-1516445170408906759.mp4` |
 | [收件箱分类条连续切换 · @SebJVidal](https://x.com/SebJVidal/status/1856615484004729054) | — | 动画制作 · 美术资产 | `P0-motion-SebJVidal-1856615484004729054-1856532803799695360.mp4` |
@@ -91,6 +93,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [TreeGen Studio 场景编辑器 · Astra 6.3 与 Fable 5.2 · @SamGCoder](https://x.com/SamGCoder/status/2132991409074704815) | [在线体验](https://samg-coder.github.io/ProcThreeTree/?view=scene) | 美术资产 · AI 制作流程 · 技术实现 | `P1-review-creative-SamGCoder-2132991409074704815-2132990647334486016.mp4` |
 | [glb2pixel 模型转像素精灵 · Fable 5.2 · @pinariisko](https://x.com/pinariisko/status/2134703166939689217) | — | 美术资产 · 动画制作 · AI 制作流程 · 技术实现 | `P1-creative-pinariisko-2134703166939689217-2134702618073038849.mp4` |
 | [通过 MCP 剪辑时间线 · Opus 5.5 · @eback_4u](https://x.com/eback_4u/status/2134266848669786131) | — | AI 制作流程 · 技术实现 | `P1-creative-eback_4u-2134266848669786131-2134266496276733952.mp4` |
 | [Nocturne 氛围小镇 · @Rainandust](https://x.com/Rainandust/status/2128675595089494463) | [唱片小镇](../demos/record-town/README.md) | 动画制作 · 声音设计 | `nocturne-town-2128675595089494463.mp4` |
@@ -163,6 +166,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [三维住宅平面图接入 HomeKit · Opus 5.5 · @philfreo](https://x.com/philfreo/status/2133066072471351784) | — | 美术资产 · AI 制作流程 · 技术实现 | `P2-review-device-philfreo-2133066072471351784-2133064133000011776.mp4` |
 | [HanziPeek 锁屏查词 · 未注明模型 · @graceglabs](https://x.com/graceglabs/status/2134212505207795926) | — | 技术实现 | `P2-device-graceglabs-2134212505207795926-2134212475742724096.mp4` |
 | [Aivi 睡眠组件与实时活动 · 未注明模型 · @getaivi](https://x.com/getaivi/status/2134661595879907331) | — | 技术实现 | `P2-device-getaivi-2134661595879907331-2134661579018784769.mp4` |
 | [AirTap 双屏壁纸设置 · Fable 5.2 与 Astra 6.3 操作对照 · @onAirTap](https://x.com/onAirTap/status/2133611591086096822) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-device-onAirTap-2133611591086096822-2133611566264180736.mp4` |
@@ -176,6 +180,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Bone2D 访客编辑与保存入口 · 未注明模型 · @liuliangsir](https://x.com/liuliangsir/status/2130003840040898798) | [在线体验](https://bone2d.cloud/demo) | 技术实现 · 工程质量 | `P2-review-flow-liuliangsir-2130003840040898798-2130003686646824960.mp4` |
 | [Stripe 订阅报告与取消 · Opus 5.5 与 GPT-6.2 Sol · @EnvolDev](https://x.com/EnvolDev/status/2132614109124599902) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-flow-EnvolDev-2132614109124599902-2132506016533426176.mp4` |
 | [Focuster 日历接入与首条任务 · Astra 6.3 重做，Opus 5.5 参与前版 · @hexsprite](https://x.com/hexsprite/status/2133201227987259823) | — | AI 制作流程 · 动画制作 | `P2-flow-hexsprite-2133201227987259823-2133065244356329472.mp4` |
 | [Expo 登录校验与个人资料 · 未注明模型 · @PythoSalaf](https://x.com/PythoSalaf/status/2124621167063634104) | — | 动画制作 · 技术实现 · 工程质量 | `P2-flow-PythoSalaf-2124621167063634104-2124620658529165312.mp4` |
@@ -197,6 +202,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Formula Start 起跑与首弯 · Astra 6.3 · @nitzanwilnai](https://x.com/nitzanwilnai/status/2134471794023391685) | [在线体验](https://nitzan.games/play/formula-start) | AI 制作流程 · 技术实现 · 工程质量 | `P0-review-play-nitzanwilnai-2134471794023391685-2134471271878623233.mp4` |
 | [街机射击从失败到重开 · @KT_9_10](https://x.com/KT_9_10/status/2047225445624787067) | — | 技术实现 · 动画制作 | `P0-play-KT_9_10-2047225445624787067-2047225259364114432.mp4` |
 | [机关关卡多次试错与过关结算 · @mimosan02](https://x.com/mimosan02/status/2059295776141177211) | — | 技术实现 | `P0-play-mimosan02-2059295776141177211-2059294777540329474.mp4` |
 | [Rhell 同一机关的多种解法 · @SlugGlove](https://x.com/SlugGlove/status/1936876164334678282) | — | 技术实现 · 美术资产 | `P0-play-SlugGlove-1936876164334678282-1936876079274217472.mp4` |
@@ -256,6 +262,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Trestle & Timber 季节与时段 · Astra 6.3 · @thejsnode](https://x.com/thejsnode/status/2134398098067640321) | [在线体验](https://trestle-and-timber.angelrod.workers.dev/) | 美术资产 · AI 制作流程 · 动画制作 | `P1-review-world-thejsnode-2134398098067640321-2134398046611881984.mp4` |
 | [Marina Land 落日驾车 · Gemini Helium · @AnmolPain22790](https://x.com/AnmolPain22790/status/2134621163116786149) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-world-AnmolPain22790-2134621163116786149-2134620879644737536.mp4` |
 | [山海经同提示词场景对照 · Astra 6.1（帖称，未核实）与 Opus 5.5 · @blmario669](https://x.com/blmario669/status/2126124715924431185) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-Astra6.1-unverified-world-blmario669-2126124715924431185-2126124651017601024.mp4`<br>`P1-Opus5.5-world-blmario669-2126124715924431185-2126123143152783360.mp4` |
 | [像素独立游戏开发 · @0zkBrewer](https://x.com/0zkBrewer/status/2132916964871864355) | — | 美术资产 · 技术实现 | `0zkBrewer-2132916964871864355-2132916254063132672.mp4` |
@@ -306,6 +313,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Sundown 航行天气与昼夜变化 · Astra 6.3 · @itsfazley](https://x.com/itsfazley/status/2133952219859070995) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-review-fx-itsfazley-2133952219859070995-2133883688845029376.mp4` |
 | [四种元素爆炸与血条反馈 · Gemini Helium · @AureliusBuilds](https://x.com/AureliusBuilds/status/2134729930458148959) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` |
 | [独立游戏光照与分层配色 · @noahduck283](https://x.com/noahduck283/status/2134247995185254813) | — | 美术资产 · 动画制作 · 技术实现 | — |
 | [Keraunos 作者工序说明 · @yugen_matuni](https://x.com/yugen_matuni/status/2120121332700705203) | [星星隧道](../demos/star-tunnel/README.md) | 美术资产 · 动画制作 · 技术实现 | — |
@@ -376,6 +384,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Flappy Modiji 暂停与换难度重开 · Gemini Helium · @NitinNotNeutral](https://x.com/NitinNotNeutral/status/2134344278264758654) | [在线体验](https://flappy-modiji-v2.vercel.app) | AI 制作流程 · 技术实现 · 工程质量 | `P2-review-hud-NitinNotNeutral-2134344278264758654-2134343984088793088.mp4` |
+| [Mechanized Wonder 菜单与设置 · 未注明模型 · @lycaFenrir](https://x.com/lycaFenrir/status/2134667656225784302) | — | 美术资产 · 技术实现 | `P2-review-hud-lycaFenrir-2134667656225784302-2134666047420801024.mp4` |
 | [塔防建造、升级与结算 · Opus 5.5 · @artificialgent](https://x.com/artificialgent/status/2131159677245517849) | — | 美术资产 · AI 制作流程 · 技术实现 | `P2-hud-artificialgent-2131159677245517849-2131159518243336192.mp4` |
 | [四款 Claude 塔防布局对照 · 含 Opus 5.5 和 Fable 5.2 · @Web3Sadiia](https://x.com/Web3Sadiia/status/2134270157358825792) | — | 美术资产 · AI 制作流程 | `P2-hud-Web3Sadiia-2134270157358825792-2134270134873374720.mp4` |
 | [塔防与生存游戏的状态栏 · Fable 5.2 与 Astra 6.3 · @AdamHoltererer](https://x.com/AdamHoltererer/status/2132161766297640992) | — | 美术资产 · AI 制作流程 | `P2-hud-AdamHoltererer-2132161766297640992-2132161719682125824.mp4` |
@@ -420,6 +430,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [多人地图部署与在线对局 · Astra 6.3 · @ctnicholasdev](https://x.com/ctnicholasdev/status/2133212898059301289) | [在线体验](https://lblcks.io/FdRosUC) | AI 制作流程 · 技术实现 | `P2-review-engine-ctnicholasdev-2133212898059301289-2133212874155945984.mp4` |
 | [HELIOS STATION 浏览器实景运行 · Gemini Helium · @ai_for_success](https://x.com/ai_for_success/status/2133966732952043903) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-engine-ai_for_success-2133966732952043903-2133966560012500998.mp4` |
 | [Ridge of Fate 从轨道到地面 · Opus 5.5 与 Astra 6.3 · @Korivash](https://x.com/Korivash/status/2133067365868827095) | — | AI 制作流程 · 技术实现 | `P2-engine-Korivash-2133067365868827095-2133067163850158080.mp4` |
 | [THE IRONY 场景内存档终端 · 未注明模型 · @IRONY_the_game](https://x.com/IRONY_the_game/status/2132554396475203629) | — | 美术资产 · 技术实现 | `P2-engine-IRONY_the_game-2132554396475203629-2132554118556426240.mp4` |
