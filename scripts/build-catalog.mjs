@@ -49,7 +49,7 @@ const index = [
   '共用标签用于检索可研究的能力，不证明原作者采用了某种工具。' + skills.join(' · '), '',
   '可玩原作示例 · [Getting There](https://tesana.com/game/getting-there/play) · [独钓寒江雪](https://felixpy.com/vitrine/scenes/three-snowy-river) · [水彩树](https://tree.by.wild.builders/) · [榉林](https://akella.github.io/codevember-2026/24/)', ''
 ];
-const gaps = ['# 待补案例清单', '', '[返回分类索引](X-BY-USE.md) · [现有制作计划](PLAN.md)', '',
+const gaps = ['# 待补案例清单', '', '[返回分类索引](X-BY-USE.md) · [P0 专项检索与剩余缺口](X-AI-CASES.md#2026-12-21-p0-专项检索) · [现有制作计划](PLAN.md)', '',
   '优先找可完整体验的案例。App 先收原生界面、导航和可中断转场，游戏先收能反复重开的一局与可调手感。流程工具只作开发参考，不计作完整产品样例。', '',
   'P0 先补核心操作，P1 补完整体验，P2 补系统接入和交付。数字只统计已上架 Demo、主分类下的 X 帖与去重视频，不能据此判断某项能力已完整实现。以下是收集和制作建议，不改变现有立项与授权限制。', ''];
 for (const [track, label] of Object.entries(tracks)) {

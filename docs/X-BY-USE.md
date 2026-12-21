@@ -2,7 +2,7 @@
 
 [App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
 
-53 个 Demo 目录，43 件上架。共 165 条 X 帖、82 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
+53 个 Demo 目录，43 件上架。共 183 条 X 帖、100 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
 
 同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。只有展厅里的作品提供试玩，缺少原帖时保留上游链接。
 
@@ -24,6 +24,10 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [SwiftUI 同屏深浅色预览 · @tobi462](https://x.com/tobi462/status/1514746690146021383) | — | 美术资产 · 技术实现 · 工程质量 | `P0-ui-tobi462-1514746690146021383-1514745189730258946.mp4` |
+| [Xcode 环境覆盖与原生界面检查 · @twostraws](https://x.com/twostraws/status/1334190845398974464) | — | 技术实现 · 工程质量 | `P0-ui-twostraws-1334190845398974464-1334127527737126913.mp4` |
+| [动态字号滑杆与标签重排 · @SwapnanilDhol](https://x.com/SwapnanilDhol/status/1434072129524277251) | — | 美术资产 · 工程质量 | `P0-ui-SwapnanilDhol-1434072129524277251-1434071670872940551.mp4` |
+| [禁用按钮重新启用时的标题异常 · @lickability](https://x.com/lickability/status/1968725793313325181) | — | 美术资产 · 技术实现 · 工程质量 | `P0-ui-lickability-1968725793313325181-1968725768608825344.mp4` |
 | [Scrolltide 网页提示词 · @amananimates](https://x.com/amananimates/status/2134502817381667026) | — | 美术资产 · AI 制作流程 | `amananimates-2134502817381667026-2134502426023706624.mp4` |
 | [六个设计参考站 · @amananimates](https://x.com/amananimates/status/2134659833383342471) | — | 美术资产 · 技术实现 | `amananimates-2134659833383342471-2134658886900862976.mp4` |
 | [八个 UI 库 · @aymenpursue](https://x.com/aymenpursue/status/2134604759067922504) | — | 美术资产 · 技术实现 | `aymenpursue-2134604759067922504-2134604736318058496.mp4` |
@@ -46,6 +50,10 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Mockup Studio 从引导进入首页 · @redizeuz](https://x.com/redizeuz/status/2110770212039479513) | — | 美术资产 · 动画制作 | `P0-nav-redizeuz-2110770212039479513-2110769842789720064.mp4` |
+| [专辑网格与详情缩放返回 · @1998design](https://x.com/1998design/status/1952065168135082069) | — | 动画制作 · 技术实现 | `P0-nav-1998design-1952065168135082069-1952065101948928000.mp4` |
+| [大图切换后定位到当前缩略图 · @artur_bien](https://x.com/artur_bien/status/2075701234887950383) | — | 动画制作 · 技术实现 | `P0-nav-artur_bien-2075701234887950383-2075701079199608832.mp4` |
+| [浏览器返回时恢复列表位置 · @aliszu](https://x.com/aliszu/status/2095286608689803303) | — | 技术实现 · 工程质量 | `P0-nav-aliszu-2095286608689803303-2095286053867241475.mp4` |
 | [用首屏模板名称描述新手引导 · @UT_Codex](https://x.com/UT_Codex/status/2129755874763980985) | — | 技术实现 · AI 制作流程 | `UT_Codex-2129755874763980985-2129501563576270848.mp4`<br>`UT_Codex-2129755874763980985-2129755861535039488.mp4` |
 | [具名页面过渡 · @awe0_io](https://x.com/awe0_io/status/2117588383421943860) | — | 技术实现 | — |
 
@@ -59,6 +67,10 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [径向菜单中途反向展开 · @alcu1n](https://x.com/alcu1n/status/2095489462331420699) | — | 动画制作 · 技术实现 | `P0-motion-alcu1n-2095489462331420699-2095489265195184128.mp4` |
+| [底部面板展开中接手拖转 · @philipcdavis](https://x.com/philipcdavis/status/1516445200213716996) | — | 动画制作 · 技术实现 | `P0-motion-philipcdavis-1516445200213716996-1516445170408906759.mp4` |
+| [收件箱分类条连续切换 · @SebJVidal](https://x.com/SebJVidal/status/1856615484004729054) | — | 动画制作 · 美术资产 | `P0-motion-SebJVidal-1856615484004729054-1856532803799695360.mp4` |
+| [减少动态效果下的加载反馈 · @adamwathan](https://x.com/adamwathan/status/1466531705209167880) | — | 动画制作 · 工程质量 | `P0-motion-adamwathan-1466531705209167880-1466531503639306243.mp4` |
 | [按钮、卡片与加载动效组件 · @maarcoofdezz](https://x.com/maarcoofdezz/status/2134624283674677252) | — | 动画制作 · 技术实现 | `maarcoofdezz-2134624283674677252-2134624236241072128.mp4` |
 | [App 界面转场 · @heyyashd](https://x.com/heyyashd/status/2134552519028380153) | — | 动画制作 · 技术实现 | `heyyashd-2134552519028380153-2134552453475610624.mp4` |
 | [八个文字动效库 · @awe0_io](https://x.com/awe0_io/status/2134542691224727647) | — | 动画制作 · 技术实现 · AI 制作流程 | `awe0_io-2134542691224727647-2134540308696412160.mp4` |
@@ -172,6 +184,9 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [街机射击从失败到重开 · @KT_9_10](https://x.com/KT_9_10/status/2047225445624787067) | — | 技术实现 · 动画制作 | `P0-play-KT_9_10-2047225445624787067-2047225259364114432.mp4` |
+| [机关关卡多次试错与过关结算 · @mimosan02](https://x.com/mimosan02/status/2059295776141177211) | — | 技术实现 | `P0-play-mimosan02-2059295776141177211-2059294777540329474.mp4` |
+| [Rhell 同一机关的多种解法 · @SlugGlove](https://x.com/SlugGlove/status/1936876164334678282) | — | 技术实现 · 美术资产 | `P0-play-SlugGlove-1936876164334678282-1936876079274217472.mp4` |
 | [雨夜东京街机四模型实验 · @teddyaisi](https://x.com/teddyaisi/status/2130089981582700990) | [星光游戏厅](../demos/neon-arcade/README.md) | 技术实现 · AI 制作流程 | `tokyo-arcade-2130089981582700990.mp4` |
 | [单文件程序化微缩塔防 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2122947921708822860) | [嘘，小王子睡着了](../demos/hush-castle/README.md) · [苔桥守望](../demos/mossbridge-watch/README.md) | 技术实现 | — |
 | [雨夜便利店 · @BilalGreyrat](https://x.com/BilalGreyrat/status/2124884777501172045) | [雨夜便利店](../demos/rain-store/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md) | 技术实现 | `hoshi-rain-store-2124884777501172045.mp4` |
@@ -190,6 +205,9 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [跳跃缓冲的提前输入窗口 · @DanielZambrini](https://x.com/DanielZambrini/status/2133641863370559870) | — | 技术实现 · 工程质量 | `P0-feel-DanielZambrini-2133641863370559870-2133641230646964224.mp4` |
+| [移动加减速与水平速度读数 · @RandomDude_SDu](https://x.com/RandomDude_SDu/status/1387083552718614529) | — | 技术实现 · 工程质量 | `P0-feel-RandomDude_SDu-1387083552718614529-1387083282433466375.mp4` |
+| [第三击有无命中停顿对照 · @ShadedGames](https://x.com/ShadedGames/status/1288847248412073984) | — | 动画制作 · 技术实现 | `P0-feel-ShadedGames-1288847248412073984-1288846228629917703.mp4` |
 | [Keraunos · @yugen_matuni](https://x.com/yugen_matuni/status/2120109639803265059) | [星星隧道](../demos/star-tunnel/README.md) · [穿谷巡检](../demos/canyon-inspection/README.md) | 动画制作 · 技术实现 | — |
 | [The North Shore 雪地滑行 · @Ravine_Studios](https://x.com/Ravine_Studios/status/2131075722253050226) | [冰上的灯](../demos/ice-lantern/README.md) | 动画制作 · 技术实现 | `north-shore-2131075722253050226.mp4` |
 
