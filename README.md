@@ -4,10 +4,10 @@
 
 | 开发方向 | 先看什么 | 参考入口 |
 | --- | --- | --- |
-| [App 开发](docs/X-BY-USE.md#app-开发) | 从《唱片小镇》看创作与分享，从《星期六去野餐》看清单与反馈 | 9 个方向 · 19 件上架作品 · 67 条 X 参考 · 40 段视频 |
-| [游戏开发](docs/X-BY-USE.md#游戏开发) | 从《星光游戏厅》看瞄准和抓取，从《冰上的灯》看滑行，从《小狗陪我回家》看互动叙事 | 11 个方向 · 43 件上架作品 · 116 条 X 参考 · 60 段视频 |
+| [App 开发](docs/X-BY-USE.md#app-开发) | 从《唱片小镇》看创作与分享，从《星期六去野餐》看清单与反馈 | 9 个方向 · 19 件上架作品 · 74 条 X 参考 · 47 段视频 |
+| [游戏开发](docs/X-BY-USE.md#游戏开发) | 从《星光游戏厅》看瞄准和抓取，从《冰上的灯》看滑行，从《小狗陪我回家》看互动叙事 | 11 个方向 · 43 件上架作品 · 127 条 X 参考 · 72 段视频 |
 
-[P0 专项案例](docs/X-AI-CASES.md#2026-12-21-p0-专项检索) · [待补清单](docs/GAPS.md) · [视频与校验值](docs/REFERENCE-VIDEOS.md) · [X 原帖记录](docs/X-AI-CASES.md) · [灵感来源与许可](DEMO-SOURCES.md) · [规划](docs/PLAN.md) · [交接](docs/HANDOFF.md)
+[P0 专项案例](docs/X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项案例](docs/X-AI-CASES.md#2026-12-21-p1-专项检索) · [待补清单](docs/GAPS.md) · [视频与校验值](docs/REFERENCE-VIDEOS.md) · [X 原帖记录](docs/X-AI-CASES.md) · [灵感来源与许可](DEMO-SOURCES.md) · [规划](docs/PLAN.md) · [交接](docs/HANDOFF.md)
 
 ## 快速启动本地展厅
 

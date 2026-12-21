@@ -143,3 +143,31 @@
 | [跳跃缓冲的提前输入窗口](https://x.com/DanielZambrini/status/2133641863370559870) | `P0-feel-DanielZambrini-2133641863370559870-2133641230646964224.mp4` | 19.6 | 720×1280 | 1.8 | `c6183f57b77ec130af9d3278fae80531a4d3dde1cee440529f2be887215f2734` |
 | [移动加减速与水平速度读数](https://x.com/RandomDude_SDu/status/1387083552718614529) | `P0-feel-RandomDude_SDu-1387083552718614529-1387083282433466375.mp4` | 12.1 | 1280×720 | 0.5 | `ea9eb9b09e1d8a4697e442a0b3969ccf3c759cab482e6787ac3ce56a40798852` |
 | [第三击有无命中停顿对照](https://x.com/ShadedGames/status/1288847248412073984) | `P0-feel-ShadedGames-1288847248412073984-1288846228629917703.mp4` | 2.9 | 1152×720 | 0.2 | `9ed5b4ff2def0cc7062a820c2fa24b41902a5827e0a8b8b3cca53817b6c3cc31` |
+
+## 2026-12-21 P1 专项视频
+
+[检索记录与观察点](X-AI-CASES.md#2026-12-21-p1-专项检索) · [开发分类](X-BY-USE.md)
+
+新增 19 段，保存在 `demo-references/interesting-demos-x-20261221/`。同一《山海经》原帖收录两段，按作者给出的顺序标注模型。视频仅供本机参考，未取得再分发授权。
+
+| X 参考 | 文件名 | 秒 | 尺寸 | MiB | SHA-256 |
+| --- | --- | ---: | --- | ---: | --- |
+| [glb2pixel 模型转像素精灵 · Fable 5.2](https://x.com/pinariisko/status/2134703166939689217) | `P1-creative-pinariisko-2134703166939689217-2134702618073038849.mp4` | 74.7 | 1920×1080 | 66.3 | `349b3d928c47be9d6d4d356dd8d1c7ae8b48b7bd45c25f0c59058eb10c49daaf` |
+| [通过 MCP 剪辑时间线 · Opus 5.5](https://x.com/eback_4u/status/2134266848669786131) | `P1-creative-eback_4u-2134266848669786131-2134266496276733952.mp4` | 29.0 | 1920×1080 | 7.2 | `44dfb8ffb1f8180e3c5968cdec4d5d2c740e76eb75d50a975ba3dfd1b60cf5ef` |
+| [海上落日动态画布 · Gemini Helium](https://x.com/itsfazley/status/2134212148830310867) | `P1-mood-itsfazley-2134212148830310867-2134183402723246080.mp4` | 10.5 | 1356×658 | 2.0 | `4f1d382ab739a15201d53a28fa823fdee57697a440cc44018b5ec8a82c9b2540` |
+| [京都阁楼的暖光与环境声 · Gemini Helium](https://x.com/davit__yan/status/2133989492792983679) | `P1-mood-davit__yan-2133989492792983679-2133988792650321920.mp4` | 24.0 | 1280×720 | 3.0 | `405a57b4ed22df5def838e29ab67ea7f8e619c93f1579dc1b7b47bcd280f74bb` |
+| [Rive 虚拟宠物与自驾冒险 · Opus 5.5](https://x.com/ani1port/status/2133212770598588467) | `P1-companion-ani1port-2133212770598588467-2133212200496242688.mp4` | 86.7 | 1280×720 | 4.6 | `756e9b2450e7f02bcc7b74a3851be0d5932cc0b0d83759fc8a71ea2b108d3551` |
+| [多伦多步行绕路地图 · Gemini Helium](https://x.com/mwjoffe/status/2134348302170616318) | `P1-data-mwjoffe-2134348302170616318-2134347495899607040.mp4` | 87.6 | 1280×720 | 7.3 | `77382a17054892e3b8a2811dab1d578602c9a47c4f47764b3fc54315e2012a80` |
+| [Gaia DR4 本地泡空间图 · Gemini Helium](https://x.com/khavas/status/2134491388515635494) | `P1-data-khavas-2134491388515635494-2134490802684637184.mp4` | 9.7 | 1134×1184 | 3.3 | `86c5d51a54b98f8caf049838cffb6326e01309788b428bff41957ca9d8b79dbd` |
+| [冰雪女王从画稿到攻击动作 · Opus 5.5](https://x.com/Solenxp/status/2134765657346478096) | `P1-character-Solenxp-2134765657346478096-2134764486502297600.mp4` | 16.3 | 720×900 | 1.5 | `e236f1a8e9b2141b64d38cfc4c5e4b5565a37ec44b054015209f10bd112e835e` |
+| [士兵绑定与走跑并排对照 · Fable 5.2](https://x.com/MrTacticalX/status/2134370526185312338) | `P1-character-MrTacticalX-2134370526185312338-2134370062786068480.mp4` | 45.7 | 720×900 | 4.5 | `00685416a9ea36db6dff1dfb2732d06ef4775d537b65489b2ddba33101d351e2` |
+| [Marina Land 落日驾车 · Gemini Helium](https://x.com/AnmolPain22790/status/2134621163116786149) | `P1-world-AnmolPain22790-2134621163116786149-2134620879644737536.mp4` | 78.5 | 848×476 | 7.7 | `bfe9f08b376f42d7aa2109fd46a5682c89f8066070b6575bfe1ca0818562995f` |
+| [山海经同提示词场景对照 · 第二段 Astra 6.1（帖称，未核实）](https://x.com/blmario669/status/2126124715924431185) | `P1-Astra6.1-unverified-world-blmario669-2126124715924431185-2126124651017601024.mp4` | 25.1 | 1280×720 | 2.6 | `e253f6524e3afd2124ec8e24dea6ce89771806c7c46aa717cf5532c55f8a643e` |
+| [山海经同提示词场景对照 · 第三段 Opus 5.5](https://x.com/blmario669/status/2126124715924431185) | `P1-Opus5.5-world-blmario669-2126124715924431185-2126123143152783360.mp4` | 30.1 | 1920×1080 | 22.4 | `18ba6599ae3f5c5f195a5be09bb83ff51ff8d4cd671865507c7a42dce3d95d7a` |
+| [四种元素爆炸与血条反馈 · Gemini Helium](https://x.com/AureliusBuilds/status/2134729930458148959) | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` | 17.9 | 1280×662 | 1.4 | `5a7620611d4abbe48e01c1e2a7151c371707a8f7db77bb49c9ff04cd0229811a` |
+| [VESPER SHATTERPOINT 太空追逐 · Fable 5.2](https://x.com/JasonMichalas/status/2134743029273813162) | `P1-camera-JasonMichalas-2134743029273813162-2134740827402342400.mp4` | 140.5 | 1920×1080 | 143.4 | `ce849ddf44faa2bb0291cb3bf59573bec441302e66efdace2aa4f168b3a53f63` |
+| [Dockside at Dawn 码头谜题扩关 · Gemini Helium](https://x.com/chongdashu/status/2134692979327787337) | `P1-level-chongdashu-2134692979327787337-2134692512107520000.mp4` | 39.1 | 1920×1080 | 48.5 | `ccee56d910e1cfba622820294b9f3eebb0b279b0cf03848169c25b372dc99891` |
+| [俯视地牢房间推进 · Gemini Helium](https://x.com/MAsizhi/status/2134568477331701889) | `P1-level-MAsizhi-2134568477331701889-2134567316910473216.mp4` | 16.5 | 1920×1080 | 15.3 | `cdb55051a30d7aaa3ab9faa0c7e8e28ec8683cbc6c319c41c80efc9ac156700c` |
+| [像素视觉小说的对白与换景 · Fable 5.2](https://x.com/cryptowluha/status/2128612954425942030) | `P1-book-cryptowluha-2128612954425942030-2128609445538050048.mp4` | 42.2 | 1920×1080 | 26.0 | `d2ff4ee4a4035b992774305dacdcc7fb59f0cd443b2a011f3de5353e9762da0e` |
+| [圣诞雪景球音乐盒 · Gemini Helium](https://x.com/devloperhs/status/2134358495701143691) | `P1-sound-devloperhs-2134358495701143691-2134358349567401984.mp4` | 56.4 | 1920×1080 | 61.1 | `0456249b99569c1541182e73c58eb6a24a64d4ce0e6b4a1dec4fd6bf55d3e99b` |
+| [OpenPiano 钢琴演奏 · Opus 5.5](https://x.com/juanbeniteza/status/2133568659427590447) | `P1-sound-juanbeniteza-2133568659427590447-2133568616209530880.mp4` | 21.5 | 1280×720 | 2.1 | `266387bd46f2b2f05702976abd05f603544841b625443f1f01e85415b0d35355` |

@@ -2,7 +2,34 @@
 
 [按 App 开发和游戏开发查找](X-BY-USE.md) · [按文件查视频](REFERENCE-VIDEOS.md)
 
-本页保留历次 180 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 183 条。
+本页保留历次 198 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 201 条。
+
+## 2026-12-21 P1 专项检索
+
+按 [P1 清单](GAPS.md)的 4 个 App 方向和 7 个游戏方向检索 X 视频，新增 18 帖、[19 段本机视频](REFERENCE-VIDEOS.md#2026-12-21-p1-专项视频)。在播放页搜 `P1-` 查看本批。日期为 2026 年北京时间，16 帖发布于 12 月 16–21 日。视觉小说和同提示词对照分别回溯至 12 月 4 日和 11 月 27 日。
+
+模型归属依据发帖人说明，视频抽帧用于核对展示内容。Gemini 选用 [Google 12 月 18 日发布的 Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)，Claude 选用 [Opus 5.5 和 Fable 5.2](https://www.anthropic.com/news/expanding-safeguards-ai-research)。[OpenAI 的版本说明](https://openai.com/index/introducing-gpt-6-2-astra-sol/)未确认「Astra 6.1」这一名称，仅在《山海经》对照中保留作者标注。
+
+| 方向 | 发布 | 原帖与模型 | 观察点与待验证项 |
+| --- | --- | --- | --- |
+| 创意交互 | 12-21 | [glb2pixel 模型转像素精灵 · Fable 5.2](https://x.com/pinariisko/status/2134703166939689217) | 作者用 Claude Code 制作转换工具，展示像素场景，称可输出 Godot 4 场景。未验证触控撤销与重做。 |
+| 创意交互 | 12-19 | [通过 MCP 剪辑时间线 · Opus 5.5](https://x.com/eback_4u/status/2134266848669786131) | 观察 DaVinci Resolve 中素材预览和时间线变化。未展示触控编辑的历史记录。 |
+| 情绪与氛围 | 12-19 | [海上落日动态画布 · Gemini Helium](https://x.com/itsfazley/status/2134212148830310867) | 看夕阳、海面与船影的相对移动。作者称使用六层 Canvas，未测持续耗电。 |
+| 情绪与氛围 | 12-19 | [京都阁楼的暖光与环境声 · Gemini Helium](https://x.com/davit__yan/status/2133989492792983679) | 看壁炉、纸灯与室内光线的配合。作者提到 Web Audio，定时淡出与后台恢复待测。 |
+| AI 与角色陪伴 | 12-16 | [Rive 虚拟宠物与自驾冒险 · Opus 5.5](https://x.com/ani1port/status/2133212770598588467) | 作者用 Opus 和 Rive CLI 做初版，后续结合 AnimaScript。看宠物在不同场景中的反馈，未展示语音记忆。 |
+| 数据与信息展示 | 12-20 | [多伦多步行绕路地图 · Gemini Helium](https://x.com/mwjoffe/status/2134348302170616318) | 作者用 Neon 调度 Helium 对照行人数据与 OpenStreetMap。看全城与街区视图切换，未验证日期筛选。 |
+| 数据与信息展示 | 12-20 | [Gaia DR4 本地泡空间图 · Gemini Helium](https://x.com/khavas/status/2134491388515635494) | 观察旋转视角下点云与标记的层次，未见统计空状态。 |
+| 角色与动画 | 12-21 | [冰雪女王从画稿到攻击动作 · Opus 5.5](https://x.com/Solenxp/status/2134765657346478096) | 作者结合 Blender 和 Tripo 制作，观察衣摆与冰晶随攻击展开的时序。未测受击中断。 |
+| 角色与动画 | 12-20 | [士兵绑定与走跑并排对照 · Fable 5.2](https://x.com/MrTacticalX/status/2134370526185312338) | 同一提示词下对比有无辅助工具的步态、摆臂和脚底接触。未覆盖跳跃落地。 |
+| 场景与世界 | 12-20 | [Marina Land 落日驾车 · Gemini Helium](https://x.com/AnmolPain22790/status/2134621163116786149) | 看沿街建筑、车流和地平线在转弯时的相对位移。横向探索仍需可玩样例。 |
+| 场景与世界 | 11-27 | [山海经同提示词场景对照 · Astra 6.1（帖称，未核实）与 Opus 5.5](https://x.com/blmario669/status/2126124715924431185) | 按作者标注，第二段为 Astra，第三段为 Opus。对比红日逆光下的异兽轮廓、前景遮挡与镜头距离。仅收这两段。 |
+| 光影与特效 | 12-21 | [四种元素爆炸与血条反馈 · Gemini Helium](https://x.com/AureliusBuilds/status/2134729930458148959) | 对比同一俯视场地中爆炸的颜色、扩散和血条掉格。天气切换与低端设备帧耗待测。 |
+| 镜头与运镜 | 12-21 | [VESPER SHATTERPOINT 太空追逐 · Fable 5.2](https://x.com/JasonMichalas/status/2134743029273813162) | 重点看片尾空战，比较加速与转向时飞船在画面中的位置。未验证遮挡避让。 |
+| 关卡与成长 | 12-21 | [Dockside at Dawn 码头谜题扩关 · Gemini Helium](https://x.com/chongdashu/status/2134692979327787337) | 作者用 Antigravity 的 /swarm 扩展谜题与关卡。对照布局和路线变化，预告片无法确认存档。 |
+| 关卡与成长 | 12-20 | [俯视地牢房间推进 · Gemini Helium](https://x.com/MAsizhi/status/2134568477331701889) | 对比不同房间的通道、敌人和配色。未见失败回退和奖励解锁的完整流程。 |
+| 互动叙事与绘本 | 12-04 | [像素视觉小说的对白与换景 · Fable 5.2](https://x.com/cryptowluha/status/2128612954425942030) | 看对白框如何与背景切换衔接。作者提到 Pinterest，素材授权、分支和断点续读均未核实。 |
+| 音效与音乐 | 12-20 | [圣诞雪景球音乐盒 · Gemini Helium](https://x.com/devloperhs/status/2134358495701143691) | 对照旋转、降雪与钟声节奏，作者称使用 Web Audio 合成。未展示多状态配乐切换。 |
+| 音效与音乐 | 12-17 | [OpenPiano 钢琴演奏 · Opus 5.5](https://x.com/juanbeniteza/status/2133568659427590447) | 作者称模型编写并演奏 112 个音符，手部和运镜由 OpenPiano 呈现。可对照音符与按键时序。 |
 
 ## 2026-12-21 P0 专项检索
 

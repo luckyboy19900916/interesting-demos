@@ -2,7 +2,7 @@
 
 [App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
 
-53 个 Demo 目录，43 件上架。共 183 条 X 帖、100 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
+53 个 Demo 目录，43 件上架。共 201 条 X 帖、119 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
 
 同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。只有展厅里的作品提供试玩，缺少原帖时保留上游链接。
 
@@ -91,6 +91,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [glb2pixel 模型转像素精灵 · Fable 5.2 · @pinariisko](https://x.com/pinariisko/status/2134703166939689217) | — | 美术资产 · 动画制作 · AI 制作流程 · 技术实现 | `P1-creative-pinariisko-2134703166939689217-2134702618073038849.mp4` |
+| [通过 MCP 剪辑时间线 · Opus 5.5 · @eback_4u](https://x.com/eback_4u/status/2134266848669786131) | — | AI 制作流程 · 技术实现 | `P1-creative-eback_4u-2134266848669786131-2134266496276733952.mp4` |
 | [Nocturne 氛围小镇 · @Rainandust](https://x.com/Rainandust/status/2128675595089494463) | [唱片小镇](../demos/record-town/README.md) | 动画制作 · 声音设计 | `nocturne-town-2128675595089494463.mp4` |
 | [许愿式三维动效 · @Rainandust](https://x.com/Rainandust/status/2128695691161784381) | [转一转，江南](../demos/paper-fan/README.md) | 动画制作 · 声音设计 | `wish-3d-2128695691161784381.mp4` |
 | [水琴 · @KanaWorks_AI](https://x.com/KanaWorks_AI/status/2111461426657423588) | [水琴](../demos/water-koto/README.md) · [折页观察站](../demos/folio-observatory/README.md) | 动画制作 · 声音设计 | `water-koto-2111461426657423588.mp4` |
@@ -103,6 +105,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [海上落日动态画布 · Gemini Helium · @itsfazley](https://x.com/itsfazley/status/2134212148830310867) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-mood-itsfazley-2134212148830310867-2134183402723246080.mp4` |
+| [京都阁楼的暖光与环境声 · Gemini Helium · @davit__yan](https://x.com/davit__yan/status/2133989492792983679) | — | 美术资产 · 声音设计 · AI 制作流程 · 技术实现 | `P1-mood-davit__yan-2133989492792983679-2133988792650321920.mp4` |
 | [网页转 Mac 动态壁纸 · @op7418](https://x.com/op7418/status/2133430276089110748) | — | 美术资产 · 声音设计 | `op7418-2133430276089110748-2131589842006069249.mp4`<br>`op7418-2133430276089110748-2133429894390652928.mp4` |
 | [下雪的日子 · @poti1990](https://x.com/poti1990/status/2134584383629877630) | — | 美术资产 · 声音设计 | — |
 | [日暮候车 · @animel7316](https://x.com/animel7316/status/2134294504811413957) | — | 美术资产 · 声音设计 | — |
@@ -128,6 +132,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Rive 虚拟宠物与自驾冒险 · Opus 5.5 · @ani1port](https://x.com/ani1port/status/2133212770598588467) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-companion-ani1port-2133212770598588467-2133212200496242688.mp4` |
 | [Nari 动漫 AI 笔友 · @Nari_NariYume](https://x.com/Nari_NariYume/status/2119816036216180953) | — | AI 制作流程 | — |
 | [单图到实时面捕角色 · @pengx17](https://x.com/pengx17/status/2127683513046769783) | [小狐狸，看这里](../demos/fox-face/README.md) | 动画制作 · AI 制作流程 | — |
 | [单张立绘实时交互 · @jiangjiangling](https://x.com/jiangjiangling/status/2114997818989683123) | — | 动画制作 · AI 制作流程 | — |
@@ -146,6 +151,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [多伦多步行绕路地图 · Gemini Helium · @mwjoffe](https://x.com/mwjoffe/status/2134348302170616318) | — | AI 制作流程 · 技术实现 | `P1-data-mwjoffe-2134348302170616318-2134347495899607040.mp4` |
+| [Gaia DR4 本地泡空间图 · Gemini Helium · @khavas](https://x.com/khavas/status/2134491388515635494) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-data-khavas-2134491388515635494-2134490802684637184.mp4` |
 | [进度卡片交互 · @guanmo_ai](https://x.com/guanmo_ai/status/2130566869258010817) | — | 动画制作 · 技术实现 | `fluid-interface-2130566869258010817.mp4` |
 
 ### 系统与设备能力
@@ -221,6 +228,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [冰雪女王从画稿到攻击动作 · Opus 5.5 · @Solenxp](https://x.com/Solenxp/status/2134765657346478096) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-character-Solenxp-2134765657346478096-2134764486502297600.mp4` |
+| [士兵绑定与走跑并排对照 · Fable 5.2 · @MrTacticalX](https://x.com/MrTacticalX/status/2134370526185312338) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-character-MrTacticalX-2134370526185312338-2134370062786068480.mp4` |
 | [河马跑步循环三模型对照 · @jony_palino](https://x.com/jony_palino/status/2110456897077702969) | [太阳，等等我](../demos/hippo-run/README.md) | 美术资产 · 动画制作 · AI 制作流程 | `hippo-run-2110456897077702969.mp4` |
 | [人像星点光效 · @threejs](https://x.com/threejs/status/2130589511877075097) | — | 美术资产 · 动画制作 | `threejs-study-2130589511877075097.mp4` |
 | [概念图到角色网格 · @Dstudio_ai](https://x.com/Dstudio_ai/status/2112652857086550266) | — | 美术资产 · 动画制作 · AI 制作流程 | — |
@@ -241,6 +250,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Marina Land 落日驾车 · Gemini Helium · @AnmolPain22790](https://x.com/AnmolPain22790/status/2134621163116786149) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-world-AnmolPain22790-2134621163116786149-2134620879644737536.mp4` |
+| [山海经同提示词场景对照 · Astra 6.1（帖称，未核实）与 Opus 5.5 · @blmario669](https://x.com/blmario669/status/2126124715924431185) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-Astra6.1-unverified-world-blmario669-2126124715924431185-2126124651017601024.mp4`<br>`P1-Opus5.5-world-blmario669-2126124715924431185-2126123143152783360.mp4` |
 | [像素独立游戏开发 · @0zkBrewer](https://x.com/0zkBrewer/status/2132916964871864355) | — | 美术资产 · 技术实现 | `0zkBrewer-2132916964871864355-2132916254063132672.mp4` |
 | [游戏视觉风格检索词 · @katsedi10](https://x.com/katsedi10/status/2134129095378375140) | — | 美术资产 · 技术实现 | — |
 | [可步行油画 · @rewind02](https://x.com/rewind02/status/2121575140307706285) | [走进秋天](../demos/autumn-walk/README.md) | 美术资产 · 技术实现 | `walkable-oil-painting-2121575140307706285.mp4` |
@@ -289,6 +300,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [四种元素爆炸与血条反馈 · Gemini Helium · @AureliusBuilds](https://x.com/AureliusBuilds/status/2134729930458148959) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` |
 | [独立游戏光照与分层配色 · @noahduck283](https://x.com/noahduck283/status/2134247995185254813) | — | 美术资产 · 动画制作 · 技术实现 | — |
 | [Keraunos 作者工序说明 · @yugen_matuni](https://x.com/yugen_matuni/status/2120121332700705203) | [星星隧道](../demos/star-tunnel/README.md) | 美术资产 · 动画制作 · 技术实现 | — |
 | [独钓寒江雪 · @gofelixpy](https://x.com/gofelixpy/status/2130158232320799173) | [独钓寒江雪](../demos/snow-river/README.md) | 美术资产 · 动画制作 · 技术实现 · AI 制作流程 | `snowy-river-2130158232320799173.mp4` |
@@ -324,6 +336,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [VESPER SHATTERPOINT 太空追逐 · Fable 5.2 · @JasonMichalas](https://x.com/JasonMichalas/status/2134743029273813162) | — | 动画制作 · AI 制作流程 · 技术实现 | `P1-camera-JasonMichalas-2134743029273813162-2134740827402342400.mp4` |
 | [夜间巡游 · @kala_ys](https://x.com/kala_ys/status/2132949140401483928) | — | 动画制作 · 技术实现 | `kala_ys-2132949140401483928-2132948799131623424.mp4` |
 | [2.5D 横向探索场景 · @thomas_guilcher](https://x.com/thomas_guilcher/status/2123191800701870122) | [原初点云匣](../demos/coastal-cairn-splat/README.md) | 动画制作 · 技术实现 | `painted-25d-2123191800701870122.mp4` |
 | [暮色湿街与飞机 · @threejs](https://x.com/threejs/status/2132083257214980548) | [飞机眨眨眼](../demos/dusk-plane/README.md) | 动画制作 · 技术实现 | `threejs-showcase-b-2132083257214980548-2132063135528067072.mp4` |
@@ -343,6 +356,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [Dockside at Dawn 码头谜题扩关 · Gemini Helium · @chongdashu](https://x.com/chongdashu/status/2134692979327787337) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-chongdashu-2134692979327787337-2134692512107520000.mp4` |
+| [俯视地牢房间推进 · Gemini Helium · @MAsizhi](https://x.com/MAsizhi/status/2134568477331701889) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-MAsizhi-2134568477331701889-2134567316910473216.mp4` |
 | [羊群风暴事件 · @artem_sini39436](https://x.com/artem_sini39436/status/2133647301402898731) | — | 技术实现 | `artem_sini39436-2133647301402898731-2133646465629118465.mp4` |
 
 ### 游戏 UI
@@ -363,6 +378,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [像素视觉小说的对白与换景 · Fable 5.2 · @cryptowluha](https://x.com/cryptowluha/status/2128612954425942030) | — | 美术资产 · AI 制作流程 | `P1-book-cryptowluha-2128612954425942030-2128609445538050048.mp4` |
 | [Getting There 绘本 · @Rubzem](https://x.com/Rubzem/status/2127489547328233732) | [小狗陪我回家](../demos/walk-home/README.md) | 美术资产 · 动画制作 | `getting-there-2127489547328233732.mp4` |
 | [Astra 代码动效 · @notjazii](https://x.com/notjazii/status/2131490904997515461) | [小红点去哪儿](../demos/red-dot/README.md) | 美术资产 · 动画制作 · AI 制作流程 | `astra-code-motion-2131490904997515461-2131489280434585601.mp4` |
 | [Canvas 像素片段 · @dmitri_builds](https://x.com/dmitri_builds/status/2132137216394838165) | [雪地里长出了翅膀](../demos/snow-angels/README.md) | 美术资产 · 动画制作 | `canvas-pixel-moments-2132137216394838165-2132128232933621760.mp4` |
@@ -379,6 +395,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [圣诞雪景球音乐盒 · Gemini Helium · @devloperhs](https://x.com/devloperhs/status/2134358495701143691) | — | 声音设计 · 动画制作 · AI 制作流程 · 技术实现 | `P1-sound-devloperhs-2134358495701143691-2134358349567401984.mp4` |
+| [OpenPiano 钢琴演奏 · Opus 5.5 · @juanbeniteza](https://x.com/juanbeniteza/status/2133568659427590447) | — | 声音设计 · AI 制作流程 | `P1-sound-juanbeniteza-2133568659427590447-2133568616209530880.mp4` |
 | [加油站配乐短片 · @84Aleha](https://x.com/84Aleha/status/2133982672468783225) | — | 声音设计 | `84Aleha-2133982672468783225-2133621694900137984.mp4`<br>`84Aleha-2133982672468783225-2133982622355222528.mp4` |
 
 ### 游戏工程
