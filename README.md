@@ -4,10 +4,10 @@
 
 | 开发方向 | 先看什么 | 参考入口 |
 | --- | --- | --- |
-| [App 开发](docs/X-BY-USE.md#app-开发) | 从《唱片小镇》看创作与分享，从《星期六去野餐》看清单与反馈 | 9 个方向 · 19 件上架作品 · 89 条 X 参考 · 62 段视频 |
-| [游戏开发](docs/X-BY-USE.md#游戏开发) | 从《星光游戏厅》看瞄准和抓取，从《冰上的灯》看滑行，从《小狗陪我回家》看互动叙事 | 11 个方向 · 43 件上架作品 · 147 条 X 参考 · 92 段视频 |
+| [App 开发](docs/X-BY-USE.md#app-开发) | 从《唱片小镇》看创作与分享，从《星期六去野餐》看清单与反馈 | 9 个方向 · 19 件上架作品 · 109 条 X 参考 · 62 段视频 |
+| [游戏开发](docs/X-BY-USE.md#游戏开发) | 从《星光游戏厅》看瞄准和抓取，从《冰上的灯》看滑行，从《小狗陪我回家》看互动叙事 | 11 个方向 · 43 件上架作品 · 193 条 X 参考 · 92 段视频 |
 
-[P0 专项案例](docs/X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项案例](docs/X-AI-CASES.md#2026-12-21-p1-专项检索) · [P2 专项案例](docs/X-AI-CASES.md#2026-12-21-p2-专项检索) · [交互复查与在线体验](docs/X-AI-CASES.md#2026-12-21-交互复查) · [十项在线实测](docs/X-AI-CASES.md#2026-12-21-十项在线实测) · [待补清单](docs/GAPS.md) · [视频与校验值](docs/REFERENCE-VIDEOS.md) · [X 原帖记录](docs/X-AI-CASES.md) · [灵感来源与许可](DEMO-SOURCES.md) · [规划](docs/PLAN.md) · [交接](docs/HANDOFF.md)
+[完整 Demo 目录](docs/DEMO-LIST.md) · [最新 X 补录](docs/X-AI-CASES.md#2026-12-24-x-链接查漏) · [P0 专项案例](docs/X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项案例](docs/X-AI-CASES.md#2026-12-21-p1-专项检索) · [P2 专项案例](docs/X-AI-CASES.md#2026-12-21-p2-专项检索) · [交互复查与在线体验](docs/X-AI-CASES.md#2026-12-21-交互复查) · [十项在线实测](docs/X-AI-CASES.md#2026-12-21-十项在线实测) · [待补清单](docs/GAPS.md) · [视频与校验值](docs/REFERENCE-VIDEOS.md) · [X 原帖记录](docs/X-AI-CASES.md) · [灵感来源与许可](DEMO-SOURCES.md) · [规划](docs/PLAN.md) · [交接](docs/HANDOFF.md)
 
 ## 快速启动本地展厅
 
@@ -78,7 +78,7 @@
 
 [分类数据](catalog.mjs)记录方向、共用标签、Demo 状态和帖子关联。新增作品同步更新展厅的 `gallery.js` 与本页，新增视频只在[视频表](docs/REFERENCE-VIDEOS.md)登记帖子、文件名和校验值。按帖子 ID 关联，转帖和一帖多段分别保留。三件未确认独立 X 帖的旧作见[最早的 11 个作品](DEMO-SOURCES.md#最早的-11-个作品)。
 
-运行 `node scripts/build-catalog.mjs` 生成分类索引和待补清单。运行 `node scripts/build-catalog.mjs ~/demo-references` 时，脚本还会核对各批次文件和 SHA-256，成功后重建该目录的 `index.html`。视频不提交。共用标签包括美术资产、动画制作、AI 制作流程、声音设计、技术实现、工程质量。
+运行 `node scripts/build-catalog.mjs` 生成分类索引和待补清单。运行 `node scripts/build-catalog.mjs ~/demo-references` 时，脚本还会核对各批次文件和 SHA-256，成功后重建该目录的 `index.html`（X 参考、Demo 目录、本机视频三张可筛选表）及两份 CSV。视频不提交。共用标签包括美术资产、动画制作、AI 制作流程、声音设计、技术实现、工程质量。
 
 ## 共享零依赖模块（`shared/`）
 

@@ -2,81 +2,104 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开发参考 · 本机视频</title>
+<title>有趣 Demo · 参考总表</title>
 <style>
-*{box-sizing:border-box}body{max-width:980px;margin:4vh auto;padding:0 18px;background:#142122;color:#f6f4ef;font:16px/1.7 system-ui}
-h1{margin:0;font-size:1.7rem}p,small{color:#bdcfcb}a{color:#9ae6d2}form{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-select,input{font:inherit;font-size:15px;background:#203533;color:white;border:1px solid #526663;border-radius:8px;padding:8px;max-width:100%}input{flex:1;min-width:min(100%,240px)}
-option{background:#142122}input::placeholder{color:#bdcfcb}ul{list-style:none;padding:0}li{border-top:1px solid #40534e;padding:16px 0;overflow-wrap:anywhere}li>a:first-child{display:block;font-weight:650;font-size:1.1rem}small{display:block}
+*{box-sizing:border-box}body{max-width:1400px;margin:4vh auto;padding:0 18px;background:#142122;color:#f6f4ef;font:15px/1.6 system-ui}h1{margin:0;font-size:1.7rem}p,small{color:#bdcfcb}a{color:#9ae6d2}form,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+select,input,button{font:inherit;background:#203533;color:white;border:1px solid #526663;border-radius:8px;padding:8px;max-width:100%}input{flex:1;min-width:min(100%,240px)}button{cursor:pointer}button[aria-pressed="true"]{background:#92d8c3;color:#132421;border-color:#92d8c3;font-weight:650}option{background:#142122}input::placeholder{color:#bdcfcb}
+.table-wrap{overflow-x:auto;border:1px solid #40534e;border-radius:8px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;border-bottom:1px solid #40534e;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#203533;font-weight:600;white-space:nowrap}td:first-child{min-width:210px}td:nth-child(2){min-width:110px}small{display:block}.muted{color:#bdcfcb}.export{font-size:.9em}.active{font-weight:650}output{display:block}
 </style>
-<h1>本机参考视频</h1>
-<p>点击片名播放本机文件，点击账号打开 X 来源。仅供内部对照。关联作品包括技术与风格参考。</p>
+<h1>有趣 Demo · 参考总表</h1>
+<p>分类索引、已收录作品和本机视频分开统计。X 链接不等于新完成的 Demo；无本机视频的原帖也可搜索。</p>
+<div class="tabs" role="group" aria-label="表格">
+<button type="button" data-mode="posts" aria-pressed="true">X 参考</button>
+<button type="button" data-mode="demos" aria-pressed="false">Demo 目录</button>
+<button type="button" data-mode="clips" aria-pressed="false">本机视频</button>
+</div>
+<div class="export">表格下载：<a href="X-参考总表.csv">X 参考 CSV</a> · <a href="Demo-目录总表.csv">Demo 目录 CSV</a></div>
 <form onsubmit="return false">
 <select aria-label="一级分类" id="track"><option value="">不限方向</option></select>
 <select aria-label="二级分类" id="topic"></select>
 <select aria-label="共用能力" id="skill"><option value="">全部标签</option></select>
-<input type="search" placeholder="搜索片名、作品、账号或帖子 ID" aria-label="搜索">
+<select aria-label="状态" id="state"></select>
+<input type="search" placeholder="搜索名称、作品、账号、帖子 ID 或文件" aria-label="搜索">
 </form>
-<output></output>
-<ul></ul>
+<output aria-live="polite"></output>
+<div class="table-wrap"><table><thead></thead><tbody></tbody></table></div>
 <script>
-const {tracks,topics,skills,works,posts,clips} = /*CATALOG*/;
-const track = document.querySelector('#track');
-const topic = document.querySelector('#topic');
-const skill = document.querySelector('#skill');
-const search = document.querySelector('input');
-for (const [key,name] of Object.entries(tracks)) track.add(new Option(name,key));
-for (const tag of skills) skill.add(new Option(tag,tag));
-function render() {
-  const list = document.querySelector('ul');
-  list.replaceChildren();
-  for (const clip of clips) {
-    const refs = clip.sources.map(id => posts[id]);
-    const [, , key] = refs[0];
-    const [parent,name] = topics[key];
-    const tags = [...new Set(refs.flatMap(r => r[3]))];
-    const demos = [...new Set(refs.flatMap(r => r[4]))].map(s => works[s][0]);
-    if (track.value && parent !== track.value || topic.value && key !== topic.value ||
-        skill.value && !tags.includes(skill.value)) continue;
-    const title = refs.map(r => r[1]).join(' / ');
-    const text = [title,clip.file,...clip.links,...demos,...tags].join(' ').toLowerCase();
-    if (!text.includes(search.value.trim().toLowerCase())) continue;
-    const row = document.createElement('li');
-    const play = document.createElement('a');
-    play.href = clip.path;
-    play.textContent = title;
-    row.append(play,tracks[parent] + ' / ' + name + '　');
-    clip.links.forEach((href,i) => {
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = '@' + refs[i][0];
-      row.append(link,' ');
-      if (refs[i][5]) {
-        const live = document.createElement('a');
-        live.href = refs[i][5];
-        live.textContent = '在线体验';
-        row.append(live,' ');
-      }
-    });
-    for (const line of [demos.join(' · '),tags.join(' · '),clip.file].filter(Boolean)) {
-      const info = document.createElement('small');
-      info.textContent = line;
-      row.append(info);
+const {tracks,topics,skills,works,posts,clips,workRows} = /*CATALOG*/;
+const track = document.querySelector('#track'), topic = document.querySelector('#topic'), skill = document.querySelector('#skill'), state = document.querySelector('#state'), search = document.querySelector('input');
+const buttons = [...document.querySelectorAll('[data-mode]')];
+let mode='posts';
+const byId = new Map();
+for(const clip of clips) for(const id of clip.sources) {
+  if(!byId.has(id)) byId.set(id,[]);
+  byId.get(id).push(clip);
+}
+const workBySlug = new Map(workRows.map(w=>[w.slug,w]));
+const source = id => 'https://x.com/' + posts[id][0] + '/status/' + id;
+const link=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=href;return a;};
+const parts=(nodes)=>nodes.length?nodes.flatMap((x,i)=>i?[' · ',x]:[x]):['—'];
+const label=key=>tracks[topics[key][0]]+' / '+topics[key][1];
+function row(cells) {
+  const tr=document.createElement('tr');
+  for(const cell of cells){const td=document.createElement('td');td.append(...(Array.isArray(cell)?cell:[cell]));tr.append(td);}
+  return tr;
+}
+function matches(keys,tags,text,status){
+  return (!track.value || keys.some(key=>topics[key][0]===track.value)) &&
+    (!topic.value || keys.includes(topic.value)) && (!skill.value || tags.includes(skill.value)) &&
+    (!state.value || status===state.value) && text.toLowerCase().includes(search.value.trim().toLowerCase());
+}
+const workLinks=linked=>parts(linked.map(slug=>link(works[slug][0],workBySlug.get(slug).doc)));
+function render(){
+  const body=document.querySelector('tbody'),head=document.querySelector('thead');
+  body.replaceChildren();head.replaceChildren();
+  const th=document.createElement('tr');
+  const headers=mode==='posts'?['X 参考名称','开发方向','共用标签','原帖与外部入口','本机视频','关联 Demo']:mode==='demos'?['作品','状态','开发方向','共用标签','关联 X 原帖','本机入口']:['参考视频','开发方向','共用标签','原帖与外部入口','关联 Demo','文件名'];
+  for(const h of headers){const e=document.createElement('th');e.textContent=h;e.scope='col';th.append(e);}
+  head.append(th);
+  if(mode==='posts'){
+    for(const [id,[account,title,key,tags,linked,live]] of Object.entries(posts)){
+      const videos=byId.get(id)||[];
+      if(!matches([key],tags,[id,account,title,live||'',...tags,...linked.map(s=>works[s][0]),...videos.map(c=>c.file)].join(' '),videos.length?'video':'link'))continue;
+      const sources=[link('@'+account,source(id))];
+      if(live)sources.push(link('在线入口',live));
+      body.append(row([title,label(key),tags.join(' · '),parts(sources),videos.length?parts(videos.map((c,i)=>link('视频 '+(i+1),c.path))):['未登记视频'],workLinks(linked)]));
     }
-    list.append(row);
+  }else if(mode==='demos'){
+    for(const w of workRows){
+      if(!matches(w.keys,w.tags,[w.title,w.slug,w.state,...w.tags,...w.keys.map(label),...w.sources].join(' '),w.state))continue;
+      const entry=[link('说明',w.doc)]; if(w.entry)entry.unshift(link('试玩',w.entry));
+      body.append(row([w.title,w.state,w.keys.map(label).join(' · '),w.tags.join(' · '),parts(w.sources.map(id=>link('@'+posts[id][0],source(id)))),parts(entry)]));
+    }
+  }else{
+    for(const clip of clips){
+      const refs=clip.sources.map(id=>posts[id]),key=refs[0][2],tags=[...new Set(refs.flatMap(r=>r[3]))],linked=[...new Set(refs.flatMap(r=>r[4]))];
+      const title=refs.map(r=>r[1]).join(' / ');
+      if(!matches([key],tags,[title,clip.file,...clip.links,...linked.map(s=>works[s][0]),...tags].join(' '),'video'))continue;
+      const sources=refs.flatMap((r,i)=>[link('@'+r[0],clip.links[i]),...(r[5]?[link('在线入口',r[5])]:[])]);
+      body.append(row([[link(title,clip.path)],label(key),tags.join(' · '),parts(sources),workLinks(linked),clip.file]));
+    }
   }
-  document.querySelector('output').textContent = list.children.length ?
-    list.children.length + ' / ' + clips.length + ' 段' : '没有匹配视频。可清空搜索或切换方向。';
+  const total=mode==='posts'?Object.keys(posts).length:mode==='demos'?workRows.length:clips.length;
+  document.querySelector('output').textContent='显示 '+body.children.length+' / '+total+(mode==='posts'?' 条 X 参考':mode==='demos'?' 个 Demo 目录（含非上架）':' 段本机视频')+(body.children.length?'':'。请调整筛选。');
 }
 function updateTopics(){
   topic.replaceChildren(new Option('全部细分方向',''));
-  for(const [key,[parent,name]] of Object.entries(topics)){
-    if (!track.value || track.value === parent) topic.add(new Option(name,key));
-  }
+  for(const [key,[parent,name]] of Object.entries(topics))if(!track.value||track.value===parent)topic.add(new Option(name,key));
   render();
 }
-track.onchange = updateTopics;
-topic.onchange = skill.onchange = search.oninput = render;
-updateTopics();
+function setMode(next){
+  mode=next;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  state.replaceChildren(new Option('全部状态',''));
+  if(mode==='posts'){state.add(new Option('有本机视频','video'));state.add(new Option('仅原帖链接','link'));}
+  else if(mode==='demos') for(const s of ['展厅','已下架','仅源码'])state.add(new Option(s,s));
+  state.hidden=mode==='clips';render();
+}
+for(const [key,name] of Object.entries(tracks))track.add(new Option(name,key));
+for(const tag of skills)skill.add(new Option(tag,tag));
+buttons.forEach(b=>{b.textContent+=' '+(b.dataset.mode==='posts'?Object.keys(posts).length:b.dataset.mode==='demos'?workRows.length:clips.length);b.onclick=()=>setMode(b.dataset.mode);});
+track.onchange=updateTopics; topic.onchange=skill.onchange=state.onchange=search.oninput=render;
+updateTopics(); setMode('posts');
 </script>
 </html>

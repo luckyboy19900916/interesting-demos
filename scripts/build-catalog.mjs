@@ -1,6 +1,6 @@
 // node scripts/build-catalog.mjs [本机视频根目录]
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -80,6 +80,35 @@ for (const [track, label] of Object.entries(tracks)) {
 }
 writeFileSync('docs/X-BY-USE.md', index.join('\n'));
 writeFileSync('docs/GAPS.md', gaps.join('\n'));
+// All works, including archived or source-only cases; do not count X references as works.
+const demoList = [
+  '# Demo 总表', '',
+  '[展厅](../README.md#展厅里的作品) · [X 参考分类](X-BY-USE.md) · [待补清单](GAPS.md)', '',
+  `${slugs.length} 个目录 · ${listed.length} 件上架 · ${slugs.length-listed.length} 件仅源码或已下架 · ${cases.length} 条 X 参考 · ${clips.length} 段已登记本机视频。`, '',
+  '| Demo | 状态 | 开发分类 | 已关联 X 原帖 | 入口 |', '| --- | --- | --- | --- | --- |'
+];
+const workRows = slugs.map(slug => {
+  const [title,state,keys,tags] = works[slug];
+  const sources = cases.filter(([,p]) => p[4].includes(slug)).map(([id]) => id);
+  const entry = state === '展厅' && existsSync('demos/'+slug+'/index.html') ? 'demos/'+slug+'/index.html' : null;
+  const doc = 'demos/'+slug+'/README.md';
+  demoList.push(`| ${demo(slug)} | ${state} | ${keys.map(k=>topics[k][1]).join(' · ')} | ${sources.map(id=>'[@'+posts[id][0]+']('+url(id)+')').join(' · ') || '—'} | ${entry?'[试玩](../'+entry+') · ':''}[说明](../${doc}) |`);
+  return {slug,title,state,keys,tags,sources,doc,entry};
+});
+writeFileSync('docs/DEMO-LIST.md', demoList.join('\n')+'\n');
+
+let readme = read('README.md');
+for (const [track,label] of Object.entries(tracks)) {
+  const k = Object.keys(topics).filter(key => topics[key][0] === track);
+  const refCount = cases.filter(([,p]) => k.includes(p[2])).length;
+  const workCount = workRows.filter(w => w.state==='展厅' && w.keys.some(key=>k.includes(key))).length;
+  const clipCount = clips.filter(c=>c.sources.some(id=>k.includes(posts[id][2]))).length;
+  const re = new RegExp('(^\\| \\['+label+'\\]\\(.+?\\) \\|[^\\n]+? \\| )\\d+ 个方向 · \\d+ 件上架作品 · \\d+ 条 X 参考 · \\d+ 段视频( \\|$)','m');
+  assert(re.test(readme), label+' README 统计行');
+  readme = readme.replace(re, (_,start,end)=>start+k.length+' 个方向 · '+workCount+' 件上架作品 · '+refCount+' 条 X 参考 · '+clipCount+' 段视频'+end);
+}
+writeFileSync('README.md', readme);
+
 console.log(slugs.length, 'Demo /', cases.length, 'X /', clips.length, 'MP4');
 if (local) {
   const folders = readdirSync(local).filter(f => /^interesting-demos-x-\d{8}$/.test(f));
@@ -98,6 +127,19 @@ if (local) {
     clip.links = clip.sources.map(id => url(id));
   }
   clips.sort((a,b) => b.path.localeCompare(a.path));
-  const data = JSON.stringify({tracks, topics, skills, works, posts, clips}).replaceAll('<', '\\u003c');
+  const localPath = path => relative(local, resolve(path)).split('/').map(encodeURIComponent).join('/');
+  for (const row of workRows) {
+    row.doc = localPath(row.doc);
+    if (row.entry) row.entry = localPath(row.entry);
+  }
+  const csv = rows => '\uFEFF'+rows.map(row=>row.map(value=>'"'+(/^[=+@\-\t\r]/.test(String(value??'')) ? "'"+String(value??'') : String(value??'')).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+  const byId = new Map();
+  for (const clip of clips) for (const id of clip.sources) {
+    if (!byId.has(id)) byId.set(id,[]);
+    byId.get(id).push(clip.file);
+  }
+  writeFileSync(join(local,'X-参考总表.csv'),csv([['名称','一级分类','二级分类','共用标签','X 原帖','作者在线入口（未必已实测）','本机视频','相关 Demo'],...cases.map(([id,[account,title,key,tags,linked,live]])=>[title,tracks[topics[key][0]],topics[key][1],tags.join('、'),url(id),live||'',(byId.get(id)||[]).join('、'),linked.map(x=>works[x][0]).join('、')])]));
+  writeFileSync(join(local,'Demo-目录总表.csv'),csv([['作品','状态','分类','共用标签','相关 X 入口','本机说明','本机试玩'],...workRows.map(w=>[w.title,w.state,w.keys.map(k=>topics[k][1]).join('、'),w.tags.join('、'),w.sources.map(url).join(' '),w.doc,w.entry||''])]));
+  const data = JSON.stringify({tracks, topics, skills, works, posts, clips, workRows}).replaceAll('<', '\\u003c');
   writeFileSync(join(local,'index.html'), read('scripts/videos.html').replace('/*CATALOG*/', () => data));
 }
