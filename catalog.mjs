@@ -76,11 +76,18 @@ export const works = {
   "woodland-glimpse": ["林间一瞥", "已下架", ["companion", "character"], ["美术资产", "动画制作"]],
   "folio-observatory": ["折页观察站", "已下架", ["ui", "nav", "motion"], ["美术资产", "动画制作", "技术实现"]],
   "coastal-cairn-splat": ["原初点云匣", "已下架", ["world", "engine"], ["技术实现", "工程质量"]],
-  "rain-in-la": ["洛杉矶雨夜", "仅源码", ["camera", "fx"], ["技术实现", "动画制作"]]
+  "rain-in-la": ["洛杉矶雨夜", "仅源码", ["camera", "fx"], ["技术实现", "动画制作"]],
+  "leafstorm-tram": ["汀岸晚班车 · C 研究版", "仅源码", ["fx", "mood", "world", "sound"], ["美术资产", "动画制作", "声音设计", "技术实现", "工程质量"]]
 };
 
 // 帖子 ID → 账号、标题、主要方向、共用能力、关联作品（含灵感和技术参考）、可选的原作体验地址
 export const posts = {
+  "2135722560029692114": ["BeyondTheBoxCN", "静画到黄昏落叶风暴 · 七层实时拆解", "fx", ["美术资产", "动画制作", "技术实现", "声音设计"], ["leafstorm-tram"]],
+  "2135722700223955387": ["BeyondTheBoxCN", "干净底画与空间延迟风场", "fx", ["美术资产", "动画制作", "技术实现", "声音设计"], ["leafstorm-tram"]],
+  "2135722845875650798": ["BeyondTheBoxCN", "树枝与花篷运动 · 中段演示", "fx", ["美术资产", "动画制作", "技术实现", "声音设计"], ["leafstorm-tram"]],
+  "2135722948824625416": ["BeyondTheBoxCN", "三维落叶与岸边沉积", "fx", ["美术资产", "动画制作", "技术实现", "声音设计"], ["leafstorm-tram"]],
+  "2135723040721801239": ["BeyondTheBoxCN", "电车遮挡、尾流及湿地反光", "fx", ["美术资产", "动画制作", "技术实现", "声音设计"], ["leafstorm-tram"]],
+  "2135723253171708384": ["BeyondTheBoxCN", "波面、浮力、程序声景与无字成片", "fx", ["美术资产", "动画制作", "技术实现", "声音设计"], ["leafstorm-tram"]],
   "2134563546742878481": ["CChang9909", "Brain Riot with OIIA 节奏演奏 · 未注明模型", "sound", ["动画制作", "声音设计", "技术实现"], [], "https://brain-riot-with-oiia.crystal323.chatgpt.site/"],
   "2118017334598124009": ["0x_mott", "10 Seconds to Live 时间循环解谜 · 作者称 AI 制作，未注明版本", "level", ["AI 制作流程", "技术实现"], [], "https://10-seconds-to-live-kennethprintings-5733.vercel.app/"],
   "2134876932911305030": ["asub927", "MicroDuck 滑板跳跃与空中特技 · Astra 6.3", "character", ["AI 制作流程", "动画制作", "技术实现"], [], "https://microduck.ribbedglove1024.chatgpt.site/"],

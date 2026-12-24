@@ -1,0 +1,93 @@
+{
+  "source": "457c1b00bf399a52707cb1baa50a80e48e4d5824bdd9e5c649b94c7def552303",
+  "browser": "158.0.8127.0",
+  "logical": [
+    960,
+    540
+  ],
+  "same-seed-rewind-sha-match": true,
+  "seven_layers": [
+    {
+      "layer": 1,
+      "pixels_delta_gt_6": 382311
+    },
+    {
+      "layer": 2,
+      "pixels_delta_gt_6": 474591
+    },
+    {
+      "layer": 3,
+      "pixels_delta_gt_6": 83987
+    },
+    {
+      "layer": 4,
+      "pixels_delta_gt_6": 9460
+    },
+    {
+      "layer": 5,
+      "pixels_delta_gt_6": 27163
+    },
+    {
+      "layer": 6,
+      "pixels_delta_gt_6": 97918
+    },
+    {
+      "layer": 7,
+      "pixels_delta_gt_6": 43273
+    }
+  ],
+  "wind_0_vs_78_pixels_delta_gt_6": 295687,
+  "loaded_3s_performance_not_benchmark": {
+    "time": 3.199899999999996,
+    "sceneTime": 3.199899999999996,
+    "mode": "film",
+    "playing": true,
+    "seed": 1984,
+    "wind": 0.78,
+    "dusk": 1,
+    "layers": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "fps": 50.50887510541004
+  },
+  "t8_sim": {
+    "litterMassRetention": 0.14627555166103415,
+    "particles": 2650,
+    "activeLeafCount": 2319,
+    "canopyMotes": 108,
+    "stepHz": 120,
+    "elapsedSteps": 960,
+    "curbCatchments": 35,
+    "occupiedCatchments": 35,
+    "tramInfluenced": 635,
+    "windVersion": "sampled traveling pressure (9×5), 120Hz lag",
+    "rippleField": [
+      256,
+      256
+    ],
+    "waveTerms": 8,
+    "fourKeelSamples": [
+      0.8690962397122151,
+      -0.461843719078202,
+      0.7075754645634164,
+      -0.3732893497914287
+    ],
+    "lastWaterHits": 207,
+    "settled": 742,
+    "floating": 170,
+    "airborne": 134,
+    "sliding": 950,
+    "boughClusters": 11,
+    "flowerStems": 53,
+    "flowerSegments": 6,
+    "springHz": 240,
+    "edition": "C",
+    "paintedLayers": 26
+  }
+}

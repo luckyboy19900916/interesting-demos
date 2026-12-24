@@ -1,0 +1,88 @@
+{
+  "build": "457c1b00bf399a52707cb1baa50a80e48e4d5824bdd9e5c649b94c7def552303",
+  "htmlStillCurrent": true,
+  "videoSHA256": "3d4fc5a4360f608b21f1e0788ac490c32027ec3c01724e32b4ca8b88fcf49d6f",
+  "offline": true,
+  "frames": 2160,
+  "chapters": [
+    {
+      "start": 0,
+      "end": 12,
+      "title": "重建干净底街",
+      "note": "先辨认石板、车轨与岸线。蓝绿分区标记地面、湖岸和水体。"
+    },
+    {
+      "start": 12,
+      "end": 22,
+      "title": "风不是全屏一起摇",
+      "note": "看风箭依次响应。一道压力峰从咖啡馆的树梢移向岸边。"
+    },
+    {
+      "start": 22,
+      "end": 34,
+      "title": "枝簇、花茎、布篷",
+      "note": "树皮不动，树冠各有自己的支点。花枝迟一拍，布篷绕斜铰线翻动。"
+    },
+    {
+      "start": 34,
+      "end": 46,
+      "title": "叶片会翻面，也会停下",
+      "note": "比较前后景叶片；岸沿的小坑会收住叶片，越过岸线则落水。"
+    },
+    {
+      "start": 46,
+      "end": 59,
+      "title": "轨道上的电车",
+      "note": "近车时观察前端推流和车尾。车窗后的叶被车身挡住，车前的叶仍然可见。"
+    },
+    {
+      "start": 59,
+      "end": 72,
+      "title": "岸边不是静态贴图",
+      "note": "船身四处采样同一波面；留意细涟漪、系绳的松弛和漂浮叶。"
+    },
+    {
+      "start": 72,
+      "end": 90,
+      "title": "七层变成一幕黄昏",
+      "note": "最后独立叠入紫暮、草木、水面、电车、叶群和灯晕，交还完整画面。"
+    }
+  ],
+  "chapterChecks": {
+    "6.0": "b6b6ea3267970c61e0602511ef9c6dda3ab452f902e0b60cf52f9dbf64dd047a",
+    "17.0": "1b95b18abe1b10a73edde6546e5ad9b4c4310f8540493ec58277203fbf514742",
+    "28.0": "bd158d0d3a07c608ec0e841c65d7ab66a56b19c1b759501f54f0764638382b58",
+    "40.0": "73fc1eb3d591851b7327303b7fcbf6323907830ba03240e0d3556bb1de85bdd8",
+    "52.5": "23082e9a171d617420dc61c64410d08d60df7d8d4b2be460be7218f49b157293",
+    "65.5": "5e12e6897708a7d66e9d444c04f2784bc1abf8724801ba24896c55920466d4aa",
+    "81.0": "8b3ef149f0f9b089687ecc18cf1a677313678cc4866c5bf88b10863311316cc2"
+  },
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "90.000000",
+      "nb_frames": "2160",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "90.000000",
+      "nb_frames": "4220"
+    }
+  ],
+  "format": {
+    "duration": "90.000000",
+    "size": "15392370"
+  }
+}

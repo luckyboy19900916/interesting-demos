@@ -1,0 +1,41 @@
+{
+  "file": "秋风汀岸-原速成片.mp4",
+  "scene": [
+    960,
+    540
+  ],
+  "offline": true,
+  "source_hash": "457c1b00bf399a52707cb1baa50a80e48e4d5824bdd9e5c649b94c7def552303",
+  "source_still_current": true,
+  "wav_hash": "7254aba82fa9b06c44f9bbac1bfabd75d50200a372a482de06af1ddcfa1f34af",
+  "sampled_png_sha256": {
+    "0": "8df8d7affd56117aaefd8311dd5b5de7797c7790a9668fe4fbacedebbbf03607",
+    "2": "db45fd38d224e1e67f98bce8d027e9fe4c2f1d18a35befeea3458df1df2f44d1",
+    "4": "ba28db69868ea9a7ea48f2d156340e926ac904f539f56196b3df375cb1992168",
+    "8": "222cee69935d45a81383db18e5e9e062f2b30682adeae143bad7c4e631cde6ad",
+    "11": "51f8cd7b448e2fec83873e434f93c257c38dafdaf80ba2305e2e10afc951fb4f"
+  },
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "60/1",
+      "duration": "12.000000",
+      "nb_frames": "720"
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "12.000000",
+      "nb_frames": "564"
+    }
+  ]
+}

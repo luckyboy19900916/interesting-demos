@@ -1,0 +1,50 @@
+{
+  "provenance": "C: original hand-directed raster painting, deterministic Pillow brush/lighting source; no image model or borrowed pixels.",
+  "size": [
+    536,
+    488
+  ],
+  "alphaBBox": [
+    43,
+    12,
+    479,
+    451
+  ],
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "logicalOrigin": [
+    -32,
+    -112
+  ],
+  "logicalSize": [
+    134,
+    122
+  ],
+  "frontLights": [
+    [
+      -15.4,
+      -25.8
+    ],
+    [
+      10.8,
+      -21.95
+    ]
+  ],
+  "nativeLampCenters": [
+    [
+      66.4,
+      344.8
+    ],
+    [
+      171.2,
+      360.2
+    ]
+  ],
+  "rearRailAnchor": [
+    82.752,
+    -21.775599999999997
+  ],
+  "sha256": "add07d8750a4d4bacd527983800d30894f29dfa2b24592b119372317ebf467b7"
+}

@@ -2,7 +2,7 @@
 
 [App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
 
-53 个 Demo 目录，43 件上架。共 236 条 X 帖、154 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
+54 个 Demo 目录，43 件上架。共 242 条 X 帖、154 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
 
 同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。在线体验链接前往作者站点，缺少原帖时保留上游链接。
 
@@ -106,6 +106,8 @@
 舒缓节奏、环境声和动态壁纸 · P1 待补：带定时淡出、后台恢复和低耗电模式的助眠场景。
 
 **展厅**　[独钓寒江雪](../demos/snow-river/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [等末班车](../demos/last-bus/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
+
+**仅源码**　[汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
@@ -266,6 +268,8 @@
 
 **已下架**　[Saltmarsh 纸艺立体书](../demos/saltmarsh-papercraft/README.md) · [原初点云匣](../demos/coastal-cairn-splat/README.md)
 
+**仅源码**　[汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md)
+
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
 | [Trestle & Timber 季节与时段 · Astra 6.3 · @thejsnode](https://x.com/thejsnode/status/2134398098067640321) | [在线体验](https://trestle-and-timber.angelrod.workers.dev/) | 美术资产 · AI 制作流程 · 动画制作 | `P1-review-world-thejsnode-2134398098067640321-2134398046611881984.mp4` |
@@ -315,10 +319,16 @@
 
 **已下架**　[渡影](../demos/duying-puddle/README.md)
 
-**仅源码**　[洛杉矶雨夜](../demos/rain-in-la/README.md)
+**仅源码**　[洛杉矶雨夜](../demos/rain-in-la/README.md) · [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
+| [静画到黄昏落叶风暴 · 七层实时拆解 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135722560029692114) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
+| [干净底画与空间延迟风场 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135722700223955387) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
+| [树枝与花篷运动 · 中段演示 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135722845875650798) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
+| [三维落叶与岸边沉积 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135722948824625416) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
+| [电车遮挡、尾流及湿地反光 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135723040721801239) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
+| [波面、浮力、程序声景与无字成片 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135723253171708384) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
 | [Sundown 航行天气与昼夜变化 · Astra 6.3 · @itsfazley](https://x.com/itsfazley/status/2133952219859070995) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-review-fx-itsfazley-2133952219859070995-2133883688845029376.mp4` |
 | [四种元素爆炸与血条反馈 · Gemini Helium · @AureliusBuilds](https://x.com/AureliusBuilds/status/2134729930458148959) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` |
 | [独立游戏光照与分层配色 · @noahduck283](https://x.com/noahduck283/status/2134247995185254813) | — | 美术资产 · 动画制作 · 技术实现 | — |
@@ -422,6 +432,8 @@
 动作拟音、环境声与动态配乐 · P1 待补：随探索、紧张和胜利状态无缝切换的分层配乐。
 
 **展厅**　[水琴](../demos/water-koto/README.md) · [唱片小镇](../demos/record-town/README.md) · [月亮船](../demos/moon-boat/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [转一转，江南](../demos/paper-fan/README.md) · [鸟妈妈回家](../demos/beech-nest/README.md) · [一串会唱歌的果子](../demos/singing-fruit/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
+
+**仅源码**　[汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |

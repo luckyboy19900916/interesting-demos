@@ -73,3 +73,10 @@
 | [原初点云匣](demos/coastal-cairn-splat/) | D12 | 相关帖：[@BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2123340518125916209) · [@thomas_guilcher](https://x.com/thomas_guilcher/status/2123191800701870122) · [@suemaruuuuuuX](https://x.com/suemaruuuuuuX/status/2124144043366244744) | 点云、像素风及 2.5D 属于不同方向的参考。帖子不证明采用同一技术；本仓点云为程序合成。 |
 
 合计：**最早的 11 个作品，8 个有已记录的 X 参考，共 20 条不重复的 X 地址；其余 3 个保留已找到的上游页面。** 对外介绍时，建议写「受 ×× 启发」，不要把参考帖写成本仓的发布帖。
+
+
+## 2026-12-24 研究归档（未上架）
+
+| 作品 | 参考作品与 X 链接 | 搬来的代码与素材 |
+| --- | --- | --- |
+| [汀岸晚班车 · C 研究版](demos/leafstorm-tram/) | [@BeyondTheBoxCN 静态像素画→黄昏落叶风暴](https://x.com/BeyondTheBoxCN/status/2135722560029692114) · [六条原帖与证据边界](demos/leafstorm-tram/案例与验收.md) | 无；独立原创绘画、程序绘制及声景；原片仅作对照，不附原素材或视频。 |

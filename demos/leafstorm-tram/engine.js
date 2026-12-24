@@ -1,0 +1,53 @@
+/* Edition C: a clean independently painted plate, recoverable pigment layers and live motion.
+   Rendering uses only our own C artwork plus the separately authored physical mechanisms, never source footage. */
+(()=>{'use strict';
+const W=960,H=540,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k;
+const canvas=(w=W,h=H)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const colors=['#b74d65','#a84b76','#c87950','#e2a34b','#d7929b','#b8b08c'];
+function windSample(x,y,t,seed=1984,w=.78){let p=t-(x+y*.28)/550,k=(seed%359)*.00091,wv=.16+.24*(.5+.5*Math.sin(p*1.56+k))+.17*(.5+.5*Math.sin(p*3.17-y*.003+k*3))+.09*Math.cos(p*.63+x*.002),g=.69*Math.exp(-((p-.20)**2)/.39)+.39*Math.exp(-((p-4.27)**2)/.76)+.49*Math.exp(-((p-8.8)**2)/1.20);return cl((wv+g)*w)}
+const keys=[824,794,752,673,554,421,287,154,20,-114];function tramX(t){if(t<=0)return 826;if(t>=9)return -112-(t-9)*134;let i=t|0,u=t-i,a=keys,p0=a[Math.max(0,i-1)],p1=a[i],p2=a[i+1],p3=a[Math.min(9,i+2)],v1=i? (p2-p0)/2:-30,v2=i===8?-134:(p3-p1)/2;return 2+p1*(2*u*u*u-3*u*u+1)+v1*(u*u*u-2*u*u+u)+p2*(-2*u*u*u+3*u*u)+v2*(u*u*u-u*u)}
+const tramNear=t=>Math.exp(-.5*((t-6.15)/2.05)**2);
+let A,G,promise,sim,sseed=0,sig='',lutKey='',lut=[],sol=null,dayImages={},imgcache={},glow,staticDay=null,allMeta,lamps,boat,clusters,awning,flowers,hover=false,latest=null;
+function ray(x,y,t,hits){let v=0;for(const h of (hits||[])){let d=t-h.time;if(d<0||d>2.7)continue;v+=Math.exp(-((x-h.x)**2+(y-h.y)**2)/21000-d*1.6)*(.65+.35*Math.cos(d*6));}return v}
+function prep(seed,w){const kk=seed+':'+Math.round(w*100);if(lutKey===kk)return;lutKey=kk;const n=15*240+1;lut=[new Float32Array(n),new Float32Array(n),new Float32Array(n),new Float32Array(n)];let z=[0,0,0,0],v=[0,0,0,0];for(let j=0;j<n;j++){let t=j/240-2.8,q=windSample(0,0,t,seed,w),a=[q,0,.74*q,0];for(let k=0;k<4;k++){if(k===1)a[k]=z[0]+.23*q;if(k===3)a[k]=z[2]+.32*q;let om=[6.7,10,8.8,13.4][k],damp=[.54,.43,.29,.25][k];v[k]+=((a[k]-z[k])*om*om-2*damp*om*v[k])/240;z[k]+=v[k]/240;lut[k][j]=z[k]}}}
+function spring(x,y,t,k){let f=cl((t-(x+y*.28)/550+2.8)*240,0,lut[k].length-1),j=f|0;return mix(lut[k][j],lut[k][Math.min(j+1,lut[k].length-1)],f-j)}
+function newDay(im){let c=canvas(im.width,im.height),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);let p=g.getImageData(0,0,c.width,c.height),b=p.data;for(let i=0;i<b.length;i+=4){if(!b[i+3])continue;let r=b[i],v=b[i+1],w=b[i+2],l=(r*.27+v*.59+w*.14)/255,soft=1-.39*l;b[i]=cl(r*.92+42*soft+9*l,0,255);b[i+1]=cl(v*.87+38*soft+15*l,0,255);b[i+2]=cl(w*.72+31*soft+6*l,0,255)}g.putImageData(p,0,0);return c}
+function color(id,d){if(!G[id])return null;if(d>.998)return G[id];if(!dayImages[id])dayImages[id]=id==='road'?G.roadDay:newDay(G[id]);if(d<.002)return dayImages[id];let key=id+':'+Math.round(d*20);if(imgcache[key])return imgcache[key];let i=G[id],c=canvas(i.width,i.height),g=c.getContext('2d');g.drawImage(dayImages[id],0,0);g.globalAlpha=d;g.drawImage(i,0,0);imgcache[key]=c;if(Object.keys(imgcache).length>160)imgcache={};return c}
+async function start(){A=window.LEAF_ASSETS;allMeta=A.metadata;clusters=allMeta.crowns;boat=allMeta.boat;awning=allMeta.awning||null;lamps=allMeta.lamps||[];flowers=allMeta.flowers||[];G={};await Promise.all(Object.entries(A.files).map(([id,url])=>new Promise((yes,no)=>{let im=new Image();im.onload=()=>{G[id]=im;yes()};im.onerror=()=>no(Error('无法载入自绘画层 '+id));im.src=url})));glow=canvas(88,88);let g=glow.getContext('2d'),q=g.createRadialGradient(44,44,0,44,44,43);for(const [v,a]of [[0,.92],[.035,.79],[.10,.54],[.23,.15],[.43,.061],[1,0]])q.addColorStop(v,'rgba(255,193,98,'+a+')');g.fillStyle=q;g.fillRect(0,0,88,88);return true}
+function stamp(g,id,x=0,y=0,d=1){let i=color(id,d);if(i)g.drawImage(i,x,y)}
+function paintBase(g,d,hasLight){stamp(g,'road',0,0,d);stamp(g,'lake',0,0,d);if(hasLight&&d>.015){g.globalAlpha=d;stamp(g,'stoneLight');g.globalAlpha=1}stamp(g,'court',0,0,d)}
+function canopies(g,t,d,on,op,split=0){for(let j=0;j<clusters.length;j++){let a=clusters[j],p=[a.x+a.px,a.y+a.py],main=on?spring(p[0],p[1],t,0):0,tip=on?spring(p[0],p[1],t,1):0,wh=on?ray(p[0],p[1],t,op.hits):0,theta=-(.024*main+.033*tip+.034*wh)*(.80+(j%5)*.069)+(on?Math.sin(t*2.7+j*.8)*tip*.004:0);let jitter=op.stress?2.5:1;
+g.save();g.translate(p[0]+tip*1.25+split*((j%4)-1.6)*10,p[1]+split*((j%3)-1.0)*11);g.rotate(theta*jitter);g.transform(1,0,-tip*.014*jitter,1,0,0);g.drawImage(color(a.id,d),-a.px,-a.py);g.restore();
+if(op.nodes){g.fillStyle='#ffdd76';g.beginPath();g.arc(p[0],p[1],2.4,0,TAU);g.fill();g.strokeStyle='#f6ba5f';g.lineWidth=.9;g.beginPath();g.moveTo(...p);g.lineTo(p[0]+(a.w*.50-a.px)*.64+theta*170,p[1]-a.py*.45);g.stroke()}}}
+function awn(g,t,d,on){if(!awning||!G.awning)return;const a=awning,im=color('awning',d);if(!on){g.drawImage(im,a.x,a.y);return}g.save();for(let x=0;x<im.width;x+=4){const w=Math.min(4,im.width-x),xx=a.x+x,hinge=(a.hingeY??170)+(a.slope??-.43)*xx,s=spring(xx,hinge,t,1);g.save();g.translate(0,hinge);g.transform(1,0,-.015*s,1-.030*s-.012*Math.sin(t*3+x*.11)*s,0,0);g.drawImage(im,x,0,w,im.height,xx,a.y-hinge,w,im.height);g.restore()}g.restore()}
+function stems(g,t,d,on){if(G.planters)stamp(g,'planters',0,0,d);for(let i=0;i<flowers.length;i++){const f=flowers[i],x=f[0],y=f[1],h=f[2]||8,ph=i*.63;let pr=on?spring(x,y,t,3):0,px=x,py=y;g.beginPath();g.moveTo(px,py);for(let k=1;k<=6;k++){const u=k/6;px=x+u*u*pr*(4.0+Math.sin(ph+t*.69)*1.75);py=y-h*u;g.lineTo(px,py)}g.strokeStyle=d>.5?'#647152':'#849361';g.lineWidth=.95;g.stroke();g.fillStyle=colors[i%colors.length];g.fillRect(px-1.1,py-1.3,2.8,1.7);g.fillRect(px-.3,py-2.2,1.1,3.1)}}
+function ownBoat(g,t,d,st,still=false){
+ if(!boat||!G.boat)return;let pose=(!still&&window.LeafMotion.shipPose)?LeafMotion.shipPose(st.sim,t):null;const cx=boat.cx??895,cy=boat.cy??335;
+ let x=cx+(pose?.x??0),y=cy+(pose?.y??0),p=pose?.pitch??0,roll=pose?.roll??0;
+ if(G.boatShadow){let m=boat.shadow||{x:cx-50,y:cy+4};g.drawImage(color('boatShadow',d),m.x+(x-cx)*.6,m.y+(y-cy)*.4)}
+ g.save();g.translate(x,y);g.rotate(p);g.scale(1,1+roll);g.drawImage(color('boat',d),-boat.px,-boat.py);g.restore();
+ if(boat.rope){const a=boat.rope.fixed,b=boat.rope.local;g.strokeStyle='#3f343a';g.lineWidth=1.1;g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo((a[0]+x+b[0])/2,(a[1]+y+b[1])/2+3+Math.sin(t*.9)*.5,x+b[0],y+b[1]);g.stroke()} }
+function lamp(g,t,d){if(!d)return;g.save();g.globalCompositeOperation='screen';for(let i=0;i<lamps.length;i++){let [x,y]=lamps[i],w=60+(i%2)*9;g.globalAlpha=d*.86;g.drawImage(glow,x-w/2,y-w/2,w,w);g.fillStyle='#fff5bd';g.globalAlpha=d*.85;g.fillRect(x-1.35,y-1.20,2.7,2.3)}g.restore()}
+function foam(g,t,d){/* A few actual shimmer stencils—not a whole moving backdrop. */g.save();g.lineWidth=1;for(let j=0;j<56;j++){let x=434+((j*137.7)%521),y=737-.54*x+12+((j*23.37)%116);if(y>540)continue;let ph=j*2.69+t*(1+(j%3)*.14),w=(1+Math.sin(ph))*3.7,a=.035+.10*(.5+.5*Math.cos(ph*.7));g.fillStyle='rgba(146,184,206,'+a+')';g.fillRect(x-w*.4,y,w,1)}g.restore()}
+function posedWater(g,d,st,t){if(st.layers[6]&&d>.005){g.globalAlpha=d*.86;stamp(g,'waterLight');g.globalAlpha=1;}if(st.sim){LeafMotion.render(g,st,'water');}foam(g,t,d);ownBoat(g,t,d,st)}
+function staticPlate(){if(!staticDay){const cv=canvas(),g=cv.getContext('2d');paintBase(g,0,false);stamp(g,'arch',0,0,0);awn(g,0,0,false);stems(g,0,0,false);stamp(g,'bark',0,0,0);canopies(g,0,0,false,{nodes:false});stamp(g,'quay',0,0,0);stamp(g,'posts',0,0,0);ownBoat(g,0,0,{},true);staticDay=cv}return staticDay}
+function proof(g,d,t){/* Isolated thumbnails use independent full-size layers, with an honest underneath cell. */const colors=['#171e26','#20232a'];g.save();g.fillStyle='#131a20';g.fillRect(0,0,W,H);let groups=[
+ ['01   有补画的空街底板',h=>{paintBase(h,d,false);stamp(h,'arch',0,0,d)}],
+ ['02   固定树干 / 可还原窗后',h=>{stamp(h,'bark',0,0,d)}],
+ ['03   带独立轴点的树冠',h=>{canopies(h,t,d,true,{nodes:true},1.9)}],
+ ['04   无船水面 / 可替换舟体',h=>{stamp(h,'lake',0,0,d);ownBoat(h,t,d,latest||{},true)}],
+ ['05   车体 / 真实透明外形',h=>{if(G.tram){const a=G.tram,r=Math.min(430/a.width,260/a.height);h.drawImage(a,(W-a.width*r)/2,(H-a.height*r)/2,a.width*r,a.height*r)}}],
+ ['06   石墙和独立灯杆',h=>{stamp(h,'quay',0,0,d);stamp(h,'posts',0,0,d)}]];
+ for(let j=0;j<6;j++){let col=j%3,row=j/3|0,x=col*320+4,y=row*268+6;g.save();g.fillStyle=colors[(j+row)%2];g.fillRect(x,y,312,253);g.beginPath();g.rect(x,y,312,225);g.clip();g.translate(x+1,y+9);g.scale(310/960,216/540);groups[j][1](g);g.restore();g.fillStyle='#d9bf87';g.font='bold 13px system-ui, sans-serif';g.fillText(groups[j][0],x+10,y+243)}g.restore()}
+function draw(g,t,op){let seed=(op.seed??1984)>>>0,wind=op.wind??.78,ls=op.layers||[1,1,1,1,1,1,1],d=ls[1]?op.dusk??1:0,id=seed+':'+wind+':'+!!ls[4]+':'+(op.runId??0);if(id!==sig){sig=id;sim=LeafMotion.create(seed);sseed=seed}prep(seed,wind);
+ let pointer=null;for(const h of op.hits||[]){let lag=t-h.time;if(lag>=0&&lag<2.4)pointer={x:h.x,y:h.y,power:Math.exp(-lag*1.9)*1.9}}
+ let st={time:t,dt:op.dt??0,sim,seed,wind,gust:windSample(455,330,t,seed,wind),windAt:(x,y,tt)=>cl(windSample(x,y,tt,seed,wind)+ray(x,y,tt,op.hits)),direction:1,tramAt:tramX,tramX:tramX(t),tramNear:tramNear(t),dusk:d,quality:op.quality??1,pointer,showTram:!!ls[4],layers:ls,customBoat:true,customLight:lamps};
+ latest=st;g.save();g.imageSmoothingEnabled=false;g.fillStyle='#182029';g.fillRect(0,0,W,H);if(op.proof){proof(g,d,t);g.restore();return st}
+ if(ls[0]){paintBase(g,d,ls[6]);stamp(g,'arch',0,0,d);awn(g,t,d,ls[2]);}if(ls[3])posedWater(g,d,st,t);
+ if(ls[0])stamp(g,'bark',0,0,d);if(ls[2]){stems(g,t,d,true);canopies(g,t,d,true,op)}
+ if(ls[5]){LeafMotion.render(g,st,'ground');LeafMotion.render(g,st,'farAir')}
+ if(ls[4]&&window.CTram&&G.tram)CTram.draw(g,G.tram,st,allMeta.tram);
+ if(ls[0]){stamp(g,'quay',0,0,d);stamp(g,'posts',0,0,d)}if(ls[6])lamp(g,t,d);if(ls[5])LeafMotion.render(g,st,'air');if(op.windMap){g.save();g.lineWidth=1;for(let y=45;y<H;y+=47)for(let x=12;x<W;x+=54){let w=st.windAt(x,y,t),xx=x+6+w*19,yy=y+3+w*6;g.strokeStyle='rgba(207,244,226,'+(.20+.62*w)+')';g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.lineTo(xx-4,yy);g.stroke()}g.restore()}
+ if(op.compare!==undefined){g.save();g.beginPath();g.rect(0,0,cl(op.compare)*W,H);g.clip();g.drawImage(staticPlate(),0,0);g.restore()}g.restore();return st}
+window.LeafEngine={start:()=>promise||(promise=start()),draw,windSample,tramX,tramNear,inspect:()=>sim?{...LeafMotion.inspect(sim),boughClusters:clusters.length,flowerStems:flowers.length,flowerSegments:6,springHz:240,edition:'C',paintedLayers:Object.keys(G||{}).length}:null,reset:()=>{sig=''},get ready(){return !!G&&!!glow}};
+})();

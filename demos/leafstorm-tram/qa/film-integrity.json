@@ -1,0 +1,112 @@
+[
+  {
+    "file": "秋风汀岸-原速成片.mp4",
+    "sha256": "83c9b34c93c286b24a417771e71518458f24aa5c4283f37b6e2eadeb8fe82d4b",
+    "bytes": 26571156,
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "60/1",
+        "duration": "12.000000",
+        "nb_frames": "720"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "12.000000",
+        "nb_frames": "564"
+      }
+    ],
+    "format": {
+      "duration": "12.000000",
+      "size": "26571156"
+    },
+    "decoded_frame_count": 720,
+    "distinct_96x54_hashes": 720,
+    "decoded_audio_peak_dbfs": [
+      -8.4,
+      -7.78
+    ],
+    "decoded_audio_rms_dbfs": [
+      -22.32,
+      -22.81
+    ],
+    "rms_by_second_dbfs": [
+      -25.31,
+      -19.51,
+      -23.95,
+      -25.13,
+      -25.41,
+      -21.5,
+      -22.09,
+      -24.22,
+      -25.45,
+      -20.36,
+      -20.3,
+      -23.8
+    ],
+    "decoded_LR_correlation": 0.752
+  },
+  {
+    "file": "秋风汀岸-手机预览.mp4",
+    "sha256": "d7cc538a8fe2eaa073da9066861507ac70063b6c1299f47115fca7981a9ba86f",
+    "bytes": 3916817,
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 540,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "60/1",
+        "duration": "12.000000",
+        "nb_frames": "720"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "12.000000",
+        "nb_frames": "564"
+      }
+    ],
+    "format": {
+      "duration": "12.000000",
+      "size": "3916817"
+    },
+    "decoded_frame_count": 720,
+    "distinct_96x54_hashes": 720,
+    "decoded_audio_peak_dbfs": [
+      -8.55,
+      -7.63
+    ],
+    "decoded_audio_rms_dbfs": [
+      -22.4,
+      -22.88
+    ],
+    "rms_by_second_dbfs": [
+      -25.41,
+      -19.61,
+      -24.02,
+      -25.15,
+      -25.45,
+      -21.54,
+      -22.16,
+      -24.33,
+      -25.6,
+      -20.47,
+      -20.4,
+      -23.84
+    ],
+    "decoded_LR_correlation": 0.754
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "extractedPixels": 1814,
+  "outsideMaskExact": true,
+  "restPoseMaximumChannelError": 0,
+  "parts": [
+    {
+      "file": "resplit-wooden-skiff.png",
+      "x": 849,
+      "y": 321,
+      "anchor": [
+        895,
+        335
+      ],
+      "pixels": 1814,
+      "testOffset": [
+        9,
+        -5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "秋风汀岸-原速成片.mp4",
+    "last_frame": 719,
+    "at": 11.983333333333333,
+    "luma_MAE_0to255": 1.733,
+    "luma_corr": 0.9988,
+    "brightness_mean": 77.21,
+    "rms_contrast": 39.82
+  },
+  {
+    "file": "秋风汀岸-手机预览.mp4",
+    "last_frame": 719,
+    "at": 11.983333333333333,
+    "luma_MAE_0to255": 4.242,
+    "luma_corr": 0.9873,
+    "brightness_mean": 77.65,
+    "rms_contrast": 39.44
+  }
+]

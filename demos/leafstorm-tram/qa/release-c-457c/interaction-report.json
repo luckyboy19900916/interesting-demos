@@ -1,0 +1,124 @@
+[
+  {
+    "name": "desktop",
+    "ui": {
+      "layout": {
+        "width": 1440,
+        "pageWidth": 1440,
+        "canvas": [
+          1256,
+          705
+        ],
+        "title": "汀岸晚班车 · 绘画拆层版"
+      },
+      "running": true,
+      "pause": {
+        "clockStable": true,
+        "imageStable": true
+      },
+      "scrub": {
+        "clock": "00:03.7 / 00:12",
+        "pixelsChange": true
+      },
+      "mode:compare": {
+        "selected": "true",
+        "label": "对照循环",
+        "chapter": ""
+      },
+      "mode:guide": {
+        "selected": "true",
+        "label": "七章时序",
+        "chapter": "重建干净底街"
+      },
+      "mode:lab": {
+        "selected": "true",
+        "label": "实验循环",
+        "chapter": "重建干净底街"
+      },
+      "mode:film": {
+        "selected": "true",
+        "label": "原景循环",
+        "chapter": "重建干净底街"
+      },
+      "controls": [
+        "12%",
+        "23%",
+        "33%"
+      ],
+      "sound_after_enable": "true",
+      "sound_after_disable": "false",
+      "seedChanged": true,
+      "layerToggles": [
+        "true",
+        "false"
+      ],
+      "layerCount": 7,
+      "nodesEnabled": "true",
+      "resetClock": "00:00.2 / 00:12"
+    },
+    "remote_requests": [],
+    "errors": [],
+    "initialSoundPressed": "false"
+  },
+  {
+    "name": "mobile390",
+    "ui": {
+      "layout": {
+        "width": 390,
+        "pageWidth": 390,
+        "canvas": [
+          364,
+          204
+        ],
+        "title": "汀岸晚班车 · 绘画拆层版"
+      },
+      "running": true,
+      "pause": {
+        "clockStable": true,
+        "imageStable": true
+      },
+      "scrub": {
+        "clock": "00:03.7 / 00:12",
+        "pixelsChange": true
+      },
+      "mode:compare": {
+        "selected": "true",
+        "label": "对照循环",
+        "chapter": ""
+      },
+      "mode:guide": {
+        "selected": "true",
+        "label": "七章时序",
+        "chapter": "重建干净底街"
+      },
+      "mode:lab": {
+        "selected": "true",
+        "label": "实验循环",
+        "chapter": "重建干净底街"
+      },
+      "mode:film": {
+        "selected": "true",
+        "label": "原景循环",
+        "chapter": "重建干净底街"
+      },
+      "controls": [
+        "12%",
+        "23%",
+        "33%"
+      ],
+      "sound_after_enable": "true",
+      "sound_after_disable": "false",
+      "seedChanged": true,
+      "layerToggles": [
+        "true",
+        "false"
+      ],
+      "layerCount": 7,
+      "nodesEnabled": "true",
+      "resetClock": "00:00.1 / 00:12"
+    },
+    "remote_requests": [],
+    "errors": [],
+    "initialSoundPressed": "false"
+  }
+]

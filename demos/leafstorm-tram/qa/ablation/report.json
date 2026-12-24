@@ -1,0 +1,52 @@
+{
+  "html": "457c1b00bf399a52707cb1baa50a80e48e4d5824bdd9e5c649b94c7def552303",
+  "layers": {
+    "trees": {
+      "roi": [
+        0,
+        0,
+        790,
+        295
+      ],
+      "changed_pixels_gt8": 83311,
+      "moving_pixels_gt8": 15166
+    },
+    "boat-water": {
+      "roi": [
+        650,
+        260,
+        960,
+        540
+      ],
+      "changed_pixels_gt8": 2956,
+      "moving_pixels_gt8": 1814
+    },
+    "tram": {
+      "roi": [
+        395,
+        82,
+        775,
+        330
+      ],
+      "changed_pixels_gt8": 20107,
+      "moving_pixels_gt8": 23529
+    },
+    "leaves": {
+      "roi": [
+        85,
+        110,
+        330,
+        270
+      ],
+      "changed_pixels_gt8": 3301,
+      "moving_pixels_gt8": 1547
+    }
+  },
+  "mobile": {
+    "viewport": 390,
+    "page": 390,
+    "stageWidth": 364
+  },
+  "remoteRequests": [],
+  "errors": []
+}

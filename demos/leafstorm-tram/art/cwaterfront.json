@@ -1,0 +1,193 @@
+{
+  "version": "C waterfront / original paint",
+  "canvas": [
+    960,
+    540
+  ],
+  "coast": "y = 737 - 0.54*x",
+  "lampCenters": [
+    [
+      467,
+      425
+    ],
+    [
+      609,
+      352
+    ],
+    [
+      744,
+      282
+    ],
+    [
+      921,
+      190
+    ]
+  ],
+  "boatTether": {
+    "dock": [
+      850,
+      324
+    ],
+    "bow": [
+      856.5,
+      325.4
+    ]
+  },
+  "files": {
+    "cwater.png": {
+      "file": "cwater.png",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 540,
+      "anchorGlobal": [
+        0,
+        0
+      ],
+      "anchorLocal": [
+        0,
+        0
+      ],
+      "actualBBox": [
+        362,
+        217,
+        960,
+        540
+      ]
+    },
+    "cquay.png": {
+      "file": "cquay.png",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 540,
+      "anchorGlobal": [
+        0,
+        0
+      ],
+      "anchorLocal": [
+        0,
+        0
+      ],
+      "actualBBox": [
+        358,
+        215,
+        960,
+        540
+      ]
+    },
+    "cboat.png": {
+      "file": "cboat.png",
+      "x": 849,
+      "y": 321,
+      "w": 93,
+      "h": 34,
+      "anchorGlobal": [
+        895,
+        335
+      ],
+      "anchorLocal": [
+        46,
+        14
+      ],
+      "actualBBox": [
+        849,
+        321,
+        942,
+        355
+      ]
+    },
+    "clampps.png": {
+      "file": "clampps.png",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 540,
+      "anchorGlobal": [
+        0,
+        0
+      ],
+      "anchorLocal": [
+        0,
+        0
+      ],
+      "actualBBox": [
+        461,
+        178,
+        928,
+        480
+      ]
+    },
+    "cwaterlight.png": {
+      "file": "cwaterlight.png",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 540,
+      "anchorGlobal": [
+        0,
+        0
+      ],
+      "anchorLocal": [
+        0,
+        0
+      ],
+      "actualBBox": [
+        449,
+        252,
+        956,
+        540
+      ]
+    },
+    "cboatshadow.png": {
+      "file": "cboatshadow.png",
+      "x": 844,
+      "y": 326,
+      "w": 108,
+      "h": 35,
+      "anchorGlobal": [
+        895,
+        341
+      ],
+      "anchorLocal": [
+        51,
+        15
+      ],
+      "actualBBox": [
+        844,
+        326,
+        952,
+        361
+      ]
+    },
+    "cboatrope.png": {
+      "file": "cboatrope.png",
+      "x": 850,
+      "y": 323,
+      "w": 7,
+      "h": 7,
+      "anchorGlobal": [
+        850,
+        324
+      ],
+      "anchorLocal": [
+        0,
+        1
+      ],
+      "actualBBox": [
+        850,
+        323,
+        857,
+        330
+      ]
+    }
+  },
+  "qa": {
+    "reconstructedRestPoseMaxAbsoluteChannelError": 0,
+    "originalSourcePixelsFromPriorBuildOrReference": false,
+    "extremeBoatOffset": [
+      9,
+      -5
+    ]
+  }
+}

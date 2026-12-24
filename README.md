@@ -70,6 +70,8 @@
 
 **只有源码、不进展厅：**[洛杉矶雨夜](./demos/rain-in-la/README.md)（Three.js 复刻 Eddie Lee 的雨夜街景运镜；纹理取自原片，原片不能再分发，要自备合法副本在本地构建）。
 
+**研究中、尚未进入展厅：** [汀岸晚班车 · C 研究版](./demos/leafstorm-tram/README.md) · [离线启动](./demos/leafstorm-tram/index.html)（从静画拆出可动图层，模拟阵风、落叶、电车、水面与环境音；已做桌面/模拟触屏自检，画质与真手机未终验）。
+
 **已下架，代码还在：**[林间一瞥](./demos/woodland-glimpse/README.md)（由《小狐狸，看这里》替换）、[渡影](./demos/duying-puddle/README.md)、[Saltmarsh 纸艺立体书](./demos/saltmarsh-papercraft/README.md)、[苔桥守望](./demos/mossbridge-watch/README.md)、[雾里航路](./demos/fog-harbour/README.md)、[穿谷巡检](./demos/canyon-inspection/README.md)、[窗边的四个座位](./demos/four-window-seats/README.md)、[折页观察站](./demos/folio-observatory/README.md)、[原初点云匣 · 3D Gaussian Splatting](./demos/coastal-cairn-splat/README.md)。
 
 ## 维护分类
