@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>会议室时间轴 · Open Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fafafa;font:14px/1.5 system-ui}
+main{width:min(100vw,177.7777dvh);position:relative;background:white}
+canvas{display:block;outline:none;width:100%;touch-action:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#live,.help{position:absolute;top:0;left:0;margin:0;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@media(max-width:659px){main{width:min(100vw,54.39dvh)}}
+</style>
+</head>
+<body class="dedicated"><main><canvas tabindex="0" id="canvas" aria-label="会议室预约与时间轴" aria-describedby="instructions" role="application"></canvas>
+<p class="help" id="instructions">拖动太阳或下方时间表。方向键调时间和楼层，空格播放。1 至 5 选择房间，回车预约或取消，Esc 返回。</p><span id="live" role="status"></span></main>
+<script src="surface.js"></script>
+<script src="ink.js"></script>
+<script src="daylight.js"></script>
+<script>
+let appointments;
+try { appointments=window.localStorage; } catch {}
+const board=document.getElementById('canvas');
+mount(board,daylight(appointments,matchMedia('(prefers-reduced-motion: reduce)').matches));
+board.focus({preventScroll:true});
+</script></body>
+</html>

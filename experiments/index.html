@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>链接可行性试验 · App 与游戏开发实践库</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182d28;--muted:#53675f;--line:#d2dbd3;--lime:#d4f497;--paper:#fffef9}
+body{margin:0;color:var(--ink);background:#f1f3ed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1370px;margin:auto;padding:22px 3vw 48px}
+header,.controls,nav,.row,.links,.marks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.controls{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:19px}
+.brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:24px;height:24px;border-radius:50%;background:linear-gradient(132deg,var(--ink) 45%,transparent 45% 53%,var(--ink) 53% 70%,transparent 70%),#b7dd72}
+nav{gap:6px}
+a{color:#305e50;text-underline-offset:4px}
+button,nav a{font:inherit;font-size:14px;font-weight:600;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);cursor:pointer}
+button:hover,nav a:hover{border-color:#6b9086}
+nav a[aria-current=true],.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #e59340;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(27px,3vw,36px)/1.35 Georgia,"Songti SC",serif}
+h2{font-size:16px}
+.eyebrow{letter-spacing:.1em;font-size:12px;font-weight:700;color:#477561;margin:0 0 5px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);align-items:start;margin-top:24px}
+.grid.portrait{grid-template-columns:minmax(335px,1fr) minmax(350px,1.2fr);max-width:1060px;margin:24px auto 0}
+section,aside{min-width:0}
+.controls{margin-bottom:12px}
+.how{min-height:51px;font-size:14px;color:var(--muted);margin:0 0 12px}
+.play{margin:auto;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 7px 24px #15372b12;border:1px solid #23352e24;position:relative;background:var(--paper)}
+@media (min-width:966px) and (max-width:1158px),(max-width:692px){body:not(.solo) .grid:not(.portrait) .play{max-width:420px}}
+.play:focus-within{box-shadow:0 0 0 3px #e59340}
+.portrait .play{max-width:min(440px, max(340px,44vh))}
+canvas{display:block;touch-action:none;width:100%;cursor:pointer;outline:none}
+.keys{margin:11px 0 0;color:var(--muted);text-align:center;font-size:13px}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+aside{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:20px}
+video{width:100%;max-height:44vh;background:#17201d;border-radius:10px;display:block;margin:12px 0;object-fit:contain}
+[hidden]{display:none!important}
+.links{font-size:13px;gap:16px}
+.source{font-size:14px;margin-top:8px;color:var(--muted)}
+#picker{border:1px dashed #a2b0a8;border-radius:10px;text-align:center;padding:20px 12px;margin:12px 0;background:#f5f6f1;overflow-wrap:anywhere}
+#picker p{font-size:13px;color:var(--muted);margin-bottom:17px}
+#marks{gap:6px}
+#marks button{font-size:12px;padding:6px 10px}
+#marks button[aria-pressed=true]{background:var(--lime);border-color:#abc56b}
+#moment{margin-top:9px;min-height:45px;font-size:14px}
+#return{display:none}
+.insight{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;background:var(--lime);border-radius:5px;font-weight:600}
+.insight p{margin-top:10px;font-size:14px}
+#gap{color:var(--muted)}
+.tip{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+@media(max-width:965px){
+  main{padding:15px 14px 35px}
+  header{justify-content:center;gap:14px;padding-bottom:12px}
+  nav a{font-size:13px;padding:7px 10px}
+  .grid,.grid.portrait{grid-template-columns:100%;max-width:690px;margin:18px auto 0;gap:20px}
+  .how{min-height:0}
+  aside{padding:15px}
+  .portrait .play{max-width:390px}
+  #moment{min-height:0}
+  #return{display:block;margin-top:12px;width:100%}
+}
+@media(max-width:420px){nav{gap:4px}nav a{font-size:12px;padding:8px}.controls button{font-size:13px;padding:8px 10px}}
+@media(max-width:365px){h1{font-size:21px}.controls,.controls .links{gap:5px}.controls button{padding:7px;font-size:12px}}
+body.solo header,body.solo aside,body.solo .tip,body.solo .how,body.solo .keys,body.solo .eyebrow{display:none}
+body.solo main{padding:8px}
+body.solo .grid{display:block;margin:auto;max-width:1040px}
+body.solo .controls{min-height:42px;margin-bottom:8px}
+body.solo h1{font-size:19px}
+body.solo .play{max-width:calc((100dvh - 76px)*.533)}
+body.solo .portrait .play{max-width:calc((100dvh - 76px)*.57)}
+@media(min-width:660px){body.solo .grid:not(.portrait) .play{max-width:calc((100dvh - 76px)*1.769)}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">App 与游戏开发实践库 <span style="color:#779087;font-weight:400">/ 试验</span></div>
+    <nav aria-label="切换案例">
+      <a href="#day">01　会议室</a>
+      <a href="#ticket">02　船票动效</a>
+      <a href="#game">03　多球破砖</a>
+    </nav>
+  </header>
+  <div class="grid" id="layout">
+    <section>
+      <p class="eyebrow" id="category"></p>
+      <div class="controls">
+        <h1 id="name"></h1>
+        <div class="links"><button id="reset">重置</button><button id="solo" aria-pressed="false">单独试</button><button id="replay" class="primary">看演示</button></div>
+      </div>
+      <p id="how" class="how"></p>
+      <div class="play"><canvas id="canvas" tabindex="0" role="application" aria-describedby="how keys"></canvas>
+      <span id="live" role="status"></span></div>
+      <p class="keys" id="keys"></p>
+    </section>
+    <aside>
+      <div class="row"><h2>原片对照</h2><div class="links"><a id="post" target="_blank" rel="noreferrer">X 原帖 ↗</a><a id="site" target="_blank" rel="noreferrer">作者入口 ↗</a></div></div>
+      <p class="source" id="source"></p>
+      <video hidden controls muted playsinline preload="metadata" aria-label="本机原片"></video>
+      <div id="picker"><p>参考视频只保存在本机，选取原片后可跳转到下方时间点。文件不会上传。</p>
+        <button id="pick">选择本机视频</button><input hidden id="file" type="file" accept="video/*">
+      </div>
+      <p class="source" style="margin-bottom:8px">点时间可同时定位原片与原型，按操作阶段对照。</p>
+      <div id="marks" class="marks"></div>
+      <p id="moment"></p>
+      <button id="return">回到原型继续操作 ↑</button>
+      <div class="insight">
+        <div class="row"><h2>可行性判断</h2><span class="badge" id="rating"></span></div>
+        <p id="result"></p><p id="gap"></p>
+      </div>
+    </aside>
+  </div>
+  <p class="tip">研究试验 · 三个原型独立编写，素材与逻辑均在本地运行。演示会按脚本发送输入，与手动体验分别运行。原片用于观察，不代表已验证作者网站，也不计入展厅上架数。</p>
+</main>
+<script src="surface.js"></script>
+<script src="ink.js"></script>
+<script src="daylight.js"></script>
+<script src="ticket.js"></script>
+<script src="shards.js"></script>
+<script src="replay.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>
