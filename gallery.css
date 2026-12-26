@@ -386,6 +386,23 @@ body {
 .library-info summary { cursor: pointer; padding: 6px 0; }
 .library-info summary, .library-info a, #lb-references a, .skill-tags { color: var(--accent); }
 .library-info details, #lb-references { font-size: .91rem; line-height: 1.9; }
+.practice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.practice-list article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.practice-list small, #lb-review a { color: var(--accent); }
+.practice-list h3 { margin: 4px 0; font-family: Georgia, "Songti SC", serif; }
+.practice-list article > div { font-size: .84rem; margin-top: 6px; }
 .skill-tags { font-size: .78rem; margin: 0 0 12px; }
 @media (max-width: 600px) {
   .library-nav label { width: 100%; }

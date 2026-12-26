@@ -1,5 +1,7 @@
 # 苔桥守望（Deterministic 3-Wave Tactical TD）
 
+[本仓实践样板 · 模拟触控与穷举](../../docs/practices/mossbridge-watch.md)
+
 ![苔桥守望 实机渲染预览](./preview.jpg)
 
 三波次中土风微缩策略塔防：5 座桥头石台、3 种互补防御塔（苔弓速射、雾灯减速增伤、门楼重弩），内置确定性回放、败局单塔替换诊断与一键保留布防重开。

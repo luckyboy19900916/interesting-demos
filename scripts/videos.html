@@ -9,7 +9,7 @@ select,input,button{font:inherit;background:#203533;color:white;border:1px solid
 .table-wrap{overflow-x:auto;border:1px solid #40534e;border-radius:8px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;border-bottom:1px solid #40534e;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#203533;font-weight:600;white-space:nowrap}td:first-child{min-width:210px}td:nth-child(2){min-width:110px}small{display:block}.muted{color:#bdcfcb}.export{font-size:.9em}.active{font-weight:650}output{display:block}
 </style>
 <h1>有趣 Demo · 参考总表</h1>
-<p>从开发方向与优先级查找案例。操作实测只覆盖记录中的步骤，整项已验证表示一个案例满足该方向的全部目标。</p>
+<p>Demo 目录记录本仓复评。X 参考中的操作实测与整项验证只针对站外案例。</p>
 <div class="tabs" role="group" aria-label="表格">
 <button type="button" data-mode="posts" aria-pressed="true">X 参考</button>
 <button type="button" data-mode="demos" aria-pressed="false">Demo 目录</button>
@@ -47,19 +47,21 @@ function row(cells) {
   for(const cell of cells){const td=document.createElement('td');td.append(...(Array.isArray(cell)?cell:[cell]));tr.append(td);}
   return tr;
 }
-function matches(keys,tags,text,...states){
+function inScope(keys){
   return keys.some(key=>(!track.value || topics[key][0]===track.value) &&
-    (!topic.value || key===topic.value) && (!priority.value || topics[key][3]===priority.value)) &&
-    (!skill.value || tags.includes(skill.value)) && (!state.value || states.includes(state.value)) &&
+    (!topic.value || key===topic.value) && (!priority.value || topics[key][3]===priority.value));
+}
+function matches(keys,tags,text,...states){
+  return inScope(keys) && (!skill.value || tags.includes(skill.value)) && (!state.value || states.includes(state.value)) &&
     text.toLowerCase().includes(search.value.trim().toLowerCase());
 }
-const onlineLink=post=>link(post[6]?'操作实测':'入口待验证',post[5]);
+const onlineLink=post=>link(post[6]?'站外操作实测':'站外入口待验证',post[5]);
 const workLinks=linked=>parts(linked.map(slug=>link(works[slug][0],workBySlug.get(slug).doc)));
 function render(){
   const body=document.querySelector('tbody'),head=document.querySelector('thead');
   body.replaceChildren();head.replaceChildren();
   const th=document.createElement('tr');
-  const headers=mode==='posts'?['X 参考名称','开发方向','共用标签','原帖与外部入口','本机视频','关联 Demo']:mode==='demos'?['作品','状态','开发方向','共用标签','关联 X 原帖','本机入口']:['参考视频','开发方向','共用标签','原帖与外部入口','关联 Demo','文件名'];
+  const headers=mode==='posts'?['X 参考名称','开发方向','共用标签','原帖与外部入口','本机视频','关联 Demo']:mode==='demos'?['作品','状态','开发方向','本仓评估','共用标签','关联 X 原帖','本机入口']:['参考视频','开发方向','共用标签','原帖与外部入口','关联 Demo','文件名'];
   for(const h of headers){const e=document.createElement('th');e.textContent=h;e.scope='col';th.append(e);}
   head.append(th);
   if(mode==='posts'){
@@ -74,16 +76,23 @@ function render(){
       const entry=parts(sources);
       if(trial){
         const note=document.createElement('small');
-        note.textContent=(verified?'整项已验证 · ':'')+trial;
+        note.textContent=(verified?'站外整项已验证 · ':'')+trial;
         entry.push(note);
       }
       body.append(row([title,label(key),tags.join(' · '),entry,videos.length?parts(videos.map((c,i)=>link('视频 '+(i+1),c.path))):['未登记视频'],workLinks(linked)]));
     }
   }else if(mode==='demos'){
     for(const w of workRows){
-      if(!matches(w.keys,w.tags,[w.title,w.slug,w.state,...w.tags,...w.keys.map(label),...w.sources].join(' '),w.state))continue;
+      const review=w.review && inScope(w.review.areas) ? w.review : null;
+      if(!matches(w.keys,w.tags,[w.title,w.slug,w.state,...w.tags,...w.keys.map(label),...w.sources,review?.method,review?.result,review?.use,review?.skills].join(' '),w.state,review&&'reviewed',review?.sample&&'sample'))continue;
+      const assessment=[];
+      if(review){
+        const note=document.createElement('small');
+        note.textContent=review.areas.map(k=>topics[k][1]).join('、')+' · '+review.result;
+        assessment.push(link((review.sample?'样板 · ':'')+review.method,review.path),note);
+      }
       const entry=[link('说明',w.doc)]; if(w.entry)entry.unshift(link('试玩',w.entry));
-      body.append(row([w.title,w.state,w.keys.map(label).join(' · '),w.tags.join(' · '),parts(w.sources.map(id=>link('@'+posts[id][0],source(id)))),parts(entry)]));
+      body.append(row([w.title,w.state,w.keys.map(label).join(' · '),assessment.length?assessment:'—',w.tags.join(' · '),parts(w.sources.map(id=>link('@'+posts[id][0],source(id)))),parts(entry)]));
     }
   }else{
     for(const clip of clips){
@@ -106,9 +115,13 @@ function setMode(next){
   mode=next;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   state.replaceChildren(new Option('全部状态',''));
   if(mode==='posts'){
-    for(const [value,name] of Object.entries({online:'有站外入口',trial:'有操作实测',verified:'整项已验证',untested:'入口待验证',video:'有本机视频',link:'无本机视频'}))state.add(new Option(name,value));
+    for(const [value,name] of Object.entries({online:'有站外入口',trial:'站外有操作实测',verified:'站外整项已验证',untested:'入口待验证',video:'有本机视频',link:'无本机视频'}))state.add(new Option(name,value));
   }
-  else if(mode==='demos') for(const s of ['展厅','已下架','仅源码'])state.add(new Option(s,s));
+  else if(mode==='demos'){
+    for(const s of ['展厅','已下架','仅源码'])state.add(new Option(s,s));
+    state.add(new Option('本仓已复评','reviewed'));
+    state.add(new Option('实践样板','sample'));
+  }
   state.hidden=mode==='clips';render();
 }
 for(const [key,name] of Object.entries(tracks))track.add(new Option(name,key));

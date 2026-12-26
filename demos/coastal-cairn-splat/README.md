@@ -1,5 +1,7 @@
 # 原初点云匣 · 3D Gaussian Splatting（Original MIT Synthetic .splat + WebGL2）
 
+[本仓技术复评 · 资产测试与模拟 WebGL](../../docs/PRACTICE.md#coastal-cairn-splat)
+
 ![原初点云匣 · 3D Gaussian Splatting 实机渲染预览](./preview.jpg)
 
 零依赖纯 WebGL2 3D Gaussian Splatting 检视器与 100% 原创 MIT 合成 `.splat` 二进制资产（海湾石冢 16,300 个面片对齐建筑感高斯体），支持平滑与 Bayer 像素风渲染切换。

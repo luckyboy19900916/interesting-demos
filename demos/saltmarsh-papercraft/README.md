@@ -1,5 +1,7 @@
 # Saltmarsh 纸艺立体书（Tactile Three.js Pop-Up Folio）
 
+[本仓技术复评 · 折叠与镜头逻辑测试](../../docs/PRACTICE.md#saltmarsh-papercraft)
+
 ![Saltmarsh 纸艺立体书 实机渲染预览](./preview.jpg)
 
 平铺于温暖亚麻桌面上的立体书纸艺湿地：远处纸鹭平伏藏于折痕，行近时随距离从 3° 舒展至 88° 并伴随纸张折痕拟音，支持岸边/近景视角切换与减少动态即时折展模式。

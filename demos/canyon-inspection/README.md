@@ -1,5 +1,7 @@
 # 穿谷巡检（Alpine Canyon 4-Gate Flight）
 
+[本仓技术复评 · 飞行与投影测试](../../docs/PRACTICE.md#canyon-inspection)
+
 ![穿谷巡检 实机渲染预览](./preview.jpg)
 
 高山峡谷四门穿行巡检：控制滑翔无人机穿越四道悬浮导引环，体验 1:1 逻辑-视觉投影一致的精准穿环手感与移动端单拇指虚拟摇杆。

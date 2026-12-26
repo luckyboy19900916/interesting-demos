@@ -1,5 +1,7 @@
 # 林间一瞥（2D Mesh Gaze-Warp Twilight Owl）
 
+[本仓技术复评 · 角色网格逻辑测试](../../docs/PRACTICE.md#woodland-glimpse)
+
 ![林间一瞥 实机渲染预览](./preview.jpg)
 
 暮色林间伫立的猫头鹰肖像：随指针或触控凝视位置产生柔和的 2D 网格视差变形与呼吸微动，萤火灯笼在林间缓游，提供 WebGL2 主路径与 Canvas 2D 等价回退。

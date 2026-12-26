@@ -1,4 +1,5 @@
 import { topics, works, posts, tracks, skills } from './catalog.mjs';
+import { reviews, reviewDate, reviewPath, skillUrl } from './practice.mjs';
 
 const DEMOS = [
   {
@@ -610,11 +611,12 @@ const topic = document.getElementById('topic');
 const skill = document.getElementById('skill');
 const grid = document.getElementById('gallery-grid');
 const lightbox = document.getElementById('lightbox');
+const practice = document.getElementById('practice');
 const references = document.getElementById('references');
 const sources = Object.entries(posts);
 const postLink = ([id, [account, title, , , , live, trial]]) =>
   `<a href="https://x.com/${account}/status/${id}" target="_blank" rel="noopener">${title} ↗</a>` +
-  (live ? ` · <a href="${live}" target="_blank" rel="noopener">${trial ? '操作实测' : '入口待验证'} ↗</a>` : '');
+  (live ? ` · <a href="${live}" target="_blank" rel="noopener">${trial ? '站外操作实测' : '站外入口待验证'} ↗</a>` : '');
 
 function renderGrid() {
   const [key, section, tag] = location.hash.slice(1).split('/');
@@ -636,11 +638,29 @@ function renderGrid() {
   const gaps = options.filter(([id]) => !selected || id === selected);
   document.getElementById('results').textContent =
     `${selected ? topics[selected][2] : tracks[track]} · ${visible.length} 件上架作品 · ${related.length} 条 X 参考`;
-  references.open = !visible.length;
-  references.querySelector('summary').textContent = '查看 X 参考与待补清单';
+  const records = Object.entries(reviews).filter(([slug, r]) => accepts(r.areas, works[slug][3]));
+  practice.querySelector('summary').textContent = `本仓实践与评估 · ${records.length} 件`;
+  practice.querySelector('div').innerHTML = `
+    <p>${reviewDate} · ${records.length ? '只列本轮复评的操作。下架和仅源码作品保留研究入口。' : '本轮暂无符合筛选条件的复评。'}
+    <a href="./docs/PRACTICE.md">全部实践索引</a></p>
+    <div class="practice-list">${records.map(([slug, r]) => `
+      <article>
+        <small>${r.sample ? '实践样板 · ' : ''}${works[slug][1]} · ${r.areas.map(k => topics[k][1]).join(' / ')}</small>
+        <h3>${works[slug][0]}</h3>
+        <p>${r.use}</p>
+        <p><strong>${r.method}</strong>　${r.result}</p>
+        <p><strong>待验证</strong>　${r.next}</p>
+        <p>在作品目录运行 ${r.checks.map(cmd => `<code>${cmd}</code>`).join('，再运行 ')}</p>
+        <a href="./${reviewPath(slug)}">${r.sample ? '查看样板' : '复评记录'}</a> · <a href="./demos/${slug}/${r.source}">源码</a>
+        <div>关联技能　${r.skills.map(name => `<a href="${skillUrl(name)}" target="_blank" rel="noopener">${name} ↗</a>`).join(' · ')}</div>
+      </article>`).join('')}
+    </div>`;
+  if (!visible.length) practice.open = records.length > 0;
+  references.open = !visible.length && !records.length;
+  references.querySelector('summary').textContent = 'X 站外验证与待补 · ' + related.length + ' 条参考';
   references.querySelector('div').innerHTML = gaps.map(([id, [, name, , priority, gap, evidence, proof]]) => {
     const links = related.filter(([, post]) => post[2] === id);
-    return `<h3>${name}</h3><p>${priority} ${proof ? '已验证' : '待补'} · ${gap}</p><p>${evidence}</p>
+    return `<h3>${name}</h3><p>X 站外 · ${priority} ${proof ? '已验证' : '待补'} · ${gap}</p><p>${evidence}</p>
       <p>${links.map(postLink).join('　') || '当前筛选下暂无 X 参考'}</p>`;
   }).join('');
   grid.innerHTML = visible.map(d => `
@@ -678,6 +698,9 @@ function openLightbox(slug) {
   document.getElementById('lb-summary').textContent = d.summary;
   document.getElementById('lb-controls').textContent = d.controls;
   document.getElementById('lb-metrics').textContent = d.metrics;
+  const review = document.getElementById('lb-review');
+  review.hidden = !reviews[slug];
+  review.innerHTML = reviews[slug] ? `<strong>本仓复评 · ${reviews[slug].areas.map(k => topics[k][1]).join("、")}　</strong>${reviews[slug].result} <a href="./${reviewPath(slug)}">查看复现步骤</a>` : '';
   document.getElementById('lb-cmd').textContent = d.testCmd;
   document.getElementById('lb-readme').href = d.readme;
   document.getElementById('lb-launch').href = d.href;

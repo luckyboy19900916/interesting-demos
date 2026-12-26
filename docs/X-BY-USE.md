@@ -1,10 +1,10 @@
 # 按开发任务查 Demo、X 案例和视频
 
-[App 开发](#app-开发) · [游戏开发](#游戏开发) · [待补清单](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
+[App 开发](#app-开发) · [游戏开发](#游戏开发) · [本仓实践与评估](PRACTICE.md) · [X 站外待补](GAPS.md) · [原帖说明与许可](X-AI-CASES.md) · [视频校验表](REFERENCE-VIDEOS.md)
 
 54 个 Demo 目录，43 件上架。共 344 条 X 帖、218 段本机视频。每帖按主要用途列一次，文件名可在本机播放页搜索。多帖可能共用视频，横线表示没有直接记录。
 
-[本轮实测与补录](X-AI-CASES.md#2026-12-26-在线实测与补录) · 45 条附站外入口，其中 23 条有操作记录。实测仅覆盖注明的动作。达到整项目标的案例在方向标题下单列。
+[本轮实测与补录](X-AI-CASES.md#2026-12-26-在线实测与补录) · 45 条附站外入口，其中 23 条有操作记录。X 站外实测仅覆盖注明的动作。各方向单列本仓复评，二者独立统计。
 
 同一 Demo 可用于多个方向。相关作品包括灵感、制作方法和视觉参考，具体关系见[来源说明](../DEMO-SOURCES.md)。
 
@@ -16,7 +16,9 @@
 
 ### UI 视觉设计
 
-视觉层次、组件风格与设计系统 · P0 待补：原生应用的同一套组件覆盖深浅色、动态字号和禁用状态。
+视觉层次、组件风格与设计系统 · X 站外 · P0 待补 · 原生应用的同一套组件覆盖深浅色、动态字号和禁用状态。
+
+**本仓实践**　[星期六去野餐](practices/picnic-list.md)（模拟触控 · 复现误触）
 
 **展厅**　[星期六去野餐](../demos/picnic-list/README.md)
 
@@ -26,12 +28,12 @@
 | --- | --- | --- | --- |
 | [开源组件选型清单 · @wuyi_ai](https://x.com/wuyi_ai/status/2136383194429640867) | — | 技术实现 · 美术资产 | `P0-week-ui-wuyi_ai-2136383194429640867-2136358611408523264.mp4` |
 | [DesignCode 设计技能目录演示 · @Kira199601](https://x.com/Kira199601/status/2136215841532166205) | — | 美术资产 · AI 制作流程 | `P0-week-ui-Kira199601-2136215841532166205-2136024945109143552.mp4` |
-| [affectUI 智能体组件与主题 · @Ethanm876](https://x.com/Ethanm876/status/2136153179528262021) | [操作实测](https://affectui.com) · 2026-12-26 深浅主题来回切换 | 美术资产 · 技术实现 | `P0-week-ui-Ethanm876-2136153179528262021-2136153074276409344.mp4` |
-| [SVGL 图标搜索与空状态 · @aadarshhx8](https://x.com/aadarshhx8/status/2136059405435294162) | [操作实测](https://svgl.app) · 2026-12-26 检索、切换收藏、空搜索结果 | 美术资产 · 技术实现 | `P0-week-ui-aadarshhx8-2136059405435294162-2136059380047253504.mp4` |
+| [affectUI 智能体组件与主题 · @Ethanm876](https://x.com/Ethanm876/status/2136153179528262021) | [站外操作实测](https://affectui.com) · 2026-12-26 深浅主题来回切换 | 美术资产 · 技术实现 | `P0-week-ui-Ethanm876-2136153179528262021-2136153074276409344.mp4` |
+| [SVGL 图标搜索与空状态 · @aadarshhx8](https://x.com/aadarshhx8/status/2136059405435294162) | [站外操作实测](https://svgl.app) · 2026-12-26 检索、切换收藏、空搜索结果 | 美术资产 · 技术实现 | `P0-week-ui-aadarshhx8-2136059405435294162-2136059380047253504.mp4` |
 | [柔和渐变配色组图 · @guanmo_ai](https://x.com/guanmo_ai/status/2135919388473913687) | — | 美术资产 | — |
 | [8K 审美背景合集 · @Classisco123](https://x.com/Classisco123/status/2134798917271437531) | — | 美术资产 | — |
 | [九个界面审美辅助工具 · @Dionisselamii](https://x.com/Dionisselamii/status/2134793397177123312) | — | 美术资产 · 技术实现 · AI 制作流程 | `P0-week-ui-Dionisselamii-2134793397177123312-2134793246735740928.mp4` |
-| [Nitro UI Kit 主题切换 · 未注明模型 · @NekenaRayane](https://x.com/NekenaRayane/status/2132554970406723970) | [操作实测](https://nitro-ui-kit.dev) · 2026-12-21 切换深浅主题，恢复跟随系统 | 技术实现 · 工程质量 | `P0-trial-ui-NekenaRayane-2132554970406723970-2132554871488323585.mp4` |
+| [Nitro UI Kit 主题切换 · 未注明模型 · @NekenaRayane](https://x.com/NekenaRayane/status/2132554970406723970) | [站外操作实测](https://nitro-ui-kit.dev) · 2026-12-21 切换深浅主题，恢复跟随系统 | 技术实现 · 工程质量 | `P0-trial-ui-NekenaRayane-2132554970406723970-2132554871488323585.mp4` |
 | [SwiftUI 同屏深浅色预览 · @tobi462](https://x.com/tobi462/status/1514746690146021383) | — | 美术资产 · 技术实现 · 工程质量 | `P0-ui-tobi462-1514746690146021383-1514745189730258946.mp4` |
 | [Xcode 环境覆盖与原生界面检查 · @twostraws](https://x.com/twostraws/status/1334190845398974464) | — | 技术实现 · 工程质量 | `P0-ui-twostraws-1334190845398974464-1334127527737126913.mp4` |
 | [动态字号滑杆与标签重排 · @SwapnanilDhol](https://x.com/SwapnanilDhol/status/1434072129524277251) | — | 美术资产 · 工程质量 | `P0-ui-SwapnanilDhol-1434072129524277251-1434071670872940551.mp4` |
@@ -50,7 +52,7 @@
 
 ### 页面与导航
 
-首次使用、首页、详情与返回路径 · P0 待补：从首次引导进入首页，再从详情返回原滚动位置。
+首次使用、首页、详情与返回路径 · X 站外 · P0 待补 · 从首次引导进入首页，再从详情返回原滚动位置。
 
 **已下架**　[折页观察站](../demos/folio-observatory/README.md)
 
@@ -69,7 +71,9 @@
 
 ### 交互动效
 
-转场、触控反馈与可中断动画 · P0 待补：连续快速点击、滑动取消和减少动态效果三种状态都能正确收尾。
+转场、触控反馈与可中断动画 · X 站外 · P0 待补 · 连续快速点击、滑动取消和减少动态效果三种状态都能正确收尾。
+
+**本仓实践**　[折页观察站](practices/folio-observatory.md)（模拟触控与逻辑测试）
 
 **展厅**　[转一转，江南](../demos/paper-fan/README.md) · [星期六去野餐](../demos/picnic-list/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
 
@@ -77,8 +81,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Tap to Park 车位预览 · Opus 5.6 · @nicoovance](https://x.com/nicoovance/status/2136472649240818016) | [入口待验证](https://nico-park.pages.dev) | 动画制作 · 技术实现 · AI 制作流程 | `P0-week-motion-nicoovance-2136472649240818016-2136472332793221120.mp4` |
-| [Scrolltide 动效组件预览 · @himanshubuildss](https://x.com/himanshubuildss/status/2136074468669948355) | [操作实测](https://scrolltide.co/components) · 2026-12-26 打开 Noodle Counter 预览并关闭 | 动画制作 · 技术实现 | `P0-week-motion-himanshubuildss-2136074468669948355-2136074114796605440.mp4` |
+| [Tap to Park 车位预览 · Opus 5.6 · @nicoovance](https://x.com/nicoovance/status/2136472649240818016) | [站外入口待验证](https://nico-park.pages.dev) | 动画制作 · 技术实现 · AI 制作流程 | `P0-week-motion-nicoovance-2136472649240818016-2136472332793221120.mp4` |
+| [Scrolltide 动效组件预览 · @himanshubuildss](https://x.com/himanshubuildss/status/2136074468669948355) | [站外操作实测](https://scrolltide.co/components) · 2026-12-26 打开 Noodle Counter 预览并关闭 | 动画制作 · 技术实现 | `P0-week-motion-himanshubuildss-2136074468669948355-2136074114796605440.mp4` |
 | [深色界面的八种微动状态 · @guanmo_ai](https://x.com/guanmo_ai/status/2136067363103473812) | — | 动画制作 · 美术资产 | `P0-week-motion-guanmo_ai-2136067363103473812-2136052462855536640.mp4` |
 | [浅色卡片与进度动效 · @guanmo_ai](https://x.com/guanmo_ai/status/2135627967653109920) | — | 动画制作 · 美术资产 | `P0-week-motion-guanmo_ai-2135627967653109920-2134559654655193088.mp4` |
 | [会动的极简艺术 14 · @PSYPHM](https://x.com/PSYPHM/status/2135661708710437190) | — | 美术资产 · 动画制作 | `P0-week-motion-PSYPHM-2135661708710437190-2132048197610868737.mp4` |
@@ -103,7 +107,7 @@
 
 ### 创意交互
 
-用手势、声音和空间直接创作 · P1 已验证 · 可撤销、重做并导出创作结果的触控编辑器。
+用手势、声音和空间直接创作 · X 站外 · P1 已验证 · 可撤销、重做并导出创作结果的触控编辑器。
 
 [Picorn 触控图层编辑与 PNG 导出](https://picorn.com/vector-editor) · [原帖](https://x.com/dt_sqr/status/2136122559183622653)。Picorn 访客页模拟触控新增矩形，撤销与重做使图层数 9 → 8 → 9。导出 PNG 解码后仍有矩形。
 
@@ -111,10 +115,10 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Picorn 触控图层编辑与 PNG 导出 · @dt_sqr](https://x.com/dt_sqr/status/2136122559183622653) | [操作实测](https://picorn.com/vector-editor) · 2026-12-26 访客触控增层、撤销、重做并导出 PNG | 技术实现 · 动画制作 | `P1-week-creative-dt_sqr-2136122559183622653-2136122535750008832.mp4` |
-| [One Square Metre 微缩三维画面 · Astra 6.3 · @pradeepXkapoor](https://x.com/pradeepXkapoor/status/2135257487913910450) | [入口待验证](https://one-square-metre.lazypers.chatgpt.site) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-creative-pradeepXkapoor-2135257487913910450-2135257195361304576.mp4` |
+| [Picorn 触控图层编辑与 PNG 导出 · @dt_sqr](https://x.com/dt_sqr/status/2136122559183622653) | [站外操作实测](https://picorn.com/vector-editor) · 2026-12-26 访客触控增层、撤销、重做并导出 PNG | 技术实现 · 动画制作 | `P1-week-creative-dt_sqr-2136122559183622653-2136122535750008832.mp4` |
+| [One Square Metre 微缩三维画面 · Astra 6.3 · @pradeepXkapoor](https://x.com/pradeepXkapoor/status/2135257487913910450) | [站外入口待验证](https://one-square-metre.lazypers.chatgpt.site) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-creative-pradeepXkapoor-2135257487913910450-2135257195361304576.mp4` |
 | [Anatomy 可交互等距三维机械图解 · @mylifcc](https://x.com/mylifcc/status/2109585115382993355) | — | 技术实现 · 美术资产 · AI 制作流程 | — |
-| [TreeGen Studio 场景编辑器 · Astra 6.3 与 Fable 5.2 · @SamGCoder](https://x.com/SamGCoder/status/2132991409074704815) | [操作实测](https://samg-coder.github.io/ProcThreeTree/?view=scene) · 2026-12-21 桌面创建、撤销、重做、导出 ZIP | 美术资产 · AI 制作流程 · 技术实现 | `P1-review-creative-SamGCoder-2132991409074704815-2132990647334486016.mp4` |
+| [TreeGen Studio 场景编辑器 · Astra 6.3 与 Fable 5.2 · @SamGCoder](https://x.com/SamGCoder/status/2132991409074704815) | [站外操作实测](https://samg-coder.github.io/ProcThreeTree/?view=scene) · 2026-12-21 桌面创建、撤销、重做、导出 ZIP | 美术资产 · AI 制作流程 · 技术实现 | `P1-review-creative-SamGCoder-2132991409074704815-2132990647334486016.mp4` |
 | [glb2pixel 模型转像素精灵 · Fable 5.2 · @pinariisko](https://x.com/pinariisko/status/2134703166939689217) | — | 美术资产 · 动画制作 · AI 制作流程 · 技术实现 | `P1-creative-pinariisko-2134703166939689217-2134702618073038849.mp4` |
 | [通过 MCP 剪辑时间线 · Opus 5.5 · @eback_4u](https://x.com/eback_4u/status/2134266848669786131) | — | AI 制作流程 · 技术实现 | `P1-creative-eback_4u-2134266848669786131-2134266496276733952.mp4` |
 | [Nocturne 氛围小镇 · @Rainandust](https://x.com/Rainandust/status/2128675595089494463) | [唱片小镇](../demos/record-town/README.md) | 动画制作 · 声音设计 | `nocturne-town-2128675595089494463.mp4` |
@@ -123,7 +127,7 @@
 
 ### 情绪与氛围
 
-舒缓节奏、环境声和动态壁纸 · P1 待补：带定时淡出、后台恢复和低耗电模式的助眠场景。
+舒缓节奏、环境声和动态壁纸 · X 站外 · P1 待补 · 带定时淡出、后台恢复和低耗电模式的助眠场景。
 
 **展厅**　[独钓寒江雪](../demos/snow-river/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [等末班车](../demos/last-bus/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
 
@@ -147,7 +151,7 @@
 | [雨景氛围参考 · @pcjusthere](https://x.com/pcjusthere/status/2134985468471353447) | — | 美术资产 | `P1-week-mood-pcjusthere-2134985468471353447-2134985377559781378.mp4` |
 | [自然景观参考 · @pcjusthere](https://x.com/pcjusthere/status/2134972901564862666) | — | 美术资产 | — |
 | [雨夜便利店暖冷对比与雨伞角色 · @NFT_Chen](https://x.com/NFT_Chen/status/2109034305968336929) | — | 美术资产 · 动画制作 · AI 制作流程 | — |
-| [Pocket World 冬日篝火 · 未注明模型 · @cipherwrk](https://x.com/cipherwrk/status/2124465696025547212) | [操作实测](https://pocket-world1.vercel.app/) · 2026-12-21 冬季、降雪与篝火机位 | 美术资产 · 动画制作 · 声音设计 | `P1-trial-mood-cipherwrk-2124465696025547212-2124465581118337024.mp4` |
+| [Pocket World 冬日篝火 · 未注明模型 · @cipherwrk](https://x.com/cipherwrk/status/2124465696025547212) | [站外操作实测](https://pocket-world1.vercel.app/) · 2026-12-21 冬季、降雪与篝火机位 | 美术资产 · 动画制作 · 声音设计 | `P1-trial-mood-cipherwrk-2124465696025547212-2124465581118337024.mp4` |
 | [海上落日动态画布 · Gemini Helium · @itsfazley](https://x.com/itsfazley/status/2134212148830310867) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-mood-itsfazley-2134212148830310867-2134183402723246080.mp4` |
 | [京都阁楼的暖光与环境声 · Gemini Helium · @davit__yan](https://x.com/davit__yan/status/2133989492792983679) | — | 美术资产 · 声音设计 · AI 制作流程 · 技术实现 | `P1-mood-davit__yan-2133989492792983679-2133988792650321920.mp4` |
 | [网页转 Mac 动态壁纸 · @op7418](https://x.com/op7418/status/2133430276089110748) | — | 美术资产 · 声音设计 | `op7418-2133430276089110748-2131589842006069249.mp4`<br>`op7418-2133430276089110748-2133429894390652928.mp4` |
@@ -167,7 +171,9 @@
 
 ### AI 与角色陪伴
 
-角色表情、视线和会话回应 · P1 待补：语音可打断、离线可退回文字、可管理记忆的陪伴角色。
+角色表情、视线和会话回应 · X 站外 · P1 待补 · 语音可打断、离线可退回文字、可管理记忆的陪伴角色。
+
+**本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试）
 
 **展厅**　[小狐狸，看这里](../demos/fox-face/README.md)
 
@@ -175,9 +181,9 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Yap 智能体语音通知 · @neethanwu](https://x.com/neethanwu/status/2135856275837878414) | [入口待验证](https://neethanwu.com/yap) | 声音设计 · 技术实现 | `P1-week-companion-neethanwu-2135856275837878414-2135856084548194304.mp4` |
+| [Yap 智能体语音通知 · @neethanwu](https://x.com/neethanwu/status/2135856275837878414) | [站外入口待验证](https://neethanwu.com/yap) | 声音设计 · 技术实现 | `P1-week-companion-neethanwu-2135856275837878414-2135856084548194304.mp4` |
 | [Cat Utopia 视觉线索 · @nierzhu](https://x.com/nierzhu/status/2134540080031379789) | — | 美术资产 | — |
-| [Anderswelt 角色语速与表情 · Astra 6.3 搭建 · @BenitodiLorenzo](https://x.com/BenitodiLorenzo/status/2134761108313698448) | [操作实测](https://anderswelt-schamanenfeuer.equallyric132.chatgpt.site/) · 2026-12-21 调整语速口型、切换呼吸视线 | 动画制作 · AI 制作流程 · 声音设计 · 技术实现 | `P1-trial-companion-BenitodiLorenzo-2134761108313698448-2134760699515564032.mp4` |
+| [Anderswelt 角色语速与表情 · Astra 6.3 搭建 · @BenitodiLorenzo](https://x.com/BenitodiLorenzo/status/2134761108313698448) | [站外操作实测](https://anderswelt-schamanenfeuer.equallyric132.chatgpt.site/) · 2026-12-21 调整语速口型、切换呼吸视线 | 动画制作 · AI 制作流程 · 声音设计 · 技术实现 | `P1-trial-companion-BenitodiLorenzo-2134761108313698448-2134760699515564032.mp4` |
 | [Rive 虚拟宠物与自驾冒险 · Opus 5.5 · @ani1port](https://x.com/ani1port/status/2133212770598588467) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-companion-ani1port-2133212770598588467-2133212200496242688.mp4` |
 | [Nari 动漫 AI 笔友 · @Nari_NariYume](https://x.com/Nari_NariYume/status/2119816036216180953) | — | AI 制作流程 | — |
 | [单图到实时面捕角色 · @pengx17](https://x.com/pengx17/status/2127683513046769783) | [小狐狸，看这里](../demos/fox-face/README.md) | 动画制作 · AI 制作流程 | — |
@@ -191,31 +197,33 @@
 
 ### 数据与信息展示
 
-清单、图表、进度和时间轴 · P1 已验证 · 支持日期范围、空状态和下钻明细的统计页。
+清单、图表、进度和时间轴 · X 站外 · P1 已验证 · 支持日期范围、空状态和下钻明细的统计页。
 
 [Kobira 现金流报表与明细](https://kobira.vercel.app) · [原帖](https://x.com/only1phantom_/status/2134343770099298498)。Kobira 自定义日期区间，点日柱查看未付订单，改选无收支时段出现空状态。
+
+**本仓实践**　[星期六去野餐](practices/picnic-list.md)（模拟触控 · 复现误触）
 
 **展厅**　[星期六去野餐](../demos/picnic-list/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [会议室占用时间轴 · Opus 5.6 · @leoglisteningx](https://x.com/leoglisteningx/status/2136326944614727907) | [入口待验证](https://app.teable.ai/t/tplFUnI3my3t081at6h) | 动画制作 · 技术实现 · AI 制作流程 | `P1-week-data-leoglisteningx-2136326944614727907-2136325576311152640.mp4` |
-| [Basr 现场工单与分组看板 · @basrofficial](https://x.com/basrofficial/status/2136045444233154764) | [操作实测](https://basr.app/dashboard?demo=1) · 2026-12-26 从待处理工单进入项目会话 | 技术实现 | `P1-week-data-basrofficial-2136045444233154764-2136045383037992960.mp4` |
-| [Kobira 现金流报表与明细 · @only1phantom_](https://x.com/only1phantom_/status/2134343770099298498) | [操作实测](https://kobira.vercel.app) · 2026-12-26 自定义范围、柱状图下钻、空时段 | 技术实现 · 工程质量 | `P1-week-data-only1phantom_-2134343770099298498-2134343097081282560.mp4` |
-| [Arc 基准数据下钻 · Neon 与 Opus 用于实验 · @gauravisnotme](https://x.com/gauravisnotme/status/2130748996767699362) | [操作实测](https://gauravjain14.github.io/inference-autoresearch/) · 2026-12-21 筛选、图表切换、下钻明细 | AI 制作流程 · 技术实现 | `P1-trial-data-gauravisnotme-2130748996767699362-2130748970943361024.mp4` |
+| [会议室占用时间轴 · Opus 5.6 · @leoglisteningx](https://x.com/leoglisteningx/status/2136326944614727907) | [站外入口待验证](https://app.teable.ai/t/tplFUnI3my3t081at6h) | 动画制作 · 技术实现 · AI 制作流程 | `P1-week-data-leoglisteningx-2136326944614727907-2136325576311152640.mp4` |
+| [Basr 现场工单与分组看板 · @basrofficial](https://x.com/basrofficial/status/2136045444233154764) | [站外操作实测](https://basr.app/dashboard?demo=1) · 2026-12-26 从待处理工单进入项目会话 | 技术实现 | `P1-week-data-basrofficial-2136045444233154764-2136045383037992960.mp4` |
+| [Kobira 现金流报表与明细 · @only1phantom_](https://x.com/only1phantom_/status/2134343770099298498) | [站外操作实测](https://kobira.vercel.app) · 2026-12-26 自定义范围、柱状图下钻、空时段 | 技术实现 · 工程质量 | `P1-week-data-only1phantom_-2134343770099298498-2134343097081282560.mp4` |
+| [Arc 基准数据下钻 · Neon 与 Opus 用于实验 · @gauravisnotme](https://x.com/gauravisnotme/status/2130748996767699362) | [站外操作实测](https://gauravjain14.github.io/inference-autoresearch/) · 2026-12-21 筛选、图表切换、下钻明细 | AI 制作流程 · 技术实现 | `P1-trial-data-gauravisnotme-2130748996767699362-2130748970943361024.mp4` |
 | [多伦多步行绕路地图 · Gemini Helium · @mwjoffe](https://x.com/mwjoffe/status/2134348302170616318) | — | AI 制作流程 · 技术实现 | `P1-data-mwjoffe-2134348302170616318-2134347495899607040.mp4` |
 | [Gaia DR4 本地泡空间图 · Gemini Helium · @khavas](https://x.com/khavas/status/2134491388515635494) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-data-khavas-2134491388515635494-2134490802684637184.mp4` |
 | [进度卡片交互 · @guanmo_ai](https://x.com/guanmo_ai/status/2130566869258010817) | — | 动画制作 · 技术实现 | `fluid-interface-2130566869258010817.mp4` |
 
 ### 系统与设备能力
 
-传感器、通知和跨设备操作 · P2 待补：锁屏小组件、通知跳转与权限被拒后的替代路径。
+传感器、通知和跨设备操作 · X 站外 · P2 待补 · 锁屏小组件、通知跳转与权限被拒后的替代路径。
 
 **展厅**　[摇一摇](../demos/snow-globe/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [TaskPilot 通知与任务入口 · @ps_commits](https://x.com/ps_commits/status/2134278543979008189) | [操作实测](https://taskpilot-ivory.vercel.app) · 2026-12-26 拒绝通知权限后从站内提醒打开任务 | 技术实现 · 工程质量 | `P2-week-device-ps_commits-2134278543979008189-2134278490115690496.mp4` |
+| [TaskPilot 通知与任务入口 · @ps_commits](https://x.com/ps_commits/status/2134278543979008189) | [站外操作实测](https://taskpilot-ivory.vercel.app) · 2026-12-26 拒绝通知权限后从站内提醒打开任务 | 技术实现 · 工程质量 | `P2-week-device-ps_commits-2134278543979008189-2134278490115690496.mp4` |
 | [三维住宅平面图接入 HomeKit · Opus 5.5 · @philfreo](https://x.com/philfreo/status/2133066072471351784) | — | 美术资产 · AI 制作流程 · 技术实现 | `P2-review-device-philfreo-2133066072471351784-2133064133000011776.mp4` |
 | [HanziPeek 锁屏查词 · 未注明模型 · @graceglabs](https://x.com/graceglabs/status/2134212505207795926) | — | 技术实现 | `P2-device-graceglabs-2134212505207795926-2134212475742724096.mp4` |
 | [Aivi 睡眠组件与实时活动 · 未注明模型 · @getaivi](https://x.com/getaivi/status/2134661595879907331) | — | 技术实现 | `P2-device-getaivi-2134661595879907331-2134661579018784769.mp4` |
@@ -224,14 +232,14 @@
 
 ### 完整产品流程
 
-保存、分享、跨会话恢复与账户状态 · P2 待补：注册、授权、保存、重新登录恢复及订阅取消的完整流程。
+保存、分享、跨会话恢复与账户状态 · X 站外 · P2 待补 · 注册、授权、保存、重新登录恢复及订阅取消的完整流程。
 
 **展厅**　[唱片小镇](../demos/record-town/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Cuaderno del fiado 离线赊账簿 · @santizapatadev](https://x.com/santizapatadev/status/2134072033814388851) | [操作实测](https://cuaderno-del-fiado.vercel.app) · 2026-12-26 离线记账、联网刷新、两种返回路径对照 | 技术实现 · 工程质量 | `P2-week-flow-santizapatadev-2134072033814388851-2134071987341242368.mp4` |
-| [Bone2D 访客编辑与保存入口 · 未注明模型 · @liuliangsir](https://x.com/liuliangsir/status/2130003840040898798) | [入口待验证](https://bone2d.cloud/demo) | 技术实现 · 工程质量 | `P2-review-flow-liuliangsir-2130003840040898798-2130003686646824960.mp4` |
+| [Cuaderno del fiado 离线赊账簿 · @santizapatadev](https://x.com/santizapatadev/status/2134072033814388851) | [站外操作实测](https://cuaderno-del-fiado.vercel.app) · 2026-12-26 离线记账、联网刷新、两种返回路径对照 | 技术实现 · 工程质量 | `P2-week-flow-santizapatadev-2134072033814388851-2134071987341242368.mp4` |
+| [Bone2D 访客编辑与保存入口 · 未注明模型 · @liuliangsir](https://x.com/liuliangsir/status/2130003840040898798) | [站外入口待验证](https://bone2d.cloud/demo) | 技术实现 · 工程质量 | `P2-review-flow-liuliangsir-2130003840040898798-2130003686646824960.mp4` |
 | [Stripe 订阅报告与取消 · Opus 5.5 与 GPT-6.2 Sol · @EnvolDev](https://x.com/EnvolDev/status/2132614109124599902) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-flow-EnvolDev-2132614109124599902-2132506016533426176.mp4` |
 | [Focuster 日历接入与首条任务 · Astra 6.3 重做，Opus 5.5 参与前版 · @hexsprite](https://x.com/hexsprite/status/2133201227987259823) | — | AI 制作流程 · 动画制作 | `P2-flow-hexsprite-2133201227987259823-2133065244356329472.mp4` |
 | [Expo 登录校验与个人资料 · 未注明模型 · @PythoSalaf](https://x.com/PythoSalaf/status/2124621167063634104) | — | 动画制作 · 技术实现 · 工程质量 | `P2-flow-PythoSalaf-2124621167063634104-2124620658529165312.mp4` |
@@ -245,9 +253,11 @@
 
 ### 核心玩法
 
-规则、目标和可重复的操作循环 · P0 已验证 · 包含胜负、重试和策略变化的完整单局。
+规则、目标和可重复的操作循环 · X 站外 · P0 已验证 · 包含胜负、重试和策略变化的完整单局。
 
 [Gatecrash 弹球破砖 · Gemini Helium](https://afizs.github.io/ai-space/games/gatecrash) · [原帖](https://x.com/python_spaces/status/2136519393626722422)。Gatecrash 偏射丢球后调整挡板和时机，第 5 次尝试清除 1,484 块，点 PLAY AGAIN 重置。失败按单次丢球计。
+
+**本仓实践**　[苔桥守望](practices/mossbridge-watch.md)（模拟触控与穷举） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试）
 
 **展厅**　[走进秋天](../demos/autumn-walk/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [五桶蜂蜜](../demos/honey-path/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [小猫挤一挤](../demos/cat-nap/README.md)
 
@@ -255,12 +265,12 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Gatecrash 弹球破砖 · Gemini Helium · @python_spaces](https://x.com/python_spaces/status/2136519393626722422) | [操作实测](https://afizs.github.io/ai-space/games/gatecrash) · 2026-12-26 丢球重试、调整发射策略、清屏与重开 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-play-python_spaces-2136519393626722422-2136519365810155520.mp4` |
+| [Gatecrash 弹球破砖 · Gemini Helium · @python_spaces](https://x.com/python_spaces/status/2136519393626722422) | [站外操作实测](https://afizs.github.io/ai-space/games/gatecrash) · 2026-12-26 丢球重试、调整发射策略、清屏与重开 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-play-python_spaces-2136519393626722422-2136519365810155520.mp4` |
 | [Sorrel 破坏蛛网支点 · @danjan_design](https://x.com/danjan_design/status/2135016187318915499) | — | 动画制作 · 技术实现 | `P0-week-play-danjan_design-2135016187318915499-2134012625340006400.mp4` |
 | [经营模拟中的天气与昼夜经济 · @alexcooldev](https://x.com/alexcooldev/status/2110352122575274388) | — | 技术实现 · 美术资产 | — |
 | [浏览器 3D RPG 制作案例 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2121906060575297979) | — | 技术实现 · 美术资产 · AI 制作流程 | — |
 | [Cozy Fishing Game 钓鱼游戏 · @HelloVyom](https://x.com/HelloVyom/status/2109532406663479712) | — | 美术资产 · 技术实现 · AI 制作流程 | — |
-| [Formula Start 起跑与首弯 · Astra 6.3 · @nitzanwilnai](https://x.com/nitzanwilnai/status/2134471794023391685) | [操作实测](https://nitzan.games/play/formula-start) · 2026-12-21 抢跑、重试、起步、未完赛 | AI 制作流程 · 技术实现 · 工程质量 | `P0-review-play-nitzanwilnai-2134471794023391685-2134471271878623233.mp4` |
+| [Formula Start 起跑与首弯 · Astra 6.3 · @nitzanwilnai](https://x.com/nitzanwilnai/status/2134471794023391685) | [站外操作实测](https://nitzan.games/play/formula-start) · 2026-12-21 抢跑、重试、起步、未完赛 | AI 制作流程 · 技术实现 · 工程质量 | `P0-review-play-nitzanwilnai-2134471794023391685-2134471271878623233.mp4` |
 | [街机射击从失败到重开 · @KT_9_10](https://x.com/KT_9_10/status/2047225445624787067) | — | 技术实现 · 动画制作 | `P0-play-KT_9_10-2047225445624787067-2047225259364114432.mp4` |
 | [机关关卡多次试错与过关结算 · @mimosan02](https://x.com/mimosan02/status/2059295776141177211) | — | 技术实现 | `P0-play-mimosan02-2059295776141177211-2059294777540329474.mp4` |
 | [Rhell 同一机关的多种解法 · @SlugGlove](https://x.com/SlugGlove/status/1936876164334678282) | — | 技术实现 · 美术资产 | `P0-play-SlugGlove-1936876164334678282-1936876079274217472.mp4` |
@@ -274,7 +284,9 @@
 
 ### 操作与手感
 
-拖拽、惯性、命中和碰撞反馈 · P0 待补：同一操作可调输入缓冲、加速度、命中停顿并对照手感。
+拖拽、惯性、命中和碰撞反馈 · X 站外 · P0 待补 · 同一操作可调输入缓冲、加速度、命中停顿并对照手感。
+
+**本仓实践**　[渡影](PRACTICE.md#duying-puddle)（几何与状态测试） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [穿谷巡检](PRACTICE.md#canyon-inspection)（飞行与投影测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试）
 
 **展厅**　[走进秋天](../demos/autumn-walk/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [月亮船](../demos/moon-boat/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [太阳，等等我](../demos/hippo-run/README.md) · [小猫挤一挤](../demos/cat-nap/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [星星隧道](../demos/star-tunnel/README.md)
 
@@ -282,17 +294,19 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Desi Arcade 街头板球 · Opus 5.6 · @ParikshitK_](https://x.com/ParikshitK_/status/2136487817970950423) | [操作实测](https://pkhanna123.github.io/desi-arcade/) · 2026-12-26 挥棒、失球与暂停 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-feel-ParikshitK_-2136487817970950423-2136487095816630272.mp4` |
-| [月蚀东京 突进斩与冷却 · Fable 5.2 初版，Astra 6.3 重制 · @shimao0114](https://x.com/shimao0114/status/2132393786018038029) | [操作实测](https://eclipse-tokyo-afterglow.funnypenny1.chatgpt.site/) · 2026-12-21 突进、斩击与冷却提示 | 动画制作 · AI 制作流程 · 技术实现 | `P0-trial-feel-shimao0114-2132393786018038029-2132393254075428865.mp4` |
+| [Desi Arcade 街头板球 · Opus 5.6 · @ParikshitK_](https://x.com/ParikshitK_/status/2136487817970950423) | [站外操作实测](https://pkhanna123.github.io/desi-arcade/) · 2026-12-26 挥棒、失球与暂停 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-feel-ParikshitK_-2136487817970950423-2136487095816630272.mp4` |
+| [月蚀东京 突进斩与冷却 · Fable 5.2 初版，Astra 6.3 重制 · @shimao0114](https://x.com/shimao0114/status/2132393786018038029) | [站外操作实测](https://eclipse-tokyo-afterglow.funnypenny1.chatgpt.site/) · 2026-12-21 突进、斩击与冷却提示 | 动画制作 · AI 制作流程 · 技术实现 | `P0-trial-feel-shimao0114-2132393786018038029-2132393254075428865.mp4` |
 | [跳跃缓冲的提前输入窗口 · @DanielZambrini](https://x.com/DanielZambrini/status/2133641863370559870) | — | 技术实现 · 工程质量 | `P0-feel-DanielZambrini-2133641863370559870-2133641230646964224.mp4` |
 | [移动加减速与水平速度读数 · @RandomDude_SDu](https://x.com/RandomDude_SDu/status/1387083552718614529) | — | 技术实现 · 工程质量 | `P0-feel-RandomDude_SDu-1387083552718614529-1387083282433466375.mp4` |
 | [第三击有无命中停顿对照 · @ShadedGames](https://x.com/ShadedGames/status/1288847248412073984) | — | 动画制作 · 技术实现 | `P0-feel-ShadedGames-1288847248412073984-1288846228629917703.mp4` |
-| [Keraunos · @yugen_matuni](https://x.com/yugen_matuni/status/2120109639803265059) | [星星隧道](../demos/star-tunnel/README.md) · [穿谷巡检](../demos/canyon-inspection/README.md) · [入口待验证](https://keraunos.yugen-matsuni.chatgpt.site/) | 动画制作 · 技术实现 | — |
+| [Keraunos · @yugen_matuni](https://x.com/yugen_matuni/status/2120109639803265059) | [星星隧道](../demos/star-tunnel/README.md) · [穿谷巡检](../demos/canyon-inspection/README.md) · [站外入口待验证](https://keraunos.yugen-matsuni.chatgpt.site/) | 动画制作 · 技术实现 | — |
 | [The North Shore 雪地滑行 · @Ravine_Studios](https://x.com/Ravine_Studios/status/2131075722253050226) | [冰上的灯](../demos/ice-lantern/README.md) | 动画制作 · 技术实现 | `north-shore-2131075722253050226.mp4` |
 
 ### 角色与动画
 
-资产、绑定、动作状态和表情 · P1 待补：待机、跑跳、受击和落地之间可打断的连续动作。
+资产、绑定、动作状态和表情 · X 站外 · P1 待补 · 待机、跑跳、受击和落地之间可打断的连续动作。
+
+**本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试）
 
 **展厅**　[太阳，等等我](../demos/hippo-run/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [海上的大个子](../demos/sea-giant/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [驮着家的老乌龟](../demos/turtle-house/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [小狐狸，看这里](../demos/fox-face/README.md) · [小狗陪我回家](../demos/walk-home/README.md)
 
@@ -300,7 +314,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Kirie 单图角色绑定 · Astra 6.3 与 Opus 5.6 等 · @StudioHeadpats](https://x.com/StudioHeadpats/status/2134383070299947252) | [入口待验证](https://francesco149.github.io/kirie/) | 美术资产 · 动画制作 · AI 制作流程 | `P1-week-character-StudioHeadpats-2134383070299947252-2134382290536919040.mp4` |
+| [Kirie 单图角色绑定 · Astra 6.3 与 Opus 5.6 等 · @StudioHeadpats](https://x.com/StudioHeadpats/status/2134383070299947252) | [站外入口待验证](https://francesco149.github.io/kirie/) | 美术资产 · 动画制作 · AI 制作流程 | `P1-week-character-StudioHeadpats-2134383070299947252-2134382290536919040.mp4` |
 | [横向小猫与尾巴摆动 · @Jung_Que](https://x.com/Jung_Que/status/2128350428756922674) | — | 动画制作 · 美术资产 | `P1-week-character-Jung_Que-2128350428756922674-2128350280186253312.mp4` |
 | [四段作者动画参考 · @84Aleha](https://x.com/84Aleha/status/2134416205616402874) | — | 美术资产 · 动画制作 | `P1-week-character-84Aleha-2134416205616402874-2134415925331755009.mp4` |
 | [Kirke 角色服装与兔子玩偶动画 · @edge_mode](https://x.com/edge_mode/status/2114291082028847528) | — | 美术资产 · 动画制作 | — |
@@ -317,7 +331,7 @@
 | [Claude 与 GPT 拆层和底画问题 · @88probs](https://x.com/88probs/status/2119860502956478919) | — | 美术资产 · 动画制作 · AI 制作流程 | — |
 | [参考图转 ZBrush 灰模提示词 · @nanyuan0412](https://x.com/nanyuan0412/status/2117498760049692828) | — | 美术资产 · AI 制作流程 | — |
 | [单图生成三维资产并导入游戏 · @wanxubo](https://x.com/wanxubo/status/2109499642304205287) | — | 美术资产 · 技术实现 · AI 制作流程 | — |
-| [MicroDuck 滑板跳跃与空中特技 · Astra 6.3 · @asub927](https://x.com/asub927/status/2134876932911305030) | [操作实测](https://microduck.ribbedglove1024.chatgpt.site/) · 2026-12-21 起跳、空中特技与计分 | AI 制作流程 · 动画制作 · 技术实现 | `P1-trial-character-asub927-2134876932911305030-2134875673122488320.mp4` |
+| [MicroDuck 滑板跳跃与空中特技 · Astra 6.3 · @asub927](https://x.com/asub927/status/2134876932911305030) | [站外操作实测](https://microduck.ribbedglove1024.chatgpt.site/) · 2026-12-21 起跳、空中特技与计分 | AI 制作流程 · 动画制作 · 技术实现 | `P1-trial-character-asub927-2134876932911305030-2134875673122488320.mp4` |
 | [冰雪女王从画稿到攻击动作 · Opus 5.5 · @Solenxp](https://x.com/Solenxp/status/2134765657346478096) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-character-Solenxp-2134765657346478096-2134764486502297600.mp4` |
 | [士兵绑定与走跑并排对照 · Fable 5.2 · @MrTacticalX](https://x.com/MrTacticalX/status/2134370526185312338) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-character-MrTacticalX-2134370526185312338-2134370062786068480.mp4` |
 | [河马跑步循环三模型对照 · @jony_palino](https://x.com/jony_palino/status/2110456897077702969) | [太阳，等等我](../demos/hippo-run/README.md) | 美术资产 · 动画制作 · AI 制作流程 | `hippo-run-2110456897077702969.mp4` |
@@ -332,7 +346,9 @@
 
 ### 场景与世界
 
-像素、纸艺、三维和横向探索 · P1 待补：用已归档的横向探索视频对照前中后景视差与遮挡，补可玩版本。
+像素、纸艺、三维和横向探索 · X 站外 · P1 待补 · 用已归档的横向探索视频对照前中后景视差与遮挡，补可玩版本。
+
+**本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [Saltmarsh 纸艺立体书](PRACTICE.md#saltmarsh-papercraft)（折叠与镜头逻辑测试） · [原初点云匣](PRACTICE.md#coastal-cairn-splat)（资产测试与模拟 WebGL）
 
 **展厅**　[红叶找春天](../demos/red-leaf-spring/README.md) · [走进秋天](../demos/autumn-walk/README.md) · [末班地铁](../demos/last-train/README.md) · [火星游乐场](../demos/mars-playground/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [等末班车](../demos/last-bus/README.md) · [借一点火](../demos/ember-town/README.md) · [鸟妈妈回家](../demos/beech-nest/README.md) · [海上的大个子](../demos/sea-giant/README.md) · [天上的大鱼](../demos/sky-fish/README.md) · [开进花树的电车](../demos/blossom-tram/README.md) · [驮着家的老乌龟](../demos/turtle-house/README.md)
 
@@ -342,7 +358,7 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Bonsai Island 三维盆景 · Opus 5.6 · @AndresA_Dev](https://x.com/AndresA_Dev/status/2136607225519157538) | [入口待验证](https://andres-aguilar-dev.github.io/bonsai-island/) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-world-AndresA_Dev-2136607225519157538-2136607065917259776.mp4` |
+| [Bonsai Island 三维盆景 · Opus 5.6 · @AndresA_Dev](https://x.com/AndresA_Dev/status/2136607225519157538) | [站外入口待验证](https://andres-aguilar-dev.github.io/bonsai-island/) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-world-AndresA_Dev-2136607225519157538-2136607065917259776.mp4` |
 | [海边城市与街角物件 · 英文帖 · @TurtleBeeSharma](https://x.com/TurtleBeeSharma/status/2136515691012657409) | — | 美术资产 · 动画制作 | `P1-week-world-tonysongm1pr-2136341891931398524-2136341723370717184.mp4` |
 | [海边城市与街角物件 · @tonysongm1pr](https://x.com/tonysongm1pr/status/2136341891931398524) | — | 美术资产 · 动画制作 | `P1-week-world-tonysongm1pr-2136341891931398524-2136341723370717184.mp4` |
 | [像素林地的树干遮挡 · @okno_studio](https://x.com/okno_studio/status/2136183061767143611) | — | 美术资产 · 动画制作 | `P1-week-world-okno_studio-2136183061767143611-2136182373859332096.mp4` |
@@ -365,7 +381,7 @@
 | [深圳四十四年三维长街道 · @maker_jackie](https://x.com/maker_jackie/status/2111668923389390980) | — | 美术资产 · 动画制作 · AI 制作流程 | — |
 | [代码重建故宫太和殿 · @DDJCXX](https://x.com/DDJCXX/status/2110556845182275981) | — | 美术资产 · 技术实现 · AI 制作流程 | — |
 | [雨夜便利店微缩场景提示词 · @NFT_Chen](https://x.com/NFT_Chen/status/2109420193399357665) | — | 美术资产 · 技术实现 · AI 制作流程 | — |
-| [Trestle & Timber 季节与时段 · Astra 6.3 · @thejsnode](https://x.com/thejsnode/status/2134398098067640321) | [入口待验证](https://trestle-and-timber.angelrod.workers.dev/) | 美术资产 · AI 制作流程 · 动画制作 | `P1-review-world-thejsnode-2134398098067640321-2134398046611881984.mp4` |
+| [Trestle & Timber 季节与时段 · Astra 6.3 · @thejsnode](https://x.com/thejsnode/status/2134398098067640321) | [站外入口待验证](https://trestle-and-timber.angelrod.workers.dev/) | 美术资产 · AI 制作流程 · 动画制作 | `P1-review-world-thejsnode-2134398098067640321-2134398046611881984.mp4` |
 | [Marina Land 落日驾车 · Gemini Helium · @AnmolPain22790](https://x.com/AnmolPain22790/status/2134621163116786149) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-world-AnmolPain22790-2134621163116786149-2134620879644737536.mp4` |
 | [山海经同提示词场景对照 · Astra 6.1（帖称，未核实）与 Opus 5.5 · @blmario669](https://x.com/blmario669/status/2126124715924431185) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-Astra6.1-unverified-world-blmario669-2126124715924431185-2126124651017601024.mp4`<br>`P1-Opus5.5-world-blmario669-2126124715924431185-2126123143152783360.mp4` |
 | [像素独立游戏开发 · @0zkBrewer](https://x.com/0zkBrewer/status/2132916964871864355) | — | 美术资产 · 技术实现 | `0zkBrewer-2132916964871864355-2132916254063132672.mp4` |
@@ -379,7 +395,7 @@
 | [雨夜城市与地铁剖面 · @diegocabezas01](https://x.com/diegocabezas01/status/2129638502782636141) | [末班地铁](../demos/last-train/README.md) | 美术资产 · 技术实现 | — |
 | [Papercraft 工具与新样例 · @xikhar](https://x.com/xikhar/status/2127262118605185472) | — | 美术资产 · 技术实现 | — |
 | [Niwa 浮岛神社 · @noireservoir](https://x.com/noireservoir/status/2129442682531660010) | [云上的小神社](../demos/cloud-shrine/README.md) | 美术资产 · 技术实现 | `niwa-2129442682531660010.mp4` |
-| [榉林 · @threejs](https://x.com/threejs/status/2128478520854896650) | [鸟妈妈回家](../demos/beech-nest/README.md) · [入口待验证](https://akella.github.io/codevember-2026/24/) | 美术资产 · 技术实现 | — |
+| [榉林 · @threejs](https://x.com/threejs/status/2128478520854896650) | [鸟妈妈回家](../demos/beech-nest/README.md) · [站外入口待验证](https://akella.github.io/codevember-2026/24/) | 美术资产 · 技术实现 | — |
 | [太空游乐场微缩景 · @apekshik](https://x.com/apekshik/status/2131066913824309623) | [火星游乐场](../demos/mars-playground/README.md) | 美术资产 · 技术实现 | `far-from-home-2131066913824309623.mp4` |
 | [林中机械遗迹 · @threejs](https://x.com/threejs/status/2131163819645026652) | [石头巨人睡着了](../demos/stone-giant/README.md) | 美术资产 · 技术实现 | `threejs-showcase-2131163819645026652.mp4` |
 | [雨后枫叶苔球 · @cfenghub](https://x.com/cfenghub/status/2130965244034023885) | [小蜗牛的星球](../demos/moss-ball/README.md) | 美术资产 · 技术实现 | `maple-moss-ball-2130965244034023885.mp4` |
@@ -406,7 +422,9 @@
 
 ### 光影与特效
 
-天气、水面、昼夜和粒子 · P1 待补：在同一场景切换天气强度，比较低端设备上的效果和帧耗。
+天气、水面、昼夜和粒子 · X 站外 · P1 待补 · 在同一场景切换天气强度，比较低端设备上的效果和帧耗。
+
+**本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [渡影](PRACTICE.md#duying-puddle)（几何与状态测试）
 
 **展厅**　[独钓寒江雪](../demos/snow-river/README.md) · [水琴](../demos/water-koto/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [摇一摇](../demos/snow-globe/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [借一点火](../demos/ember-town/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md)
 
@@ -416,12 +434,12 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Mud Wheels 越野天气 · Opus 5.6 · @mindblown_ai](https://x.com/mindblown_ai/status/2136566013315747911) | [入口待验证](https://mud-wheels.mindblown.ai) | 技术实现 · 动画制作 · AI 制作流程 | `P1-week-fx-mindblown_ai-2136566013315747911-2136561638065020928.mp4` |
+| [Mud Wheels 越野天气 · Opus 5.6 · @mindblown_ai](https://x.com/mindblown_ai/status/2136566013315747911) | [站外入口待验证](https://mud-wheels.mindblown.ai) | 技术实现 · 动画制作 · AI 制作流程 | `P1-week-fx-mindblown_ai-2136566013315747911-2136561638065020928.mp4` |
 | [云隙光与水面小船 · @wardat_alrooh](https://x.com/wardat_alrooh/status/2135270675132903893) | — | 美术资产 · 动画制作 | `P1-week-fx-wardat_alrooh-2135270675132903893-2135270651950743552.mp4` |
 | [蓝色林间光束 · @pcjusthere](https://x.com/pcjusthere/status/2135237394047926506) | — | 美术资产 · 动画制作 | `P1-week-fx-pcjusthere-2135237394047926506-2135217694161174528.mp4` |
 | [Three.js 深蓝空间灯光 · @threejs](https://x.com/threejs/status/2128987240076615798) | — | 美术资产 · 技术实现 | `P1-week-fx-threejs-2128987240076615798-2128947100381503489.mp4` |
 | [环形粒子聚成光树 · Claude · @Baby512611](https://x.com/Baby512611/status/2124504743238349055) | — | 动画制作 · AI 制作流程 | `P1-week-fx-Baby512611-2124504743238349055-2124504049760514049.mp4` |
-| [同机位十种光照氛围 · Three.js · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2134717975403827332) | [入口待验证](https://blog.lumio.games/lighting/) | 美术资产 · 技术实现 | `P1-week-fx-BeyondTheBoxCN-2134717975403827332-2134143750289121280.mp4` |
+| [同机位十种光照氛围 · Three.js · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2134717975403827332) | [站外入口待验证](https://blog.lumio.games/lighting/) | 美术资产 · 技术实现 | `P1-week-fx-BeyondTheBoxCN-2134717975403827332-2134143750289121280.mp4` |
 | [Three.js 动态光照与壁纸交互 · @Dav338876](https://x.com/Dav338876/status/2124434502932205628) | — | 美术资产 · 技术实现 · AI 制作流程 | — |
 | [静画到黄昏落叶风暴 · 七层实时拆解 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135722560029692114) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | `P1-week-fx-BeyondTheBoxCN-2135722560029692114-2135721279025983488.mp4` |
 | [干净底画与空间延迟风场 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135722700223955387) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
@@ -433,7 +451,7 @@
 | [四种元素爆炸与血条反馈 · Gemini Helium · @AureliusBuilds](https://x.com/AureliusBuilds/status/2134729930458148959) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` |
 | [独立游戏光照与分层配色 · @noahduck283](https://x.com/noahduck283/status/2134247995185254813) | — | 美术资产 · 动画制作 · 技术实现 | — |
 | [Keraunos 作者工序说明 · @yugen_matuni](https://x.com/yugen_matuni/status/2120121332700705203) | [星星隧道](../demos/star-tunnel/README.md) | 美术资产 · 动画制作 · 技术实现 | — |
-| [独钓寒江雪 · @gofelixpy](https://x.com/gofelixpy/status/2130158232320799173) | [独钓寒江雪](../demos/snow-river/README.md) · [入口待验证](https://felixpy.com/vitrine/scenes/three-snowy-river) | 美术资产 · 动画制作 · 技术实现 · AI 制作流程 | `snowy-river-2130158232320799173.mp4` |
+| [独钓寒江雪 · @gofelixpy](https://x.com/gofelixpy/status/2130158232320799173) | [独钓寒江雪](../demos/snow-river/README.md) · [站外入口待验证](https://felixpy.com/vitrine/scenes/three-snowy-river) | 美术资产 · 动画制作 · 技术实现 · AI 制作流程 | `snowy-river-2130158232320799173.mp4` |
 | [雪景水晶球 · @threejs](https://x.com/threejs/status/2130242796368077168) | [摇一摇](../demos/snow-globe/README.md) | 美术资产 · 动画制作 · 技术实现 | `threejs-sketch-2130242796368077168.mp4` |
 | [廊灯自动点亮 · @danjan_design](https://x.com/danjan_design/status/2134706898624553308) | — | 美术资产 · 动画制作 · 技术实现 | `danjan_design-2134706898624553308-2134012908468101120.mp4` |
 | [像素四季（转帖） · @Untethered_X](https://x.com/Untethered_X/status/2134621413566726337) | — | 美术资产 · 动画制作 · 技术实现 | `xikhar-2134340421425995878-2134338458059730944.mp4` |
@@ -447,7 +465,7 @@
 | [油画航海与昼夜变化 · @rewind02](https://x.com/rewind02/status/2122298720955830563) | [候潮 · 岬角观察室](../demos/tide-headland/README.md) | 美术资产 · 动画制作 · 技术实现 | `oil-painting-day-night-2122298720955830563.mp4` |
 | [像素资产解耦光照 · @s21walker](https://x.com/s21walker/status/2128837225509199957) | — | 美术资产 · 动画制作 · 技术实现 | — |
 | [字符画湖畔四季（禁作 AI 输入） · @cfenghub](https://x.com/cfenghub/status/2130936812181033426) | — | 美术资产 · 动画制作 · 技术实现 | — |
-| [Wild 水彩树 · @madebywild](https://x.com/madebywild/status/2128447734046765060) | [小红鸟和松树](../demos/snow-pine/README.md) · [入口待验证](https://tree.by.wild.builders/) | 美术资产 · 动画制作 · 技术实现 | — |
+| [Wild 水彩树 · @madebywild](https://x.com/madebywild/status/2128447734046765060) | [小红鸟和松树](../demos/snow-pine/README.md) · [站外入口待验证](https://tree.by.wild.builders/) | 美术资产 · 动画制作 · 技术实现 | — |
 | [像素树整像素风动画 · @vikingmute](https://x.com/vikingmute/status/2121584360247988409) | [风来了](../demos/pinwheel-wind/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md) | 美术资产 · 动画制作 · 技术实现 | — |
 | [倒影视觉线索 · @pcjusthere](https://x.com/pcjusthere/status/2129818035032920437) | — | 美术资产 · 动画制作 · 技术实现 | — |
 | [Ember Forge 昼夜灯光 · @danjan_design](https://x.com/danjan_design/status/2130085195126898774) | [借一点火](../demos/ember-town/README.md) | 美术资产 · 动画制作 · 技术实现 | `ember-forge-2130085195126898774.mp4` |
@@ -456,7 +474,9 @@
 
 ### 镜头与运镜
 
-跟随、视差、转场与取景 · P1 待补：有障碍遮挡时自动避让并平滑回到目标的跟随镜头。
+跟随、视差、转场与取景 · X 站外 · P1 待补 · 有障碍遮挡时自动避让并平滑回到目标的跟随镜头。
+
+**本仓实践**　[Saltmarsh 纸艺立体书](PRACTICE.md#saltmarsh-papercraft)（折叠与镜头逻辑测试） · [穿谷巡检](PRACTICE.md#canyon-inspection)（飞行与投影测试）
 
 **展厅**　[红叶找春天](../demos/red-leaf-spring/README.md) · [末班地铁](../demos/last-train/README.md) · [月亮船](../demos/moon-boat/README.md) · [火星游乐场](../demos/mars-playground/README.md) · [星星隧道](../demos/star-tunnel/README.md) · [天上的大鱼](../demos/sky-fish/README.md) · [开进花树的电车](../demos/blossom-tram/README.md)
 
@@ -466,9 +486,9 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Detour 陆路与水上跟拍 · Opus 5.6 · @DhyanRajesh23](https://x.com/DhyanRajesh23/status/2136568950242803768) | [入口待验证](https://detour-game.pages.dev) | 技术实现 · 动画制作 · AI 制作流程 | `P1-week-camera-DhyanRajesh23-2136568950242803768-2136568366924226560.mp4` |
-| [Long Way Home 城市驾驶 · Astra 6.3 · @ankan_coder](https://x.com/ankan_coder/status/2134518261878530411) | [入口待验证](https://long-way-home-hooghly.trueoatmeal256.chatgpt.site) | 技术实现 · 美术资产 · AI 制作流程 | `P1-week-camera-ankan_coder-2134518261878530411-2134517759996481536.mp4` |
-| [ÁMBAR 城市与灯船运镜 · GPT-6.3 · @xyzpixels](https://x.com/xyzpixels/status/2134860610647298402) | [操作实测](https://t9t9.github.io/Ambar/?lang=en) · 2026-12-21 巡游、灯船与返回角色 | 美术资产 · 动画制作 · AI 制作流程 | `P1-trial-camera-xyzpixels-2134860610647298402-2134860401963839488.mp4` |
+| [Detour 陆路与水上跟拍 · Opus 5.6 · @DhyanRajesh23](https://x.com/DhyanRajesh23/status/2136568950242803768) | [站外入口待验证](https://detour-game.pages.dev) | 技术实现 · 动画制作 · AI 制作流程 | `P1-week-camera-DhyanRajesh23-2136568950242803768-2136568366924226560.mp4` |
+| [Long Way Home 城市驾驶 · Astra 6.3 · @ankan_coder](https://x.com/ankan_coder/status/2134518261878530411) | [站外入口待验证](https://long-way-home-hooghly.trueoatmeal256.chatgpt.site) | 技术实现 · 美术资产 · AI 制作流程 | `P1-week-camera-ankan_coder-2134518261878530411-2134517759996481536.mp4` |
+| [ÁMBAR 城市与灯船运镜 · GPT-6.3 · @xyzpixels](https://x.com/xyzpixels/status/2134860610647298402) | [站外操作实测](https://t9t9.github.io/Ambar/?lang=en) · 2026-12-21 巡游、灯船与返回角色 | 美术资产 · 动画制作 · AI 制作流程 | `P1-trial-camera-xyzpixels-2134860610647298402-2134860401963839488.mp4` |
 | [VESPER SHATTERPOINT 太空追逐 · Fable 5.2 · @JasonMichalas](https://x.com/JasonMichalas/status/2134743029273813162) | — | 动画制作 · AI 制作流程 · 技术实现 | `P1-camera-JasonMichalas-2134743029273813162-2134740827402342400.mp4` |
 | [夜间巡游 · @kala_ys](https://x.com/kala_ys/status/2132949140401483928) | — | 动画制作 · 技术实现 | `kala_ys-2132949140401483928-2132948799131623424.mp4` |
 | [2.5D 横向探索场景 · @thomas_guilcher](https://x.com/thomas_guilcher/status/2123191800701870122) | [原初点云匣](../demos/coastal-cairn-splat/README.md) | 动画制作 · 技术实现 | `painted-25d-2123191800701870122.mp4` |
@@ -481,7 +501,7 @@
 
 ### 关卡与成长
 
-目标递进、难度、奖励与解锁 · P1 待补：三关递进、失败回退、奖励解锁和存档续玩的完整闭环。
+目标递进、难度、奖励与解锁 · X 站外 · P1 待补 · 三关递进、失败回退、奖励解锁和存档续玩的完整闭环。
 
 **展厅**　[五桶蜂蜜](../demos/honey-path/README.md)
 
@@ -489,14 +509,16 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [10 Seconds to Live 时间循环解谜 · 作者称 AI 制作，未注明版本 · @0x_mott](https://x.com/0x_mott/status/2118017334598124009) | [操作实测](https://10-seconds-to-live-kennethprintings-5733.vercel.app/) · 2026-12-21 首关移动、回溯并生成回声 | AI 制作流程 · 技术实现 | `P1-trial-level-0x_mott-2118017334598124009-2118016487327662080.mp4` |
+| [10 Seconds to Live 时间循环解谜 · 作者称 AI 制作，未注明版本 · @0x_mott](https://x.com/0x_mott/status/2118017334598124009) | [站外操作实测](https://10-seconds-to-live-kennethprintings-5733.vercel.app/) · 2026-12-21 首关移动、回溯并生成回声 | AI 制作流程 · 技术实现 | `P1-trial-level-0x_mott-2118017334598124009-2118016487327662080.mp4` |
 | [Dockside at Dawn 码头谜题扩关 · Gemini Helium · @chongdashu](https://x.com/chongdashu/status/2134692979327787337) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-chongdashu-2134692979327787337-2134692512107520000.mp4` |
 | [俯视地牢房间推进 · Gemini Helium · @MAsizhi](https://x.com/MAsizhi/status/2134568477331701889) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-MAsizhi-2134568477331701889-2134567316910473216.mp4` |
 | [羊群风暴事件 · @artem_sini39436](https://x.com/artem_sini39436/status/2133647301402898731) | — | 技术实现 | `artem_sini39436-2133647301402898731-2133646465629118465.mp4` |
 
 ### 游戏 UI
 
-局内提示、操作面板和局外菜单 · P2 待补：可触控的背包、技能冷却、暂停、结算与商店。
+局内提示、操作面板和局外菜单 · X 站外 · P2 待补 · 可触控的背包、技能冷却、暂停、结算与商店。
+
+**本仓实践**　[苔桥守望](practices/mossbridge-watch.md)（模拟触控与穷举）
 
 **展厅**　[星光游戏厅](../demos/neon-arcade/README.md)
 
@@ -504,8 +526,8 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [SUNEATER 护盾与激光 · Opus 5.6 · @MichaelH1203](https://x.com/MichaelH1203/status/2136326684886643017) | [入口待验证](https://suneater.huutran.dev) | 技术实现 · 动画制作 · AI 制作流程 | `P2-week-hud-MichaelH1203-2136326684886643017-2136326081540165632.mp4` |
-| [Flappy Modiji 暂停与换难度重开 · Gemini Helium · @NitinNotNeutral](https://x.com/NitinNotNeutral/status/2134344278264758654) | [操作实测](https://flappy-modiji-v2.vercel.app) · 2026-12-26 限速启动，暂停后断网，恢复、结算与重开 | AI 制作流程 · 技术实现 · 工程质量 | `P2-review-hud-NitinNotNeutral-2134344278264758654-2134343984088793088.mp4` |
+| [SUNEATER 护盾与激光 · Opus 5.6 · @MichaelH1203](https://x.com/MichaelH1203/status/2136326684886643017) | [站外入口待验证](https://suneater.huutran.dev) | 技术实现 · 动画制作 · AI 制作流程 | `P2-week-hud-MichaelH1203-2136326684886643017-2136326081540165632.mp4` |
+| [Flappy Modiji 暂停与换难度重开 · Gemini Helium · @NitinNotNeutral](https://x.com/NitinNotNeutral/status/2134344278264758654) | [站外操作实测](https://flappy-modiji-v2.vercel.app) · 2026-12-26 限速启动，暂停后断网，恢复、结算与重开 | AI 制作流程 · 技术实现 · 工程质量 | `P2-review-hud-NitinNotNeutral-2134344278264758654-2134343984088793088.mp4` |
 | [Mechanized Wonder 菜单与设置 · 未注明模型 · @lycaFenrir](https://x.com/lycaFenrir/status/2134667656225784302) | — | 美术资产 · 技术实现 | `P2-review-hud-lycaFenrir-2134667656225784302-2134666047420801024.mp4` |
 | [塔防建造、升级与结算 · Opus 5.5 · @artificialgent](https://x.com/artificialgent/status/2131159677245517849) | — | 美术资产 · AI 制作流程 · 技术实现 | `P2-hud-artificialgent-2131159677245517849-2131159518243336192.mp4` |
 | [四款 Claude 塔防布局对照 · 含 Opus 5.5 和 Fable 5.2 · @Web3Sadiia](https://x.com/Web3Sadiia/status/2134270157358825792) | — | 美术资产 · AI 制作流程 | `P2-hud-Web3Sadiia-2134270157358825792-2134270134873374720.mp4` |
@@ -514,29 +536,29 @@
 
 ### 互动叙事与绘本
 
-角色、章节和故事推进 · P1 待补：带分支选择、章节回看和断点续读的故事。
+角色、章节和故事推进 · X 站外 · P1 待补 · 带分支选择、章节回看和断点续读的故事。
 
 **展厅**　[红叶找春天](../demos/red-leaf-spring/README.md) · [独钓寒江雪](../demos/snow-river/README.md) · [走进秋天](../demos/autumn-walk/README.md) · [水琴](../demos/water-koto/README.md) · [唱片小镇](../demos/record-town/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [末班地铁](../demos/last-train/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [月亮船](../demos/moon-boat/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [摇一摇](../demos/snow-globe/README.md) · [火星游乐场](../demos/mars-playground/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [五桶蜂蜜](../demos/honey-path/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [太阳，等等我](../demos/hippo-run/README.md) · [转一转，江南](../demos/paper-fan/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [小猫挤一挤](../demos/cat-nap/README.md) · [等末班车](../demos/last-bus/README.md) · [借一点火](../demos/ember-town/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [鸟妈妈回家](../demos/beech-nest/README.md) · [星期六去野餐](../demos/picnic-list/README.md) · [海上的大个子](../demos/sea-giant/README.md) · [星星隧道](../demos/star-tunnel/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [一串会唱歌的果子](../demos/singing-fruit/README.md) · [天上的大鱼](../demos/sky-fish/README.md) · [开进花树的电车](../demos/blossom-tram/README.md) · [驮着家的老乌龟](../demos/turtle-house/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [小狐狸，看这里](../demos/fox-face/README.md) · [小狗陪我回家](../demos/walk-home/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Megacity 都市侦探 · Opus 5.6 · @FxLegi57679](https://x.com/FxLegi57679/status/2136626986797940823) | [入口待验证](https://synagy.org/megacity) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-book-FxLegi57679-2136626986797940823-2136626681699790849.mp4` |
+| [Megacity 都市侦探 · Opus 5.6 · @FxLegi57679](https://x.com/FxLegi57679/status/2136626986797940823) | [站外入口待验证](https://synagy.org/megacity) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-book-FxLegi57679-2136626986797940823-2136626681699790849.mp4` |
 | [意境短片制作尝试 · @fadeaway2024](https://x.com/fadeaway2024/status/2134981804453245141) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-week-book-fadeaway2024-2134981804453245141-2134980952279646208.mp4` |
 | [星辰坠落之夜 · @FromUltraViolet](https://x.com/FromUltraViolet/status/2134910731464393186) | — | 美术资产 · 动画制作 | `P1-week-book-FromUltraViolet-2134910731464393186-2134910097696698368.mp4` |
 | [平常的星期一 · @FromUltraViolet](https://x.com/FromUltraViolet/status/2134817987773481125) | — | 美术资产 · 动画制作 | `P1-week-book-FromUltraViolet-2134817987773481125-2134817226612232192.mp4` |
-| [Last Commit 选章与续读 · Astra 6.3 用于预告片 · @Shuyang9](https://x.com/Shuyang9/status/2134713385057190123) | [操作实测](https://shuyangl.com/last-commit/en/) · 2026-12-21 选章、刷新、断点续读 | 技术实现 · 工程质量 | `P1-trial-book-Shuyang9-2134713385057190123-2134713173425225728.mp4` |
+| [Last Commit 选章与续读 · Astra 6.3 用于预告片 · @Shuyang9](https://x.com/Shuyang9/status/2134713385057190123) | [站外操作实测](https://shuyangl.com/last-commit/en/) · 2026-12-21 选章、刷新、断点续读 | 技术实现 · 工程质量 | `P1-trial-book-Shuyang9-2134713385057190123-2134713173425225728.mp4` |
 | [像素视觉小说的对白与换景 · Fable 5.2 · @cryptowluha](https://x.com/cryptowluha/status/2128612954425942030) | — | 美术资产 · AI 制作流程 | `P1-book-cryptowluha-2128612954425942030-2128609445538050048.mp4` |
-| [Getting There 绘本 · @Rubzem](https://x.com/Rubzem/status/2127489547328233732) | [小狗陪我回家](../demos/walk-home/README.md) · [入口待验证](https://tesana.com/game/getting-there/play) | 美术资产 · 动画制作 | `getting-there-2127489547328233732.mp4` |
+| [Getting There 绘本 · @Rubzem](https://x.com/Rubzem/status/2127489547328233732) | [小狗陪我回家](../demos/walk-home/README.md) · [站外入口待验证](https://tesana.com/game/getting-there/play) | 美术资产 · 动画制作 | `getting-there-2127489547328233732.mp4` |
 | [Astra 代码动效 · @notjazii](https://x.com/notjazii/status/2131490904997515461) | [小红点去哪儿](../demos/red-dot/README.md) | 美术资产 · 动画制作 · AI 制作流程 | `astra-code-motion-2131490904997515461-2131489280434585601.mp4` |
 | [Canvas 像素片段 · @dmitri_builds](https://x.com/dmitri_builds/status/2132137216394838165) | [雪地里长出了翅膀](../demos/snow-angels/README.md) | 美术资产 · 动画制作 | `canvas-pixel-moments-2132137216394838165-2132128232933621760.mp4` |
 | [Getting There 互动绘本游戏 · @8x8x8_x](https://x.com/8x8x8_x/status/2129486005183074763) | [小狗陪我回家](../demos/walk-home/README.md) | 美术资产 · 动画制作 | — |
-| [Papertrails 纸艺世界 · @xikhar](https://x.com/xikhar/status/2122682962647122403) | [红叶找春天](../demos/red-leaf-spring/README.md) · [Saltmarsh 纸艺立体书](../demos/saltmarsh-papercraft/README.md) · [入口待验证](https://xikhar.github.io/papertrails/) | 美术资产 · 动画制作 | — |
+| [Papertrails 纸艺世界 · @xikhar](https://x.com/xikhar/status/2122682962647122403) | [红叶找春天](../demos/red-leaf-spring/README.md) · [Saltmarsh 纸艺立体书](../demos/saltmarsh-papercraft/README.md) · [站外入口待验证](https://xikhar.github.io/papertrails/) | 美术资产 · 动画制作 | — |
 | [八色像素氛围参考 · @AnasAbdin](https://x.com/AnasAbdin/status/2128938591954882827) | [等末班车](../demos/last-bus/README.md) | 美术资产 · 动画制作 | `cold-pause-2128938591954882827.mp4` |
 | [Claude Animated Shorts · @TiagerBao](https://x.com/TiagerBao/status/2117256780413800734) | — | 美术资产 · 动画制作 · AI 制作流程 | — |
 
 ### 音效与音乐
 
-动作拟音、环境声与动态配乐 · P1 待补：随探索、紧张和胜利状态无缝切换的分层配乐。
+动作拟音、环境声与动态配乐 · X 站外 · P1 待补 · 随探索、紧张和胜利状态无缝切换的分层配乐。
 
 **展厅**　[水琴](../demos/water-koto/README.md) · [唱片小镇](../demos/record-town/README.md) · [月亮船](../demos/moon-boat/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [转一转，江南](../demos/paper-fan/README.md) · [鸟妈妈回家](../demos/beech-nest/README.md) · [一串会唱歌的果子](../demos/singing-fruit/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
 
@@ -544,14 +566,16 @@
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Brain Riot with OIIA 节奏演奏 · 未注明模型 · @CChang9909](https://x.com/CChang9909/status/2134563546742878481) | [操作实测](https://brain-riot-with-oiia.crystal323.chatgpt.site/) · 2026-12-21 按键推进至第 5 个音符 | 动画制作 · 声音设计 · 技术实现 | `P1-trial-sound-CChang9909-2134563546742878481-2134563441268674560.mp4` |
+| [Brain Riot with OIIA 节奏演奏 · 未注明模型 · @CChang9909](https://x.com/CChang9909/status/2134563546742878481) | [站外操作实测](https://brain-riot-with-oiia.crystal323.chatgpt.site/) · 2026-12-21 按键推进至第 5 个音符 | 动画制作 · 声音设计 · 技术实现 | `P1-trial-sound-CChang9909-2134563546742878481-2134563441268674560.mp4` |
 | [圣诞雪景球音乐盒 · Gemini Helium · @devloperhs](https://x.com/devloperhs/status/2134358495701143691) | — | 声音设计 · 动画制作 · AI 制作流程 · 技术实现 | `P1-sound-devloperhs-2134358495701143691-2134358349567401984.mp4` |
 | [OpenPiano 钢琴演奏 · Opus 5.5 · @juanbeniteza](https://x.com/juanbeniteza/status/2133568659427590447) | — | 声音设计 · AI 制作流程 | `P1-sound-juanbeniteza-2133568659427590447-2133568616209530880.mp4` |
 | [加油站配乐短片 · @84Aleha](https://x.com/84Aleha/status/2133982672468783225) | — | 声音设计 | `84Aleha-2133982672468783225-2133621694900137984.mp4`<br>`84Aleha-2133982672468783225-2133982622355222528.mp4` |
 
 ### 游戏工程
 
-加载、性能、存档与跨平台交付 · P2 待补：弱网分包加载、暂停恢复、存档迁移和真机帧耗对照。
+加载、性能、存档与跨平台交付 · X 站外 · P2 待补 · 弱网分包加载、暂停恢复、存档迁移和真机帧耗对照。
+
+**本仓实践**　[原初点云匣](PRACTICE.md#coastal-cairn-splat)（资产测试与模拟 WebGL）
 
 **已下架**　[原初点云匣](../demos/coastal-cairn-splat/README.md)
 
@@ -560,14 +584,14 @@
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
 | [二十个游戏开发参考站 · @theozguratillay](https://x.com/theozguratillay/status/2134227253055684950) | — | 技术实现 · 美术资产 | — |
-| [多人地图部署与在线对局 · Astra 6.3 · @ctnicholasdev](https://x.com/ctnicholasdev/status/2133212898059301289) | [入口待验证](https://lblcks.io/FdRosUC) | AI 制作流程 · 技术实现 | `P2-review-engine-ctnicholasdev-2133212898059301289-2133212874155945984.mp4` |
+| [多人地图部署与在线对局 · Astra 6.3 · @ctnicholasdev](https://x.com/ctnicholasdev/status/2133212898059301289) | [站外入口待验证](https://lblcks.io/FdRosUC) | AI 制作流程 · 技术实现 | `P2-review-engine-ctnicholasdev-2133212898059301289-2133212874155945984.mp4` |
 | [HELIOS STATION 浏览器实景运行 · Gemini Helium · @ai_for_success](https://x.com/ai_for_success/status/2133966732952043903) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-engine-ai_for_success-2133966732952043903-2133966560012500998.mp4` |
 | [Ridge of Fate 从轨道到地面 · Opus 5.5 与 Astra 6.3 · @Korivash](https://x.com/Korivash/status/2133067365868827095) | — | AI 制作流程 · 技术实现 | `P2-engine-Korivash-2133067365868827095-2133067163850158080.mp4` |
 | [THE IRONY 场景内存档终端 · 未注明模型 · @IRONY_the_game](https://x.com/IRONY_the_game/status/2132554396475203629) | — | 美术资产 · 技术实现 | `P2-engine-IRONY_the_game-2132554396475203629-2132554118556426240.mp4` |
 | [Steam Deck 云存档测试中的档案选择 · 未注明模型 · @ReSpin_Game](https://x.com/ReSpin_Game/status/2134242893443338592) | — | 技术实现 · 工程质量 | `P2-engine-ReSpin_Game-2134242893443338592-2134242145481428992.mp4` |
 | [Fable 游戏制作案例 · @BilalGreyrat](https://x.com/BilalGreyrat/status/2122022106653147253) | — | 技术实现 · 工程质量 | — |
 | [游戏开发 Skills 候选目录 · @awe0_io](https://x.com/awe0_io/status/2125406446187843953) | — | 技术实现 · 工程质量 | — |
-| [Tidebreaker 分阶段做游戏 · @chongdashu](https://x.com/chongdashu/status/2109452512160039063) | [海上的大个子](../demos/sea-giant/README.md) · [雾里航路](../demos/fog-harbour/README.md) · [入口待验证](https://tidebreaker.vercel.app/) | 技术实现 · 工程质量 | — |
+| [Tidebreaker 分阶段做游戏 · @chongdashu](https://x.com/chongdashu/status/2109452512160039063) | [海上的大个子](../demos/sea-giant/README.md) · [雾里航路](../demos/fog-harbour/README.md) · [站外入口待验证](https://tidebreaker.vercel.app/) | 技术实现 · 工程质量 | — |
 | [OhMyGame 一体化流程 · @fhwofjow51260](https://x.com/fhwofjow51260/status/2127737290533576728) | — | 技术实现 · 工程质量 | — |
 | [Flutter Games 开源骨架 · @songsong](https://x.com/songsong/status/2122874850184405428) | — | 技术实现 · 工程质量 | — |
 | [LLM 辅助 Blender 短片 · @UFO2002616](https://x.com/UFO2002616/status/2124830780878905371) | — | 技术实现 · 工程质量 · AI 制作流程 | — |

@@ -1,5 +1,7 @@
 # 窗边的四个座位（Ghibli Tearoom Logic Puzzle）
 
+[本仓技术复评 · 排列穷举与撤销测试](../../docs/PRACTICE.md#four-window-seats)
+
 ![窗边的四个座位 实机渲染预览](./preview.jpg)
 
 暖光茶室窗边的逻辑入座谜题：根据线索将三位小客（苔、沙丘、回声）安排到合适窗座，支持拖拽与键盘无障碍操作、防误拖保护与即时线索校验。

@@ -1,5 +1,7 @@
 # 渡影（Rain Harbor & Lantern Market）
 
+[本仓技术复评 · 几何与状态测试](../../docs/PRACTICE.md#duying-puddle)
+
 ![渡影 实机渲染预览](./preview.jpg)
 
 雨后石板巷道中的可交互水洼倒影世界：行走踩水激起折射涟漪，点击水面可切换雨港与灯笼夜市两重倒影，纸船与光影蝠鲼在双世界中异步游弋。

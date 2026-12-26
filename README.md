@@ -1,13 +1,24 @@
 # Interesting Demos · 有意思的 Demo
 
-从开发任务找到能试玩的 Demo、相关 X 帖和本机参考视频。展厅可离线运行，打开外部来源需要联网。
+从开发任务找到能试玩的 Demo、复现步骤和实测结果。展厅可离线运行，打开 X 和技能链接需要联网。
+
+**[本仓实践与评估](docs/PRACTICE.md)** · [下架作品技术复评](docs/PRACTICE.md#下架作品复评) · [X 站外验证与待补](docs/GAPS.md)
+
+| 开发任务 | 本仓样板 | 先试什么 |
+| --- | --- | --- |
+| App 开发 · 可中断动画 | [折页观察站](docs/practices/folio-observatory.md) | 三连点，移除再撤销，检查展开状态和焦点 |
+| App 开发 · 清单触控 | [星期六去野餐](docs/practices/picnic-list.md) | 点气球，观察上一行是否被误勾 |
+| 游戏开发 · 玩法平衡 | [苔桥守望](docs/practices/mossbridge-watch.md) | 首局失败后只换中塔，核对胜局和回放 |
+| 游戏开发 · 图层与光影 | [汀岸晚班车](docs/practices/leafstorm-tram.md) | 停在第 4 秒关掉电车，再与原片对照 |
+
+## 按开发方向找作品
 
 | 开发方向 | 先看什么 | 参考入口 |
 | --- | --- | --- |
 | [App 开发](docs/X-BY-USE.md#app-开发) | 从《唱片小镇》看创作与分享，从《星期六去野餐》看清单与反馈 | 9 个方向 · 19 件上架作品 · 130 条 X 参考 · 95 段视频 |
 | [游戏开发](docs/X-BY-USE.md#游戏开发) | 从《星光游戏厅》看瞄准和抓取，从《冰上的灯》看滑行，从《小狗陪我回家》看互动叙事 | 11 个方向 · 43 件上架作品 · 214 条 X 参考 · 123 段视频 |
 
-[完整 Demo 目录](docs/DEMO-LIST.md) · [近期实测与 X 补录](docs/X-AI-CASES.md#2026-12-26-在线实测与补录) · [P0 专项案例](docs/X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项案例](docs/X-AI-CASES.md#2026-12-21-p1-专项检索) · [P2 专项案例](docs/X-AI-CASES.md#2026-12-21-p2-专项检索) · [交互复查与在线体验](docs/X-AI-CASES.md#2026-12-21-交互复查) · [十项在线实测](docs/X-AI-CASES.md#2026-12-21-十项在线实测) · [待补清单](docs/GAPS.md) · [视频与校验值](docs/REFERENCE-VIDEOS.md) · [X 原帖记录](docs/X-AI-CASES.md) · [灵感来源与许可](DEMO-SOURCES.md) · [规划](docs/PLAN.md) · [交接](docs/HANDOFF.md)
+[完整 Demo 目录](docs/DEMO-LIST.md) · [近期站外实测与 X 补录](docs/X-AI-CASES.md#2026-12-26-在线实测与补录) · [P0 专项案例](docs/X-AI-CASES.md#2026-12-21-p0-专项检索) · [P1 专项案例](docs/X-AI-CASES.md#2026-12-21-p1-专项检索) · [P2 专项案例](docs/X-AI-CASES.md#2026-12-21-p2-专项检索) · [交互复查与在线体验](docs/X-AI-CASES.md#2026-12-21-交互复查) · [十项在线实测](docs/X-AI-CASES.md#2026-12-21-十项在线实测) · [视频与校验值](docs/REFERENCE-VIDEOS.md) · [X 原帖记录](docs/X-AI-CASES.md) · [灵感来源与许可](DEMO-SOURCES.md) · [规划](docs/PLAN.md) · [交接](docs/HANDOFF.md)
 
 ## 快速启动本地展厅
 
@@ -18,7 +29,7 @@
 
 ## 展厅里的作品
 
-在展厅先选开发方向，再选二级分类和共用标签。例如 `#app/creative` 打开创意交互，`#game/book` 打开互动叙事与绘本。展开参考清单可看该方向的 X 帖和待补项，点作品预览可查它的具体来源。
+在展厅先选开发方向，再选二级分类和共用标签。例如 `#app/creative` 打开创意交互，`#game/book` 打开互动叙事与绘本。展开「本仓实践与评估」查看当前方向实测的动作、结果和关联技能。展开「X 站外验证与待补」查看外部案例的操作记录和缺口。点作品预览可查具体来源。
 
 43 件上架作品可以跨方向使用。标签说明可研究的能力，不表示作品实现了该领域的全部功能。比如《小狐狸，看这里》可研究视线互动，未接入对话模型。
 
@@ -76,9 +87,13 @@
 
 ## 维护分类
 
+[本仓复评数据](practice.mjs)按作品目录登记复评范围、做法、证据、下一步、检查命令和对应的 [agent-skills](https://github.com/luckyboy19900916/agent-skills/tree/main/skills)。只把实际测到的方向放进 `areas`。做成样板时设 `sample: true`，在 `docs/practices/<目录名>.md` 写明版本、环境、可复现操作、结果、限制和技能链接。保留失败样本。只提交有权公开的本仓画面。
+
+上架状态取自 `works`，作品终验按[规划](docs/PLAN.md#目标)执行。本仓复评与 X 站外验证独立。下架作品仍可用于技术研究，复评不改变上架状态。
+
 [分类数据](catalog.mjs)记录方向、共用标签、Demo 状态和帖子关联。新增作品同步更新展厅的 `gallery.js` 与本页，新增视频只在[视频表](docs/REFERENCE-VIDEOS.md)登记帖子、文件名和校验值。按帖子 ID 关联。同一视频的多个来源写在同一行，一帖多段分别保留。站外入口可附实测日期和具体操作。只有同一案例满足整项目标时，才在方向末尾填写其帖子 ID，生成器会把该方向移到已验证案例。三件未确认独立 X 帖的旧作见[最早的 11 个作品](DEMO-SOURCES.md#最早的-11-个作品)。
 
-运行 `node scripts/build-catalog.mjs` 生成分类索引和待补清单。运行 `node scripts/build-catalog.mjs ~/demo-references` 时，脚本还会核对各批次文件和 SHA-256，成功后重建该目录的 `index.html`（X 参考、Demo 目录、本机视频三张可筛选表）及两份 CSV。本机总表可按 P0、P1、P2 筛选。在 X 参考中选「有操作实测」查看实测步骤，选「整项已验证」查看已达标案例。视频不提交。共用标签包括美术资产、动画制作、AI 制作流程、声音设计、技术实现、工程质量。
+运行 `node scripts/build-catalog.mjs` 生成本仓实践索引、Demo 总表、分类索引和站外待补清单。运行 `node scripts/build-catalog.mjs ~/demo-references` 时，脚本还会核对各批次文件和 SHA-256，成功后重建该目录的 `index.html`（X 参考、Demo 目录、本机视频三张可筛选表）及两份 CSV。本机总表可按 P0、P1、P2 筛选。在 Demo 目录可筛选「本仓已复评」或「实践样板」，在 X 参考可筛选「站外有操作实测」或「站外整项已验证」。视频不提交。共用标签包括美术资产、动画制作、AI 制作流程、声音设计、技术实现、工程质量。
 
 ## 共享零依赖模块（`shared/`）
 
@@ -89,7 +104,7 @@
 
 ## 自检
 
-每个作品目录里都有检查脚本，用 Node 直接运行，例如 `node demos/red-leaf-spring/verify.mjs`。脚本通过只说明能运行，好不好看、好不好玩由人来定。
+不同作品的检查方法见[本仓实践与评估](docs/PRACTICE.md)和各自说明。多数可以用 Node 直接运行，例如 `node demos/red-leaf-spring/verify.mjs`。脚本只验证覆盖到的条件。画面、手感和可理解性还要实际观察。
 
 ## 诚实边界与许可说明
 

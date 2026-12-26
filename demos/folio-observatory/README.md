@@ -1,5 +1,7 @@
 # 折页观察站（Archival Paper Accordion & Spring Micro-UI）
 
+[本仓实践样板 · 模拟触控与逻辑测试](../../docs/practices/folio-observatory.md)
+
 ![折页观察站 实机渲染预览](./preview.jpg)
 
 融合实体纸张质感与弹簧物理的档案折页系统：支持纸张/素面皮肤切换、平滑折页展开、撤销自动滚入视口，以及严格覆盖系统 Reduce Motion 与 14.33:1 纹理纸面高对比度墨色。

@@ -12,7 +12,7 @@
       <div class="masthead-kicker">INTERESTING DEMOS</div>
       <h1>有意思的 Demo</h1>
       <p class="masthead-lead">
-        按开发任务找作品，打开预览查看操作、技术和参考来源。
+        按开发任务找作品，查看本仓实践、实测结果与 X 站外参考。
       </p>
       <div class="library-nav">
         <nav id="categories" class="filter-pills" aria-label="开发方向"></nav>
@@ -25,6 +25,7 @@
   <main class="gallery-main">
     <div class="library-info">
       <p id="results" role="status"></p>
+      <details id="practice"><summary></summary><div></div></details>
       <details id="references"><summary></summary><div></div></details>
     </div>
     <section id="gallery-grid" class="gallery-grid" aria-label="作品目录"></section>
@@ -51,7 +52,8 @@
         <div id="lb-references"></div>
         <div class="lb-meta">
           <div><strong>交互操作：</strong><span id="lb-controls"></span></div>
-          <div><strong>实测验证：</strong><span id="lb-metrics"></span></div>
+          <div><strong>作品原有记录　</strong><span id="lb-metrics"></span></div>
+          <div id="lb-review" hidden></div>
           <div><strong>测试命令：</strong><code id="lb-cmd"></code></div>
         </div>
       </div>

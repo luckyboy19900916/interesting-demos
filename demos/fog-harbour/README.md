@@ -1,5 +1,7 @@
 # 雾里航路（Tidal Route Maritime Puzzle）
 
+[本仓技术复评 · 航线与触控逻辑测试](../../docs/PRACTICE.md#fog-harbour)
+
 ![雾里航路 实机渲染预览](./preview.jpg)
 
 潮汐驱动的雾港航海解谜：在涨潮、平潮、退潮三种海况下规划渔船穿越暗礁与潮门的航线，利用潮位窗口抵达灯塔岛。
