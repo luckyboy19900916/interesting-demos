@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>有趣 Demo · 参考总表</title>
+<title>App 与游戏开发实践库 · 本机索引</title>
 <style>
 *{box-sizing:border-box}body{max-width:1400px;margin:4vh auto;padding:0 18px;background:#142122;color:#f6f4ef;font:15px/1.6 system-ui}h1{margin:0;font-size:1.7rem}p,small{color:#bdcfcb}a{color:#9ae6d2}form,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 select,input,button{font:inherit;background:#203533;color:white;border:1px solid #526663;border-radius:8px;padding:8px;max-width:100%}input{flex:1;min-width:min(100%,240px)}button{cursor:pointer}button[aria-pressed="true"]{background:#92d8c3;color:#132421;border-color:#92d8c3;font-weight:650}option{background:#142122}input::placeholder{color:#bdcfcb}
 .table-wrap{overflow-x:auto;border:1px solid #40534e;border-radius:8px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;border-bottom:1px solid #40534e;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#203533;font-weight:600;white-space:nowrap}td:first-child{min-width:210px}td:nth-child(2){min-width:110px}small{display:block}.muted{color:#bdcfcb}.export{font-size:.9em}.active{font-weight:650}output{display:block}
 </style>
-<h1>有趣 Demo · 参考总表</h1>
-<p>Demo 目录记录本仓复评。X 参考中的操作实测与整项验证只针对站外案例。</p>
+<h1>App 与游戏开发实践库 · 本机索引</h1>
+<p>在 Demo 目录按实现方法、操作、评估结果或改进方向搜索，打开源码和复评记录。X 参考中的操作实测与整项验证只针对站外案例。</p>
 <div class="tabs" role="group" aria-label="表格">
 <button type="button" data-mode="posts" aria-pressed="true">X 参考</button>
 <button type="button" data-mode="demos" aria-pressed="false">Demo 目录</button>
@@ -84,14 +84,14 @@ function render(){
   }else if(mode==='demos'){
     for(const w of workRows){
       const review=w.review && inScope(w.review.areas) ? w.review : null;
-      if(!matches(w.keys,w.tags,[w.title,w.slug,w.state,...w.tags,...w.keys.map(label),...w.sources,review?.method,review?.result,review?.use,review?.skills].join(' '),w.state,review&&'reviewed',review?.sample&&'sample'))continue;
+      if(!matches(w.keys,w.tags,[w.title,w.slug,w.state,...w.tags,...w.keys.map(label),...w.sources,review?.method,review?.result,review?.use,review?.action,review?.next,review?.skills].join(' '),w.state,review&&'reviewed',review?.sample&&'sample'))continue;
       const assessment=[];
       if(review){
         const note=document.createElement('small');
         note.textContent=review.areas.map(k=>topics[k][1]).join('、')+' · '+review.result;
         assessment.push(link((review.sample?'样板 · ':'')+review.method,review.path),note);
       }
-      const entry=[link('说明',w.doc)]; if(w.entry)entry.unshift(link('试玩',w.entry));
+      const entry=[link('说明',w.doc),link('源码',w.review.file)]; if(w.entry)entry.unshift(link('试玩',w.entry));
       body.append(row([w.title,w.state,w.keys.map(label).join(' · '),assessment.length?assessment:'—',w.tags.join(' · '),parts(w.sources.map(id=>link('@'+posts[id][0],source(id)))),parts(entry)]));
     }
   }else{

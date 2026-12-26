@@ -1,10 +1,16 @@
-# Demo 项目交接
+# App 与游戏开发实践库 · 交接
 
-基线：`e1d9973`（2026-12-14 重新规划第 1–5 轮做完）。接手顺序与 [规划](PLAN.md) 不一致时，以规划为准；本页只写现状和从哪里接。
+早期制作基线为 `e1d9973`（2026-12-14 重新规划第 1–5 轮做完）。接手顺序与 [规划](PLAN.md) 不一致时，以规划为准；本页只写现状和从哪里接。
 
 [本仓实践与评估](PRACTICE.md) · [开发分类](X-BY-USE.md) · [X 站外待补清单](GAPS.md) · [维护方式](../README.md#维护分类)
 
-## 2026-12-26 本仓复评
+## 2026-12-26 实践库与展厅
+
+[app-game-practice](https://github.com/luckyboy19900916/app-game-practice) 已为 54 件作品补齐实践记录。新增的[逐项实践](PRACTICE.md#逐项实践)包含 40 本绘本、两件氛围作品和仅源码的《洛杉矶雨夜》。维护 [practice-cases.mjs](../practice-cases.mjs) 后运行 `node scripts/build-catalog.mjs`，展厅和索引共用这些记录。原有本机目录和视频批次名保持不变。
+
+从「实践详情」打开源码、复跑步骤和改进方向。下架与仅源码作品从「本仓实践与评估」进入。下一轮优先检查[红叶的竖屏雪地路径](practices/red-leaf-spring.md)、[小狐狸的横屏月亮提示](practices/fox-face.md)和[野餐清单的相邻行](practices/picnic-list.md)。模拟输入无法覆盖真机触感和渲染质量。
+
+## 2026-12-26 样板与下架复评
 
 4 个样板与 9 件下架作品的[复评结果](PRACTICE.md)涉及 11 件不同作品。折页和塔防各复现了一组交互，野餐清单有相邻行误触，晚班车保留[同帧对照](practices/leafstorm-tram.md)的视觉差距。下架作品仍仅作研究。更新复评用 `practice.mjs`，更新站外达标证据用 `catalog.mjs`。这轮没有补齐作品的真机终验。
 

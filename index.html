@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interesting Demos · 有意思的 Demo</title>
+  <title>App 与游戏开发实践库 · app-game-practice</title>
   <link rel="stylesheet" href="./gallery.css">
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <div class="masthead-kicker">INTERESTING DEMOS</div>
-      <h1>有意思的 Demo</h1>
+      <div class="masthead-kicker">app-game-practice</div>
+      <h1>App 与游戏开发实践库</h1>
       <p class="masthead-lead">
-        按开发任务找作品，查看本仓实践、实测结果与 X 站外参考。
+        按开发任务找 Demo，亲手试一遍，再对照源码看实现方法、验证结果和改进方向。
       </p>
       <div class="library-nav">
         <nav id="categories" class="filter-pills" aria-label="开发方向"></nav>
@@ -35,34 +35,57 @@
     <p>MIT License · 每个作品用到的别人的代码和素材，写在各自的说明里</p>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <div id="lb-kicker" class="modal-kicker"></div>
-          <h2 id="lb-title"></h2>
-        </div>
-        <button type="button" class="icon-close" data-close-modal aria-label="关闭预览">✕</button>
+  <dialog id="lightbox" class="modal" aria-labelledby="lb-title">
+    <div class="modal-header">
+      <div>
+        <div id="lb-kicker" class="modal-kicker"></div>
+        <h2 id="lb-title"></h2>
       </div>
-      <div class="modal-body">
-        <img id="lb-img" class="lb-image" alt="">
-        <p id="lb-summary" class="lb-summary"></p>
-        <div id="lb-references"></div>
-        <div class="lb-meta">
-          <div><strong>交互操作：</strong><span id="lb-controls"></span></div>
-          <div><strong>作品原有记录　</strong><span id="lb-metrics"></span></div>
-          <div id="lb-review" hidden></div>
-          <div><strong>测试命令：</strong><code id="lb-cmd"></code></div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <a id="lb-readme" class="btn-secondary" target="_blank" rel="noopener">查看 README</a>
-        <a id="lb-launch" class="btn-primary" target="_blank" rel="noopener">打开作品 ↗</a>
-      </div>
+      <button type="button" class="icon-close" autofocus aria-label="关闭详情">✕</button>
     </div>
-  </div>
+    <div class="modal-body">
+      <div class="case-intro">
+        <img id="lb-img" class="lb-image" alt="">
+        <section>
+          <h3>实现方法</h3>
+          <p id="lb-use"></p>
+          <h3>实际操作</h3>
+          <p id="lb-action"></p>
+        </section>
+      </div>
+      <section class="case-result">
+        <h3>本仓验证结果</h3>
+        <p id="lb-method"></p>
+        <p id="lb-result"></p>
+        <p id="lb-scope"></p>
+      </section>
+      <section>
+        <h3>改进方向</h3>
+        <p id="lb-next"></p>
+      </section>
+      <details id="lb-source">
+        <summary>查看源码 <code id="lb-file"></code></summary>
+        <div id="lb-snippet"></div>
+        <a id="lb-full" target="_blank" rel="noopener">打开完整源文件 ↗</a>
+      </details>
+      <details id="lb-reproduce">
+        <summary>复跑检查与操作记录</summary>
+        <div id="lb-evidence"></div>
+        <p>在作品目录运行</p>
+        <pre id="lb-cmd"></pre>
+        <p id="lb-checks"></p>
+        <p id="lb-controls"></p>
+        <p id="lb-metrics"></p>
+      </details>
+      <section><h3>关联 agent-skills</h3><div id="lb-skills"></div></section>
+      <section id="lb-references"></section>
+    </div>
+    <div class="modal-footer">
+      <a id="lb-readme" class="btn-secondary" target="_blank" rel="noopener">作品说明</a>
+      <a id="lb-record" class="btn-secondary" target="_blank" rel="noopener">评估记录</a>
+      <a id="lb-launch" class="btn-primary" target="_blank" rel="noopener">打开作品 ↗</a>
+    </div>
+  </dialog>
 
   <script type="module" src="./gallery.js"></script>
 </body>

@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { tracks, topics, works, posts, skills } from '../catalog.mjs';
-import { reviews, reviewDate, reviewCommit, reviewPath, skillUrl } from '../practice.mjs';
+import { cases as caseReviews } from '../practice-cases.mjs';
+import { reviews, reviewDate, reviewCommit, caseCommit, repository, reviewPath, skillUrl } from '../practice.mjs';
 
 const local = process.argv[2] && resolve(process.argv[2]);
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
@@ -47,22 +48,29 @@ const demo = slug => '[' + works[slug][0] + '](../demos/' + slug + '/README.md)'
 
 // The review belongs to a specific operation in this repository. X proof IDs never enter this list.
 const reviewed = Object.keys(reviews);
+assert.deepEqual(new Set(reviewed), new Set(slugs), '本仓评估与 Demo 目录不一致');
+const caseStudies = Object.keys(caseReviews);
+const version = hash => `[${hash.slice(0, 7)}](${repository}/tree/${hash})`;
 const samples = reviewed.filter(s => reviews[s].sample);
 const archived = slugs.filter(s => works[s][1] === '已下架');
 const practiceLink = slug => '[' + works[slug][0] + '](' + relative('docs', reviewPath(slug)) + ')';
 const skillLinks = r => r.skills.map(name => `[${name}](${skillUrl(name)})`).join(' · ');
 for (const slug of reviewed) {
-  const { areas, source, checks, skills: methods } = reviews[slug];
+  const r = reviews[slug];
+  const { areas, source, checks, skills: methods } = r;
+  assert(r.use && r.action && r.result && r.next && r.method && r.at, slug + ' 缺少评估内容');
   assert(works[slug], '复评作品未登记 ' + slug);
   assert(areas.length && areas.every(k => works[slug][2].includes(k)), slug + ' 实测超出作品分类');
   assert(existsSync('demos/' + slug + '/' + source) && checks.length && methods.length, slug);
+  assert(read('demos/' + slug + '/' + source).includes(r.at), slug + ' 源码定位已失效');
   for (const cmd of checks) assert(existsSync('demos/' + slug + '/' + cmd.split(' ').at(-1)), cmd);
 }
 const practice = [
   '# 本仓实践与评估', '',
   '[Demo 总表](DEMO-LIST.md) · [按开发方向查找](X-BY-USE.md) · [X 站外验证与待补](GAPS.md) · [作品验收条件](PLAN.md#目标)', '',
-  `${reviewDate} 复评 [${reviewCommit.slice(0, 7)}](https://github.com/luckyboy19900916/interesting-demos/tree/${reviewCommit})。本轮覆盖 ${reviewed.length} 件作品，含 ${samples.length} 个样板和 ${archived.filter(s => reviews[s]).length} 件下架作品。两组重合 ${samples.filter(s => archived.includes(s)).length} 件，各计一次。`, '',
-  '从要解决的问题进入样板。每个样板给出操作、源码、观察结果和下一次怎么测。下架作品保留研究入口，上架状态不变。', '',
+  `${reviewDate} · ${reviewed.length} 件作品，含 ${listed.length} 件展厅作品、${archived.length} 件已下架和 ${slugs.length - listed.length - archived.length} 件仅源码。每件只计一次。`, '',
+  `[实践样板](#实践样板)与[下架作品复评](#下架作品复评)基于 ${version(reviewCommit)}，其中 ${samples.filter(s => archived.includes(s)).length} 件同时属于两组。[逐项实践](#逐项实践)补充其余 ${caseStudies.length} 件，基于 ${version(caseCommit)}。`, '',
+  '先看想复用的做法，再按记录复跑。结果包含误触、重试、停点和画面差距。作品能走到结尾，仍需另查画面、手感和真机表现。', '',
   '本仓只记录实际测到的动作。模拟触控、逻辑测试、画面对照和真机试玩分开看。站外达标只依据同一 X 案例的操作记录。关联的 agent-skills 提供复用方法，链接不代表调用或验收通过。', '',
   '## 实践样板', '',
   '| 方向 | 样板 | 可以学什么 | 实测结果 | 关联技能 |', '| --- | --- | --- | --- | --- |',
@@ -71,16 +79,55 @@ for (const slug of samples) {
   const r = reviews[slug];
   practice.push(`| ${tracks[topics[r.areas[0]][0]]} · ${topics[r.areas[0]][1]} | ${practiceLink(slug)} · ${works[slug][1]} | ${r.use} | ${r.result} | ${skillLinks(r)} |`);
 }
+practice.push('', '## 逐项实践', '',
+  '点击作品名，查看操作顺序、源码位置、观察结果和改进方向。模拟输入通过作品的实际事件处理逻辑，按步推进并读取状态或字幕。绘图和声音未在模拟中验收。资源与逻辑自检分开列出。', '',
+  '| 作品 | 复评方向 | 实现方法 | 本次观察 |', '| --- | --- | --- | --- |');
+for (const slug of caseStudies) {
+  const r = reviews[slug];
+  const [title, state] = works[slug];
+  const folder = '../../demos/' + slug + '/';
+  const line = read('demos/' + slug + '/' + r.source).split('\n').findIndex(l => l.includes(r.at)) + 1;
+  const directions = r.areas.map(k => topics[k][1]);
+  const links = directions.map(name => `[${name}](../X-BY-USE.md#${name.toLowerCase().replaceAll(' ', '-')})`);
+  const refs = cases.filter(([, post]) => post[4].includes(slug)).map(([id, [account, label]]) => `[${label} · @${account}](${url(id)})`);
+  const page = [
+    '# ' + title + ' · ' + r.method, '',
+    `[本仓实践与评估](../PRACTICE.md) · ${links.join(' · ')} · [作品说明与许可](${folder}README.md)`, '',
+    `${reviewDate} · ${version(caseCommit)} · ${state}。${r.scope}`, '',
+    '## 实现方法', '', r.use, '',
+    `从 [\`${r.source}#L${line}\`](${folder}${r.source}#L${line}) 读起。[复评时的源码](${repository}/blob/${caseCommit}/demos/${slug}/${r.source}#L${line})`, '',
+    '## 实际操作', '',
+    state === '展厅' ? `在仓库根目录运行 \`./serve.sh\`，从本地展厅打开[作品页面](${folder}index.html)。` : `[本地构建说明](${folder}README.md#从原片运行)。原片、衍生纹理和导出视频只保存在本机。`, '',
+    r.action, '', '## 本仓验证结果', '', r.result, ''
+  ];
+  if (r.taps) page.push(
+    '两个视口均到达结束状态，末句为「' + r.end + '」。下表列出点按开始后，跟随提示发送的输入。坐标以视口左上角为原点，单位为 CSS px，已取整。移动目标应以当下位置为准。', '',
+    '| 视口 | 输入顺序 |', '| --- | --- |',
+    '| 390 × 780 | ' + r.taps[0] + ' |', '| 844 × 390 | ' + r.taps[1] + ' |', '');
+  if (slug === 'rain-in-la') page.push(
+    '本机原片的 SHA-256 与作品说明相符。对照已有导出视频，截取同一时刻的画面缩至 320 px 查看。', '',
+    '| 时刻 | 两版共有的内容 | 导出画面的差距 |', '| --- | --- | --- |',
+    '| 3.25 秒 | 粉色招牌映在引擎盖和地面 | 高光范围更散 |',
+    '| 8.25 秒 | 车辆从右向左经过 | 白色灯束和水雾偏弱 |',
+    '| 18.5 秒 | 街道侧向视角 | 招牌偏窄，地面反光更模糊 |', '');
+  assert(r.scope && r.checkResult, slug);
+  page.push('## 复跑检查', '', '\`\`\`sh', 'cd demos/' + slug, ...r.checks, '\`\`\`', '', r.checkResult, '',
+    '## 改进方向', '', r.next, '', '关联 agent-skills　' + skillLinks(r), '');
+  if (refs.length) page.push('X 来源与参考　' + refs.join(' · '), '', '外部链接只说明来源。[站外操作与待补](../GAPS.md)单独记录。', '');
+  writeFileSync(reviewPath(slug), page.join('\n'));
+  practice.push(`| ${practiceLink(slug)} | ${directions.join('、')} | ${r.use} | ${r.method} · ${r.result} |`);
+}
 practice.push('', '## 下架作品复评', '',
   '按技术用途选择实现。完整作品仍需另做视觉、真机和许可验收。', '',
-  ...archived.map(s => reviews[s] ? '- [' + works[s][0] + '](#' + s + ') · ' + reviews[s].areas.map(k => topics[k][1]).join('、') : '- ' + demo(s) + ' · 待复评'), '',
-  '在仓库根目录运行 `./serve.sh`，按作品说明打开页面。以下检查命令在各作品目录内执行。', '');
-for (const slug of archived.filter(s => reviews[s])) {
+  ...archived.map(s => '- [' + works[s][0] + '](#' + s + ') · ' + reviews[s].areas.map(k => topics[k][1]).join('、')), '',
+  '在仓库根目录运行 \`./serve.sh\`，按作品说明打开页面。以下检查命令在各作品目录内执行。', '');
+for (const slug of archived) {
   const r = reviews[slug];
   const links = [demo(slug), `[${r.source}](../demos/${slug}/${r.source})`];
   if (r.sample) links.push(`[详细样板](${relative('docs',reviewPath(slug))})`);
   practice.push(`<a id="${slug}"></a>`, '', '### ' + works[slug][0], '',
     r.use, '',
+    '- **操作**　' + r.action,
     '- **' + r.method + '**　' + r.result,
     '- **再验证**　' + r.next,
     '- **复跑**　' + r.checks.map(cmd => '`' + cmd + '`').join('，再运行 '),
@@ -154,7 +201,7 @@ const demoList = [
   '# Demo 总表', '',
   '[展厅](../README.md#展厅里的作品) · [本仓实践与评估](PRACTICE.md) · [X 参考分类](X-BY-USE.md) · [X 站外待补](GAPS.md)', '',
   `${slugs.length} 个目录 · ${listed.length} 件上架 · ${slugs.length-listed.length} 件仅源码或已下架 · ${cases.length} 条 X 参考 · ${clips.length} 段已登记本机视频。`, '',
-  '本仓评估只列本轮有记录的动作。空栏表示本轮未复评。X 原帖是参考来源，站外验证结果单列在 X 参考分类。', '',
+  '点击本仓评估查看操作与结果。每项只覆盖注明的动作。X 原帖是参考来源，站外验证结果单列在 X 参考分类。', '',
   '| Demo | 状态 | 开发分类 | 本仓评估 | 已关联 X 原帖 | 入口 |', '| --- | --- | --- | --- | --- | --- |'
 ];
 const workRows = slugs.map(slug => {
@@ -163,17 +210,15 @@ const workRows = slugs.map(slug => {
   const entry = state === '展厅' && existsSync('demos/'+slug+'/index.html') ? 'demos/'+slug+'/index.html' : null;
   const doc = 'demos/'+slug+'/README.md';
   const review = reviews[slug];
-  const assessment = review ? `[${review.method}](${relative('docs',reviewPath(slug))}) · ${review.areas.map(k => topics[k][1]).join('、')}` : '—';
+  const assessment = `[${review.method}](${relative('docs',reviewPath(slug))}) · ${review.areas.map(k => topics[k][1]).join('、')}`;
   demoList.push(`| ${demo(slug)} | ${state} | ${keys.map(k=>topics[k][1]).join(' · ')} | ${assessment} | ${sources.map(id=>'[@'+posts[id][0]+']('+url(id)+')').join(' · ') || '—'} | ${entry?'[试玩](../'+entry+') · ':''}[说明](../${doc}) |`);
-  const row = {slug,title,state,keys,tags,sources,doc,entry};
-  if (review) row.review = {...review, path:reviewPath(slug)};
-  return row;
+  return {slug,title,state,keys,tags,sources,doc,entry, review:{...review, path:reviewPath(slug)}};
 });
 writeFileSync('docs/DEMO-LIST.md', demoList.join('\n')+'\n');
 
-for (const slug of samples) {
+for (const slug of [...samples, ...caseStudies]) {
   const page = read(reviewPath(slug));
-  assert(reviews[slug].skills.every(m => page.includes(skillUrl(m))), slug + ' 样板缺少技能链接');
+  assert(reviews[slug].skills.every(m => page.includes(skillUrl(m))), slug + ' 缺少技能链接');
   for (const [, path] of page.matchAll(/(?:\]\(|src=")(?!https?:)([^)"#]+)/g)) {
     assert(existsSync(resolve('docs/practices', path)), slug + ' 链接失效 ' + path);
   }
@@ -193,7 +238,7 @@ writeFileSync('README.md', readme);
 
 console.log(slugs.length, 'Demo /', cases.length, 'X /', clips.length, 'MP4');
 if (local) {
-  const folders = readdirSync(local).filter(f => /^interesting-demos-x-\d{8}$/.test(f));
+  const folders = readdirSync(local).filter(f => /^(?:interesting-demos|app-game-practice)-x-\d{8}$/.test(f));
   const paths = new Map();
   for (const folder of folders) {
     for (const file of readdirSync(join(local, folder)).filter(f => f.endsWith('.mp4'))) {
@@ -213,10 +258,9 @@ if (local) {
   for (const row of workRows) {
     row.doc = localPath(row.doc);
     if (row.entry) row.entry = localPath(row.entry);
-    if (row.review) {
-      const [file, anchor] = row.review.path.split('#');
-      row.review.path = localPath(file) + (anchor ? '#' + anchor : '');
-    }
+    row.review.file = localPath('demos/' + row.slug + '/' + row.review.source);
+    const [file, anchor] = row.review.path.split('#');
+    row.review.path = localPath(file) + (anchor ? '#' + anchor : '');
   }
   const csv = rows => '\uFEFF'+rows.map(row=>row.map(value=>'"'+(/^[=+@\-\t\r]/.test(String(value??'')) ? "'"+String(value??'') : String(value??'')).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   const byId = new Map();
@@ -233,10 +277,11 @@ if (local) {
     })
   ]));
   writeFileSync(join(local,'Demo-目录总表.csv'),csv([
-    ['作品','状态','分类','共用标签','相关 X 入口','本机说明','本机试玩','本仓评估','本仓结果','本仓复评范围','复评记录','关联 agent-skills'],
+    ['作品','状态','分类','共用标签','相关 X 入口','本机说明','本机试玩','本仓评估','本仓结果','本仓复评范围','复评记录','关联 agent-skills','实现方法','实际操作','改进方向','本机源码'],
     ...workRows.map(w=>[
       w.title,w.state,w.keys.map(k=>topics[k][1]).join('、'),w.tags.join('、'),w.sources.map(url).join(' '),w.doc,w.entry||'',
-      w.review?.method,w.review?.result,w.review?.areas.map(k=>topics[k][1]).join('、'),w.review?.path,w.review?.skills.map(skillUrl).join(' ')
+      w.review.method,w.review.result,w.review.areas.map(k=>topics[k][1]).join('、'),w.review.path,w.review.skills.map(skillUrl).join(' '),
+      w.review.use,w.review.action,w.review.next,w.review.file
     ])
   ]));
   const data = JSON.stringify({tracks, topics, skills, works, posts, clips, workRows}).replaceAll('<', '\\u003c');

@@ -73,7 +73,7 @@
 
 转场、触控反馈与可中断动画 · X 站外 · P0 待补 · 连续快速点击、滑动取消和减少动态效果三种状态都能正确收尾。
 
-**本仓实践**　[折页观察站](practices/folio-observatory.md)（模拟触控与逻辑测试）
+**本仓实践**　[折页观察站](practices/folio-observatory.md)（模拟触控与逻辑测试） · [转一转，江南](practices/paper-fan.md)（模拟点按至结尾） · [对面也有一颗心](practices/cocoa-window.md)（模拟点按至结尾） · [小红点去哪儿](practices/red-dot.md)（模拟点按至结尾） · [候潮 · 岬角观察室](practices/tide-headland.md)（按键模拟与潮位测试）
 
 **展厅**　[转一转，江南](../demos/paper-fan/README.md) · [星期六去野餐](../demos/picnic-list/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
 
@@ -111,6 +111,8 @@
 
 [Picorn 触控图层编辑与 PNG 导出](https://picorn.com/vector-editor) · [原帖](https://x.com/dt_sqr/status/2136122559183622653)。Picorn 访客页模拟触控新增矩形，撤销与重做使图层数 9 → 8 → 9。导出 PNG 解码后仍有矩形。
 
+**本仓实践**　[水琴](practices/water-koto.md)（按键模拟 · 唤醒与合奏） · [唱片小镇](practices/record-town.md)（点按模拟 · 地址写入） · [摇一摇](practices/snow-globe.md)（按键模拟 · 四季切换） · [转一转，江南](practices/paper-fan.md)（模拟点按至结尾） · [旧电脑里的小芽](practices/old-screen.md)（模拟点按至结尾） · [一串会唱歌的果子](practices/singing-fruit.md)（模拟点按至结尾） · [圆盘里的小池塘](practices/deer-pond.md)（模拟点按至结尾）
+
 **展厅**　[水琴](../demos/water-koto/README.md) · [唱片小镇](../demos/record-town/README.md) · [摇一摇](../demos/snow-globe/README.md) · [转一转，江南](../demos/paper-fan/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [一串会唱歌的果子](../demos/singing-fruit/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
@@ -128,6 +130,8 @@
 ### 情绪与氛围
 
 舒缓节奏、环境声和动态壁纸 · X 站外 · P1 待补 · 带定时淡出、后台恢复和低耗电模式的助眠场景。
+
+**本仓实践**　[独钓寒江雪](practices/snow-river.md)（按键模拟 · 水位复位） · [云上的小神社](practices/cloud-shrine.md)（模拟点按至结尾） · [等末班车](practices/last-bus.md)（模拟点按至结尾） · [风来了](practices/pinwheel-wind.md)（模拟点按至结尾） · [飞机眨眨眼](practices/dusk-plane.md)（模拟点按至结尾） · [风中像素林](practices/wind-pixel-forest.md)（按键模拟与阵风测试） · [候潮 · 岬角观察室](practices/tide-headland.md)（按键模拟与潮位测试）
 
 **展厅**　[独钓寒江雪](../demos/snow-river/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [等末班车](../demos/last-bus/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
 
@@ -173,7 +177,7 @@
 
 角色表情、视线和会话回应 · X 站外 · P1 待补 · 语音可打断、离线可退回文字、可管理记忆的陪伴角色。
 
-**本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试）
+**本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试） · [小狐狸，看这里](practices/fox-face.md)（模拟点按 · 横屏边缘复测）
 
 **展厅**　[小狐狸，看这里](../demos/fox-face/README.md)
 
@@ -219,6 +223,8 @@
 
 传感器、通知和跨设备操作 · X 站外 · P2 待补 · 锁屏小组件、通知跳转与权限被拒后的替代路径。
 
+**本仓实践**　[摇一摇](practices/snow-globe.md)（按键模拟 · 四季切换）
+
 **展厅**　[摇一摇](../demos/snow-globe/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
@@ -233,6 +239,8 @@
 ### 完整产品流程
 
 保存、分享、跨会话恢复与账户状态 · X 站外 · P2 待补 · 注册、授权、保存、重新登录恢复及订阅取消的完整流程。
+
+**本仓实践**　[唱片小镇](practices/record-town.md)（点按模拟 · 地址写入）
 
 **展厅**　[唱片小镇](../demos/record-town/README.md)
 
@@ -257,7 +265,7 @@
 
 [Gatecrash 弹球破砖 · Gemini Helium](https://afizs.github.io/ai-space/games/gatecrash) · [原帖](https://x.com/python_spaces/status/2136519393626722422)。Gatecrash 偏射丢球后调整挡板和时机，第 5 次尝试清除 1,484 块，点 PLAY AGAIN 重置。失败按单次丢球计。
 
-**本仓实践**　[苔桥守望](practices/mossbridge-watch.md)（模拟触控与穷举） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试）
+**本仓实践**　[苔桥守望](practices/mossbridge-watch.md)（模拟触控与穷举） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试） · [走进秋天](practices/autumn-walk.md)（长按模拟 · 跟随状态） · [雨夜便利店](practices/rain-store.md)（按键模拟 · 错选重试） · [星光游戏厅](practices/neon-arcade.md)（点按与按键模拟 · 滑落重试） · [五桶蜂蜜](practices/honey-path.md)（模拟点按至结尾） · [石头巨人睡着了](practices/stone-giant.md)（模拟点按至结尾） · [嘘，小王子睡着了](practices/hush-castle.md)（模拟点按至结尾） · [小猫挤一挤](practices/cat-nap.md)（模拟点按至结尾）
 
 **展厅**　[走进秋天](../demos/autumn-walk/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [五桶蜂蜜](../demos/honey-path/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [小猫挤一挤](../demos/cat-nap/README.md)
 
@@ -286,7 +294,7 @@
 
 拖拽、惯性、命中和碰撞反馈 · X 站外 · P0 待补 · 同一操作可调输入缓冲、加速度、命中停顿并对照手感。
 
-**本仓实践**　[渡影](PRACTICE.md#duying-puddle)（几何与状态测试） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [穿谷巡检](PRACTICE.md#canyon-inspection)（飞行与投影测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试）
+**本仓实践**　[渡影](PRACTICE.md#duying-puddle)（几何与状态测试） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [穿谷巡检](PRACTICE.md#canyon-inspection)（飞行与投影测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试） · [走进秋天](practices/autumn-walk.md)（长按模拟 · 跟随状态） · [星光游戏厅](practices/neon-arcade.md)（点按与按键模拟 · 滑落重试） · [月亮船](practices/moon-boat.md)（按键模拟 · 分段航行） · [冰上的灯](practices/ice-lantern.md)（拖动模拟 · 路线覆盖） · [小猫挤一挤](practices/cat-nap.md)（模拟点按至结尾） · [水洼那边](practices/puddle-hop.md)（模拟点按至结尾）
 
 **展厅**　[走进秋天](../demos/autumn-walk/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [月亮船](../demos/moon-boat/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [太阳，等等我](../demos/hippo-run/README.md) · [小猫挤一挤](../demos/cat-nap/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [星星隧道](../demos/star-tunnel/README.md)
 
@@ -306,7 +314,7 @@
 
 资产、绑定、动作状态和表情 · X 站外 · P1 待补 · 待机、跑跳、受击和落地之间可打断的连续动作。
 
-**本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试）
+**本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试） · [太阳，等等我](practices/hippo-run.md)（模拟点按至结尾） · [小红鸟和松树](practices/snow-pine.md)（模拟点按至结尾） · [海上的大个子](practices/sea-giant.md)（模拟点按至结尾） · [雪地里长出了翅膀](practices/snow-angels.md)（模拟点按至结尾） · [小狐狸，看这里](practices/fox-face.md)（模拟点按 · 横屏边缘复测） · [小狗陪我回家](practices/walk-home.md)（模拟点按至结尾）
 
 **展厅**　[太阳，等等我](../demos/hippo-run/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [海上的大个子](../demos/sea-giant/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [驮着家的老乌龟](../demos/turtle-house/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [小狐狸，看这里](../demos/fox-face/README.md) · [小狗陪我回家](../demos/walk-home/README.md)
 
@@ -348,7 +356,7 @@
 
 像素、纸艺、三维和横向探索 · X 站外 · P1 待补 · 用已归档的横向探索视频对照前中后景视差与遮挡，补可玩版本。
 
-**本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [Saltmarsh 纸艺立体书](PRACTICE.md#saltmarsh-papercraft)（折叠与镜头逻辑测试） · [原初点云匣](PRACTICE.md#coastal-cairn-splat)（资产测试与模拟 WebGL）
+**本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [Saltmarsh 纸艺立体书](PRACTICE.md#saltmarsh-papercraft)（折叠与镜头逻辑测试） · [原初点云匣](PRACTICE.md#coastal-cairn-splat)（资产测试与模拟 WebGL） · [红叶找春天](practices/red-leaf-spring.md)（自动行走 · 竖屏补用方向键） · [小蜗牛的星球](practices/moss-ball.md)（模拟点按至结尾） · [借一点火](practices/ember-town.md)（模拟点按至结尾） · [鸟妈妈回家](practices/beech-nest.md)（模拟点按至结尾） · [天上的大鱼](practices/sky-fish.md)（模拟点按至结尾） · [驮着家的老乌龟](practices/turtle-house.md)（模拟点按至结尾）
 
 **展厅**　[红叶找春天](../demos/red-leaf-spring/README.md) · [走进秋天](../demos/autumn-walk/README.md) · [末班地铁](../demos/last-train/README.md) · [火星游乐场](../demos/mars-playground/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [等末班车](../demos/last-bus/README.md) · [借一点火](../demos/ember-town/README.md) · [鸟妈妈回家](../demos/beech-nest/README.md) · [海上的大个子](../demos/sea-giant/README.md) · [天上的大鱼](../demos/sky-fish/README.md) · [开进花树的电车](../demos/blossom-tram/README.md) · [驮着家的老乌龟](../demos/turtle-house/README.md)
 
@@ -424,7 +432,7 @@
 
 天气、水面、昼夜和粒子 · X 站外 · P1 待补 · 在同一场景切换天气强度，比较低端设备上的效果和帧耗。
 
-**本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [渡影](PRACTICE.md#duying-puddle)（几何与状态测试）
+**本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [渡影](PRACTICE.md#duying-puddle)（几何与状态测试） · [风中像素林](practices/wind-pixel-forest.md)（按键模拟与阵风测试） · [洛杉矶雨夜](practices/rain-in-la.md)（模拟相机操作与同帧对照）
 
 **展厅**　[独钓寒江雪](../demos/snow-river/README.md) · [水琴](../demos/water-koto/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [摇一摇](../demos/snow-globe/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [借一点火](../demos/ember-town/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md)
 
@@ -476,7 +484,7 @@
 
 跟随、视差、转场与取景 · X 站外 · P1 待补 · 有障碍遮挡时自动避让并平滑回到目标的跟随镜头。
 
-**本仓实践**　[Saltmarsh 纸艺立体书](PRACTICE.md#saltmarsh-papercraft)（折叠与镜头逻辑测试） · [穿谷巡检](PRACTICE.md#canyon-inspection)（飞行与投影测试）
+**本仓实践**　[Saltmarsh 纸艺立体书](PRACTICE.md#saltmarsh-papercraft)（折叠与镜头逻辑测试） · [穿谷巡检](PRACTICE.md#canyon-inspection)（飞行与投影测试） · [星星隧道](practices/star-tunnel.md)（模拟点按至结尾） · [开进花树的电车](practices/blossom-tram.md)（模拟点按至结尾） · [洛杉矶雨夜](practices/rain-in-la.md)（模拟相机操作与同帧对照）
 
 **展厅**　[红叶找春天](../demos/red-leaf-spring/README.md) · [末班地铁](../demos/last-train/README.md) · [月亮船](../demos/moon-boat/README.md) · [火星游乐场](../demos/mars-playground/README.md) · [星星隧道](../demos/star-tunnel/README.md) · [天上的大鱼](../demos/sky-fish/README.md) · [开进花树的电车](../demos/blossom-tram/README.md)
 
@@ -502,6 +510,8 @@
 ### 关卡与成长
 
 目标递进、难度、奖励与解锁 · X 站外 · P1 待补 · 三关递进、失败回退、奖励解锁和存档续玩的完整闭环。
+
+**本仓实践**　[五桶蜂蜜](practices/honey-path.md)（模拟点按至结尾）
 
 **展厅**　[五桶蜂蜜](../demos/honey-path/README.md)
 
@@ -537,6 +547,8 @@
 ### 互动叙事与绘本
 
 角色、章节和故事推进 · X 站外 · P1 待补 · 带分支选择、章节回看和断点续读的故事。
+
+**本仓实践**　[红叶找春天](practices/red-leaf-spring.md)（自动行走 · 竖屏补用方向键） · [独钓寒江雪](practices/snow-river.md)（按键模拟 · 水位复位） · [走进秋天](practices/autumn-walk.md)（长按模拟 · 跟随状态） · [水琴](practices/water-koto.md)（按键模拟 · 唤醒与合奏） · [雨夜便利店](practices/rain-store.md)（按键模拟 · 错选重试） · [末班地铁](practices/last-train.md)（按键模拟 · 错票重选） · [星光游戏厅](practices/neon-arcade.md)（点按与按键模拟 · 滑落重试） · [月亮船](practices/moon-boat.md)（按键模拟 · 分段航行） · [冰上的灯](practices/ice-lantern.md)（拖动模拟 · 路线覆盖） · [摇一摇](practices/snow-globe.md)（按键模拟 · 四季切换） · [火星游乐场](practices/mars-playground.md)（模拟点按至结尾） · [小蜗牛的星球](practices/moss-ball.md)（模拟点按至结尾） · [五桶蜂蜜](practices/honey-path.md)（模拟点按至结尾） · [石头巨人睡着了](practices/stone-giant.md)（模拟点按至结尾） · [嘘，小王子睡着了](practices/hush-castle.md)（模拟点按至结尾） · [太阳，等等我](practices/hippo-run.md)（模拟点按至结尾） · [转一转，江南](practices/paper-fan.md)（模拟点按至结尾） · [云上的小神社](practices/cloud-shrine.md)（模拟点按至结尾） · [小猫挤一挤](practices/cat-nap.md)（模拟点按至结尾） · [等末班车](practices/last-bus.md)（模拟点按至结尾） · [借一点火](practices/ember-town.md)（模拟点按至结尾） · [旧电脑里的小芽](practices/old-screen.md)（模拟点按至结尾） · [小红鸟和松树](practices/snow-pine.md)（模拟点按至结尾） · [水洼那边](practices/puddle-hop.md)（模拟点按至结尾） · [风来了](practices/pinwheel-wind.md)（模拟点按至结尾） · [鸟妈妈回家](practices/beech-nest.md)（模拟点按至结尾） · [海上的大个子](practices/sea-giant.md)（模拟点按至结尾） · [星星隧道](practices/star-tunnel.md)（模拟点按至结尾） · [雪地里长出了翅膀](practices/snow-angels.md)（模拟点按至结尾） · [一串会唱歌的果子](practices/singing-fruit.md)（模拟点按至结尾） · [天上的大鱼](practices/sky-fish.md)（模拟点按至结尾） · [开进花树的电车](practices/blossom-tram.md)（模拟点按至结尾） · [驮着家的老乌龟](practices/turtle-house.md)（模拟点按至结尾） · [飞机眨眨眼](practices/dusk-plane.md)（模拟点按至结尾） · [圆盘里的小池塘](practices/deer-pond.md)（模拟点按至结尾） · [对面也有一颗心](practices/cocoa-window.md)（模拟点按至结尾） · [小红点去哪儿](practices/red-dot.md)（模拟点按至结尾） · [小狐狸，看这里](practices/fox-face.md)（模拟点按 · 横屏边缘复测） · [小狗陪我回家](practices/walk-home.md)（模拟点按至结尾）
 
 **展厅**　[红叶找春天](../demos/red-leaf-spring/README.md) · [独钓寒江雪](../demos/snow-river/README.md) · [走进秋天](../demos/autumn-walk/README.md) · [水琴](../demos/water-koto/README.md) · [唱片小镇](../demos/record-town/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [末班地铁](../demos/last-train/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [月亮船](../demos/moon-boat/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [摇一摇](../demos/snow-globe/README.md) · [火星游乐场](../demos/mars-playground/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [五桶蜂蜜](../demos/honey-path/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [太阳，等等我](../demos/hippo-run/README.md) · [转一转，江南](../demos/paper-fan/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [小猫挤一挤](../demos/cat-nap/README.md) · [等末班车](../demos/last-bus/README.md) · [借一点火](../demos/ember-town/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [鸟妈妈回家](../demos/beech-nest/README.md) · [星期六去野餐](../demos/picnic-list/README.md) · [海上的大个子](../demos/sea-giant/README.md) · [星星隧道](../demos/star-tunnel/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [一串会唱歌的果子](../demos/singing-fruit/README.md) · [天上的大鱼](../demos/sky-fish/README.md) · [开进花树的电车](../demos/blossom-tram/README.md) · [驮着家的老乌龟](../demos/turtle-house/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [小狐狸，看这里](../demos/fox-face/README.md) · [小狗陪我回家](../demos/walk-home/README.md)
 

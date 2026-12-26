@@ -641,19 +641,14 @@ function renderGrid() {
   const records = Object.entries(reviews).filter(([slug, r]) => accepts(r.areas, works[slug][3]));
   practice.querySelector('summary').textContent = `本仓实践与评估 · ${records.length} 件`;
   practice.querySelector('div').innerHTML = `
-    <p>${reviewDate} · ${records.length ? '只列本轮复评的操作。下架和仅源码作品保留研究入口。' : '本轮暂无符合筛选条件的复评。'}
+    <p>${reviewDate} · ${records.length ? '点作品看操作、源码与评估。下架和仅源码作品保留研究记录。' : '当前方向没有符合条件的本仓评估。'}
     <a href="./docs/PRACTICE.md">全部实践索引</a></p>
     <div class="practice-list">${records.map(([slug, r]) => `
-      <article>
-        <small>${r.sample ? '实践样板 · ' : ''}${works[slug][1]} · ${r.areas.map(k => topics[k][1]).join(' / ')}</small>
-        <h3>${works[slug][0]}</h3>
-        <p>${r.use}</p>
-        <p><strong>${r.method}</strong>　${r.result}</p>
-        <p><strong>待验证</strong>　${r.next}</p>
-        <p>在作品目录运行 ${r.checks.map(cmd => `<code>${cmd}</code>`).join('，再运行 ')}</p>
-        <a href="./${reviewPath(slug)}">${r.sample ? '查看样板' : '复评记录'}</a> · <a href="./demos/${slug}/${r.source}">源码</a>
-        <div>关联技能　${r.skills.map(name => `<a href="${skillUrl(name)}" target="_blank" rel="noopener">${name} ↗</a>`).join(' · ')}</div>
-      </article>`).join('')}
+      <button type="button" data-preview="${slug}">
+        <small>${r.sample ? '实践样板 · ' : ''}${works[slug][1]} · ${r.method}</small>
+        <strong>${works[slug][0]}</strong>
+        <span>${r.use}</span>
+      </button>`).join('')}
     </div>`;
   if (!visible.length) practice.open = records.length > 0;
   references.open = !visible.length && !records.length;
@@ -665,8 +660,8 @@ function renderGrid() {
   }).join('');
   grid.innerHTML = visible.map(d => `
     <article class="folio-card" data-slug="${d.slug}">
-      <button type="button" class="plate-btn" data-preview="${d.slug}" aria-label="预览 ${d.title}">
-        <img class="plate-img" src="${d.thumb}" alt="${d.title} 实机预览" loading="lazy">
+      <button type="button" class="plate-btn" data-preview="${d.slug}" aria-label="查看 ${d.title} 的实践详情">
+        <img class="plate-img" src="${d.thumb}" alt="${d.title} 作品预览" loading="lazy">
       </button>
       <div class="card-body">
         <div class="card-kicker-row">
@@ -680,7 +675,7 @@ function renderGrid() {
         <p class="skill-tags">${works[d.slug][3].join("　")}</p>
         <div class="card-actions">
           <a class="btn-primary" href="${d.href}" target="_blank" rel="noopener">启动体验 ↗</a>
-          <button type="button" class="btn-secondary" data-preview="${d.slug}">详情预览</button>
+          <button type="button" class="btn-secondary" data-preview="${d.slug}">实践详情</button>
         </div>
       </div>
     </article>
@@ -688,42 +683,73 @@ function renderGrid() {
 }
 
 function openLightbox(slug) {
-  const d = DEMOS.find(x => x.slug === slug);
-  if (!d) return;
-  document.getElementById('lb-kicker').textContent = `${d.code} · ${works[slug][2].map(id => topics[id][1]).join(' · ')} · ${d.stack}`;
-  document.getElementById('lb-title').textContent = `${d.title} — ${d.subtitle}`;
-  const img = document.getElementById('lb-img');
-  img.src = d.thumb;
-  img.alt = `${d.title} 实机预览`;
-  document.getElementById('lb-summary').textContent = d.summary;
-  document.getElementById('lb-controls').textContent = d.controls;
-  document.getElementById('lb-metrics').textContent = d.metrics;
-  const review = document.getElementById('lb-review');
-  review.hidden = !reviews[slug];
-  review.innerHTML = reviews[slug] ? `<strong>本仓复评 · ${reviews[slug].areas.map(k => topics[k][1]).join("、")}　</strong>${reviews[slug].result} <a href="./${reviewPath(slug)}">查看复现步骤</a>` : '';
-  document.getElementById('lb-cmd').textContent = d.testCmd;
-  document.getElementById('lb-readme').href = d.readme;
-  document.getElementById('lb-launch').href = d.href;
+  const d = DEMOS.find(item => item.slug === slug);
+  const r = reviews[slug];
+  const [title, status] = works[slug];
+  const el = id => document.getElementById('lb-' + id);
+  el('kicker').textContent = [d?.code, status, ...r.areas.map(id => topics[id][1])].filter(Boolean).join(' · ');
+  el('title').textContent = title;
+  const img = el('img');
+  img.hidden = slug === 'rain-in-la';
+  if (img.hidden) img.removeAttribute('src');
+  else img.src = './demos/' + slug + '/preview.jpg';
+  img.alt = title + ' · 作品原有预览';
+  for (const field of ['use', 'action', 'result', 'next']) el(field).textContent = r[field];
+  el('method').textContent = reviewDate + ' · ' + r.method;
+  el('scope').textContent = r.scope || '仅覆盖上述操作。上架状态、真机验收和 X 站外验证单独记录。';
+  el('evidence').textContent = '';
+  if (r.taps) {
+    el('evidence').textContent = '开始后的模拟输入，坐标相对视口左上角，单位为 CSS px。\n竖屏 390 × 780　' +
+      r.taps[0] + '\n横屏 844 × 390　' + r.taps[1] + '\n两个视口的末句　' + r.end;
+  }
+  el('cmd').textContent = r.checks.join('\n');
+  el('checks').textContent = r.checkResult || '';
+  el('controls').textContent = d ? '作品操作　' + d.controls : '';
+  el('metrics').textContent = d ? '原有记录（与本次复评分开）　' + d.metrics : '';
+  el('skills').innerHTML = r.skills.map(name =>
+    `<a href="${skillUrl(name)}" target="_blank" rel="noopener">${name} ↗</a>`).join(' · ');
   const links = sources.filter(([, post]) => post[4].includes(slug));
-  document.getElementById('lb-references').innerHTML = links.length ? 'X 来源与参考 · ' + links.map(postLink).join('　') : '';
-  lightbox.hidden = false;
+  el('references').hidden = !links.length;
+  el('references').innerHTML = '<h3>X 站外来源与参考</h3>' + links.map(postLink).join('　');
+  el('readme').href = './demos/' + slug + '/README.md';
+  el('record').href = './' + reviewPath(slug);
+  el('launch').hidden = !d;
+  if (d) el('launch').href = d.href;
+  else el('launch').removeAttribute('href');
+
+  el('reproduce').open = false;
+  el('source').open = false;
+  el('file').textContent = r.source;
+  const url = './demos/' + slug + '/' + r.source;
+  el('full').href = url;
+  // 每次切换作品都换一个容器。上一个文件迟到时只会写入已移除的节点。
+  const snippet = document.createElement('pre');
+  snippet.tabIndex = 0;
+  snippet.setAttribute('aria-label', '实现代码片段');
+  el('snippet').replaceChildren(snippet);
+  el('source').ontoggle = async event => {
+    if (!event.target.open || snippet.textContent) return;
+    snippet.textContent = '正在读取源码…';
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(String(response.status));
+      const lines = (await response.text()).split('\n');
+      const start = lines.findIndex(line => line.includes(r.at));
+      if (start < 0) throw new Error('定位不到 ' + r.at);
+      snippet.textContent = lines.slice(start, start + 16)
+        .map((line, i) => (start + i + 1) + '  ' + line).join('\n');
+    } catch (error) {
+      snippet.textContent = '无法读取片段（' + error.message + '），请打开完整源文件。';
+    }
+  };
+  lightbox.showModal();
+  lightbox.querySelector('.modal-body').scrollTop = 0;
 }
 
-function closeModals() {
-  lightbox.hidden = true;
-}
-
-grid.addEventListener('click', e => {
-  const trigger = e.target.closest('[data-preview]');
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-preview]');
   if (trigger) openLightbox(trigger.dataset.preview);
-});
-
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-close-modal]')) closeModals();
-});
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModals();
+  if (event.target === lightbox || event.target.closest('.icon-close')) lightbox.close();
 });
 
 for (const [key, label] of Object.entries(tracks)) {
