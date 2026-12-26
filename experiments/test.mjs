@@ -5,10 +5,10 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const lib=vm.createContext({Math,Number,Array,Map,Set,Object,JSON,Date});
-for (const name of ['surface','ink','daylight','ticket','shards','replay']) {
+for (const name of ['surface','ink','daylight','ticket','shards','trip','vector','beacon','pulse','cases','replay']) {
   vm.runInContext(readFileSync(new URL(name+'.js',import.meta.url),'utf8'),lib,{filename:name+'.js'});
 }
-const {daylight,ticket,shards,replay}=lib;
+const {daylight,ticket,shards,trip,vector,beacon,pulse,replay,jumpToMoment}=lib;
 function tap(v,x,y) {v.down({id:1,x,y});v.up({id:1,x,y});}
 function run(v,frames) {for(let j=0;j<frames;j++)v.tick(1/60);}
 
@@ -287,5 +287,203 @@ test('十六个原片标记映射到可接手的交互状态',()=>{
     assert.deepEqual([s.broken,s.balls.length],[[49,1],[127,13],[1120,48],[1229,37]][i]);
     g.down({id:5,x:212,y:650});g.move({id:5,x:256,y:650});
     assert.equal(s.goal,256);
+  }
+});
+
+test('叫车 · 四档车型报价、停车、计时、上车与重选行程',()=>{
+  const data=new Map(),store={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  for(const i of [0,1,2,3]){
+    const v=trip(store),s=v.state;
+    tap(v,110,790);assert.equal(s.phase,'home');
+    tap(v,170,692);v.key('海');assert.match(v.describe(),/1 个结果/);
+    tap(v,110,245);v.key('Escape');assert.equal(s.query,'海');
+    tap(v,110,245);tap(v,130,458+i*69);
+    const fare=v.describe().split('¥')[1];
+    assert.equal(fare,['15.4','11.4','19.0','16.6'][i]);
+    tap(v,210,842);assert.equal(s.phase,'choose');
+    tap(v,205,790);run(v,150);assert.equal(s.phase,'pickup');
+    tap(v,211,795);tap(v,158,673);assert.equal(s.note,'带有行李');
+    let last=400;
+    for(let f=0;f<1300&&s.phase==='pickup';f++){
+      v.tick(1/60);assert(s.meter<=last);last=s.meter;
+    }
+    assert.equal(s.phase,'arrived');assert.equal(s.meter,0);
+    run(v,724);assert.match(v.describe(),/1:48/);
+    tap(v,215,790);assert.equal(s.phase,'waiting');assert.match(v.describe(),/1:48/);
+    tap(v,215,790);assert.equal(s.phase,'riding');assert.equal(s.note,'');
+    tap(v,211,795);tap(v,158,602);assert.equal(s.note,'请停在目的地入口');run(v,720);
+    assert.equal(s.phase,'receipt');assert.equal(s.history[0].fare,Number(fare));
+    const again=trip(store);
+    tap(again,305,791);assert.equal(again.state.history.length,i+1);
+    tap(again,163,196);assert.equal(again.state.car,i);assert.equal(again.state.phase,'choose');
+    tap(again,42,51);assert.equal(again.state.phase,'history');
+  }
+});
+test('叫车 · 预约、改期、取消、超时都不能写入已完成行程',()=>{
+  const v=trip({setItem(){assert.fail('unexpected storage write');}}),s=v.state;
+  const schedule=()=>{tap(v,303,581);tap(v,120,244);tap(v,205,790);assert.equal(s.phase,'scheduled');};
+  schedule();tap(v,300,714);assert.equal(s.phase,'home');
+  schedule();tap(v,117,714);assert.equal(s.phase,'choose');assert.equal(s.late,false);
+  tap(v,205,790);tap(v,175,774);assert.equal(s.phase,'choose');
+  tap(v,205,790);run(v,157);tap(v,44,52);assert.equal(s.sheet,'cancel');
+  tap(v,170,790);assert.equal(s.phase,'pickup');v.key('Escape');tap(v,176,715);
+  assert.equal(s.phase,'home');
+  for(const advance of [true,false]){
+    schedule();if(advance)tap(v,204,791);else run(v,908);
+    assert.equal(s.phase,'finding');run(v,1570);
+    assert.equal(s.phase,'arrived');
+    if(advance)tap(v,212,790);
+    run(v,7200);assert.equal(s.phase,'home');assert.equal(s.history.length,0);
+  }
+});
+test('图标 · 相交、相切、重合、孤岛与嵌套孔的轮廓和原图层逐点一致',()=>{
+  const rect=(x,y,w,h)=>({rings:[[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]]});
+  const a=rect(10,10,85,85),b=rect(95,10,60,85),c=rect(33,33,28,25);
+  for(const layers of [[a,b],[a,c],[a,a],[a,rect(82,82,26,24)],[a,rect(95,95,15,15)],[a,b,c],
+    [{rings:[...a.rings,...c.rings]},rect(35,35,18,14)]]){
+    for(const cut of [true,false]){
+      const result=lib.combineContours(layers,cut);assert(result);
+      for(let x=3.45;x<165;x+=3)for(let y=2.25;y<123;y+=3){
+        const fills=layers.map(l=>lib.inContours(l.rings,x,y));
+        const expected=cut?!fills.pop()&&fills.some(Boolean):fills.some(Boolean);
+        assert.equal(lib.inContours(result,x,y),expected);
+      }
+    }
+  }
+});
+test('图标 · 移动缩放、布尔、撤销、重做及导出路径，无参考线或实底',()=>{
+  for(const width of [390,1280]){
+    const v=vector(),s=v.state;v.resize(width);
+    jumpToMoment('vector',v,5);
+    assert.equal(s.layers.length,2);assert.equal(s.selected.length,2);
+    v.key('x');assert.equal(s.layers.length,1);
+    const [l]=s.layers;assert.equal(l.color,'#ff1689');
+    assert.equal(l.rings.length,2);
+    assert(!lib.inContours(l.rings,287,219));
+    assert(lib.inContours(l.rings,128,376));
+    assert(lib.inContours(l.rings,170,224));
+    const data=v.svg();assert.equal(data.match(/<path/g).length,1);
+    assert.match(data,/fill-rule="evenodd"/);assert(!data.includes('<rect'));
+    v.key('z',false,{metaKey:true});assert.equal(s.layers.length,2);
+    v.key('z',false,{ctrlKey:true,shiftKey:true});assert.equal(v.svg(),data);
+    const [x,y]=v.toStage([170,224]);
+    v.down({x,y,id:1});v.move({x:x+27,y:y-15,id:1});assert.notEqual(v.svg(),data);
+    v.up({x:x+27,y:y-15,id:1},true);assert.equal(v.svg(),data);
+    v.key('Delete');assert.equal(s.layers.length,0);
+  }
+});
+test('灯港 · 航图锁定、撤销纠错、八关全通、读档与重玩',()=>{
+  for(const width of [390,1280]){
+    const data=new Map(),store={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+    const v=beacon(store);v.resize(width);
+    const s=v.state;v.key('m');v.key('8');
+    assert.equal(s.mode,'map');assert.equal(s.level,0);v.key('m');
+    const initial=s.bits;v.key('1');assert.notEqual(s.bits,initial);
+    v.key('z');assert.equal(s.bits,initial);assert.equal(s.turns,0);
+    for(let level=0;level<8;level++){
+      assert.equal(s.level,level);assert.equal(s.par,[2,3,4,3,4,5,4,6][level]);
+      for(let n=0;n<s.par;n++){
+        v.key('h');tap(v,...v.mirrorPoint(s.hint));run(v,25);
+        if(level===3&&n===0){
+          assert(s.open);v.key('z');run(v,35);assert(!s.open);
+          v.key('2');run(v,32);assert(s.open);
+        }
+      }
+      run(v,60);assert.equal(s.lit,s.total);assert.equal(s.stars,3);assert.equal(s.mode,'won');
+      const fresh=beacon(store);
+      assert.equal(fresh.state.level,Math.min(level+1,7));assert.equal(fresh.state.best[level],s.par);
+      v.key('Enter');
+    }
+    assert.equal(s.mode,'map');v.key('1');assert.equal(s.level,0);
+    v.key('1');v.key('1');v.key('2');v.key('1');run(v,60);
+    assert.equal(s.stars,2);assert.equal(s.best[0],2);
+  }
+});
+test('灯港 · 打乱镜面后，提示仍能从每个可达局面按最少步数通关',()=>{
+  const v=beacon(undefined,true),s=v.state;
+  for(const count of [2,3,4,3,5,5,4,6]){
+    // Explore all turns independently of the ray-guided hint search. Stop on a win.
+    const positions=new Map([[s.bits,'']]),goals=new Set();
+    for(const [bits,keys] of positions){
+      for(let i=0;i<count;i++){
+        const next=bits^(1<<i);
+        if(positions.has(next)||goals.has(next))continue;
+        v.key('r');
+        for(const k of keys)v.key(k);
+        v.key(String(i+1));
+        assert.equal(s.bits,next);
+        if(s.lit===s.total)goals.add(next);
+        else positions.set(next,keys+(i+1));
+      }
+    }
+    assert(goals.size>0);
+    assert.equal(positions.size+goals.size,1<<count);
+    for(const [bits,keys] of positions){
+      v.key('r');
+      for(const k of keys)v.key(k);
+      // Each turn flips one mirror. The fewest differing mirrors gives the exact distance.
+      const steps=Math.min(...Array.from(goals,goal=>(bits^goal).toString(2).replaceAll('0','').length));
+      for(let i=0;i<steps;i++){
+        v.key('h');
+        assert(s.hint>=0&&s.hint<count);
+        tap(v,...v.mirrorPoint(s.hint));
+      }
+      run(v,60);
+      assert.equal(s.mode,'won');
+      assert.equal(s.turns,keys.length+steps);
+    }
+    v.key('Enter');
+  }
+});
+
+test('街区 · 四类命中后分别有中毒、冻结、击退、余燃，移动清场或原地失败',()=>{
+  for(const w of [390,1280]){
+    const v=pulse(),s=v.state;v.resize(w);
+    for(let f=0;f<1300;f++){
+      if(replay('pulse',v,f))break;
+      v.tick(1/60);
+      if(f===76)assert(s.stations[0].delay>0&&s.stations[0].hits===0);
+      if(f===113)assert(s.enemies.some(e=>e.poison>0));
+      if(f===247)assert(s.enemies.some(e=>e.frost>0));
+      if(f===367)assert(s.enemies.some(e=>Math.hypot(e.vx,e.vy)>500));
+      if(f===573)assert(s.enemies.some(e=>e.burn>0));
+    }
+    assert.equal(s.mode,'won');assert.equal(s.kills,20);assert(s.hero.hp>0);
+    assert(s.stations.every(a=>a.hits>0));
+    v.key('r');assert.equal(s.mode,'ready');
+    v.key('1');run(v,52);v.key('1');assert.equal(s.stations[0].uses,1);
+    v.key('p');const now=s.time;run(v,61);assert.equal(s.time,now);
+    v.key('p');run(v,1100);assert.equal(s.mode,'lost');assert.equal(s.hero.hp,0);
+    v.key('r');assert.equal(s.kills,0);assert.equal(s.hero.hp,4);
+  }
+});
+
+test('新增 28 处原片时间均可通过同一套输入在宽窄屏抵达并接手',()=>{
+  const cases=vm.runInContext('prototypes',lib);
+  const checks={
+    trip:['选择出发','1 个结果','出租车','匹配司机','250 米','130 米','司机已到达','1:48'],
+    vector:['锚点 3','圆形','圆形','联合路径','五角星','选中 2','镂空图形','导出 SVG'],
+    beacon:['第 3 关','第 5 关','第 1 关','第 4 关','第 7 关','第 8 关'],
+    pulse:['准备引爆','毒雾命中','冰封命中','震爆命中','燃池命中','战斗中']
+  };
+  for(const [kind,make] of Object.entries({trip,vector,beacon,pulse})){
+    const marks=cases[kind].marks;
+    assert.equal(marks.length,checks[kind].length);
+    for(const width of [390,1280]){
+      for(const [i,[time,,,frame]] of marks.entries()){
+        assert(Number.isInteger(frame)&&frame>0);
+        const v=make(undefined,width===390);v.resize?.(width);jumpToMoment(kind,v,i);
+        assert(v.describe().includes(checks[kind][i]),kind+' '+time+' '+v.describe());
+        if(kind==='beacon'&&i===5){
+          v.key('4');v.key('1');run(v,66);
+          assert.equal(v.state.mode,'won');assert.equal(v.state.level,7);
+        }
+      }
+      const auto=make();auto.resize?.(width);
+      let step=0;
+      while(!replay(kind,auto,step++)&&step<3600)auto.tick(1/60);
+      assert(step<3600);
+      assert(auto.describe().includes(({trip:'行程已完成',vector:'导出 SVG',beacon:'过关 3 星',pulse:'街区安全'})[kind]));
+    }
   }
 });

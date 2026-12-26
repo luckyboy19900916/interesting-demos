@@ -6,24 +6,41 @@ const el=id=>document.getElementById(id);
 const video=document.querySelector('video');
 const canvas=el('canvas');
 let current, preview, removeCanvas, objectURL;
+const scenes={day:daylight,ticket:(_,reduce)=>ticket(reduce),game:(_,reduce)=>shards(reduce),
+  trip,vector,beacon,pulse};
+const handoff={
+  day:'已定位到示例日程，预约仅本次有效。点「复位」可返回个人日程。',
+  ticket:'按住船票可从当前姿态接手拖动，或按空格继续。',
+  game:'在当前阶段按住画面接球，或按空格继续。',
+  trip:'接手模拟行程，点画面或按空格继续。这里的订单不会写入个人行程。',
+  vector:'可以从当前步骤继续编辑、撤销和导出。画板背景仅供预览。',
+  beacon:'点镜面数字继续解谜。这里的关卡进度不会覆盖个人存档。',
+  pulse:'点地面走位，或按空格继续。数字 1–4 可引爆已就绪的装置。'
+};
 function run(auto=false, moment=-1) {
   removeCanvas?.();
   preview=auto;
   el('replay').textContent=auto?'自己试':'看演示';
-  el('reset').textContent=current==='day'?'复位':'重置';
+  el('reset').textContent=current==='day'?'复位':current==='beacon'?'读档':'重置';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let store;
   const sample=moment>=0;
+  if(localReviews[current]){
+    const mark=sample&&prototypes[current].marks[moment][0];
+    const pair=mark===Number(options.get('mark'))&&Number(options.get('pair'));
+    el('local-review').querySelector('a').href=localReviews[current]+(sample?'#mark='+(pair||mark):'');
+  }
   if(!sample){
     for(const btn of el('marks').children)btn.setAttribute('aria-pressed','false');
     el('moment').textContent='';
   }
-  el('how').textContent=sample?(current==='day'?'已定位到示例日程，预约仅本次有效。点「复位」可返回个人日程。':current==='ticket'?'按住船票可从当前姿态接手拖动，或按空格继续。':'在当前阶段按住画面接球，或按空格继续。'):prototypes[current].how;
-  if(current==='day' && !auto && !sample) {
+  el('how').textContent=sample?handoff[current]:prototypes[current].how;
+  if(!auto&&!sample) {
     try {store=window.localStorage;} catch { /* private browsing, keep in memory */ }
   }
-  const view=current==='day'?daylight(store,reduce):current==='ticket'?ticket(reduce&&!sample):shards(reduce);
+  const view=scenes[current](store,reduce&&!(sample&&current==='ticket'));
   if(sample) {
+    view.resize?.(sceneWidth(canvas.parentElement));
     jumpToMoment(current,view,moment);
     if(current==='ticket')view.state.reduced=reduce;
     if(current!=='day') {
@@ -32,9 +49,9 @@ function run(auto=false, moment=-1) {
       view.tick=dt=>!frozen && tick(dt);
       view.down=p=>{frozen=false;down(p);};
       view.blur=()=>{if(!frozen)blur();};
-      view.key=(k,repeat)=>{
-        if(frozen && k===' '){frozen=false;return true;}
-        const handled=key(k,repeat);
+      view.key=(k,repeat,e)=>{
+        if(frozen && k===' '&&current!=='beacon'){frozen=false;return true;}
+        const handled=key(k,repeat,e);
         if(handled)frozen=false;
         return handled;
       };
@@ -65,7 +82,7 @@ function display() {
   current=Object.hasOwn(prototypes,key)?key:'day';
   const item=prototypes[current];
   for (const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',String(a.hash==='#'+current));
-  el('layout').classList.toggle('portrait',current!=='day');
+  el('layout').classList.toggle('portrait',!!item.portrait);
   el('name').textContent=item.heading;
   canvas.setAttribute('aria-label',item.heading+'交互原型');
   for(const k of ['category','keys','rating','result','gap'])el(k).textContent=item[k];
@@ -74,7 +91,6 @@ function display() {
   el('review').href='README.md#'+current;
   el('implementation').hidden=!!localFiles[current];
   el('local-review').hidden=!localReviews[current];
-  if(localReviews[current])el('local-review').querySelector('a').href=localReviews[current];
   el('post').href=item.post;
   el('site').hidden=!item.site;
   if(item.site)el('site').href=item.site;

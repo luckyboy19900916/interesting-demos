@@ -30,11 +30,14 @@ footer{margin:14px 0 0}small{color:#71756d}
 .portrait .pair{grid-template-columns:1fr 1fr}
 .portrait video{height:min(55dvh,590px);aspect-ratio:auto;background:#0e1110}
 .portrait figure:first-child video{background:#141720}
+#source-window.zoom{height:min(55dvh,590px);overflow:hidden;border-radius:14px;background:#141720;display:flex;justify-content:center}
+#source-window.zoom video{height:100%;width:auto;flex:none;aspect-ratio:320/488;transform:scale(1.63758);border:none;clip-path:inset(19.26% 28.125% 19.67% 27.5%)}
 .row time{white-space:nowrap}
 #segments button[data-note]::after{content:" •";color:#79aa2b}
 #notes:focus{outline:2px solid #81a643}
 @media(max-width:580px){
  .portrait .pair{gap:6px}
+ #source-window.zoom{height:auto;aspect-ratio:9/16;border-radius:8px}
  .portrait video{height:auto;aspect-ratio:9/16;border-radius:8px}
  .portrait .pair .row{gap:3px}
  .portrait .row strong,.portrait .row time{font-size:12px}
@@ -48,12 +51,13 @@ footer{margin:14px 0 0}small{color:#71756d}
 <nav id="segments" aria-label="对照场景"></nav>
 <div class="pair">
  <figure><div class="row"><strong>原片　<a id="author"></a></strong><time id="left"></time></div>
- <video playsinline preload="auto" muted aria-label="原片"></video></figure>
+ <div id="source-window"><video playsinline preload="auto" muted aria-label="原片"></video></div></figure>
  <figure><div class="row"><strong>本仓实操</strong><time id="right"></time></div>
  <video playsinline preload="auto" muted aria-label="本仓实操"></video></figure>
 </div>
 <div class="tools">
  <button id="toggle" disabled>▶　同时播放</button><button id="anchor">回到对照帧</button><button id="slow">1×</button>
+ <button id="zoom" hidden>显示完整原片</button>
  <input type="range" id="time" aria-label="相对对照帧移动两段视频" step=".04" value="0" min="-3" max="4"><span id="offset">0.00 s</span>
 </div>
 <section>
@@ -66,16 +70,25 @@ footer{margin:14px 0 0}small{color:#71756d}
 <p id="summary"></p>
 </details>
 <footer><p>两边按动作对齐，滑杆每步 0.04 秒。标记原片与本仓的差异后，可导出为 Markdown。</p><a id="take">到原型里接手操作 ↗</a></footer>
-<div class="row" id="extras"><a href="交互试验.html">三项原型</a></div>
+<div class="row" id="extras"><a href="交互试验.html">全部原型</a></div>
 </main>
 <script type="application/json" id="config">/*REVIEW*/</script>
 <script>
 const $=id=>document.getElementById(id);
-function review({key,title,description,clip,original,post,pairs,summary,entry,compare,extras}){
+function review({key,portrait,title,description,clip,original,post,pairs,summary,entry,compare,extras,marks}){
   document.title=title+' · 原片与实操同屏';
   document.querySelector('h1').textContent=title;
-  document.querySelector('main').classList.toggle('portrait',key!=='day');
+  document.querySelector('main').classList.toggle('portrait',portrait);
   $('desc').textContent=description;
+  if(key==='trip'){
+    $('desc').textContent+=' · 左侧可切换手机画面和原片全景';
+    $('zoom').hidden=false;
+    $('source-window').classList.add('zoom');
+    $('zoom').onclick=()=>{
+      const on=$('source-window').classList.toggle('zoom');
+      $('zoom').textContent=on?'显示完整原片':'放大手机画面';
+    };
+  }
   $('full').href=clip;$('try').href=entry;$('take').href=compare;
   $('author').href=post;$('author').textContent='@'+new URL(post).pathname.split('/')[1];
   $('summary').textContent=summary;
@@ -130,9 +143,15 @@ function review({key,title,description,clip,original,post,pairs,summary,entry,co
   function choose(i){
     idx=i;
     const [,a,b,name,match,diff]=pairs[i];
+    const closest=marks.reduce((best,n)=>Math.abs(n-a)<Math.abs(best-a)?n:best);
+    $('take').href=compare.replace(/mark=[^#]+/,'mark='+closest+(a===closest?'':'&pair='+a));
+    history.replaceState(null,'','#mark='+a);
+    $('take').textContent='接手 '+closest+' 秒的原型操作 ↗';
     $('time').min=-Math.floor(Math.min(3,a,b)*25)/25;
     $('time').max=Math.floor(Math.min(4,films[0].duration-a,films[1].duration-b)*25)/25;
     buttons.forEach((button,j)=>button.setAttribute('aria-current',String(i===j)));
+    const bar=$('segments');
+    if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=buttons[i].offsetLeft-bar.offsetLeft-(bar.clientWidth-buttons[i].offsetWidth)/2;
     $('title').textContent=name;$('match').textContent=match;$('diff').textContent=diff;
     $('notes').value=notes[i];
     $('info').textContent=persistent?'逐段记录，仅存本机':'关闭前请导出反馈';
@@ -163,7 +182,12 @@ function review({key,title,description,clip,original,post,pairs,summary,entry,co
     });
     $('notes').disabled=$('toggle').disabled=false;
     $('toggle').onclick=toggle;films.forEach(v=>{v.onclick=toggle});
-    choose(0);
+    function openSegment(){
+      const t=Number(new URLSearchParams(location.hash.slice(1)).get('mark'));
+      choose(pairs.reduce((best,p,i)=>Math.abs(p[1]-t)<Math.abs(pairs[best][1]-t)?i:best,0));
+    }
+    window.addEventListener('hashchange',openSegment);
+    openSegment();
   });
 }
 if($('config').textContent.startsWith('{'))review(JSON.parse($('config').textContent));

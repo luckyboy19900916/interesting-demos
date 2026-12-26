@@ -34,8 +34,8 @@ export function buildLocal(local){
       continue;
     }
     const extras=key==='day'?['会议室时间轴-触屏模拟.mp4','会议室时间轴-同屏对照.png'].filter(f=>existsSync(join(local,f))):[];
-    const config={...link,key,extras,clip,original:files[key],post:item.post,
-      description:item.method,summary:capture.summary,pairs:capture.pairs};
+    const config={...link,key,portrait:!!item.portrait,extras,clip,original:files[key],post:item.post,
+      description:item.method,summary:capture.summary,pairs:capture.pairs,marks:item.marks.map(([time])=>time)};
     link.review=reviews[key]=title+'-同屏复核.html';
     writeFileSync(join(local,link.review),read('review.html').replace('/*REVIEW*/',()=>json(config)));
   }

@@ -35,6 +35,11 @@ function ramp(c, y, h, stops) {
   stops.forEach((col, i) => g.addColorStop(i / (stops.length - 1), col));
   return g;
 }
+function sceneWidth(wrap){
+  if(!document.body.matches('.solo,.dedicated'))return wrap.clientWidth;
+  // A wide canvas still fits a short phone in landscape.
+  return window.innerWidth>window.innerHeight&&window.innerHeight<500?Math.max(660,window.innerWidth):window.innerWidth;
+}
 function mount(canvas, scene) {
   const c = canvas.getContext('2d');
   const live = document.getElementById('live');
@@ -48,9 +53,11 @@ function mount(canvas, scene) {
   }
   const detach=scene.attach?.(canvas,paint);
   function resize() {
-    const width = canvas.parentElement.clientWidth;
-    if (!width) return;
-    scene.resize?.(document.body.matches('.solo,.dedicated') ? window.innerWidth : width);
+    const wrap = canvas.parentElement;
+    scene.resize?.(sceneWidth(wrap));
+    wrap.style.setProperty('--ratio',scene.w / scene.h);
+    const width=wrap.clientWidth;
+    if(!width)return;
     canvas.style.aspectRatio = scene.w + ' / ' + scene.h;
     const dpr = Math.min(2.5, window.devicePixelRatio || 1);
     canvas.width = Math.round(width * dpr);
@@ -62,7 +69,7 @@ function mount(canvas, scene) {
   resize();
   const point = e => {
     const r = canvas.getBoundingClientRect();
-    return {id:e.pointerId, x:(e.clientX - r.left) * scene.w / r.width, y:(e.clientY - r.top) * scene.h / r.height};
+    return {id:e.pointerId, shift:e.shiftKey, x:(e.clientX - r.left) * scene.w / r.width, y:(e.clientY - r.top) * scene.h / r.height};
   };
   const events = new AbortController();
   const listen = (el, type, fn) => el.addEventListener(type, fn, {signal:events.signal});
@@ -82,7 +89,7 @@ function mount(canvas, scene) {
     paint();
   });
   listen(canvas, 'keydown', e => {
-    if (scene.key(e.key, e.repeat)) { e.preventDefault(); paint(); }
+    if (scene.key(e.key, e.repeat, e)) { e.preventDefault(); paint(); }
   });
   listen(canvas, 'keyup', e => scene.release?.(e.key));
   const freeze = () => { prev = undefined; scene.blur(); paint(); };

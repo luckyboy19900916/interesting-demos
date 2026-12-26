@@ -8,13 +8,17 @@
 
 ## 从参考到实操
 
-这三项[链接可行性试验](experiments/README.md)可以在本地展厅按方向筛选。选择「直接操作」从头试，或从时间点接手。原型单独评估，未计入上架作品和 X 站外达标数。
+这七项[链接可行性试验](experiments/README.md)可以在本地展厅按方向筛选。选择「直接操作」从头试，或从时间点接手。原型单独评估，未计入上架作品和 X 站外达标数。
 
 | 开发方向 | 从哪个动作接手 | 这次解决了什么 |
 | --- | --- | --- |
 | App · 数据与信息展示 | [会议室时间轴](experiments/README.md#day) · [24.3 秒换房](experiments/index.html?mark=24.3#day) | 预约冲突后保留填单内容。跨刻度的短预约也能从热力图查到 |
 | App · 交互动效 | [晚风到岸](experiments/README.md#ticket) · [7.6 秒旋转](experiments/index.html?mark=7.6#ticket) | 收起时价签始终可读，抬起一指可以继续拖动，松手保留旋转 |
+| App · 页面与导航 | [沿途叫车](experiments/README.md#trip) · [31.6 秒接驾](experiments/index.html?mark=31.6#trip) | 车尾随弯道转向，靠边时减速，到达和等候共享倒计时 |
+| App · 创意交互 | [星印工坊](experiments/README.md#vector) · [37 秒减去前景](experiments/index.html?mark=37#vector) | 两层联合后减去星形。下载并复开 SVG、PNG 检查透明孔 |
 | 游戏 · 核心玩法 | [琉璃潮汐](experiments/README.md#game) · [30.5 秒连锁](experiments/index.html?mark=30.5#game) | 分裂和加宽提示移到场外，亮圈标出接近挡板的落球 |
+| 游戏 · 关卡与成长 | [折光灯港](experiments/README.md#beacon) · [21.13 秒升降台](experiments/index.html?mark=21.13#beacon) | 点亮金旗塔，升起平台。撤销时光路和机关同时回退，八关都可存档重玩 |
+| 游戏 · 光影与特效 | [余波街区](experiments/README.md#pulse) · [8.55 秒绿雾](experiments/index.html?mark=8.55#pulse) | 在爆炸后辨认存活目标，用敌机的血量、速度和位移验证四种效果 |
 
 ## 从四个实践样板开始
 

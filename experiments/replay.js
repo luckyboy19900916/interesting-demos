@@ -1,6 +1,61 @@
 // Each replay sends the same input as a user. No booking store or direct writes to scene state.
 function replay(kind, view, frame) {
   const tap=(x,y)=>{view.down({x,y,id:1});view.up({x,y,id:1});};
+  if(kind==='trip'){
+    if(frame===79)tap(161,694);
+    if(frame===139)view.key('海');
+    if(frame===207)tap(181,244);
+    if(frame===277)tap(154,527);
+    if(frame===332)tap(154,665);
+    if(frame===391)tap(154,458);
+    if(frame===448)tap(190,790);
+    if(frame===801)tap(199,798);
+    if(frame===854)tap(169,602);
+    if(frame===1622)tap(191,790);
+    if(frame===2330)tap(187,790);
+    return frame>=3090;
+  }
+  if(kind==='vector'){
+    const dot=(x,y)=>tap(...view.toStage([x,y]));
+    const click=id=>{
+      const b=view.buttons().find(b=>b.id===id);
+      if(b)tap(b.x+b.w/2,b.y+b.h/2);
+    };
+    const drag=(first,a,b,d,e)=>{
+      const u=(frame-first)/46;
+      if(u<0||u>1)return;
+      const t=u*u*(3-2*u),[x,y]=view.toStage([mix(a,d,t),mix(b,e,t)]);
+      if(!u)view.down({id:1,x,y});
+      else {view.move({id:1,x,y});if(u===1)view.up({id:1,x,y});}
+    };
+    if(frame===60||frame===164)dot(106,411);
+    if(frame===96)dot(151,244);
+    if(frame===130)dot(274,347);
+    if(frame===218)click('circle');
+    drag(240,235,266,326,266);
+    if(frame===333)click('#ff1689');
+    drag(371,326,175,448,53);
+    drag(450,296,205,287,219);
+    if(frame===526||frame===819)click('all');
+    if(frame===572)click('union');
+    if(frame===650)click('star');
+    drag(695,287,219,377,219);
+    if(frame===871)click('cut');
+    if(frame===962)click('export');
+    return frame>=1080;
+  }
+  if(kind==='beacon'){
+    const g=view.state;
+    if(frame%52===8&&g.mode==='play')view.key('h');
+    if(frame%52===30){
+      if(g.mode==='won'&&view.phaseSeconds>1){
+        if(g.level===7)return true;
+        view.key('Enter');
+      }else if(g.mode==='play')tap(...view.mirrorPoint(g.selected));
+    }
+    return false;
+  }
+  if(kind==='pulse')return view.replay(frame);
   if(kind==='day'){
     const small=view.w<660,bar=small?501:545;
     const slot=m=>(small?69:170)+(small?332:1056)*(m-420)/780;
@@ -62,7 +117,7 @@ function jumpToMoment(kind,view,index) {
     for(let f=0;f<40;f++)view.tick(1/60);
     return;
   }
-  const end=(kind==='game'?[666,966,1410,1560]:[90,186,306,435,456,510])[index];
+  const end=kind==='game'?[666,966,1410,1560][index]:kind==='ticket'?[90,186,306,435,456,510][index]:prototypes[kind].marks[index][3];
   for(let f=0;f<=end;f++){
     replay(kind,view,f);
     view.tick(1/60);

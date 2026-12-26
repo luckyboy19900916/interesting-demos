@@ -15,6 +15,8 @@ header{border-bottom:1px solid var(--line);padding-bottom:19px}
 .brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
 .brand::before{content:"";width:24px;height:24px;border-radius:50%;background:linear-gradient(132deg,var(--ink) 45%,transparent 45% 53%,var(--ink) 53% 70%,transparent 70%),#b7dd72}
 nav{gap:6px}
+nav a{white-space:nowrap}
+@media(max-width:1320px){header{justify-content:center;gap:14px}nav{justify-content:center}}
 a{color:#305e50;text-underline-offset:4px}
 button,nav a{font:inherit;font-size:14px;font-weight:600;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);cursor:pointer}
 button:hover,nav a:hover{border-color:#6b9086}
@@ -72,9 +74,9 @@ body.solo main{padding:8px}
 body.solo .grid{display:block;margin:auto;max-width:1040px}
 body.solo .controls{min-height:42px;margin-bottom:8px}
 body.solo h1{font-size:19px}
-body.solo .play{max-width:calc((100dvh - 76px)*.533)}
-body.solo .portrait .play{max-width:calc((100dvh - 76px)*.57)}
-@media(min-width:660px){body.solo .grid:not(.portrait) .play{max-width:calc((100dvh - 76px)*1.769)}}
+body.solo .play{max-width:calc((100dvh - 77px)*var(--ratio,.533))}
+body.solo .grid{max-width:1440px}
+@media(max-width:370px){body.solo .controls{min-height:42px}body.solo h1{font-size:16px}}
 </style>
 </head>
 <body>
@@ -85,6 +87,10 @@ body.solo .portrait .play{max-width:calc((100dvh - 76px)*.57)}
       <a href="#day">01　会议室</a>
       <a href="#ticket">02　船票动效</a>
       <a href="#game">03　多球破砖</a>
+      <a href="#trip">04　沿途叫车</a>
+      <a href="#vector">05　星印工坊</a>
+      <a href="#beacon">06　折光灯港</a>
+      <a href="#pulse">07　余波街区</a>
     </nav>
   </header>
   <div class="grid" id="layout">
@@ -118,13 +124,17 @@ body.solo .portrait .play{max-width:calc((100dvh - 76px)*.57)}
       </div>
     </aside>
   </div>
-  <p class="tip">研究试验 · 三个原型独立编写，素材与逻辑均在本地运行。演示会按脚本发送输入，与手动体验分别运行。原片用于观察，不代表已验证作者网站，也不计入展厅上架数。</p>
+  <p class="tip">研究试验 · 各原型独立编写，素材与逻辑均在本地运行。演示会按脚本发送输入，与手动体验分别运行。原片用于观察，不代表已验证作者网站，也不计入展厅上架数。</p>
 </main>
 <script src="surface.js"></script>
 <script src="ink.js"></script>
 <script src="daylight.js"></script>
 <script src="ticket.js"></script>
 <script src="shards.js"></script>
+<script src="trip.js"></script>
+<script src="vector.js"></script>
+<script src="beacon.js"></script>
+<script src="pulse.js"></script>
 <script src="replay.js"></script>
 <script src="cases.js"></script>
 <script src="compare.js"></script>

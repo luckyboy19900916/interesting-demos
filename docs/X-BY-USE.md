@@ -54,6 +54,8 @@
 
 首次使用、首页、详情与返回路径 · X 站外 · P0 待补 · 从首次引导进入首页，再从详情返回原滚动位置。
 
+[本仓试验 · 沿途叫车](../experiments/README.md#trip)　从地图选车，沿蓝色路线跟拍接驾，停车后转入等候。 [31.6 秒对照](../experiments/index.html?mark=31.6#trip) · [源码](../experiments/trip.js)
+
 **已下架**　[折页观察站](../demos/folio-observatory/README.md)
 
 暂无上架 Demo。
@@ -61,7 +63,7 @@
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
 | [移动 App 新手引导表现 · @BThreeAgency](https://x.com/BThreeAgency/status/2107861347086270614) | — | 动画制作 · 美术资产 | — |
-| [Onda 选址叫车到车辆抵达 · Opus 5.5 · @flowwitkingsley](https://x.com/flowwitkingsley/status/2133331321695146208) | — | 美术资产 · 动画制作 · AI 制作流程 · 技术实现 | `P0-review-nav-flowwitkingsley-2133331321695146208-2133331283631579136.mp4` |
+| [Onda 选址叫车到车辆抵达 · Opus 5.5 · @flowwitkingsley](https://x.com/flowwitkingsley/status/2133331321695146208) | [本仓试验 · 沿途叫车](../experiments/README.md#trip) | 美术资产 · 动画制作 · AI 制作流程 · 技术实现 | `P0-review-nav-flowwitkingsley-2133331321695146208-2133331283631579136.mp4` |
 | [Mockup Studio 从引导进入首页 · @redizeuz](https://x.com/redizeuz/status/2110770212039479513) | — | 美术资产 · 动画制作 | `P0-nav-redizeuz-2110770212039479513-2110769842789720064.mp4` |
 | [专辑网格与详情缩放返回 · @1998design](https://x.com/1998design/status/1952065168135082069) | — | 动画制作 · 技术实现 | `P0-nav-1998design-1952065168135082069-1952065101948928000.mp4` |
 | [大图切换后定位到当前缩略图 · @artur_bien](https://x.com/artur_bien/status/2075701234887950383) | — | 动画制作 · 技术实现 | `P0-nav-artur_bien-2075701234887950383-2075701079199608832.mp4` |
@@ -115,11 +117,13 @@
 
 **本仓实践**　[水琴](practices/water-koto.md)（按键模拟 · 唤醒与合奏） · [唱片小镇](practices/record-town.md)（点按模拟 · 地址写入） · [摇一摇](practices/snow-globe.md)（按键模拟 · 四季切换） · [转一转，江南](practices/paper-fan.md)（模拟点按至结尾） · [旧电脑里的小芽](practices/old-screen.md)（模拟点按至结尾） · [一串会唱歌的果子](practices/singing-fruit.md)（模拟点按至结尾） · [圆盘里的小池塘](practices/deer-pond.md)（模拟点按至结尾）
 
+[本仓试验 · 星印工坊](../experiments/README.md#vector)　从三个锚点画起，合并轮廓、减去前景，再导出带透明孔的图标。 [37 秒对照](../experiments/index.html?mark=37#vector) · [源码](../experiments/vector.js)
+
 **展厅**　[水琴](../demos/water-koto/README.md) · [唱片小镇](../demos/record-town/README.md) · [摇一摇](../demos/snow-globe/README.md) · [转一转，江南](../demos/paper-fan/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [一串会唱歌的果子](../demos/singing-fruit/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Picorn 触控图层编辑与 PNG 导出 · @dt_sqr](https://x.com/dt_sqr/status/2136122559183622653) | [站外操作实测](https://picorn.com/vector-editor) · 2026-12-26 访客触控增层、撤销、重做并导出 PNG | 技术实现 · 动画制作 | `P1-week-creative-dt_sqr-2136122559183622653-2136122535750008832.mp4` |
+| [Picorn 触控图层编辑与 PNG 导出 · @dt_sqr](https://x.com/dt_sqr/status/2136122559183622653) | [本仓试验 · 星印工坊](../experiments/README.md#vector) · [站外操作实测](https://picorn.com/vector-editor) · 2026-12-26 访客触控增层、撤销、重做并导出 PNG | 技术实现 · 动画制作 | `P1-week-creative-dt_sqr-2136122559183622653-2136122535750008832.mp4` |
 | [One Square Metre 微缩三维画面 · Astra 6.3 · @pradeepXkapoor](https://x.com/pradeepXkapoor/status/2135257487913910450) | [站外入口待验证](https://one-square-metre.lazypers.chatgpt.site) | 美术资产 · 技术实现 · AI 制作流程 | `P1-week-creative-pradeepXkapoor-2135257487913910450-2135257195361304576.mp4` |
 | [Anatomy 可交互等距三维机械图解 · @mylifcc](https://x.com/mylifcc/status/2109585115382993355) | — | 技术实现 · 美术资产 · AI 制作流程 | — |
 | [TreeGen Studio 场景编辑器 · Astra 6.3 与 Fable 5.2 · @SamGCoder](https://x.com/SamGCoder/status/2132991409074704815) | [站外操作实测](https://samg-coder.github.io/ProcThreeTree/?view=scene) · 2026-12-21 桌面创建、撤销、重做、导出 ZIP | 美术资产 · AI 制作流程 · 技术实现 | `P1-review-creative-SamGCoder-2132991409074704815-2132990647334486016.mp4` |
@@ -440,6 +444,8 @@
 
 **本仓实践**　[汀岸晚班车 · C 研究版](practices/leafstorm-tram.md)（分层实验与同帧对照） · [渡影](PRACTICE.md#duying-puddle)（几何与状态测试） · [风中像素林](practices/wind-pixel-forest.md)（按键模拟与阵风测试） · [洛杉矶雨夜](practices/rain-in-la.md)（模拟相机操作与同帧对照）
 
+[本仓试验 · 余波街区](../experiments/README.md#pulse)　把追击者引进预警圈，利用毒雾、冰冻、冲击和火池清场。 [8.55 秒对照](../experiments/index.html?mark=8.55#pulse) · [源码](../experiments/pulse.js)
+
 **展厅**　[独钓寒江雪](../demos/snow-river/README.md) · [水琴](../demos/water-koto/README.md) · [冰上的灯](../demos/ice-lantern/README.md) · [摇一摇](../demos/snow-globe/README.md) · [小蜗牛的星球](../demos/moss-ball/README.md) · [云上的小神社](../demos/cloud-shrine/README.md) · [借一点火](../demos/ember-town/README.md) · [旧电脑里的小芽](../demos/old-screen/README.md) · [小红鸟和松树](../demos/snow-pine/README.md) · [水洼那边](../demos/puddle-hop/README.md) · [风来了](../demos/pinwheel-wind/README.md) · [雪地里长出了翅膀](../demos/snow-angels/README.md) · [飞机眨眨眼](../demos/dusk-plane/README.md) · [圆盘里的小池塘](../demos/deer-pond/README.md) · [风中像素林](../demos/wind-pixel-forest/README.md)
 
 **已下架**　[渡影](../demos/duying-puddle/README.md)
@@ -462,7 +468,7 @@
 | [电车遮挡、尾流及湿地反光 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135723040721801239) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | — |
 | [波面、浮力、程序声景与无字成片 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2135723253171708384) | [汀岸晚班车 · C 研究版](../demos/leafstorm-tram/README.md) | 美术资产 · 动画制作 · 技术实现 · 声音设计 | `P1-week-fx-BeyondTheBoxCN-2135723253171708384-2135723140667904000.mp4` |
 | [Sundown 航行天气与昼夜变化 · Astra 6.3 · @itsfazley](https://x.com/itsfazley/status/2133952219859070995) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-review-fx-itsfazley-2133952219859070995-2133883688845029376.mp4` |
-| [四种元素爆炸与血条反馈 · Gemini Helium · @AureliusBuilds](https://x.com/AureliusBuilds/status/2134729930458148959) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` |
+| [四种元素爆炸与血条反馈 · Gemini Helium · @AureliusBuilds](https://x.com/AureliusBuilds/status/2134729930458148959) | [本仓试验 · 余波街区](../experiments/README.md#pulse) | 美术资产 · 动画制作 · AI 制作流程 | `P1-fx-AureliusBuilds-2134729930458148959-2134729905376215040.mp4` |
 | [独立游戏光照与分层配色 · @noahduck283](https://x.com/noahduck283/status/2134247995185254813) | — | 美术资产 · 动画制作 · 技术实现 | — |
 | [Keraunos 作者工序说明 · @yugen_matuni](https://x.com/yugen_matuni/status/2120121332700705203) | [星星隧道](../demos/star-tunnel/README.md) | 美术资产 · 动画制作 · 技术实现 | — |
 | [独钓寒江雪 · @gofelixpy](https://x.com/gofelixpy/status/2130158232320799173) | [独钓寒江雪](../demos/snow-river/README.md) · [站外入口待验证](https://felixpy.com/vitrine/scenes/three-snowy-river) | 美术资产 · 动画制作 · 技术实现 · AI 制作流程 | `snowy-river-2130158232320799173.mp4` |
@@ -519,6 +525,8 @@
 
 **本仓实践**　[五桶蜂蜜](practices/honey-path.md)（模拟点按至结尾）
 
+[本仓试验 · 折光灯港](../experiments/README.md#beacon)　转镜引光，逐关点亮灯塔，再回到航图挑战最少步数。 [17.88 秒对照](../experiments/index.html?mark=17.88#beacon) · [源码](../experiments/beacon.js)
+
 **展厅**　[五桶蜂蜜](../demos/honey-path/README.md)
 
 **已下架**　[苔桥守望](../demos/mossbridge-watch/README.md)
@@ -526,7 +534,7 @@
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
 | [10 Seconds to Live 时间循环解谜 · 作者称 AI 制作，未注明版本 · @0x_mott](https://x.com/0x_mott/status/2118017334598124009) | [站外操作实测](https://10-seconds-to-live-kennethprintings-5733.vercel.app/) · 2026-12-21 首关移动、回溯并生成回声 | AI 制作流程 · 技术实现 | `P1-trial-level-0x_mott-2118017334598124009-2118016487327662080.mp4` |
-| [Dockside at Dawn 码头谜题扩关 · Gemini Helium · @chongdashu](https://x.com/chongdashu/status/2134692979327787337) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-chongdashu-2134692979327787337-2134692512107520000.mp4` |
+| [Dockside at Dawn 码头谜题扩关 · Gemini Helium · @chongdashu](https://x.com/chongdashu/status/2134692979327787337) | [本仓试验 · 折光灯港](../experiments/README.md#beacon) | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-chongdashu-2134692979327787337-2134692512107520000.mp4` |
 | [俯视地牢房间推进 · Gemini Helium · @MAsizhi](https://x.com/MAsizhi/status/2134568477331701889) | — | 美术资产 · AI 制作流程 · 技术实现 | `P1-level-MAsizhi-2134568477331701889-2134567316910473216.mp4` |
 | [羊群风暴事件 · @artem_sini39436](https://x.com/artem_sini39436/status/2133647301402898731) | — | 技术实现 | `artem_sini39436-2133647301402898731-2133646465629118465.mp4` |
 
