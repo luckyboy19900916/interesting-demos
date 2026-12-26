@@ -9,7 +9,7 @@ select,input,button{font:inherit;background:#203533;color:white;border:1px solid
 .table-wrap{overflow-x:auto;border:1px solid #40534e;border-radius:8px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;border-bottom:1px solid #40534e;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#203533;font-weight:600;white-space:nowrap}td:first-child{min-width:210px}td:nth-child(2){min-width:110px}small{display:block}.muted{color:#bdcfcb}.export{font-size:.9em}.active{font-weight:650}output{display:block}
 </style>
 <h1>有趣 Demo · 参考总表</h1>
-<p>分类索引、已收录作品和本机视频分开统计。X 链接不等于新完成的 Demo；无本机视频的原帖也可搜索。</p>
+<p>从开发方向与优先级查找案例。操作实测只覆盖记录中的步骤，整项已验证表示一个案例满足该方向的全部目标。</p>
 <div class="tabs" role="group" aria-label="表格">
 <button type="button" data-mode="posts" aria-pressed="true">X 参考</button>
 <button type="button" data-mode="demos" aria-pressed="false">Demo 目录</button>
@@ -19,6 +19,7 @@ select,input,button{font:inherit;background:#203533;color:white;border:1px solid
 <form onsubmit="return false">
 <select aria-label="一级分类" id="track"><option value="">不限方向</option></select>
 <select aria-label="二级分类" id="topic"></select>
+<select aria-label="优先级" id="priority"><option value="">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select>
 <select aria-label="共用能力" id="skill"><option value="">全部标签</option></select>
 <select aria-label="状态" id="state"></select>
 <input type="search" placeholder="搜索名称、作品、账号、帖子 ID 或文件" aria-label="搜索">
@@ -29,6 +30,7 @@ select,input,button{font:inherit;background:#203533;color:white;border:1px solid
 const {tracks,topics,skills,works,posts,clips,workRows} = /*CATALOG*/;
 const track = document.querySelector('#track'), topic = document.querySelector('#topic'), skill = document.querySelector('#skill'), state = document.querySelector('#state'), search = document.querySelector('input');
 const buttons = [...document.querySelectorAll('[data-mode]')];
+const priority = document.querySelector('#priority');
 let mode='posts';
 const byId = new Map();
 for(const clip of clips) for(const id of clip.sources) {
@@ -39,17 +41,19 @@ const workBySlug = new Map(workRows.map(w=>[w.slug,w]));
 const source = id => 'https://x.com/' + posts[id][0] + '/status/' + id;
 const link=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=href;return a;};
 const parts=(nodes)=>nodes.length?nodes.flatMap((x,i)=>i?[' · ',x]:[x]):['—'];
-const label=key=>tracks[topics[key][0]]+' / '+topics[key][1];
+const label=key=>tracks[topics[key][0]]+' / '+topics[key][1]+' · '+topics[key][3];
 function row(cells) {
   const tr=document.createElement('tr');
   for(const cell of cells){const td=document.createElement('td');td.append(...(Array.isArray(cell)?cell:[cell]));tr.append(td);}
   return tr;
 }
-function matches(keys,tags,text,status){
-  return (!track.value || keys.some(key=>topics[key][0]===track.value)) &&
-    (!topic.value || keys.includes(topic.value)) && (!skill.value || tags.includes(skill.value)) &&
-    (!state.value || status===state.value) && text.toLowerCase().includes(search.value.trim().toLowerCase());
+function matches(keys,tags,text,...states){
+  return keys.some(key=>(!track.value || topics[key][0]===track.value) &&
+    (!topic.value || key===topic.value) && (!priority.value || topics[key][3]===priority.value)) &&
+    (!skill.value || tags.includes(skill.value)) && (!state.value || states.includes(state.value)) &&
+    text.toLowerCase().includes(search.value.trim().toLowerCase());
 }
+const onlineLink=post=>link(post[6]?'操作实测':'入口待验证',post[5]);
 const workLinks=linked=>parts(linked.map(slug=>link(works[slug][0],workBySlug.get(slug).doc)));
 function render(){
   const body=document.querySelector('tbody'),head=document.querySelector('thead');
@@ -59,12 +63,21 @@ function render(){
   for(const h of headers){const e=document.createElement('th');e.textContent=h;e.scope='col';th.append(e);}
   head.append(th);
   if(mode==='posts'){
-    for(const [id,[account,title,key,tags,linked,live]] of Object.entries(posts)){
+    for(const [id,post] of Object.entries(posts)){
+      const [account,title,key,tags,linked,live,trial]=post;
       const videos=byId.get(id)||[];
-      if(!matches([key],tags,[id,account,title,live||'',...tags,...linked.map(s=>works[s][0]),...videos.map(c=>c.file)].join(' '),videos.length?'video':'link'))continue;
+      const verified=topics[key][6]===id;
+      const text=[source(id),account,title,live,trial,...tags,...linked.map(s=>works[s][0]),...videos.map(c=>c.file)].join(' ');
+      if(!matches([key],tags,text,videos.length?'video':'link',live&&'online',trial?'trial':live&&'untested',verified&&'verified'))continue;
       const sources=[link('@'+account,source(id))];
-      if(live)sources.push(link('在线入口',live));
-      body.append(row([title,label(key),tags.join(' · '),parts(sources),videos.length?parts(videos.map((c,i)=>link('视频 '+(i+1),c.path))):['未登记视频'],workLinks(linked)]));
+      if(live)sources.push(onlineLink(post));
+      const entry=parts(sources);
+      if(trial){
+        const note=document.createElement('small');
+        note.textContent=(verified?'整项已验证 · ':'')+trial;
+        entry.push(note);
+      }
+      body.append(row([title,label(key),tags.join(' · '),entry,videos.length?parts(videos.map((c,i)=>link('视频 '+(i+1),c.path))):['未登记视频'],workLinks(linked)]));
     }
   }else if(mode==='demos'){
     for(const w of workRows){
@@ -77,7 +90,7 @@ function render(){
       const refs=clip.sources.map(id=>posts[id]),key=refs[0][2],tags=[...new Set(refs.flatMap(r=>r[3]))],linked=[...new Set(refs.flatMap(r=>r[4]))];
       const title=refs.map(r=>r[1]).join(' / ');
       if(!matches([key],tags,[title,clip.file,...clip.links,...linked.map(s=>works[s][0]),...tags].join(' '),'video'))continue;
-      const sources=refs.flatMap((r,i)=>[link('@'+r[0],clip.links[i]),...(r[5]?[link('在线入口',r[5])]:[])]);
+      const sources=refs.flatMap((r,i)=>[link('@'+r[0],clip.links[i]),...(r[5]?[onlineLink(r)]:[])]);
       body.append(row([[link(title,clip.path)],label(key),tags.join(' · '),parts(sources),workLinks(linked),clip.file]));
     }
   }
@@ -92,14 +105,16 @@ function updateTopics(){
 function setMode(next){
   mode=next;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   state.replaceChildren(new Option('全部状态',''));
-  if(mode==='posts'){state.add(new Option('有本机视频','video'));state.add(new Option('仅原帖链接','link'));}
+  if(mode==='posts'){
+    for(const [value,name] of Object.entries({online:'有站外入口',trial:'有操作实测',verified:'整项已验证',untested:'入口待验证',video:'有本机视频',link:'无本机视频'}))state.add(new Option(name,value));
+  }
   else if(mode==='demos') for(const s of ['展厅','已下架','仅源码'])state.add(new Option(s,s));
   state.hidden=mode==='clips';render();
 }
 for(const [key,name] of Object.entries(tracks))track.add(new Option(name,key));
 for(const tag of skills)skill.add(new Option(tag,tag));
 buttons.forEach(b=>{b.textContent+=' '+(b.dataset.mode==='posts'?Object.keys(posts).length:b.dataset.mode==='demos'?workRows.length:clips.length);b.onclick=()=>setMode(b.dataset.mode);});
-track.onchange=updateTopics; topic.onchange=skill.onchange=state.onchange=search.oninput=render;
+track.onchange=updateTopics; topic.onchange=priority.onchange=skill.onchange=state.onchange=search.oninput=render;
 updateTopics(); setMode('posts');
 </script>
 </html>

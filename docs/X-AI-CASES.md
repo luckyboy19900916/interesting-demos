@@ -2,7 +2,74 @@
 
 [按 App 开发和游戏开发查找](X-BY-USE.md) · [按文件查视频](REFERENCE-VIDEOS.md)
 
-本页保留历次 299 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 302 条。
+本页保留历次 341 条 X 帖的原始记录。[分类索引](X-BY-USE.md)另含[《洛杉矶雨夜》源码说明](../demos/rain-in-la/README.md#来源与素材)中的 3 条来源，共 344 条。
+
+## 2026-12-26 在线实测与补录
+
+[按优先级查看余项](GAPS.md) · [本批视频与校验值](REFERENCE-VIDEOS.md#2026-12-26-交互案例与历史视频补录)
+
+新增 42 个帖子 ID，含 10 条有操作记录的入口、10 条待验证入口、22 条素材或方法。以北京时间 12 月 19 日至 26 日检索的近期公开项目为主，另补历史遗漏。日期为发帖日，模型和分工依作者陈述，未从域名或画面推测。
+
+本轮达标的是创意交互（Picorn）、数据与信息展示（Kobira）、核心玩法（Gatecrash）。验证范围限桌面浏览器，触控用浏览器模拟，断网在独立会话中切换。未在手机上测性能，也未验证素材可再发布。
+
+**复测已有 P2 案例**　[Flappy Modiji 暂停与换难度重开 · Gemini Helium](https://x.com/NitinNotNeutral/status/2134344278264758654) · [在线体验](https://flappy-modiji-v2.vercel.app)。390 × 750 模拟窗口，浏览器设置 240 ms 延迟、每秒下载 160,000 字节。新会话加载后点按起飞，按 P 进入 PAUSED，再断网点 RESUME。游戏继续，落地显示 GAME OVER，点 PLAY AGAIN 回到 GET READY，浏览器仍离线。只测已加载页面，未测冷启动离线、分包策略或存档迁移。
+
+### 操作实测
+
+| 方向 | 发布 | 原帖与入口 | 操作结果或观察范围 |
+| --- | --- | --- | --- |
+| P0 UI 视觉设计 | 12-25 | [affectUI 智能体组件与主题](https://x.com/Ethanm876/status/2136153179528262021) · [站外入口](https://affectui.com) | 从资源合集进入 affectUI，选择 Dark theme，再切回 Light theme。网页背景从 RGB(18, 18, 19) 变为白色。未测原生动态字号。 |
+| P0 交互动效 | 12-24 | [Scrolltide 动效组件预览](https://x.com/himanshubuildss/status/2136074468669948355) · [站外入口](https://scrolltide.co/components) | 进 Components，打开 Noodle Counter。页面地址增加预览锚点，关闭后回到组件列表。预览内容是视频，未把视频中的点餐动作计为实测。 |
+| P0 UI 视觉设计 | 12-24 | [SVGL 图标搜索与空状态](https://x.com/aadarshhx8/status/2136059405435294162) · [站外入口](https://svgl.app) | 在 SVGL 查 Playwright，切换星标后复原。输入无匹配字符串后显示 SVG not found。仅在隔离网页内测试，未取用品牌素材。 |
+| P0 核心玩法 | 12-26 | [Gatecrash 弹球破砖 · Gemini Helium](https://x.com/python_spaces/status/2136519393626722422) · [站外入口](https://afizs.github.io/ai-space/games/gatecrash) | 偏射丢球后 ATTEMPT 从 01 变 02。另开一局，先居中发射，再向窄口两侧微调挡板和出球时机，清除数跨尝试保留，触发 MULTI-BALL +3。第 5 次尝试显示 RING CLEARED 和 1484 / 1484。点 PLAY AGAIN 回到 0 块、1 球、尝试 01，再次偏射后变 02。失败以丢球结束该次尝试计，未出现独立败局画面。 |
+| P0 操作与手感 | 12-25 | [Desi Arcade 街头板球 · Opus 5.6](https://x.com/ParikshitK_/status/2136487817970950423) · [站外入口](https://pkhanna123.github.io/desi-arcade/) | 进入 Gully Six，按空格挥棒时看到 Early，比分到 1/0，漏球后变成 1/1。按 P 出现 Paused 和 Resume。未验证输入参数联调。 |
+| P1 创意交互 | 12-24 | [Picorn 触控图层编辑与 PNG 导出](https://x.com/dt_sqr/status/2136122559183622653) · [站外入口](https://picorn.com/vector-editor) | 从 Start editing vectors 选 Continue without an account。浏览器模拟触控新增矩形并拖动底图，先撤销位移，再撤销矩形，重做后图层数从 9 降至 8 又回到 9。点 Download PNG，选 Current 导出一页，解码确认 1080 × 1350，矩形仍在。原帖另演示 SVG 布尔运算，本次没测该路径。 |
+| P1 数据与信息展示 | 12-24 | [Basr 现场工单与分组看板](https://x.com/basrofficial/status/2136045444233154764) · [站外入口](https://basr.app/dashboard?demo=1) | 打开阿拉伯语示例看板，在需介入列表点 WO-002 所在行，跳到对应场地的会话页，看到检查单和工单操作。未接单、派单或发消息。 |
+| P1 数据与信息展示 | 12-20 | [Kobira 现金流报表与明细](https://x.com/only1phantom_/status/2134343770099298498) · [站外入口](https://kobira.vercel.app) | Try demo 进入本机示例，选 Reports → Custom。12 月 24 至 26 日收入 21,000、支出 2,000、净额 19,000 NGN。点 24 日柱打开 Breakdown，看到 12,000 的未付订单。改为 11 月 3 至 4 日，收支归零，出现无收支提示。全部欠款仍保留，和当期现金流分列。 |
+| P2 系统与设备能力 | 12-19 | [TaskPilot 通知与任务入口](https://x.com/ps_commits/status/2134278543979008189) · [站外入口](https://taskpilot-ivory.vercel.app) | 隔离浏览器预设通知权限 denied。选 Demo Member，铃铛显示 No notifications yet。首页待办 Open task 转到 /tasks，成员设置页显示资料锁定。验证了站内入口，未触发系统推送、锁屏或通知深链。 |
+| P2 完整产品流程 | 12-19 | [Cuaderno del fiado 离线赊账簿](https://x.com/santizapatadev/status/2134072033814388851) · [站外入口](https://cuaderno-del-fiado.vercel.app) | 断网后用示例建店，首次进入未缓存详情时地址改变但仍显示列表。联网加载示例客户后再次断网，点 Fiar 记入 1,000，余额从 62,000 变 63,000。联网刷新后金额和新增记录仍在。只修改隔离样例，未发送提醒，未测跨账号恢复。 导航复测用 375 × 588 窗口，从首次填写店名进空首页，选 Ver un ejemplo，滚动列表后点客户详情。浏览器返回两次各恢复到 174 和 293 px，应用内 Volver 则把 202 px 重置到顶部。 |
+
+### 入口与未验证环节
+
+| 方向 | 发布 | 原帖与入口 | 操作结果或观察范围 |
+| --- | --- | --- | --- |
+| P0 交互动效 | 12-25 | [Tap to Park 车位预览 · Opus 5.6](https://x.com/nicoovance/status/2136472649240818016) · [站外入口](https://nico-park.pages.dev) | 作者展示点车位预览、再次点按改变朝向、自动泊车。需另测滑动取消和减少动态效果。 |
+| P1 数据与信息展示 | 12-25 | [会议室占用时间轴 · Opus 5.6](https://x.com/leoglisteningx/status/2136326944614727907) · [站外入口](https://app.teable.ai/t/tplFUnI3my3t081at6h) | 视频展示拖动太阳切换房间占用。模板入口停在站点安全验证页，未进应用。 |
+| P1 AI 与角色陪伴 | 12-24 | [Yap 智能体语音通知](https://x.com/neethanwu/status/2135856275837878414) · [站外入口](https://neethanwu.com/yap) | 产品页提供给 Mac 智能体添加语音的安装方法。本次只看说明，未安装或验证语音打断。 |
+| P1 互动叙事与绘本 | 12-26 | [Megacity 都市侦探 · Opus 5.6](https://x.com/FxLegi57679/status/2136626986797940823) · [站外入口](https://synagy.org/megacity) | 触控环境提示需要电脑或手柄，桌面复测时页面超时。未确认分支、章节和存档。 |
+| P1 场景与世界 | 12-26 | [Bonsai Island 三维盆景 · Opus 5.6](https://x.com/AndresA_Dev/status/2136607225519157538) · [站外入口](https://andres-aguilar-dev.github.io/bonsai-island/) | 原帖展示悬浮岛、花树和瀑布，作者称使用 Three.js。未证明横向视差。 |
+| P1 镜头与运镜 | 12-26 | [Detour 陆路与水上跟拍 · Opus 5.6](https://x.com/DhyanRajesh23/status/2136568950242803768) · [站外入口](https://detour-game.pages.dev) | 观察开车过渡到水面载具的视点切换，作者提到 Blender 和 Three.js。 |
+| P1 光影与特效 | 12-26 | [Mud Wheels 越野天气 · Opus 5.6](https://x.com/mindblown_ai/status/2136566013315747911) · [站外入口](https://mud-wheels.mindblown.ai) | 原帖有泥地、雨雪及闪电。未测同机强度和低端设备帧耗。 |
+| P1 镜头与运镜 | 12-20 | [Long Way Home 城市驾驶 · Astra 6.3](https://x.com/ankan_coder/status/2134518261878530411) · [站外入口](https://long-way-home-hooghly.trueoatmeal256.chatgpt.site) | 作者说明使用真实道路数据。可对照高架桥下和街道的跟车视角，遮挡恢复待核。 |
+| P1 角色与动画 | 12-20 | [Kirie 单图角色绑定 · Astra 6.3 与 Opus 5.6 等](https://x.com/StudioHeadpats/status/2134383070299947252) · [站外入口](https://francesco149.github.io/kirie/) | 作者将识图和后续绑定归于不同模型。只作制作流程线索，原帖角色未复用。 |
+| P2 游戏 UI | 12-25 | [SUNEATER 护盾与激光 · Opus 5.6](https://x.com/MichaelH1203/status/2136326684886643017) · [站外入口](https://suneater.huutran.dev) | 原帖展示飞船战斗、能量盾和月面地图。触控商店与背包未核。 |
+
+### 画面与方法参考
+
+| 方向 | 发布 | 原帖与入口 | 操作结果或观察范围 |
+| --- | --- | --- | --- |
+| P0 UI 视觉设计 | 12-25 | [开源组件选型清单](https://x.com/wuyi_ai/status/2136383194429640867) | 原帖包括 [Sonner](https://github.com/emilkowalski/sonner)、[cmdk](https://github.com/dip/cmdk) 和 [Input OTP](https://github.com/guilhermerodz/input-otp)，可对照消息、命令面板及验证码输入。未复跑仓库。 |
+| P0 UI 视觉设计 | 12-25 | [DesignCode 设计技能目录演示](https://x.com/Kira199601/status/2136215841532166205) | 页面、三维与游戏设计的制作方法索引，未核目录数量和许可。 |
+| P0 交互动效 | 12-24 | [深色界面的八种微动状态](https://x.com/guanmo_ai/status/2136067363103473812) | 暗底卡片中的状态图标与活动指示，适合比较亮度、运动幅度和留白。 |
+| P0 UI 视觉设计 | 12-24 | [柔和渐变配色组图](https://x.com/guanmo_ai/status/2135919388473913687) | 配色与背景层次参考，图集无视频。 |
+| P0 交互动效 | 12-23 | [浅色卡片与进度动效](https://x.com/guanmo_ai/status/2135627967653109920) | 对照卡片排列、数值进度与局部变化。 |
+| P1 情绪与氛围 | 12-25 | [秋叶雨巷与地面倒影](https://x.com/reef2022/status/2136149949423259830) | 观察暖叶、灯光与湿地反射的色温关系。 |
+| P1 情绪与氛围 | 12-25 | [夜巷双灯与雨幕](https://x.com/reef2022/status/2136149174404120873) | 低照度街巷中两盏灯的明暗和地面反光。 |
+| P1 情绪与氛围 | 12-23 | [雨中树下小店](https://x.com/bless1401/status/2135706865266983111) | 对照店内暖光与街面冷色积水。 |
+| P1 情绪与氛围 | 12-21 | [林下逆光夜路](https://x.com/natureegloomy/status/2134786557601108302) | 单一亮区配合暗色树影，观察近景边缘的可读性。 |
+| P1 情绪与氛围 | 12-20 | [雪夜街灯与暖窗](https://x.com/Blackwhitejk50/status/2134587612631343333) | 比较两种光源与前景落雪层次。 |
+| P1 场景与世界 | 12-26 | [海边城市与街角物件 · 英文帖](https://x.com/TurtleBeeSharma/status/2136515691012657409) | 与中文帖媒体 ID 及文件摘要相同，保留第二个出处。 |
+| P1 场景与世界 | 12-25 | [海边城市与街角物件](https://x.com/tonysongm1pr/status/2136341891931398524) | 沿海店面、透明挂饰及路牌的近景切换。与同片英文帖共用一个文件，未认定首发归属。 |
+| P1 场景与世界 | 12-25 | [像素林地的树干遮挡](https://x.com/okno_studio/status/2136183061767143611) | 暗色前景树干与林内亮区构成纵深，画面不证明可操作视差。 |
+| P1 场景与世界 | 12-25 | [月牙拱门与微型建筑](https://x.com/gin1910410/status/2136141357601464814) | 看彩色轮廓和小比例空间，仅凭画面无法判断是否实时三维。 |
+| P1 场景与世界 | 12-23 | [铁路站台与城市远景](https://x.com/sasami_lost/status/2135695664965165326) | 栏杆、站棚和远处天际线的分层构图。 |
+| P1 场景与世界 | 12-23 | [潮汐与礁石间的像素角色](https://x.com/coinsinkstudio/status/2135457848880721986) | 看浪花前景如何盖过礁石，以及角色与水面亮度的对比。 |
+| P1 场景与世界 | 12-22 | [Neighbourless 水中小屋](https://x.com/5tr4n0/status/2135372483356131733) | 前景框景、水中建筑和倒影的空间关系。 |
+| P1 光影与特效 | 12-22 | [云隙光与水面小船](https://x.com/wardat_alrooh/status/2135270675132903893) | 大面积暗云下用局部亮区引导视线，未判断渲染方法。 |
+| P1 光影与特效 | 12-22 | [蓝色林间光束](https://x.com/pcjusthere/status/2135237394047926506) | 用树影边缘比较入射光和地面亮斑。 |
+| P1 光影与特效 | 12-05 | [Three.js 深蓝空间灯光](https://x.com/threejs/status/2128987240076615798) | 局部蓝光、发光物和暗部轮廓的对照。未核源码及可玩版本。 |
+| P1 角色与动画 | 12-03 | [横向小猫与尾巴摆动](https://x.com/Jung_Que/status/2128350428756922674) | 看角色移动时尾巴弯曲与拖后幅度，未核绑定实现。 |
+| P1 光影与特效 | 11-22 | [环形粒子聚成光树 · Claude](https://x.com/Baby512611/status/2124504743238349055) | 视频中粒子由环形聚成树状，原帖提及 Claude，未注明版本。 |
 
 ## 2026-12-24 X 链接查漏
 
@@ -432,7 +499,7 @@
 | D08 | 程序化水粉／油画世界 | [X / @rewind02](https://x.com/rewind02/status/2122298720955830563) · [X / @rewind02](https://x.com/rewind02/status/2121216070375612527) · [X / @NegativeVibrat1](https://x.com/NegativeVibrat1/status/2126838376523309238) · [X / @elyradream](https://x.com/elyradream/status/2126498813661913532) · [X / @purelivn](https://x.com/purelivn/status/2126321608860037351) · [X / @BilalGreyrat](https://x.com/BilalGreyrat/status/2124884777501172045) | 候潮的厚涂参考；关注远近层次，不凭画风断定 AI。 |
 | D09 | Catomino | [上游 1](https://store.steampowered.com/app/4303380/) | 窗边的四个座位参考；借鉴约束，不复用原画。 |
 | D10 | 单 HTML 中土风塔防 | [X / @sunset_evm](https://x.com/sunset_evm/status/2122338014529503368) · [X / @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2122947921708822860) | 苔桥守望参考；单文件是工程形式，不能证明由 AI 做出。 |
-| D11 | HD-2D Godot 模板 | [上游 1](https://github.com/Meowa-AI/HD2D-template-meowa) · [上游 2](https://game.meowa.ai/hd2d/) | Godot 参考模板；不新增为本仓展厅条目。 |
+| D11 | HD-2D Godot 模板 | [上游 1](https://github.com/Meowa-AI/HD2D-template-meowa) · 原演示页 `game.meowa.ai/hd2d/` 于 2026-12-26 返回 404，保留源码入口 | Godot 参考模板；不新增为本仓展厅条目。 |
 | D12 | 像素 Splat 与 2.5D | [X / @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2123340518125916209) · [X / @thomas_guilcher](https://x.com/thomas_guilcher/status/2123191800701870122) · [X / @suemaruuuuuuX](https://x.com/suemaruuuuuuX/status/2124144043366244744) | 原初点云匣相关参考；点云、像素与 2.5D 不等同实现机制。 |
 | D13 | 安静天气和环境动效 | [X / @NegativeVibrat1](https://x.com/NegativeVibrat1/status/2126838376523309238) · [X / @elyradream](https://x.com/elyradream/status/2126498813661913532) · [X / @purelivn](https://x.com/purelivn/status/2126321608860037351) · [X / @BilalGreyrat](https://x.com/BilalGreyrat/status/2124884777501172045) · [X / @rewind02](https://x.com/rewind02/status/2122298720955830563) · [X / @rewind02](https://x.com/rewind02/status/2121216070375612527) | 候潮的天气与氛围参考；按帖核对工具，不作模型推断。 |
 | D14 | 像素树的风 | [上游 1](https://www.spritecook.ai/blog/pixel-art-trees-wind-animation) · [X / @vikingmute](https://x.com/vikingmute/status/2121584360247988409) · [X / @asynkimo](https://x.com/asynkimo/status/2121230694860890582) | 风中像素林参考；观察有方向的起风、传播和停风。 |

@@ -60,7 +60,7 @@
 
 | 展厅作品 | 参考编号 | 对应 X 链接 | 参考项目或补充说明 |
 | --- | --- | --- | --- |
-| [渡影](demos/duying-puddle/) | D01 | **未确认**独立作品帖 | 喵老弟 / MarkMFFF 的 [OpenPixel《水洼倒影》](https://ma1902056219-coder.github.io/openpixel/works/puddle-worlds/) · [参考源码](https://github.com/ma1902056219-coder/openpixel/tree/1ab8e4b24c1c42760987961f52be538782a4fb9613/works/puddle-worlds)。本仓重绘街景与转场。 |
+| [渡影](demos/duying-puddle/) | D01 | **未确认**独立作品帖 | 喵老弟 / MarkMFFF 的 [OpenPixel《水洼倒影》](https://ma1902056219-coder.github.io/openpixel/works/puddle-worlds/) · [参考源码](https://github.com/ma1902056219-coder/openpixel/tree/1ab8e4b24c1c42760987961f52be538782a4fb96/works/puddle-worlds)。本仓重绘街景与转场。 |
 | [Saltmarsh 纸艺立体书](demos/saltmarsh-papercraft/) | D07（另参 S01） | 作者帖：[xikhar / Papertrails](https://x.com/xikhar/status/2122682962647122403) | [Papertrails 原作](https://xikhar.github.io/papertrails/) · [Papertrails 源码](https://github.com/xikhar/papertrails) · [Papercraft](https://github.com/xikhar/papercraft)。已回看帖文，正文直接讨论 Papertrails 及 Fable／Opus；未核实是否为首发。 |
 | [风中像素林](demos/wind-pixel-forest/) | D14 | 相关帖：[@vikingmute](https://x.com/vikingmute/status/2121584360247988409) · [@asynkimo](https://x.com/asynkimo/status/2121230694860890582) | [SpriteCook 像素树风动画教程](https://www.spritecook.ai/blog/pixel-art-trees-wind-animation)。借鉴有方向的阵风，并非复用原画。 |
 | [苔桥守望](demos/mossbridge-watch/) | D10 | 相关帖：[@sunset_evm](https://x.com/sunset_evm/status/2122338014529503368) · [@BeyondTheBoxCN 的二次介绍](https://x.com/BeyondTheBoxCN/status/2122947921708822860) | 单 HTML 微缩战术塔防参考；本仓另做地图、单位和规则。 |

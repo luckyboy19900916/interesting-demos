@@ -612,8 +612,9 @@ const grid = document.getElementById('gallery-grid');
 const lightbox = document.getElementById('lightbox');
 const references = document.getElementById('references');
 const sources = Object.entries(posts);
-const postLink = ([id, [account, title]]) =>
-  `<a href="https://x.com/${account}/status/${id}" target="_blank" rel="noopener">${title} ↗</a>`;
+const postLink = ([id, [account, title, , , , live, trial]]) =>
+  `<a href="https://x.com/${account}/status/${id}" target="_blank" rel="noopener">${title} ↗</a>` +
+  (live ? ` · <a href="${live}" target="_blank" rel="noopener">${trial ? '操作实测' : '入口待验证'} ↗</a>` : '');
 
 function renderGrid() {
   const [key, section, tag] = location.hash.slice(1).split('/');
@@ -637,9 +638,9 @@ function renderGrid() {
     `${selected ? topics[selected][2] : tracks[track]} · ${visible.length} 件上架作品 · ${related.length} 条 X 参考`;
   references.open = !visible.length;
   references.querySelector('summary').textContent = '查看 X 参考与待补清单';
-  references.querySelector('div').innerHTML = gaps.map(([id, [, name, , priority, gap]]) => {
+  references.querySelector('div').innerHTML = gaps.map(([id, [, name, , priority, gap, evidence, proof]]) => {
     const links = related.filter(([, post]) => post[2] === id);
-    return `<h3>${name}</h3><p>${priority} 待补 · ${gap}</p>
+    return `<h3>${name}</h3><p>${priority} ${proof ? '已验证' : '待补'} · ${gap}</p><p>${evidence}</p>
       <p>${links.map(postLink).join('　') || '当前筛选下暂无 X 参考'}</p>`;
   }).join('');
   grid.innerHTML = visible.map(d => `
