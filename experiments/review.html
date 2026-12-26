@@ -35,6 +35,28 @@ footer{margin:14px 0 0}small{color:#71756d}
 .row time{white-space:nowrap}
 #segments button[data-note]::after{content:" •";color:#79aa2b}
 #notes:focus{outline:2px solid #81a643}
+#assessment{font-size:14px;font-weight:650;color:#254939;font-variant-numeric:tabular-nums}
+.pair.comparable{--divide:50%;max-width:calc(124dvh * var(--ratio));margin:auto}
+.comparable video{aspect-ratio:var(--ratio);background:#111718}
+#divider{display:none}
+.pair.overlay{grid-template-columns:1fr 1fr;gap:0;max-width:calc(65dvh * var(--ratio))}
+.overlay figure{display:contents}
+.overlay figure .row{grid-row:1;justify-content:flex-start}
+.overlay figure:nth-child(2) .row{justify-content:flex-end}
+.overlay #source-window,.overlay figure>video,.overlay #divider{grid-area:2 / 1 / 3 / 3}
+.overlay figure>video{clip-path:inset(0 0 0 var(--divide));z-index:1}
+.overlay #divider{display:block;position:relative;z-index:2}
+#divider input{cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+#divider:focus-within{outline:3px solid #93ce41;border-radius:14px}
+#divider::before,#divider::after{pointer-events:none;content:"";position:absolute;left:var(--divide);transform:translateX(-50%);background:white;box-shadow:0 1px 9px #071510a3}
+#divider::before{width:2px;top:0;bottom:0}
+#divider::after{content:"◂　▸";font-size:16px;font-weight:bold;text-align:center;border-radius:30px;width:48px;line-height:36px;top:calc(50% - 18px);left:clamp(24px,var(--divide),100% - 24px)}
+#wipe[aria-pressed=true]{background:#18372d;color:white}
+@media(max-width:760px){
+ .pair.comparable:not(.overlay){max-width:calc(31dvh * var(--ratio))}
+ .overlay #author{display:none}
+ .tools button{min-height:38px}
+}
 @media(max-width:580px){
  .portrait .pair{gap:6px}
  #source-window.zoom{height:auto;aspect-ratio:9/16;border-radius:8px}
@@ -50,14 +72,18 @@ footer{margin:14px 0 0}small{color:#71756d}
 <div class="row"><a id="full">完整操作视频</a><a id="try" class="go">自己试一遍 ↗</a></div></header>
 <nav id="segments" aria-label="对照场景"></nav>
 <div class="pair">
- <figure><div class="row"><strong>原片　<a id="author"></a></strong><time id="left"></time></div>
+ <figure><div class="row"><strong><span id="source-name">原片</span>　<a id="author"></a></strong><time id="left"></time></div>
  <div id="source-window"><video playsinline preload="auto" muted aria-label="原片"></video></div></figure>
  <figure><div class="row"><strong>本仓实操</strong><time id="right"></time></div>
  <video playsinline preload="auto" muted aria-label="本仓实操"></video></figure>
+ <div id="divider"><input type="range" id="split" min="0" max="100" value="50" aria-label="拖动分界线，左为原片，右为实操"></div>
 </div>
 <div class="tools">
  <button id="toggle" disabled>▶　同时播放</button><button id="anchor">回到对照帧</button><button id="slow">1×</button>
  <button id="zoom" hidden>显示完整原片</button>
+ <button id="revision" aria-pressed="false" hidden>与初版比</button>
+ <button id="wipe" aria-pressed="false" hidden>拖动对比</button>
+ <button id="prior" aria-label="两边后退 0.04 秒" hidden>−0.04 s</button><button id="next" aria-label="两边前进 0.04 秒" hidden>+0.04 s</button>
  <input type="range" id="time" aria-label="相对对照帧移动两段视频" step=".04" value="0" min="-3" max="4"><span id="offset">0.00 s</span>
 </div>
 <section>
@@ -67,7 +93,7 @@ footer{margin:14px 0 0}small{color:#71756d}
 </section>
 <details>
 <summary>实操结果与差异</summary>
-<p id="summary"></p>
+<p id="assessment" hidden></p><p id="summary"></p>
 </details>
 <footer><p>两边按动作对齐，滑杆每步 0.04 秒。标记原片与本仓的差异后，可导出为 Markdown。</p><a id="take">到原型里接手操作 ↗</a></footer>
 <div class="row" id="extras"><a href="交互试验.html">全部原型</a></div>
@@ -75,7 +101,7 @@ footer{margin:14px 0 0}small{color:#71756d}
 <script type="application/json" id="config">/*REVIEW*/</script>
 <script>
 const $=id=>document.getElementById(id);
-function review({key,portrait,title,description,clip,original,post,pairs,summary,entry,compare,extras,marks}){
+function review({key,portrait,title,description,clip,original,post,pairs,summary,entry,compare,extras,marks,assessment,first}){
   document.title=title+' · 原片与实操同屏';
   document.querySelector('h1').textContent=title;
   document.querySelector('main').classList.toggle('portrait',portrait);
@@ -97,6 +123,8 @@ function review({key,portrait,title,description,clip,original,post,pairs,summary
   }
   const films=[...document.querySelectorAll('video')],buttons=[];
   let idx=0,playing=false,frame;
+  const source=films[0];
+  const leftAt=()=>films[0]===source?pairs[idx][1]:first.shots[idx][0];
   const delta=()=>films[1].currentTime-pairs[idx][2];
   function update(){
     $('left').textContent=films[0].currentTime.toFixed(2)+' s';
@@ -110,7 +138,10 @@ function review({key,portrait,title,description,clip,original,post,pairs,summary
     $('toggle').textContent='▶　同时播放';update();
   }
   function seek(t){
-    pause();films.forEach((v,i)=>{v.currentTime=pairs[idx][i+1]+t});update();
+    pause();
+    films[0].currentTime=leftAt()+t;
+    films[1].currentTime=pairs[idx][2]+t;
+    update();
   }
   function tick(){
     if(!playing)return;
@@ -133,7 +164,7 @@ function review({key,portrait,title,description,clip,original,post,pairs,summary
   $('export').onclick=()=>{
     const lines=['# '+title+'复核意见',''];
     pairs.forEach(([name,a,b],i)=>{
-      if(notes[i].trim())lines.push('## '+name+'  ·  原片 '+a+' s  /  实操 '+b+' s','',notes[i].trim(),'');
+      if(notes[i].trim())lines.push('## '+name+'  ·  原片 '+a+' s'+(first?'  /  初版 '+first.shots[i][0]+' s':'')+'  /  实操 '+b+' s','',notes[i].trim(),'');
     });
     if(lines.length===2){$('info').textContent='请先写下反馈';return}
     const a=document.createElement('a');
@@ -144,15 +175,17 @@ function review({key,portrait,title,description,clip,original,post,pairs,summary
     idx=i;
     const [,a,b,name,match,diff]=pairs[i];
     const closest=marks.reduce((best,n)=>Math.abs(n-a)<Math.abs(best-a)?n:best);
-    $('take').href=compare.replace(/mark=[^#]+/,'mark='+closest+(a===closest?'':'&pair='+a));
-    history.replaceState(null,'','#mark='+a);
+    const mode=films[0]===source?'':'&first=1';
+    $('take').href=compare.replace(/mark=[^#]+/,'mark='+closest+(a===closest?'':'&pair='+a)+mode);
+    history.replaceState(null,'','#mark='+a+mode);
     $('take').textContent='接手 '+closest+' 秒的原型操作 ↗';
-    $('time').min=-Math.floor(Math.min(3,a,b)*25)/25;
-    $('time').max=Math.floor(Math.min(4,films[0].duration-a,films[1].duration-b)*25)/25;
+    $('time').min=-Math.floor(Math.min(3,leftAt(),b)*25)/25;
+    $('time').max=Math.floor(Math.min(4,films[0].duration-leftAt(),films[1].duration-b)*25)/25;
     buttons.forEach((button,j)=>button.setAttribute('aria-current',String(i===j)));
     const bar=$('segments');
     if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=buttons[i].offsetLeft-bar.offsetLeft-(bar.clientWidth-buttons[i].offsetWidth)/2;
-    $('title').textContent=name;$('match').textContent=match;$('diff').textContent=diff;
+    $('title').textContent=name;$('match').textContent=films[0]===source?match:first.shots[i][1];
+    $('diff').textContent=films[0]===source?diff:'左为首次实操，右为改后实操。两次输入路径可能不同，按同一动作对齐。';
     $('notes').value=notes[i];
     $('info').textContent=persistent?'逐段记录，仅存本机':'关闭前请导出反馈';
     seek(0);
@@ -174,6 +207,49 @@ function review({key,portrait,title,description,clip,original,post,pairs,summary
     v.src=i?clip:original;
   });
   Promise.all(films.map(v=>v.readyState?true:new Promise(done=>v.addEventListener('loadedmetadata',done,{once:true})))).then(()=>{
+    if(first){
+      const earlier=document.createElement('video');
+      earlier.muted=earlier.playsInline=true;
+      earlier.preload='metadata';
+      earlier.setAttribute('aria-label','初版实操');
+      earlier.onclick=toggle;
+      const showFirstAtStart=new URLSearchParams(location.hash.slice(1)).get('first')==='1';
+      earlier.onloadedmetadata=()=>{
+        $('revision').hidden=false;
+        if(showFirstAtStart&&films[0]===source)$('revision').click();
+      };
+      earlier.src=first.clip;
+      $('revision').onclick=()=>{
+        pause();
+        const showFirst=films[0]===source;
+        const left=showFirst?earlier:source;
+        films[0].replaceWith(left);
+        films[0]=left;left.playbackRate=films[1].playbackRate;
+        $('author').hidden=showFirst;
+        $('source-name').textContent=showFirst?'初版实操':'原片';
+        $('split').setAttribute('aria-label','拖动分界线，左为'+$('source-name').textContent+'，右为本仓实操');
+        $('revision').setAttribute('aria-pressed',String(showFirst));
+        $('revision').textContent=showFirst?'与原片比':'与初版比';
+        choose(idx);
+      };
+    }
+    if(assessment){
+      const pair=document.querySelector('.pair');
+      pair.classList.add('comparable');
+      pair.style.setProperty('--ratio',films[1].videoWidth/films[1].videoHeight);
+      $('assessment').textContent=assessment;
+      for(const id of ['assessment','prior','next','wipe'])$(id).hidden=false;
+      $('wipe').onclick=()=>{
+        const on=pair.classList.toggle('overlay');
+        $('wipe').textContent=on?'恢复并排':'拖动对比';
+        $('wipe').setAttribute('aria-pressed',String(on));
+        if(on)$('split').focus({preventScroll:true});
+      };
+      $('split').oninput=()=>pair.style.setProperty('--divide',$('split').value+'%');
+      for(const [id,d] of [['prior',-.04],['next',.04]]){
+        $(id).onclick=()=>seek(Math.max(+$('time').min,Math.min(+$('time').max,delta()+d)));
+      }
+    }
     pairs.forEach(([name],i)=>{
       const btn=document.createElement('button'),n=document.createElement('b');
       n.textContent=String(i+1).padStart(2,'0');btn.append(n,name);

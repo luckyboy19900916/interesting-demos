@@ -374,6 +374,7 @@ body:has(.modal[open]) { overflow: hidden; }
   border-radius: 10px;
   background: #eaf0e9;
 }
+#lb-assessment { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 #lb-scope, #lb-method, #lb-metrics, #lb-checks {
   color: var(--muted);
   font-size: .84rem;

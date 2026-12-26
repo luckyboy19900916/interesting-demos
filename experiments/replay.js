@@ -1,5 +1,6 @@
 // Each replay sends the same input as a user. No booking store or direct writes to scene state.
 function replay(kind, view, frame) {
+  if(view.replay)return view.replay(frame);
   const tap=(x,y)=>{view.down({x,y,id:1});view.up({x,y,id:1});};
   if(kind==='trip'){
     if(frame===79)tap(161,694);
@@ -55,7 +56,6 @@ function replay(kind, view, frame) {
     }
     return false;
   }
-  if(kind==='pulse')return view.replay(frame);
   if(kind==='day'){
     const small=view.w<660,bar=small?501:545;
     const slot=m=>(small?69:170)+(small?332:1056)*(m-420)/780;

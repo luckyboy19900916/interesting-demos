@@ -91,7 +91,7 @@ const practice = [
   '| 方向 | 原型与评估 | 原片对照 | 实现与技能 | 已验证 | 改进方向 |', '| --- | --- | --- | --- | --- | --- |',
   ...trials.map(([slug, r]) => {
     const [track, name] = topics[posts[r.id][2]];
-    return `| ${tracks[track]} · ${name} | [${r.heading}](../experiments/README.md#${slug}) | [X](${r.post}) · [${r.moment} 秒接手](../experiments/${r.compare}) | [${r.method}](../experiments/${r.source}) · ${skillLinks(r)} | ${r.checkResult} | ${r.next} |`;
+    return `| ${tracks[track]} · ${name} | [${r.heading}](../experiments/README.md#${slug}) | [X](${r.post}) · [${r.moment} 秒接手](../experiments/${r.compare}) | [${r.method}](../experiments/${r.source}) · ${skillLinks(r)} | ${r.assessment ? r.assessment + '。' : ''}${r.checkResult} | ${r.next} |`;
   }), '',
   '## 实践样板', '',
   '| 方向 | 样板 | 可以学什么 | 实测结果 | 关联技能 |', '| --- | --- | --- | --- | --- |',

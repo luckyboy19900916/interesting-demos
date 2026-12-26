@@ -8,7 +8,9 @@
 
 ## 从参考到实操
 
-这七项[链接可行性试验](experiments/README.md)可以在本地展厅按方向筛选。选择「直接操作」从头试，或从时间点接手。原型单独评估，未计入上架作品和 X 站外达标数。
+[11 项链接可行性试验](experiments/README.md)覆盖 6 个 App 和 5 个游戏原型。展厅支持按开发方向筛选，从头试或从 79 个动作中选一个接手。原型单列，未计入 54 件作品和 X 站外达标数。
+
+[新四项的原片对照与独立评估](experiments/README.md#visual-review)按画面、运动和交互分别记录初版与改后差距。建议先试引灯深林。只解开左结就点坡顶，再解开右结点同一处，看网面和人物能走到哪里。
 
 | 开发方向 | 从哪个动作接手 | 这次解决了什么 |
 | --- | --- | --- |
@@ -16,6 +18,10 @@
 | App · 交互动效 | [晚风到岸](experiments/README.md#ticket) · [7.6 秒旋转](experiments/index.html?mark=7.6#ticket) | 收起时价签始终可读，抬起一指可以继续拖动，松手保留旋转 |
 | App · 页面与导航 | [沿途叫车](experiments/README.md#trip) · [31.6 秒接驾](experiments/index.html?mark=31.6#trip) | 车尾随弯道转向，靠边时减速，到达和等候共享倒计时 |
 | App · 创意交互 | [星印工坊](experiments/README.md#vector) · [37 秒减去前景](experiments/index.html?mark=37#vector) | 两层联合后减去星形。下载并复开 SVG、PNG 检查透明孔 |
+| App · 系统与设备能力 | [庭院灯语](experiments/README.md#hearth) · [24.5 秒选房](experiments/index.html?mark=24.5#hearth) | 拖动剖开的住宅，核对绿色选区、房签和设备面板，再试全关与撤销 |
+| App · AI 与角色陪伴 | [芽芽远足](experiments/README.md#sprig) · [62.1 秒腾空](experiments/index.html?mark=62.1#sprig) | 换装跨场景保留，改变跳跃时机能影响收星。角色由本地状态驱动 |
+| 游戏 · 核心玩法 | [引灯深林](experiments/README.md#glade) · [2.4 秒解网](experiments/index.html?mark=2.4#glade) | 先解任一端，另一端仍挂住丝网。双结解开才放行，撤回可重试 |
+| 游戏 · 核心玩法 | [熄灯入弯](experiments/README.md#grid) · [38.3 秒座舱](experiments/index.html?mark=38.3#grid) | 在同一群车中切换三个镜头，比较刹车、抢跑和不刹车的后果 |
 | 游戏 · 核心玩法 | [琉璃潮汐](experiments/README.md#game) · [30.5 秒连锁](experiments/index.html?mark=30.5#game) | 分裂和加宽提示移到场外，亮圈标出接近挡板的落球 |
 | 游戏 · 关卡与成长 | [折光灯港](experiments/README.md#beacon) · [21.13 秒升降台](experiments/index.html?mark=21.13#beacon) | 点亮金旗塔，升起平台。撤销时光路和机关同时回退，八关都可存档重玩 |
 | 游戏 · 光影与特效 | [余波街区](experiments/README.md#pulse) · [8.55 秒绿雾](experiments/index.html?mark=8.55#pulse) | 在爆炸后辨认存活目标，用敌机的血量、速度和位移验证四种效果 |

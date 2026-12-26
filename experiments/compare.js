@@ -7,7 +7,7 @@ const video=document.querySelector('video');
 const canvas=el('canvas');
 let current, preview, removeCanvas, objectURL;
 const scenes={day:daylight,ticket:(_,reduce)=>ticket(reduce),game:(_,reduce)=>shards(reduce),
-  trip,vector,beacon,pulse};
+  trip,vector,beacon,pulse,hearth,sprig,glade,grid};
 const handoff={
   day:'已定位到示例日程，预约仅本次有效。点「复位」可返回个人日程。',
   ticket:'按住船票可从当前姿态接手拖动，或按空格继续。',
@@ -15,8 +15,27 @@ const handoff={
   trip:'接手模拟行程，点画面或按空格继续。这里的订单不会写入个人行程。',
   vector:'可以从当前步骤继续编辑、撤销和导出。画板背景仅供预览。',
   beacon:'点镜面数字继续解谜。这里的关卡进度不会覆盖个人存档。',
-  pulse:'点地面走位，或按空格继续。数字 1–4 可引爆已就绪的装置。'
+  pulse:'点地面走位，或按空格继续。数字 1–4 可引爆已就绪的装置。',
+  hearth:'继续拖动、点标签或操作当前面板。0 返回院外，Z 撤销设备操作。',
+  sprig:'点地面移动，或继续装扮。开车时按住加速，观察收星和回家后的累计。',
+  glade:'点网边的亮结继续，或从灯下拖出光束。点桥面可改变行走方向，Z 回退。',
+  grid:'空格继续计时，已熄灯可直接点发车。比赛中横拖走线，按住 S 刹车。'
 };
+for(const category of ['App 开发','游戏开发']){
+  const group=document.createElement('div'),title=document.createElement('span'),menu=document.createElement('optgroup');
+  title.textContent=menu.label=category;
+  group.append(title);
+  for(const [key,item] of Object.entries(prototypes)){
+    if(!item.category.startsWith(category))continue;
+    const link=document.createElement('a');
+    link.href='#'+key;link.textContent=item.heading;
+    group.append(link);
+    menu.append(new Option(item.heading+' · '+item.category.split('/')[1].trim(),key));
+  }
+  document.querySelector('nav').append(group);
+  el('switcher').append(menu);
+}
+el('switcher').onchange=e=>{location.hash=e.target.value;};
 function run(auto=false, moment=-1) {
   removeCanvas?.();
   preview=auto;
@@ -27,8 +46,10 @@ function run(auto=false, moment=-1) {
   const sample=moment>=0;
   if(localReviews[current]){
     const mark=sample&&prototypes[current].marks[moment][0];
-    const pair=mark===Number(options.get('mark'))&&Number(options.get('pair'));
-    el('local-review').querySelector('a').href=localReviews[current]+(sample?'#mark='+(pair||mark):'');
+    const originalMark=mark===Number(options.get('mark'));
+    const pair=originalMark&&Number(options.get('pair'));
+    const first=originalMark&&options.get('first')==='1'?'&first=1':'';
+    el('local-review').querySelector('a').href=localReviews[current]+(sample?'#mark='+(pair||mark)+first:'');
   }
   if(!sample){
     for(const btn of el('marks').children)btn.setAttribute('aria-pressed','false');
@@ -39,6 +60,7 @@ function run(auto=false, moment=-1) {
     try {store=window.localStorage;} catch { /* private browsing, keep in memory */ }
   }
   const view=scenes[current](store,reduce&&!(sample&&current==='ticket'));
+  el('layout').classList.toggle('adaptive',!!view.replay);
   if(sample) {
     view.resize?.(sceneWidth(canvas.parentElement));
     jumpToMoment(current,view,moment);
@@ -50,7 +72,7 @@ function run(auto=false, moment=-1) {
       view.down=p=>{frozen=false;down(p);};
       view.blur=()=>{if(!frozen)blur();};
       view.key=(k,repeat,e)=>{
-        if(frozen && k===' '&&current!=='beacon'){frozen=false;return true;}
+        if(frozen && k===' '&&!['beacon','sprig','glade'].includes(current)&&(current!=='grid'||view.state.mode!=='go')){frozen=false;return true;}
         const handled=key(k,repeat,e);
         if(handled)frozen=false;
         return handled;
@@ -82,6 +104,9 @@ function display() {
   current=Object.hasOwn(prototypes,key)?key:'day';
   const item=prototypes[current];
   for (const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',String(a.hash==='#'+current));
+  el('switcher').value=current;
+  el('evaluation').hidden=!item.assessment;
+  el('evaluation').textContent=item.assessment||'';
   el('layout').classList.toggle('portrait',!!item.portrait);
   el('name').textContent=item.heading;
   canvas.setAttribute('aria-label',item.heading+'交互原型');
@@ -109,7 +134,10 @@ function display() {
     };
     btn.onclick=()=>{
       select();run(false,i);
-      if(window.innerWidth>965)canvas.focus({preventScroll:true});
+      if(window.innerWidth>965){
+        canvas.focus({preventScroll:true});
+        if(canvas.getBoundingClientRect().bottom>window.innerHeight)canvas.scrollIntoView({block:'nearest'});
+      }
     };
     el('marks').append(btn);
   }

@@ -36,7 +36,10 @@ function ramp(c, y, h, stops) {
   return g;
 }
 function sceneWidth(wrap){
-  if(!document.body.matches('.solo,.dedicated'))return wrap.clientWidth;
+  if(!document.body.matches('.solo,.dedicated')){
+    // A height-limited canvas on a desktop still uses landscape controls.
+    return window.innerWidth>965&&wrap.closest('.adaptive')?Math.max(660,wrap.clientWidth):wrap.clientWidth;
+  }
   // A wide canvas still fits a short phone in landscape.
   return window.innerWidth>window.innerHeight&&window.innerHeight<500?Math.max(660,window.innerWidth):window.innerWidth;
 }

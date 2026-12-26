@@ -645,10 +645,10 @@ function renderGrid() {
   lab.innerHTML = matches.map(r => `
     <article class="trial">
       <a class="trial-preview" href="./experiments/${r.compare}" target="_blank" rel="noopener" aria-label="${r.heading} 从 ${r.moment} 秒对应的动作接手">
-        <img src="./experiments/${r.preview}" alt="" width="960" height="540">
+        <img src="./experiments/${r.preview}" alt="" width="${r.previewSize?.[0] || 960}" height="${r.previewSize?.[1] || 540}">
       </a>
       <div>
-        <small>本仓试验　/　${topics[r.areas[0]][1]}</small>
+        <small>本仓试验　/　${topics[r.areas[0]][1]}${r.score ? `　·　同屏 ${r.score}/100` : ''}</small>
         <h2>${r.heading}</h2>
         <p>${r.use}</p>
         <div class="trial-actions">
@@ -720,6 +720,8 @@ function openLightbox(slug) {
   img.alt = title + ' · ' + (trial ? '原型实景' : '作品原有预览');
   for (const field of ['use', 'action', 'result', 'next']) el(field).textContent = r[field];
   el('method').textContent = reviewDate + ' · ' + r.method;
+  el('assessment').hidden = !r.assessment;
+  el('assessment').textContent = r.assessment || '';
   el('scope').textContent = r.scope || '仅覆盖上述操作。上架状态、真机验收和 X 站外验证单独记录。';
   el('evidence').textContent = '';
   if (r.taps) {

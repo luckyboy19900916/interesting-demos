@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const lib=vm.createContext({Math,Number,Array,Map,Set,Object,JSON,Date});
-for (const name of ['surface','ink','daylight','ticket','shards','trip','vector','beacon','pulse','cases','replay']) {
+for (const name of ['surface','ink','daylight','ticket','shards','trip','vector','beacon','pulse','hearth','sprig','glade','grid','cases','replay']) {
   vm.runInContext(readFileSync(new URL(name+'.js',import.meta.url),'utf8'),lib,{filename:name+'.js'});
 }
 const {daylight,ticket,shards,trip,vector,beacon,pulse,replay,jumpToMoment}=lib;
@@ -458,7 +458,7 @@ test('街区 · 四类命中后分别有中毒、冻结、击退、余燃，移�
   }
 });
 
-test('新增 28 处原片时间均可通过同一套输入在宽窄屏抵达并接手',()=>{
+test('叫车、矢量、折光与街区的 28 处原片时间均可通过同一套输入在宽窄屏抵达并接手',()=>{
   const cases=vm.runInContext('prototypes',lib);
   const checks={
     trip:['选择出发','1 个结果','出租车','匹配司机','250 米','130 米','司机已到达','1:48'],
@@ -485,5 +485,449 @@ test('新增 28 处原片时间均可通过同一套输入在宽窄屏抵达并�
       assert(step<3600);
       assert(auto.describe().includes(({trip:'行程已完成',vector:'导出 SVG',beacon:'过关 3 星',pulse:'街区安全'})[kind]));
     }
+  }
+});
+
+test('住宅在宽窄屏都可转动剖面、选房、调灯调速、跨楼切换和撤销全屋关闭',()=>{
+  for(const width of [1000,390]){
+    const v=lib.hearth(),s=v.state;
+    v.resize(width);
+    const click=id=>{
+      const b=v.controls().find(b=>b.id===id);
+      assert.ok(b,id);
+      tap(v,b.x+b.w/2,b.y+b.h/2);
+    };
+    const room=id=>{
+      const b=v.tags().find(t=>t.room.id===id);
+      tap(v,b.x,b.y);assert.equal(s.selected,id);
+    };
+    const start=s.yaw;
+    v.down({id:4,x:120,y:280});v.move({id:4,x:226,y:235});v.up({id:4});
+    assert.ok(s.yaw<start);
+    click('level1');run(v,60);room(0);run(v,65);
+    const [living,kitchen]=s.rooms;
+    click('light0');click('dim2');click('speed3');run(v,12);
+    assert.ok(living.glow[0]>0&&living.glow[0]<1);
+    assert.ok(living.rpm>0&&living.rpm<84);
+    assert.equal(kitchen.lights[0],false);
+    const angle=living.angle;
+    room(2);run(v,78);
+    assert.notEqual(living.angle,angle);assert.equal(living.rpm,84);
+    click('level2');run(v,60);room(6);run(v,60);
+    click('scene1');run(v,35);assert.equal(s.rooms[6].speed,1);
+    click('scene3');run(v,110);
+    assert.ok(s.rooms.every(r=>!r.lights.some(Boolean)&&!r.rpm));
+    click('undo2');run(v,60);
+    assert.equal(living.speed,3);assert.ok(living.lights[0]);
+    assert.equal(s.rooms[6].speed,1);assert.equal(kitchen.lights[2],true);
+    click('level1');run(v,60);room(0);run(v,60);click('fan');run(v,15);
+    assert.ok(living.rpm>0&&living.rpm<84);
+    run(v,80);assert.equal(living.rpm,0);
+  }
+});
+
+test('住宅演示可接管，双指缩放后抬一指仍能转动，取消不会误切设备',()=>{
+  for(const width of [1000,390]){
+    const v=lib.hearth(),s=v.state;v.resize(width);
+    for(let f=0;f<=1470;f++){v.replay(f);v.tick(1/60);}
+    v.up({id:1});v.up({id:2});
+    assert.equal(s.level,1);assert.equal(s.selected,0);assert.equal(s.focus,1);
+    const b=v.controls().find(b=>b.id==='light0'),p={id:1,x:b.x+12,y:b.y+15};
+    v.down(p);v.up(p,true);assert.equal(s.rooms[0].lights[0],false);
+    v.down({id:1,x:118,y:240});v.down({id:2,x:238,y:240});
+    v.move({id:2,x:295,y:240});assert.ok(s.zoom>1.3);v.up({id:1});
+    const yaw=s.yaw;
+    v.move({id:2,x:267,y:240});v.blur();
+    assert.notEqual(s.yaw,yaw);assert.equal(s.selected,0);
+    v.key('l');v.key('f');run(v,45);
+    assert.ok(s.rooms[0].lights[0]);assert.ok(s.rooms[0].rpm>0);
+    v.key('Escape');run(v,55);assert.equal(s.selected,-1);
+    v.key('0');run(v,50);assert.equal(s.level,0);
+  }
+});
+
+test('住宅减少动态时直接到达剖面和灯光状态，扇叶保持静止',()=>{
+  const v=lib.hearth(undefined,true),s=v.state;
+  v.key('1');v.key('r');v.key('f');v.key('l');
+  const r=s.rooms[0],angle=r.angle;
+  assert.equal(s.focus,1);assert.equal(r.glow[0],1);assert.ok(r.speed);
+  run(v,60);assert.equal(r.angle,angle);
+  v.key('z');assert.equal(r.glow[0],0);
+});
+
+test('住宅窄屏工具条随镜头和底栏升降，按住移动中的按钮时保持原触控目标',()=>{
+  const v=lib.hearth(),s=v.state;
+  v.resize(390);v.key('1');run(v,60);
+  const control=id=>v.controls().find(b=>b.id===id);
+  const pos=id=>{
+    const b=control(id);
+    return {id:5,x:b.x+b.w/2,y:b.y+b.h/2};
+  };
+  const top=control('home').y;
+  const tag=v.tags().find(t=>t.room.id===0);
+  tap(v,tag.x,tag.y);
+  assert.equal(control('home').y,top);
+  assert.ok(control('panel').y>=v.h);
+  run(v,28);
+  const {focus}=s,home=control('home'),panel=control('panel');
+  assert.ok(focus>.4&&focus<.8);
+  assert.ok(Math.abs((top-home.y)/(top-398)-focus)<1e-6);
+  assert.ok(Math.abs((v.h-panel.y)/(v.h-456)-focus)<1e-6);
+  assert.ok(home.y+home.h<panel.y);
+  const p=pos('light0');
+  assert.ok(p.y<v.h);
+  v.down(p);run(v,6);
+  assert.ok(control('light0').y+control('light0').h<p.y);
+  v.up(p);
+  assert.ok(s.rooms[0].lights[0]);
+  assert.equal(s.rooms[0].speed,0);
+  const plus=pos('plus');
+  v.down(plus);run(v,5);v.up(plus,true);run(v,30);
+  assert.equal(s.zoom,1);
+  v.key('Escape');run(v,14);
+  assert.ok(control('home').y>398&&control('home').y<top);
+  assert.ok(control('home').y+home.h<control('panel').y);
+  assert.ok(!control('light0'));
+  run(v,20);
+  assert.equal(control('home').y,top);
+  assert.ok(!control('panel'));
+});
+
+test('芽芽远足 · 取消抓取与换装，喂食、接球和小睡分别改变当前伙伴',()=>{
+  for(const width of [1280,390]){
+    const v=lib.sprig(),s=v.state,p=s.pets[0];v.resize(width);
+    const x=s.home.x,y=s.home.y;
+    v.down({id:3,x,y:y-110});v.move({id:3,x:x+95,y:y-225});
+    assert.ok(s.home.z>100);v.up({id:3},true);
+    assert.deepEqual([s.home.x,s.home.y,s.home.z],[x,y,0]);
+    tap(v,width===390?82:485,v.h-53);run(v,32);assert.equal(p.food,92);
+    tap(v,v.w/2,v.h-53);run(v,120);assert.equal(p.joy,80);assert.equal(p.energy,74);
+    v.key('n');run(v,170);assert.equal(p.energy,100);
+    v.key('b');v.key('ArrowRight');v.key('3');v.key('Escape');
+    assert.equal(s.active,0);assert.equal(s.pets[1].hat,1);
+    v.key('b');v.key('ArrowRight');v.key('4');assert.match(s.note,/星星/);
+    v.key('3');v.key('Enter');v.key('Enter');v.key('1');v.key('Escape');
+    assert.equal(s.active,1);assert.equal(s.pets[1].hat,2);assert.equal(s.pets[1].food,74);
+  }
+});
+
+test('芽芽远足 · 草地受碰与拾心、两次返家及夜路腾空，全程使用真实触点',()=>{
+  for(const width of [1280,390]){
+    const v=lib.sprig(null,width===390),s=v.state;v.resize(width);
+    for(let i=0;i<=2360;i++){
+      const done=v.replay(i);v.tick(1/60);
+      if(i===470)assert.equal(s.draft.active,1);
+      if(i===690)assert.equal(s.menu,'out');
+      if(i===790)assert.equal(s.pets[0].energy,81);
+      if(i===810){assert.equal(s.pets[0].energy,73);assert.ok(s.field.shield>0);}
+      if(i===839)assert.deepEqual([s.field.rivals[0].hp,s.field.rivals[1].hp,s.stars],[6,12,1]);
+      if(i===882){assert.equal(s.field.rivals[0].hp,0);assert.equal(s.stars,1);}
+      if(i===906){assert.ok(s.field.rivals[0].banked);assert.equal(s.stars,4);}
+      if(i===945)assert.ok(s.field.friend);
+      if(i===968)assert.equal(s.field.rivals[1].hp,6);
+      if(i===994)assert.ok(s.field.rivals[1].hp===0&&s.field.rivals[1].pal);
+      if(i===1060)assert.ok(s.field.rewards.some(a=>a.pal&&a.count===1));
+      if(i===1169)assert.deepEqual([s.scene,s.stars,s.lastTrip],['home',9,9]);
+      if(i===1606){
+        assert.ok(s.car.wheels.every(a=>!a.touch));assert.equal(s.car.stars.size,13);
+        assert.equal(s.car.cans.size,1);
+      }
+      if(i===2100)assert.equal(s.car.end,'arrived');
+      if(i===2360)assert.ok(done);
+    }
+    assert.deepEqual([s.scene,s.stars,s.lastTrip,s.earned,s.pets[0].hat],['home',46,37,0,1]);
+    v.key('b');v.key('4');v.key('Enter');assert.equal(s.pets[0].hat,3);
+  }
+});
+
+test('芽芽远足 · 松开演示油门、刹停倒车、耗尽燃油和重试不重复收星',()=>{
+  const v=lib.sprig(),s=v.state;v.key('Enter');v.key('2');
+  v.down({id:1,x:1175,y:667});run(v,45);v.up({id:1});
+  const speed=s.car.v;run(v,8);assert.ok(s.car.v<speed);
+  v.key('ArrowRight');let right=true;
+  for(let i=0;i<2200&&!s.car.end;i++){
+    if(right&&s.car.x>750){right=false;v.release('ArrowRight');v.key('ArrowLeft');}
+    if(!right&&s.car.x<350){right=true;v.release('ArrowLeft');v.key('ArrowRight');}
+    v.tick(1/60);
+  }
+  assert.equal(s.car.end,'empty');assert.equal(s.stars,4);
+  v.key('r');v.key('ArrowRight');run(v,110);v.blur();
+  assert.equal(s.stars,4);assert.ok(s.car.fuel>80);
+  v.key('Escape');assert.equal(s.lastTrip,4);
+});
+
+test('芽芽远足 · 半条体力时接手再摇铃，刺栗退场时直接回家只记一次奖励',()=>{
+  for(const takeOver of [false,true]){
+    const v=lib.sprig(),s=v.state;
+    for(let i=0;i<=839;i++){v.replay(i);v.tick(1/60);}
+    v.up({id:1});v.up({id:2});
+    if(takeOver)tap(v,485,667);
+    run(v,39);
+    assert.equal(s.field.rivals[0].hp,takeOver?0:6);
+    assert.equal(s.stars,1);
+    tap(v,1200,47);run(v,90);
+    assert.equal(s.scene,'home');assert.equal(s.stars,takeOver?4:1);assert.equal(s.lastTrip,s.stars);
+    v.key('Escape');assert.equal(s.stars,s.lastTrip);
+  }
+});
+
+test('芽芽远足 · 手动按里程跳跃，后轮先接地，前悬挂压缩和回弹，减动保留轨迹',()=>{
+  for(const reduced of [false,true]){
+    const v=lib.sprig(null,reduced),s=v.state;
+    v.resize(reduced?390:1280);v.key('Enter');v.key('2');v.key('ArrowRight');
+    const c=s.car,[rear,front]=c.wheels;
+    const range=[38,104,202];let solo=0,high=0,compressed=0,rebound=0;
+    for(let i=0;i<850&&!c.end;i++){
+      if(range.length&&c.x/20>=range[0]){range.shift();v.key(' ');v.release(' ');}
+      v.tick(1/60);
+      assert.ok(Math.abs(Math.hypot(front.x-rear.x,front.y-rear.y)-132)<.01);
+      if(c.x<4100||c.x>4750)continue;
+      if(!c.grounded)high=Math.max(high,-c.a);
+      if(rear.touch&&!front.touch)solo++;
+      compressed=Math.max(compressed,front.dip);
+      rebound=Math.min(rebound,front.dip);
+    }
+    assert.ok(high>.53&&solo>=5);
+    assert.ok(reduced?compressed===0&&rebound===0:compressed>7&&rebound<-1);
+    assert.equal(c.end,'arrived');assert.equal(c.stars.size,37);
+  }
+});
+
+test('引灯深林 · 只松一枚仍被拦住，点错、取消、撤回与反向解网',()=>{
+  for(const small of [false,true]){
+    const v=lib.glade(),s=v.state;v.resize(small?390:1280);
+    const from=small?[146,503]:[345,647],left=small?[184,225]:[402,232],right=small?[333,269]:[625,298];
+    const drag=([x,y],cancelled)=>{
+      v.down({x:from[0],y:from[1],id:1});v.move({x,y,id:1});v.up({x,y,id:1},cancelled);
+    };
+    drag(left,true);run(v,40);
+    assert.equal(s.aim,null);assert.equal(s.knots,3);
+    drag(small?[243,284]:[491,320]);run(v,16);
+    assert.equal(s.wisps,1);assert.equal(s.knots,3);
+    run(v,19);assert.equal(s.wisps,2);
+    assert.equal(s.misses,1);assert.equal(s.knots,3);assert.ok(s.impact>0);
+    tap(v,...right);run(v,10);assert.equal(s.knots,3);assert.equal(s.wisps,2);
+    run(v,8);assert.equal(s.inFlight,1);assert.equal(s.wisps,1);assert.equal(s.knots,3);
+    run(v,50);assert.equal(s.knots,1);assert.equal(s.slack[1],1);
+    tap(v,...right);run(v,40);assert.equal(s.knots,1);
+    tap(v,...(small?[367,147]:[676,116]));run(v,102);
+    assert.equal(s.open,false);assert.equal(s.y,424);assert.ok(s.impact>0);
+    tap(v,...(small?[399,35]:[862,42]));assert.equal(s.y,674);
+    drag(left);run(v,41);assert.equal(s.knots,0);assert.ok(s.collapse>0&&!s.open);
+    run(v,33);assert.equal(s.open,true);
+    v.key('z');assert.equal(s.knots,1);assert.equal(s.open,false);assert.equal(s.collapse,0);
+    v.key('1');run(v,75);assert.equal(s.open,true);
+    tap(v,...(small?[367,147]:[676,116]));run(v,240);
+    assert.equal(s.zone,'树梢灯台');assert.equal(s.mode,'won');assert.equal(s.light,1);
+    tap(v,v.w/2,v.h-62);assert.equal(s.mode,'play');assert.equal(s.y,674);assert.equal(s.knots,3);
+  }
+});
+
+test('引灯深林 · 接手坡道，移动可中止，回放与减少动态均可点灯',()=>{
+  for(const width of [390,1280])for(const reduced of [false,true]){
+    const v=lib.glade(null,reduced),s=v.state;v.resize(width);
+    for(let f=0;f<=654;f++){
+      assert.equal(v.replay(f),f===654);v.tick(1/60);
+      if(f===173)assert.equal(s.knots,2);
+      if(f===300)assert.ok(s.open&&s.y===674);
+      if(f===445)assert.ok(s.y<424&&s.zone==='引灯深林');
+      if(f===523)assert.ok(s.zone==='树梢灯台'&&!s.light);
+    }
+    assert.equal(s.mode,'won');
+    v.key('z');assert.equal(s.y,186);assert.equal(s.light,0);
+    v.key('ArrowDown');run(v,30);v.release('ArrowDown');
+    const stopped=s.y;run(v,15);assert.ok(stopped>186&&s.y===stopped);
+    v.key('ArrowDown');run(v,20);v.blur();run(v,60);assert.equal(s.zone,'引灯深林');assert.equal(s.y,s.target);
+    v.key('r');v.key('1');v.key('2');run(v,106);assert.ok(s.open);
+    v.key(' ');run(v,237);assert.equal(s.mode,'won');
+    if(reduced)assert.equal(v.tick(1/60),false);
+  }
+});
+
+test('引灯深林 · 登阶时支撑脚在原地，抬脚越阶并切换树灯提示',()=>{
+  for(const width of [390,1280]){
+    const v=lib.glade(),s=v.state;v.resize(width);
+    let support,y;
+    for(let f=0;f<=508;f++){
+      v.replay(f);v.tick(1/60);
+      if(f===111){assert.equal(s.solved,0);assert.equal(s.inFlight,0);}
+      if(f===143)assert.equal(s.solved,1);
+      if(f===312)assert.equal(s.solved,2);
+      if(f===492){support=s.feet[0];y=s.y;}
+      if(f>=492&&f<=498){
+        const foot=s.feet[0];assert.ok(foot.planted);
+        assert.ok(Math.hypot(foot.x-support.x,foot.y-support.y)<.01);
+      }
+      if(f===496){
+        assert.ok(s.feet[1].lift>10);assert.match(v.describe(),/树梢灯台，点亮上方的树灯/);
+      }
+      if(f===498)assert.ok(y-s.y>15);
+    }
+    assert.ok(s.feet[1].planted&&s.feet[1].y<support.y);
+  }
+});
+
+test('熄灯入弯 · 红灯抢跑、重试、错过起跑与失焦暂停',()=>{
+  for(const width of [390,1280]){
+    const v=lib.grid(undefined,true),s=v.state;
+    v.resize(width);
+    const start=()=>tap(v,v.w/2,v.h-80);
+    start();run(v,128);
+    assert.equal(s.mode,'lights');assert.equal(s.lights,5);
+    v.blur();const frozen=v.describe();run(v,128);
+    assert.equal(v.describe(),frozen);assert.equal(s.paused,true);
+    v.key('p');start();assert.equal(s.mode,'false');assert.equal(s.player.d,0);
+    start();assert.equal(s.mode,'lights');assert.equal(s.lights,1);
+    run(v,225);assert.equal(s.mode,'go');assert.equal(s.lights,0);
+    run(v,160);assert.equal(s.mode,'dnf');assert.equal(s.reason,'错过起跑');
+    v.key('r');assert.equal(s.mode,'ready');assert.equal(s.rank,14);
+  }
+});
+
+test('熄灯入弯 · 宽窄屏在同一车阵换镜、入弯制动并按位置结算',()=>{
+  for(const width of [390,1280]){
+    const v=lib.grid(),s=v.state;v.resize(width);
+    let ended=false,highestRank=20;
+    for(let i=0;i<=1300&&!ended;i++){
+      ended=v.replay(i);v.tick(1/60);
+      if(i===204)assert.equal(s.mode,'go');
+      if(i===530){assert.equal(s.mode,'race');assert.ok(s.rank<14);assert.ok(s.speed>210);}
+      if(i===590)assert.equal(s.camera,1);
+      if(i===671)assert.equal(s.braking,true);
+      if(i===746){assert.ok(s.player.d>370&&s.player.d<400);assert.ok(s.speed>100&&s.speed<135);}
+      if(i===800)assert.equal(s.camera,2);
+      if(i===986)assert.equal(s.camera,0);
+      assert.equal(s.rank,1+s.cars.filter(a=>a.d>s.player.d).length);
+      highestRank=Math.min(highestRank,s.rank);
+    }
+    assert.equal(ended,true);assert.equal(s.mode,'finished');
+    assert.equal(s.cars.length,20);assert.ok(s.top>266);assert.ok(s.reaction<220);
+    assert.ok(s.rank<10);assert.ok(s.rank>highestRank);assert.equal(s.hits,0);
+    const result=v.describe();run(v,180);assert.equal(v.describe(),result);
+    v.key('Enter');assert.equal(s.mode,'lights');assert.equal(s.rank,14);assert.equal(s.top,0);
+  }
+});
+
+test('熄灯入弯 · 同一高速点接手，松刹不减速会冲出赛道',()=>{
+  const v=lib.grid(),s=v.state;
+  for(let i=0;i<=590;i++){v.replay(i);v.tick(1/60);}
+  v.up({id:1});v.up({id:2});
+  const d=s.player.d;
+  v.key('c');assert.equal(s.camera,2);assert.equal(s.player.d,d);
+  v.key('1');assert.equal(s.camera,0);assert.equal(s.player.d,d);
+  v.down({id:2,x:1175,y:648});run(v,2);assert.equal(s.braking,true);
+  v.up({id:2},true);run(v,1);assert.equal(s.braking,false);
+  v.blur();const position=s.player.d;run(v,90);assert.equal(s.player.d,position);
+  v.key('p');run(v,260);assert.equal(s.mode,'dnf');assert.equal(s.reason,'冲出赛道');
+});
+
+test('熄灯入弯 · 弯中留出车距，冲线后环拍保留整列车的位置与名次',()=>{
+  const v=lib.grid(),s=v.state;
+  let lastPass=-100,passes=0,smokeBrake=false,smokeExit=false;
+  for(let i=0;i<1150&&s.mode!=='finished';i++){
+    const old=s.rank;
+    v.replay(i);v.tick(1/60);
+    if(s.player.d>=370&&s.player.d<477&&s.rank<old){
+      assert.equal(old-s.rank,1);assert.ok(i-lastPass>=15);lastPass=i;passes++;
+    }
+    if(s.smoke.some(f=>f.player&&f.lock))smokeBrake=true;
+    if(s.smoke.some(f=>f.player&&!f.lock))smokeExit=true;
+    if(i<670)continue;
+    for(const a of s.cars)for(const b of s.cars){
+      if(a.id<b.id&&Math.abs(a.d-b.d)<4.88)assert.ok(Math.abs(a.x-b.x)>2.25);
+    }
+  }
+  assert.equal(s.mode,'finished');assert.ok(passes>=3);
+  assert.ok(smokeBrake&&smokeExit);
+  const order=()=>JSON.stringify([s.rank,s.time,s.cars.map(a=>[a.id,a.x,a.d,a.v])]);
+  const finish=order();assert.ok(v.tick(1/60));run(v,96);assert.equal(order(),finish);
+});
+
+test('熄灯入弯 · 同一车阵下制动距离改变冲线名次，超速侧撞会退赛',()=>{
+  function drive(mark){
+    const v=lib.grid(undefined,true),s=v.state;
+    for(let i=0;i<=590;i++){v.replay(i);v.tick(1/60);}
+    v.up({id:1});v.up({id:2});v.key('1');
+    let pressed=false;
+    for(let i=0;i<700&&s.mode==='race';i++){
+      if(!pressed&&s.player.d>=mark){v.key('s');pressed=true;}
+      if(pressed&&s.speed<=128)v.release('s');
+      v.tick(1/60);assert.equal(s.smoke.length,0);
+    }
+    return s;
+  }
+  const early=drive(265),timely=drive(295),late=drive(320);
+  assert.equal(early.mode,'finished');assert.equal(timely.mode,'finished');
+  assert.ok(early.rank>timely.rank);assert.ok(early.time>timely.time);
+  assert.equal(timely.hits,0);assert.equal(late.mode,'dnf');assert.equal(late.reason,'侧撞退赛');
+});
+
+test('熄灯入弯 · 八个标记在宽窄屏都能用同一套起跑与左右操控接手',()=>{
+  const marks=vm.runInContext('prototypes.grid.marks',lib);
+  const modes=['lights','go','race','race','race','race','race','finished'];
+  assert.equal(marks.length,modes.length);
+  for(const width of [390,1280]){
+    const small=width<660;
+    for(const [i,[time]] of marks.entries()){
+      const v=lib.grid(undefined,small),s=v.state;
+      v.resize(width);lib.jumpToMoment('grid',v,i);
+      assert.equal(s.mode,modes[i],time+' '+v.describe());
+      if(i===0)assert.equal(s.lights,5);
+      if(i===3)assert.equal(s.camera,1);
+      if(i===5)assert.equal(s.camera,2);
+      if(s.mode==='finished')tap(v,small?215:965,small?706:450);
+      for(let j=0;j<225&&s.mode==='lights';j++)v.tick(1/60);
+      if(s.mode==='go'){tap(v,v.w/2,v.h-65);run(v,30);}
+      assert.equal(s.mode,'race');assert.equal(s.braking,false);
+      const origin=s.player.x;
+      tap(v,small?55:73,v.h-(small?77:64));run(v,4);
+      const left=s.player.x;assert.ok(left<origin,time+' 左移');
+      tap(v,small?133:169,v.h-(small?77:64));run(v,4);
+      assert.ok(s.player.x>left,time+' 右移');
+      assert.equal(s.mode,'race');
+    }
+  }
+});
+
+test('熄灯入弯 · 切线擦碰后两车分离，松刹时仍可见失速',()=>{
+  const v=lib.grid(),s=v.state;
+  lib.jumpToMoment('grid',v,3);v.key('1');
+  for(let i=0;i<80&&s.player.d<295;i++)v.tick(1/60);
+  v.key('s');
+  for(let i=0;i<90&&s.player.d<350;i++)v.tick(1/60);
+  v.key('ArrowLeft');run(v,2);v.release('ArrowLeft');
+  let before;
+  for(let i=0;i<20&&!s.hits;i++){before=s.speed;v.tick(1/60);}
+  assert.equal(s.hits,1);assert.ok(before-s.speed>15);
+  const x=s.player.x,other=s.cars[7],adjacent=other.x,after=s.speed;
+  v.release('s');run(v,16);
+  assert.equal(s.mode,'race');assert.ok(s.speed<=after);
+  assert.ok(s.player.x>x+.3);assert.ok(other.x<adjacent-.08);
+});
+
+test('熄灯入弯 · 三种事故停表后展示碰撞位置，抢跑和错过起跑即时重来',()=>{
+  for(const [reaction,mark,reason] of [[.14,500,'冲出赛道'],[.2,500,'侧撞退赛'],[.45,350,'追尾退赛']]){
+    const v=lib.grid(),s=v.state;
+    tap(v,640,656);
+    for(let i=0;i<200&&s.mode==='lights';i++)v.tick(1/60);
+    v.tick(reaction);tap(v,640,656);
+    v.down({id:1,x:640,y:456});
+    for(let i=0;i<=68;i++){
+      const t=i/68;
+      v.move({id:1,x:640+164.3*t*t*(3-2*t),y:456});v.tick(1/60);
+    }
+    v.up({id:1});
+    for(let i=0;i<610&&s.mode==='race';i++){
+      if(s.player.d>=mark&&!s.braking)v.key('s');
+      v.tick(1/60);
+    }
+    assert.equal(s.reason,reason);
+    const frozen=JSON.stringify(s);
+    run(v,28);assert.equal(v.tick(1/60),true);
+    run(v,32);assert.equal(v.tick(1/60),false);
+    assert.equal(JSON.stringify(s),frozen);
+    tap(v,965,450);assert.equal(s.mode,'lights');
+    tap(v,640,656);assert.equal(s.mode,'false');assert.equal(v.tick(1/60),false);
+    tap(v,965,450);run(v,390);assert.equal(s.reason,'错过起跑');assert.equal(v.tick(1/60),false);
   }
 });

@@ -185,6 +185,8 @@
 
 **本仓实践**　[林间一瞥](PRACTICE.md#woodland-glimpse)（角色网格逻辑测试） · [小狐狸，看这里](practices/fox-face.md)（模拟点按 · 横屏边缘复测）
 
+[本仓试验 · 芽芽远足](../experiments/README.md#sprig)　选一只伙伴换装，去草地摇铃，再开车越过山坡。两次回家时核对奖励。 [62.1 秒对照](../experiments/index.html?mark=62.1#sprig) · [源码](../experiments/sprig.js)
+
 **展厅**　[小狐狸，看这里](../demos/fox-face/README.md)
 
 **已下架**　[林间一瞥](../demos/woodland-glimpse/README.md)
@@ -194,7 +196,7 @@
 | [Yap 智能体语音通知 · @neethanwu](https://x.com/neethanwu/status/2135856275837878414) | [站外入口待验证](https://neethanwu.com/yap) | 声音设计 · 技术实现 | `P1-week-companion-neethanwu-2135856275837878414-2135856084548194304.mp4` |
 | [Cat Utopia 视觉线索 · @nierzhu](https://x.com/nierzhu/status/2134540080031379789) | — | 美术资产 | — |
 | [Anderswelt 角色语速与表情 · Astra 6.3 搭建 · @BenitodiLorenzo](https://x.com/BenitodiLorenzo/status/2134761108313698448) | [站外操作实测](https://anderswelt-schamanenfeuer.equallyric132.chatgpt.site/) · 2026-12-21 调整语速口型、切换呼吸视线 | 动画制作 · AI 制作流程 · 声音设计 · 技术实现 | `P1-trial-companion-BenitodiLorenzo-2134761108313698448-2134760699515564032.mp4` |
-| [Rive 虚拟宠物与自驾冒险 · Opus 5.5 · @ani1port](https://x.com/ani1port/status/2133212770598588467) | — | 美术资产 · 动画制作 · AI 制作流程 | `P1-companion-ani1port-2133212770598588467-2133212200496242688.mp4` |
+| [Rive 虚拟宠物与自驾冒险 · Opus 5.5 · @ani1port](https://x.com/ani1port/status/2133212770598588467) | [本仓试验 · 芽芽远足](../experiments/README.md#sprig) | 美术资产 · 动画制作 · AI 制作流程 | `P1-companion-ani1port-2133212770598588467-2133212200496242688.mp4` |
 | [Nari 动漫 AI 笔友 · @Nari_NariYume](https://x.com/Nari_NariYume/status/2119816036216180953) | — | AI 制作流程 | — |
 | [单图到实时面捕角色 · @pengx17](https://x.com/pengx17/status/2127683513046769783) | [小狐狸，看这里](../demos/fox-face/README.md) | 动画制作 · AI 制作流程 | — |
 | [单张立绘实时交互 · @jiangjiangling](https://x.com/jiangjiangling/status/2114997818989683123) | — | 动画制作 · AI 制作流程 | — |
@@ -233,12 +235,14 @@
 
 **本仓实践**　[摇一摇](practices/snow-globe.md)（按键模拟 · 四季切换）
 
+[本仓试验 · 庭院灯语](../experiments/README.md#hearth)　从院外转一圈，切开屋顶找到客厅。选中后改变视角，试着操作灯和风扇，再去楼上。 [24.5 秒对照](../experiments/index.html?mark=24.5#hearth) · [源码](../experiments/hearth.js)
+
 **展厅**　[摇一摇](../demos/snow-globe/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
 | [TaskPilot 通知与任务入口 · @ps_commits](https://x.com/ps_commits/status/2134278543979008189) | [站外操作实测](https://taskpilot-ivory.vercel.app) · 2026-12-26 拒绝通知权限后从站内提醒打开任务 | 技术实现 · 工程质量 | `P2-week-device-ps_commits-2134278543979008189-2134278490115690496.mp4` |
-| [三维住宅平面图接入 HomeKit · Opus 5.5 · @philfreo](https://x.com/philfreo/status/2133066072471351784) | — | 美术资产 · AI 制作流程 · 技术实现 | `P2-review-device-philfreo-2133066072471351784-2133064133000011776.mp4` |
+| [三维住宅平面图接入 HomeKit · Opus 5.5 · @philfreo](https://x.com/philfreo/status/2133066072471351784) | [本仓试验 · 庭院灯语](../experiments/README.md#hearth) | 美术资产 · AI 制作流程 · 技术实现 | `P2-review-device-philfreo-2133066072471351784-2133064133000011776.mp4` |
 | [HanziPeek 锁屏查词 · 未注明模型 · @graceglabs](https://x.com/graceglabs/status/2134212505207795926) | — | 技术实现 | `P2-device-graceglabs-2134212505207795926-2134212475742724096.mp4` |
 | [Aivi 睡眠组件与实时活动 · 未注明模型 · @getaivi](https://x.com/getaivi/status/2134661595879907331) | — | 技术实现 | `P2-device-getaivi-2134661595879907331-2134661579018784769.mp4` |
 | [AirTap 双屏壁纸设置 · Fable 5.2 与 Astra 6.3 操作对照 · @onAirTap](https://x.com/onAirTap/status/2133611591086096822) | — | AI 制作流程 · 技术实现 · 工程质量 | `P2-device-onAirTap-2133611591086096822-2133611566264180736.mp4` |
@@ -277,6 +281,10 @@
 
 [本仓试验 · 琉璃潮汐](../experiments/README.md#game)　从一颗球打到密集连锁，观察落球和清屏节奏。 [30.5 秒对照](../experiments/index.html?mark=30.5#game) · [源码](../experiments/shards.js)
 
+[本仓试验 · 引灯深林](../experiments/README.md#glade)　从手灯拖出光束松开两端丝结，沿木桥走进灯台。试试只解一侧时能否通过。 [2.4 秒对照](../experiments/index.html?mark=2.4#glade) · [源码](../experiments/glade.js)
+
+[本仓试验 · 熄灯入弯](../experiments/README.md#grid)　等五列红灯熄灭后发车，从车阵中找空隙，切换镜头，判断入弯制动点。 [38.3 秒对照](../experiments/index.html?mark=38.3#grid) · [源码](../experiments/grid.js)
+
 **展厅**　[走进秋天](../demos/autumn-walk/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [五桶蜂蜜](../demos/honey-path/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [小猫挤一挤](../demos/cat-nap/README.md)
 
 **已下架**　[苔桥守望](../demos/mossbridge-watch/README.md) · [雾里航路](../demos/fog-harbour/README.md) · [窗边的四个座位](../demos/four-window-seats/README.md)
@@ -284,11 +292,11 @@
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
 | [Gatecrash 弹球破砖 · Gemini Helium · @python_spaces](https://x.com/python_spaces/status/2136519393626722422) | [本仓试验 · 琉璃潮汐](../experiments/README.md#game) · [站外操作实测](https://afizs.github.io/ai-space/games/gatecrash) · 2026-12-26 丢球重试、调整发射策略、清屏与重开 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-play-python_spaces-2136519393626722422-2136519365810155520.mp4` |
-| [Sorrel 破坏蛛网支点 · @danjan_design](https://x.com/danjan_design/status/2135016187318915499) | — | 动画制作 · 技术实现 | `P0-week-play-danjan_design-2135016187318915499-2134012625340006400.mp4` |
+| [Sorrel 破坏蛛网支点 · @danjan_design](https://x.com/danjan_design/status/2135016187318915499) | [本仓试验 · 引灯深林](../experiments/README.md#glade) | 动画制作 · 技术实现 | `P0-week-play-danjan_design-2135016187318915499-2134012625340006400.mp4` |
 | [经营模拟中的天气与昼夜经济 · @alexcooldev](https://x.com/alexcooldev/status/2110352122575274388) | — | 技术实现 · 美术资产 | — |
 | [浏览器 3D RPG 制作案例 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2121906060575297979) | — | 技术实现 · 美术资产 · AI 制作流程 | — |
 | [Cozy Fishing Game 钓鱼游戏 · @HelloVyom](https://x.com/HelloVyom/status/2109532406663479712) | — | 美术资产 · 技术实现 · AI 制作流程 | — |
-| [Formula Start 起跑与首弯 · Astra 6.3 · @nitzanwilnai](https://x.com/nitzanwilnai/status/2134471794023391685) | [站外操作实测](https://nitzan.games/play/formula-start) · 2026-12-21 抢跑、重试、起步、未完赛 | AI 制作流程 · 技术实现 · 工程质量 | `P0-review-play-nitzanwilnai-2134471794023391685-2134471271878623233.mp4` |
+| [Formula Start 起跑与首弯 · Astra 6.3 · @nitzanwilnai](https://x.com/nitzanwilnai/status/2134471794023391685) | [本仓试验 · 熄灯入弯](../experiments/README.md#grid) · [站外操作实测](https://nitzan.games/play/formula-start) · 2026-12-21 抢跑、重试、起步、未完赛 | AI 制作流程 · 技术实现 · 工程质量 | `P0-review-play-nitzanwilnai-2134471794023391685-2134471271878623233.mp4` |
 | [街机射击从失败到重开 · @KT_9_10](https://x.com/KT_9_10/status/2047225445624787067) | — | 技术实现 · 动画制作 | `P0-play-KT_9_10-2047225445624787067-2047225259364114432.mp4` |
 | [机关关卡多次试错与过关结算 · @mimosan02](https://x.com/mimosan02/status/2059295776141177211) | — | 技术实现 | `P0-play-mimosan02-2059295776141177211-2059294777540329474.mp4` |
 | [Rhell 同一机关的多种解法 · @SlugGlove](https://x.com/SlugGlove/status/1936876164334678282) | — | 技术实现 · 美术资产 | `P0-play-SlugGlove-1936876164334678282-1936876079274217472.mp4` |

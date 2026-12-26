@@ -14,9 +14,13 @@ header,.row,.controls{justify-content:space-between}
 header{border-bottom:1px solid var(--line);padding-bottom:19px}
 .brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
 .brand::before{content:"";width:24px;height:24px;border-radius:50%;background:linear-gradient(132deg,var(--ink) 45%,transparent 45% 53%,var(--ink) 53% 70%,transparent 70%),#b7dd72}
-nav{gap:6px}
+nav{display:grid;gap:6px}
+nav div{display:flex;align-items:center;gap:6px}
+nav span{font-size:13px;color:var(--muted);min-width:62px}
 nav a{white-space:nowrap}
-@media(max-width:1320px){header{justify-content:center;gap:14px}nav{justify-content:center}}
+#switcher{display:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px;font:inherit;color:inherit;max-width:100%}
+@media(max-width:1130px){nav{display:none}#switcher{display:block}}
+@media(max-width:610px){#switcher{width:100%}}
 a{color:#305e50;text-underline-offset:4px}
 button,nav a{font:inherit;font-size:14px;font-weight:600;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);cursor:pointer}
 button:hover,nav a:hover{border-color:#6b9086}
@@ -54,6 +58,7 @@ video{width:100%;max-height:44vh;background:#17201d;border-radius:10px;display:b
 .insight{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
 .badge{display:inline-block;font-size:12px;padding:2px 9px;background:var(--lime);border-radius:5px;font-weight:600}
 .insight p{margin-top:10px;font-size:14px}
+#evaluation{border-left:3px solid #569376;padding-left:10px;font-variant-numeric:tabular-nums;color:#26543d;font-weight:600}
 #gap{color:var(--muted)}
 .tip{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
 @media(max-width:965px){
@@ -69,13 +74,15 @@ video{width:100%;max-height:44vh;background:#17201d;border-radius:10px;display:b
 }
 @media(max-width:420px){nav{gap:4px}nav a{font-size:12px;padding:8px}.controls button{font-size:13px;padding:8px 10px}}
 @media(max-width:365px){h1{font-size:21px}.controls,.controls .links{gap:5px}.controls button{padding:7px;font-size:12px}}
+@media(min-width:966px){
+  body:not(.solo) #layout.adaptive .play{max-width:max(518px,calc((100dvh - 200px)*var(--ratio,1)))}
+}
 body.solo header,body.solo aside,body.solo .tip,body.solo .how,body.solo .keys,body.solo .eyebrow{display:none}
 body.solo main{padding:8px}
-body.solo .grid{display:block;margin:auto;max-width:1040px}
+body.solo .grid{display:block;margin:auto;max-width:1440px}
 body.solo .controls{min-height:42px;margin-bottom:8px}
 body.solo h1{font-size:19px}
 body.solo .play{max-width:calc((100dvh - 77px)*var(--ratio,.533))}
-body.solo .grid{max-width:1440px}
 @media(max-width:370px){body.solo .controls{min-height:42px}body.solo h1{font-size:16px}}
 </style>
 </head>
@@ -83,15 +90,8 @@ body.solo .grid{max-width:1440px}
 <main>
   <header>
     <div class="brand">App 与游戏开发实践库 <span style="color:#779087;font-weight:400">/ 试验</span></div>
-    <nav aria-label="切换案例">
-      <a href="#day">01　会议室</a>
-      <a href="#ticket">02　船票动效</a>
-      <a href="#game">03　多球破砖</a>
-      <a href="#trip">04　沿途叫车</a>
-      <a href="#vector">05　星印工坊</a>
-      <a href="#beacon">06　折光灯港</a>
-      <a href="#pulse">07　余波街区</a>
-    </nav>
+    <nav aria-label="切换案例"></nav>
+    <select id="switcher" aria-label="选择原型"></select>
   </header>
   <div class="grid" id="layout">
     <section>
@@ -119,6 +119,7 @@ body.solo .grid{max-width:1440px}
       <div class="insight">
         <p id="local-review" hidden><a target="_blank" rel="noreferrer">同屏回看实操，逐段反馈 ↗</a></p>
         <div class="row"><h2>可行性判断</h2><span class="badge" id="rating"></span></div>
+        <p id="evaluation" hidden></p>
         <p id="result"></p><p id="gap"></p>
         <p class="links" id="implementation"><a id="code" target="_blank" rel="noreferrer">实现源码 ↗</a><a href="README.md" id="review" target="_blank" rel="noreferrer">评估记录 ↗</a></p>
       </div>
@@ -135,6 +136,10 @@ body.solo .grid{max-width:1440px}
 <script src="vector.js"></script>
 <script src="beacon.js"></script>
 <script src="pulse.js"></script>
+<script src="hearth.js"></script>
+<script src="sprig.js"></script>
+<script src="glade.js"></script>
+<script src="grid.js"></script>
 <script src="replay.js"></script>
 <script src="cases.js"></script>
 <script src="compare.js"></script>
