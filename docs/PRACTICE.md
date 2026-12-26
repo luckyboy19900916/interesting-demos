@@ -10,6 +10,16 @@
 
 本仓只记录实际测到的动作。模拟触控、逻辑测试、画面对照和真机试玩分开看。站外达标只依据同一 X 案例的操作记录。关联的 agent-skills 提供复用方法，链接不代表调用或验收通过。
 
+## 从 X 参考到本仓试验
+
+以下原型单独实测，不计入上方作品数量和站外达标数。用本地展厅打开对应方向，或从[试验页](../experiments/index.html)选择时间点接手。
+
+| 方向 | 原型与评估 | 原片对照 | 实现与技能 | 已验证 | 改进方向 |
+| --- | --- | --- | --- | --- | --- |
+| App 开发 · 数据与信息展示 | [会议室时间轴](../experiments/README.md#day) | [X](https://x.com/leoglisteningx/status/2136326944614727907) · [24.3 秒接手](../experiments/index.html?mark=24.3#day) | [手绘楼层、镜头移动与预约区间判断](../experiments/daylight.js) · [app-design-pipeline](https://github.com/luckyboy19900916/agent-skills/blob/main/skills/app-design-pipeline/SKILL.md) | 三层 14 间逐一点击。桌面和窄屏验证 09:34–09:49 短会，刷新后从楼层热力图点入查单并撤销。 | 导入真实楼层图，用两台设备同时提交同一时段，检查冲突与撤销。 |
+| App 开发 · 交互动效 | [晚风到岸](../experiments/README.md#ticket) | [X](https://x.com/philipcdavis/status/1516445200213716996) · [7.6 秒接手](../experiments/index.html?mark=7.6#ticket) | [单张票面的阻尼动画与双指锚点切换](../experiments/ticket.js) · [screen-motion-qa](https://github.com/luckyboy19900916/agent-skills/blob/main/skills/screen-motion-qa/SKILL.md) | 在第 1、4、8、18、40 帧按住，位姿冻结。移开一指、取消、连续反向和减少动态效果均可收尾。 | 在实体手机上比较边缘返回手势、触控延迟和单指倾斜灵敏度。 |
+| 游戏开发 · 核心玩法 | [琉璃潮汐](../experiments/README.md#game) | [X](https://x.com/python_spaces/status/2136519393626722422) · [30.5 秒接手](../experiments/index.html?mark=30.5#game) | [固定步长碰撞、分裂条件与落球提示](../experiments/shards.js) · [game-feel-juice-opt](https://github.com/luckyboy19900916/agent-skills/blob/main/skills/game-feel-juice-opt/SKILL.md) | 居中演示清屏前 1,712 个运行帧，含 638 帧超过 15 球，提示文字均在球场外。另测暂停、后台冻结、失败与重开。 | 让新玩家独立触发首次分裂，记录对落球光圈的理解和剩余 105 块时的收尾体验。 |
+
 ## 实践样板
 
 | 方向 | 样板 | 可以学什么 | 实测结果 | 关联技能 |

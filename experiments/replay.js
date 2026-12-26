@@ -23,19 +23,19 @@ function replay(kind, view, frame) {
     return frame>=1236;
   }
   if(kind==='ticket'){
-    if(frame===32 || frame===320)tap(210,160);
-    if(frame===42)view.down({x:210,y:view.state.y,id:1});
-    if(frame>42 && frame<=94)view.move({id:1,x:210+68*Math.sin((frame-42)/52*Math.PI),y:mix(394,490,(frame-42)/52)});
-    if(frame===95)view.up({id:1});
-    if(frame===149){
-      view.down({x:140,y:489,id:1});view.down({x:280,y:489,id:2});
+    if(frame===84)view.key('s');
+    if(frame===150)tap(210,120);
+    if(frame===331)view.down({x:142,y:view.state.y,id:1});
+    if(frame===387)view.down({x:278,y:view.state.y,id:2});
+    if(frame>387 && frame<=458){
+      const t=(frame-387)/71;
+      const turn=clamp((frame-427)/31,0,1);
+      const angle=turn*turn*(3-2*turn)*1.45;
+      for(const j of [-1,1])view.move({id:j<0?1:2,x:210+j*68*Math.cos(angle),y:478-258*t+j*68*Math.sin(angle)});
     }
-    if(frame>149 && frame<=255){
-      const p=(frame-149)/106;
-      for(const j of [-1,1])view.move({id:j<0?1:2,x:210+j*70*Math.cos(p*1.53),y:489-p*290+j*70*Math.sin(p*1.53)});
-    }
-    if(frame===256){view.up({id:1});view.up({id:2});}
-    return frame>=397;
+    if(frame===459)view.up({id:1});
+    if(frame===464)view.up({id:2});
+    return frame>=630;
   }
   if(frame<37)return false;
   if(view.state.mode==='serve'){
@@ -62,7 +62,7 @@ function jumpToMoment(kind,view,index) {
     for(let f=0;f<40;f++)view.tick(1/60);
     return;
   }
-  const end=(kind==='game'?[666,966,1410,1560]:[0,40,234,315])[index];
+  const end=(kind==='game'?[666,966,1410,1560]:[90,186,306,435,456,510])[index];
   for(let f=0;f<=end;f++){
     replay(kind,view,f);
     view.tick(1/60);

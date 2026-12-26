@@ -28,14 +28,24 @@ function daylight(store,reduced=false) {
   const idAt=(i,f=s.floor)=>f*100+offices[f].rooms[i][0];
   const current=()=>s.selected<0?null:offices[s.floor].rooms[s.selected];
   let entries=[];
-  function refresh(){entries=[...(s.day===0?fixed:[]),...mine.filter(b=>b.day===s.day)];}
-  refresh();
+  const heat=new Map();
+  function refresh(){
+    entries=[...(s.day===0?fixed:[]),...mine.filter(b=>b.day===s.day)];
+    // Keep the half-hour grid, splitting cells at actual booking boundaries.
+    for(const f of levels){
+      const times=new Set(Array.from({length:27},(_,i)=>420+i*30));
+      for(const b of entries)if(Math.floor(b.room/100)===f){times.add(b.start);times.add(b.end);}
+      const ticks=[...times].sort((a,b)=>a-b);
+      heat.set(f,ticks.slice(1).map((end,i)=>({start:ticks[i],end,used:count(f,ticks[i])})));
+    }
+  }
   function booking(i,start=s.minute,end=start+1,f=s.floor){
     const id=idAt(i,f);
     return entries.find(b=>b.room===id && b.start<end && b.end>start);
   }
   const count=(f,t=s.minute)=>offices[f].rooms.reduce((v,r,i)=>v+Number(!!booking(i,t,t+1,f)),0);
   const size=f=>offices[f].rooms.length;
+  refresh();
   const nearest=()=>{
     const r=current(),set=offices[s.floor].rooms;
     const distance=a=>Math.hypot(a[1]+a[3]/2-r[1]-r[3]/2,a[2]-r[2]);
@@ -167,9 +177,13 @@ function daylight(store,reduced=false) {
     if(p.y>=rowY && s.phase!=='conflict' && !(small&&s.phase==='edit')){
       const i=Math.floor((p.y-rowY)/(s.floor?pitch:pitch*5/3));
       if(i>=0&&i<(s.floor?size(s.floor):3)&&p.x>=startX&&p.x<=endX){
-        const m=Math.floor(posAt(p.x)/30)*30;
-        const b=s.floor?booking(i,Math.floor(posAt(p.x))):null;
-        if(!s.floor||b)hover={x:p.x,y:p.y,text:b?b.by+'  '+clock(b.start)+'–'+clock(b.end):clock(m)+', '+count(levels[i],m)+' of '+size(levels[i])+' booked'};
+        const m=Math.floor(posAt(p.x));
+        const b=s.floor?booking(i,m):null;
+        if(b)hover={x:p.x,y:p.y,text:b.by+'  '+clock(b.start)+'–'+clock(b.end)};
+        if(!s.floor){
+          const f=levels[i],cell=heat.get(f).find(a=>m<a.end);
+          if(cell)hover={x:p.x,y:p.y,text:clock(cell.start)+', '+cell.used+' of '+size(f)+' booked'};
+        }
       }
       return;
     }
@@ -190,7 +204,17 @@ function daylight(store,reduced=false) {
         if(dist<best){minute=m;best=dist;}
       }
       setMinute(minute);
-    }else setMinute(posAt(p.x),drag.moved?1:15);
+    }else{
+      const minute=clamp(posAt(p.x),420,1200);
+      const snapped=Math.round(minute/15)*15,i=drag.row;
+      // A tap inside a short meeting must never snap to a different meeting or an empty slot.
+      if(!drag.moved && i>=0 && i<(s.floor?size(s.floor):levels.length)){
+        const exact=Math.floor(minute);
+        const at=m=>s.floor?booking(i,m):heat.get(levels[i]).find(a=>m<a.end);
+        if(at(exact)!==at(snapped)){setMinute(exact,1);return;}
+      }
+      setMinute(minute,drag.moved?1:15);
+    }
   }
   function dates(d){
     s.playing=false;s.day+=d;refresh();close();
@@ -533,7 +557,7 @@ function daylight(store,reduced=false) {
   }
   function schedule(c,o){
     const {line,rect,print,poly}=o;
-    const yy=bar+(small?29:26),px=small?23:45;
+    const yy=bar+(small?29:26),px=small?17:45;
     rect(small?8:20,bar,w-(small?16:40),h-bar-(small?12:21),16,'#fff',1.93);
     if(s.playing){for(let j=0;j<2;j++)rect(px+j*5,yy-6,2.4,12,1,inkBlack);}
     else poly([px,yy-6,px+9,yy,px,yy+6],inkBlack,.8);
@@ -550,9 +574,10 @@ function daylight(store,reduced=false) {
         const d=pitch*5/3,y=rowY+d*i;
         print(f+'F',small?15:40,y+d/2,small?15:17,inkBlack,650,'left');
         if(!small)print(['Executive','Open Office','Client Suite'][i],82,y+d/2,12.25,'#666',500,'left');
-        for(let k=0;k<26;k++){
-          const t=420+k*30,n=count(f,t),color=239-Math.round(207*n/size(f));
-          rect(xAt(t)+.5,y+1,(endX-startX)/26-1,d-2,2,'rgb('+[color,color,color]+')',0);
+        for(const {start,end,used} of heat.get(f)){
+          const color=239-Math.round(207*used/size(f)),gap=start%30===0?.5:0;
+          const width=Math.max(.5,xAt(end)-xAt(start)-gap-(end%30===0?.5:0));
+          rect(xAt(start)+gap,y+1,width,d-2,Math.min(2,width/2),'rgb('+[color,color,color]+')',0);
         }
       }
     }else{

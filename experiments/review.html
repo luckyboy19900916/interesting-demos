@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原片与实操同屏复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#f6f6f2;color:#18191a}
+main{max-width:1800px;margin:0 auto;padding:24px clamp(14px,3.5vw,70px) 42px}
+header,nav,.row,section,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c7c9c2;padding-bottom:18px}
+h1,h2,p,figure{margin:0}h1{font:bold clamp(23px,2.2vw,38px)/1.24 Georgia,"Songti SC",serif}h2{font-size:18px}
+header span,.muted,time,footer{font-size:13px;color:#656961}time{font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:4px}button,.go{border:1px solid #b8bcb5;font-weight:600;line-height:1.4;font-family:inherit;font-size:14px;padding:9px 15px;border-radius:24px;cursor:pointer;color:inherit;background:white;text-decoration:none}
+button:hover{border-color:#1b1b1b}button[aria-current=true],.go{background:#171817;color:white;border-color:#171817}
+nav{justify-content:flex-start;gap:7px;margin:18px 0}nav button{padding:7px 13px}nav b{font-weight:500;color:#858880;margin-right:6px;font-size:12px}
+nav button[aria-current=true] b{color:#cff28d}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{min-width:0}.row{margin:0 0 8px;gap:5px}.row strong{font-size:15px}
+video{background:#fff;width:100%;aspect-ratio:16/9;display:block;object-fit:contain;border:1px solid #cdcec8;border-radius:14px;cursor:pointer}
+.tools,section{margin-top:16px;justify-content:flex-start}
+#toggle{background:#d3f59c;border-color:#b4d07f;min-width:135px;font-weight:650}
+input{min-width:105px;accent-color:#1b1b1b;flex:1}.tools span{font-size:13px;color:#575855;width:52px;font-variant-numeric:tabular-nums;text-align:center}
+section{align-items:flex-start;background:white;padding:18px 22px;border:1px solid #ddddd5;border-radius:14px;gap:20px}
+section>div{flex:1;min-width:min(100%,270px)}section p{margin:.4em 0 0;max-width:52em}textarea{resize:vertical;width:100%;padding:10px 12px;margin-top:8px;display:block;border-radius:9px;font:inherit;line-height:1.5;border:1px solid #c8ccc2}
+details{border-block:1px solid #d9dbd3;margin:17px 0;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+ul{margin:10px 0 8px;padding-left:22px}li{margin:5px 0}li strong{margin-right:14px}
+#export{border:0;border-radius:0;padding:0;background:none;text-decoration:underline;text-underline-offset:4px}
+footer{margin:14px 0 0}small{color:#71756d}
+@media(max-width:760px){main{padding-top:14px}.pair{grid-template-columns:1fr;gap:12px}nav{flex-wrap:nowrap;overflow:auto;margin:12px 0}nav button{flex-shrink:0}section{padding:14px}.tools{gap:6px}button{padding:7px 9px}.tools input{order:9;flex-basis:100%}.row{margin-bottom:4px}header span{display:none}}
+.portrait{max-width:1100px}
+.portrait .pair{grid-template-columns:1fr 1fr}
+.portrait video{height:min(55dvh,590px);aspect-ratio:auto;background:#0e1110}
+.portrait figure:first-child video{background:#141720}
+.row time{white-space:nowrap}
+#segments button[data-note]::after{content:" •";color:#79aa2b}
+#notes:focus{outline:2px solid #81a643}
+@media(max-width:580px){
+ .portrait .pair{gap:6px}
+ .portrait video{height:auto;aspect-ratio:9/16;border-radius:8px}
+ .portrait .pair .row{gap:3px}
+ .portrait .row strong,.portrait .row time{font-size:12px}
+ .portrait .pair .row strong{width:100%}
+ .portrait #author{display:none}
+}
+</style>
+<main>
+<header><div><h1>实操同屏复核</h1><span id="desc">请用 build-local.mjs 在本机视频目录生成此页。</span></div>
+<div class="row"><a id="full">完整操作视频</a><a id="try" class="go">自己试一遍 ↗</a></div></header>
+<nav id="segments" aria-label="对照场景"></nav>
+<div class="pair">
+ <figure><div class="row"><strong>原片　<a id="author"></a></strong><time id="left"></time></div>
+ <video playsinline preload="auto" muted aria-label="原片"></video></figure>
+ <figure><div class="row"><strong>本仓实操</strong><time id="right"></time></div>
+ <video playsinline preload="auto" muted aria-label="本仓实操"></video></figure>
+</div>
+<div class="tools">
+ <button id="toggle" disabled>▶　同时播放</button><button id="anchor">回到对照帧</button><button id="slow">1×</button>
+ <input type="range" id="time" aria-label="相对对照帧移动两段视频" step=".04" value="0" min="-3" max="4"><span id="offset">0.00 s</span>
+</div>
+<section>
+ <div><h2 id="title"></h2><p id="match"></p><p class="muted" id="diff"></p></div>
+ <div><div class="row"><label for="notes"><strong>这段还差在哪里？</strong></label><small id="info" role="status">逐段记录，仅存本机</small><button id="export">导出反馈</button></div>
+ <textarea id="notes" rows="2" disabled placeholder="记下发生的动作和你预期的效果"></textarea></div>
+</section>
+<details>
+<summary>实操结果与差异</summary>
+<p id="summary"></p>
+</details>
+<footer><p>两边按动作对齐，滑杆每步 0.04 秒。标记原片与本仓的差异后，可导出为 Markdown。</p><a id="take">到原型里接手操作 ↗</a></footer>
+<div class="row" id="extras"><a href="交互试验.html">三项原型</a></div>
+</main>
+<script type="application/json" id="config">/*REVIEW*/</script>
+<script>
+const $=id=>document.getElementById(id);
+function review({key,title,description,clip,original,post,pairs,summary,entry,compare,extras}){
+  document.title=title+' · 原片与实操同屏';
+  document.querySelector('h1').textContent=title;
+  document.querySelector('main').classList.toggle('portrait',key!=='day');
+  $('desc').textContent=description;
+  $('full').href=clip;$('try').href=entry;$('take').href=compare;
+  $('author').href=post;$('author').textContent='@'+new URL(post).pathname.split('/')[1];
+  $('summary').textContent=summary;
+  for(const file of extras){
+    const a=document.createElement('a');a.textContent=file.replace(title+'-','');a.href=file;$('extras').append(a);
+  }
+  const films=[...document.querySelectorAll('video')],buttons=[];
+  let idx=0,playing=false,frame;
+  const delta=()=>films[1].currentTime-pairs[idx][2];
+  function update(){
+    $('left').textContent=films[0].currentTime.toFixed(2)+' s';
+    $('right').textContent=films[1].currentTime.toFixed(2)+' s';
+    const t=delta();
+    $('time').value=t;
+    $('offset').textContent=(t>0?'+':'')+t.toFixed(2)+' s';
+  }
+  function pause(){
+    playing=false;cancelAnimationFrame(frame);films.forEach(v=>v.pause());
+    $('toggle').textContent='▶　同时播放';update();
+  }
+  function seek(t){
+    pause();films.forEach((v,i)=>{v.currentTime=pairs[idx][i+1]+t});update();
+  }
+  function tick(){
+    if(!playing)return;
+    update();
+    if(delta()>=Number($('time').max)||films.some(v=>v.ended)){pause();return;}
+    frame=requestAnimationFrame(tick);
+  }
+  async function toggle(){
+    if(playing){pause();return;}
+    if(delta()>=Number($('time').max)-.08)seek(0);
+    playing=true;$('toggle').textContent='Ⅱ　同时暂停';
+    try{await Promise.all(films.map(v=>v.play()));tick()}catch{pause()}
+  }
+  // Keep earlier office feedback attached to the same URL and chapter names.
+  const storageKey=i=>(key==='day'?'office':key)+':review:'+pairs[i][0];
+  let persistent=true;
+  const notes=pairs.map((_,i)=>{
+    try{return localStorage.getItem(storageKey(i))||'';}catch{persistent=false;return '';}
+  });
+  $('export').onclick=()=>{
+    const lines=['# '+title+'复核意见',''];
+    pairs.forEach(([name,a,b],i)=>{
+      if(notes[i].trim())lines.push('## '+name+'  ·  原片 '+a+' s  /  实操 '+b+' s','',notes[i].trim(),'');
+    });
+    if(lines.length===2){$('info').textContent='请先写下反馈';return}
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
+    a.download=title+'-复核意见.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  function choose(i){
+    idx=i;
+    const [,a,b,name,match,diff]=pairs[i];
+    $('time').min=-Math.floor(Math.min(3,a,b)*25)/25;
+    $('time').max=Math.floor(Math.min(4,films[0].duration-a,films[1].duration-b)*25)/25;
+    buttons.forEach((button,j)=>button.setAttribute('aria-current',String(i===j)));
+    $('title').textContent=name;$('match').textContent=match;$('diff').textContent=diff;
+    $('notes').value=notes[i];
+    $('info').textContent=persistent?'逐段记录，仅存本机':'关闭前请导出反馈';
+    seek(0);
+  }
+  $('notes').oninput=()=>{
+    notes[idx]=$('notes').value;
+    buttons[idx].toggleAttribute('data-note',!!notes[idx].trim());
+    try{localStorage.setItem(storageKey(idx),notes[idx]);$('info').textContent='本段反馈已保存到本机'}
+    catch{persistent=false;$('info').textContent='未能保存，关闭前请导出反馈'}
+  };
+  $('anchor').onclick=()=>seek(0);
+  $('time').oninput=e=>seek(Number(e.target.value));
+  $('slow').onclick=()=>{
+    const n=films[0].playbackRate===1?.5:1;
+    films.forEach(v=>v.playbackRate=n);$('slow').textContent=n+'×';
+  };
+  films.forEach((v,i)=>{
+    v.onerror=()=>{$('title').textContent='请将复核页和两段视频保留在原目录'};
+    v.src=i?clip:original;
+  });
+  Promise.all(films.map(v=>v.readyState?true:new Promise(done=>v.addEventListener('loadedmetadata',done,{once:true})))).then(()=>{
+    pairs.forEach(([name],i)=>{
+      const btn=document.createElement('button'),n=document.createElement('b');
+      n.textContent=String(i+1).padStart(2,'0');btn.append(n,name);
+      btn.toggleAttribute('data-note',!!notes[i].trim());
+      btn.onclick=()=>choose(i);$('segments').appendChild(btn);buttons.push(btn);
+    });
+    $('notes').disabled=$('toggle').disabled=false;
+    $('toggle').onclick=toggle;films.forEach(v=>{v.onclick=toggle});
+    choose(0);
+  });
+}
+if($('config').textContent.startsWith('{'))review(JSON.parse($('config').textContent));
+</script></html>

@@ -60,8 +60,9 @@ function shards(reduced=false) {
     else if(state.mode==='paused')pause();
   }
   function down(p) {
-    if(p.y<81 && p.x>=375){reset();return;}
-    if(p.y<81 && p.x>313){pause();return;}
+    if(p.y<59 && p.x>=375){reset();return;}
+    if(p.y<59 && p.x>313){pause();return;}
+    if(p.y<T)return;
     if(ptr!==null)return;
     if (state.mode==='paused'||state.mode==='won'||state.mode==='lost') {action();return;}
     ptr=p.id;state.goal=clamp(p.x,L+width()/2,R-width()/2);
@@ -260,18 +261,12 @@ function shards(reduced=false) {
       oval(c,s.x,deck-9,4.8,4.8,white);
       label(c,s.attempt===1?'左右拖动瞄准，松开发射':'保留进度  ·  松开发射下一球',220,560,15,white,600,'center');
     }
-    for(const b of s.balls) {
-      if (b.trail.length)path(c,[...b.trail[0],b.x,b.y],'#c5eeff66',2.4);
-      oval(c,b.x,b.y,rad+1.55,rad+1.55,'#71effd42');oval(c,b.x,b.y,rad,rad,'#fffdeb');
-    }
-    if (s.mode==='running' && s.time<warmup)
-      label(c,'单球热身  ·  '+Math.ceil(warmup-s.time)+' 秒后开启分裂',220,110,14,ice,600,'center');
-    else if (s.mode==='running' && !centered)
-      label(c,'滑动挡板，用中间接球开启分裂',220,110,14,ice,600,'center');
-    if(s.flash && s.mode==='running'){
-      c.globalAlpha=Math.min(1,s.flash*4);
-      box(c,132,547,176,35,19,'#092135ea','#7cebdbaa');
-      label(c,s.banner,220,565,15,ice,650,'center');c.globalAlpha=1;
+    // Paint trails first, so they cannot dim another ball in a dense crossing.
+    for(const b of s.balls)if(b.trail.length)path(c,[...b.trail[0],b.x,b.y],'#a9eaff83',2.3);
+    for(const b of s.balls){
+      const incoming=b.vy>0 && b.y>deck-154 && b.y<deck;
+      if(incoming)oval(c,b.x,b.y,rad+3,rad+3,'#89f8e45b');
+      oval(c,b.x,b.y,rad,rad,'#fffdeb','#06303a',1.1);
     }
     const pw=width();
     box(c,s.x-pw/2-4,deck-4,pw+8,19,9,'#84ffeb38');
@@ -279,15 +274,29 @@ function shards(reduced=false) {
     box(c,s.x-pw/2+6,deck+1,pw-12,3,2,white);
     if(s.wide>0) box(c,s.x-pw/2,deck+17,pw*s.wide/7,2,1,gold);
     c.restore();
-    label(c,'琉璃潮汐',19,33,23,white,650,'left',printFont);
-    label(c,'GLASS   TIDE',21,60,10,ice,650);
-    label(c,String(s.broken).padStart(4,'0'),152,36,25,white,700);
-    label(c,'/ '+s.total,222,39,14,ice,600);
-    box(c,151,58,133,4,2,'#27505e');
-    if(s.broken)box(c,151,58,133*s.broken/s.total,4,2,ice);
+    label(c,'琉璃潮汐',19,26,22,white,650,'left',printFont);
+    label(c,'GLASS   TIDE',21,49,10,ice,650);
+    label(c,String(s.broken).padStart(4,'0'),151,27,24,white,700);
+    label(c,'/ '+s.total,223,30,14,ice,600);
+    box(c,151,47,133,4,2,'#27505e');
+    if(s.broken)box(c,151,47,133*s.broken/s.total,4,2,ice);
     for (const [i,icon] of [s.mode==='paused'?'▶':'Ⅱ','↻'].entries()){
-      box(c,322+55*i,21,44,44,22,'#102d40','#3d5f6b');
-      label(c,icon,344+55*i,44,22,ice,600,'center');
+      box(c,322+55*i,10,44,44,22,'#102d40','#3d5f6b');
+      label(c,icon,344+55*i,33,22,ice,600,'center');
+    }
+    // The feedback strip stays outside the play area, including during multi-ball.
+    if(s.mode==='running'||s.mode==='serve'){
+      let hint='青色十字分裂  ·  金色亮点加宽挡板';
+      if(s.flash)hint=s.banner;
+      else if(s.mode==='running'){
+        if(s.time<warmup)hint='单球热身  ·  '+Math.ceil(warmup-s.time)+' 秒后开启分裂';
+        else if(!centered)hint='左右移动，用挡板中部接球开启分裂';
+        else if(s.total-s.broken<=105)hint='最后 '+(s.total-s.broken)+' 块  ·  中部回球自动瞄准';
+        else hint='分裂已开启  ·  接住亮圈里的落球';
+      }
+      const color=s.flash && s.banner.includes('浪涌')?gold:ice;
+      for(const x of [20,367])path(c,[x,71,x+53,71],s.flash?color:'#285162',1.25);
+      label(c,hint,220,72,14,color,600,'center');
     }
     label(c,'发球  '+s.attempt+' / 5',20,737,14,ice,600);
     label(c,'场上  '+(s.mode==='serve'?1:s.balls.length)+' 球',220,737,14,white,600,'center');

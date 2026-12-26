@@ -75,6 +75,8 @@
 
 **本仓实践**　[折页观察站](practices/folio-observatory.md)（模拟触控与逻辑测试） · [转一转，江南](practices/paper-fan.md)（模拟点按至结尾） · [对面也有一颗心](practices/cocoa-window.md)（模拟点按至结尾） · [小红点去哪儿](practices/red-dot.md)（模拟点按至结尾） · [候潮 · 岬角观察室](practices/tide-headland.md)（按键模拟与潮位测试）
 
+[本仓试验 · 晚风到岸](../experiments/README.md#ticket)　在展开途中接手，双指旋转收起，保留角度。 [7.6 秒对照](../experiments/index.html?mark=7.6#ticket) · [源码](../experiments/ticket.js)
+
 **展厅**　[转一转，江南](../demos/paper-fan/README.md) · [星期六去野餐](../demos/picnic-list/README.md) · [对面也有一颗心](../demos/cocoa-window/README.md) · [小红点去哪儿](../demos/red-dot/README.md) · [候潮 · 岬角观察室](../demos/tide-headland/README.md)
 
 **已下架**　[折页观察站](../demos/folio-observatory/README.md)
@@ -90,7 +92,7 @@
 | [会动的简约艺术 12 · @PSYPHM](https://x.com/PSYPHM/status/2134936938071093314) | — | 美术资产 · 动画制作 | `P0-week-motion-PSYPHM-2134936938071093314-2132046539363323904.mp4` |
 | [动效中途反向输入 · 未注明模型 · @emilkowalski](https://x.com/emilkowalski/status/2130408379206033658) | — | 动画制作 · 技术实现 · 工程质量 | `P0-review-motion-emilkowalski-2130408379206033658-2130408271420788736.mp4` |
 | [径向菜单中途反向展开 · @alcu1n](https://x.com/alcu1n/status/2095489462331420699) | — | 动画制作 · 技术实现 | `P0-motion-alcu1n-2095489462331420699-2095489265195184128.mp4` |
-| [底部面板展开中接手拖转 · @philipcdavis](https://x.com/philipcdavis/status/1516445200213716996) | — | 动画制作 · 技术实现 | `P0-motion-philipcdavis-1516445200213716996-1516445170408906759.mp4` |
+| [底部面板展开中接手拖转 · @philipcdavis](https://x.com/philipcdavis/status/1516445200213716996) | [本仓试验 · 晚风到岸](../experiments/README.md#ticket) | 动画制作 · 技术实现 | `P0-motion-philipcdavis-1516445200213716996-1516445170408906759.mp4` |
 | [收件箱分类条连续切换 · @SebJVidal](https://x.com/SebJVidal/status/1856615484004729054) | — | 动画制作 · 美术资产 | `P0-motion-SebJVidal-1856615484004729054-1856532803799695360.mp4` |
 | [减少动态效果下的加载反馈 · @adamwathan](https://x.com/adamwathan/status/1466531705209167880) | — | 动画制作 · 工程质量 | `P0-motion-adamwathan-1466531705209167880-1466531503639306243.mp4` |
 | [按钮、卡片与加载动效组件 · @maarcoofdezz](https://x.com/maarcoofdezz/status/2134624283674677252) | — | 动画制作 · 技术实现 | `maarcoofdezz-2134624283674677252-2134624236241072128.mp4` |
@@ -207,11 +209,13 @@
 
 **本仓实践**　[星期六去野餐](practices/picnic-list.md)（模拟触控 · 复现误触）
 
+[本仓试验 · 会议室时间轴](../experiments/README.md#day)　用时间轴选房，遇到冲突后直接改订隔壁。 [24.3 秒对照](../experiments/index.html?mark=24.3#day) · [源码](../experiments/daylight.js)
+
 **展厅**　[星期六去野餐](../demos/picnic-list/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [会议室占用时间轴 · Opus 5.6 · @leoglisteningx](https://x.com/leoglisteningx/status/2136326944614727907) | [站外入口待验证](https://app.teable.ai/t/tplFUnI3my3t081at6h) | 动画制作 · 技术实现 · AI 制作流程 | `P1-week-data-leoglisteningx-2136326944614727907-2136325576311152640.mp4` |
+| [会议室占用时间轴 · Opus 5.6 · @leoglisteningx](https://x.com/leoglisteningx/status/2136326944614727907) | [本仓试验 · 会议室时间轴](../experiments/README.md#day) · [站外入口待验证](https://app.teable.ai/t/tplFUnI3my3t081at6h) | 动画制作 · 技术实现 · AI 制作流程 | `P1-week-data-leoglisteningx-2136326944614727907-2136325576311152640.mp4` |
 | [Basr 现场工单与分组看板 · @basrofficial](https://x.com/basrofficial/status/2136045444233154764) | [站外操作实测](https://basr.app/dashboard?demo=1) · 2026-12-26 从待处理工单进入项目会话 | 技术实现 | `P1-week-data-basrofficial-2136045444233154764-2136045383037992960.mp4` |
 | [Kobira 现金流报表与明细 · @only1phantom_](https://x.com/only1phantom_/status/2134343770099298498) | [站外操作实测](https://kobira.vercel.app) · 2026-12-26 自定义范围、柱状图下钻、空时段 | 技术实现 · 工程质量 | `P1-week-data-only1phantom_-2134343770099298498-2134343097081282560.mp4` |
 | [Arc 基准数据下钻 · Neon 与 Opus 用于实验 · @gauravisnotme](https://x.com/gauravisnotme/status/2130748996767699362) | [站外操作实测](https://gauravjain14.github.io/inference-autoresearch/) · 2026-12-21 筛选、图表切换、下钻明细 | AI 制作流程 · 技术实现 | `P1-trial-data-gauravisnotme-2130748996767699362-2130748970943361024.mp4` |
@@ -267,13 +271,15 @@
 
 **本仓实践**　[苔桥守望](practices/mossbridge-watch.md)（模拟触控与穷举） · [雾里航路](PRACTICE.md#fog-harbour)（航线与触控逻辑测试） · [窗边的四个座位](PRACTICE.md#four-window-seats)（排列穷举与撤销测试） · [走进秋天](practices/autumn-walk.md)（长按模拟 · 跟随状态） · [雨夜便利店](practices/rain-store.md)（按键模拟 · 错选重试） · [星光游戏厅](practices/neon-arcade.md)（点按与按键模拟 · 滑落重试） · [五桶蜂蜜](practices/honey-path.md)（模拟点按至结尾） · [石头巨人睡着了](practices/stone-giant.md)（模拟点按至结尾） · [嘘，小王子睡着了](practices/hush-castle.md)（模拟点按至结尾） · [小猫挤一挤](practices/cat-nap.md)（模拟点按至结尾）
 
+[本仓试验 · 琉璃潮汐](../experiments/README.md#game)　从一颗球打到密集连锁，观察落球和清屏节奏。 [30.5 秒对照](../experiments/index.html?mark=30.5#game) · [源码](../experiments/shards.js)
+
 **展厅**　[走进秋天](../demos/autumn-walk/README.md) · [雨夜便利店](../demos/rain-store/README.md) · [星光游戏厅](../demos/neon-arcade/README.md) · [五桶蜂蜜](../demos/honey-path/README.md) · [石头巨人睡着了](../demos/stone-giant/README.md) · [嘘，小王子睡着了](../demos/hush-castle/README.md) · [小猫挤一挤](../demos/cat-nap/README.md)
 
 **已下架**　[苔桥守望](../demos/mossbridge-watch/README.md) · [雾里航路](../demos/fog-harbour/README.md) · [窗边的四个座位](../demos/four-window-seats/README.md)
 
 | X 参考 | 相关作品 | 共用标签 | 本机视频 |
 | --- | --- | --- | --- |
-| [Gatecrash 弹球破砖 · Gemini Helium · @python_spaces](https://x.com/python_spaces/status/2136519393626722422) | [站外操作实测](https://afizs.github.io/ai-space/games/gatecrash) · 2026-12-26 丢球重试、调整发射策略、清屏与重开 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-play-python_spaces-2136519393626722422-2136519365810155520.mp4` |
+| [Gatecrash 弹球破砖 · Gemini Helium · @python_spaces](https://x.com/python_spaces/status/2136519393626722422) | [本仓试验 · 琉璃潮汐](../experiments/README.md#game) · [站外操作实测](https://afizs.github.io/ai-space/games/gatecrash) · 2026-12-26 丢球重试、调整发射策略、清屏与重开 | 技术实现 · 动画制作 · AI 制作流程 | `P0-week-play-python_spaces-2136519393626722422-2136519365810155520.mp4` |
 | [Sorrel 破坏蛛网支点 · @danjan_design](https://x.com/danjan_design/status/2135016187318915499) | — | 动画制作 · 技术实现 | `P0-week-play-danjan_design-2135016187318915499-2134012625340006400.mp4` |
 | [经营模拟中的天气与昼夜经济 · @alexcooldev](https://x.com/alexcooldev/status/2110352122575274388) | — | 技术实现 · 美术资产 | — |
 | [浏览器 3D RPG 制作案例 · @BeyondTheBoxCN](https://x.com/BeyondTheBoxCN/status/2121906060575297979) | — | 技术实现 · 美术资产 · AI 制作流程 | — |

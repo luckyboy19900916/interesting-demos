@@ -34,7 +34,7 @@ section,aside{min-width:0}
 @media (min-width:966px) and (max-width:1158px),(max-width:692px){body:not(.solo) .grid:not(.portrait) .play{max-width:420px}}
 .play:focus-within{box-shadow:0 0 0 3px #e59340}
 .portrait .play{max-width:min(440px, max(340px,44vh))}
-canvas{display:block;touch-action:none;width:100%;cursor:pointer;outline:none}
+canvas{display:block;touch-action:none;width:100%;cursor:pointer;outline:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .keys{margin:11px 0 0;color:var(--muted);text-align:center;font-size:13px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
 aside{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:20px}
@@ -111,8 +111,10 @@ body.solo .portrait .play{max-width:calc((100dvh - 76px)*.57)}
       <p id="moment"></p>
       <button id="return">回到原型继续操作 ↑</button>
       <div class="insight">
+        <p id="local-review" hidden><a target="_blank" rel="noreferrer">同屏回看实操，逐段反馈 ↗</a></p>
         <div class="row"><h2>可行性判断</h2><span class="badge" id="rating"></span></div>
         <p id="result"></p><p id="gap"></p>
+        <p class="links" id="implementation"><a id="code" target="_blank" rel="noreferrer">实现源码 ↗</a><a href="README.md" id="review" target="_blank" rel="noreferrer">评估记录 ↗</a></p>
       </div>
     </aside>
   </div>
@@ -124,6 +126,7 @@ body.solo .portrait .play{max-width:calc((100dvh - 76px)*.57)}
 <script src="ticket.js"></script>
 <script src="shards.js"></script>
 <script src="replay.js"></script>
+<script src="cases.js"></script>
 <script src="compare.js"></script>
 </body>
 </html>

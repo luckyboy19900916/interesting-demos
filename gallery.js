@@ -614,6 +614,11 @@ const lightbox = document.getElementById('lightbox');
 const practice = document.getElementById('practice');
 const references = document.getElementById('references');
 const sources = Object.entries(posts);
+const lab = document.getElementById('prototypes');
+const trials = Object.entries(prototypes).map(([slug, r]) => ({
+  slug, ...r, areas: [posts[r.id][2]], tags: posts[r.id][3], action: r.how,
+  scope: r.gap, checks: ['node --test experiments/test.mjs'],
+}));
 const postLink = ([id, [account, title, , , , live, trial]]) =>
   `<a href="https://x.com/${account}/status/${id}" target="_blank" rel="noopener">${title} ↗</a>` +
   (live ? ` · <a href="${live}" target="_blank" rel="noopener">${trial ? '站外操作实测' : '站外入口待验证'} ↗</a>` : '');
@@ -635,9 +640,27 @@ function renderGrid() {
     return accepts(ids, tags);
   });
   const related = sources.filter(([, [, , id, tags]]) => accepts([id], tags));
+  const matches = trials.filter(r => accepts(r.areas, r.tags));
+  lab.hidden = !matches.length;
+  lab.innerHTML = matches.map(r => `
+    <article class="trial">
+      <a class="trial-preview" href="./experiments/${r.compare}" target="_blank" rel="noopener" aria-label="${r.heading} 从 ${r.moment} 秒对应的动作接手">
+        <img src="./experiments/${r.preview}" alt="" width="960" height="540">
+      </a>
+      <div>
+        <small>本仓试验　/　${topics[r.areas[0]][1]}</small>
+        <h2>${r.heading}</h2>
+        <p>${r.use}</p>
+        <div class="trial-actions">
+          <a href="./experiments/${r.entry}" target="_blank" rel="noopener">直接操作 ↗</a>
+          <a href="./experiments/${r.compare}" target="_blank" rel="noopener">${r.moment} 秒对照</a>
+          <button type="button" data-preview="${r.slug}">源码与评估</button>
+        </div>
+      </div>
+    </article>`).join('');
   const gaps = options.filter(([id]) => !selected || id === selected);
   document.getElementById('results').textContent =
-    `${selected ? topics[selected][2] : tracks[track]} · ${visible.length} 件上架作品 · ${related.length} 条 X 参考`;
+    `${selected ? topics[selected][2] : tracks[track]} · ${visible.length} 件上架作品${matches.length ? ' · ' + matches.length + ' 项本仓试验' : ''} · ${related.length} 条 X 参考`;
   const records = Object.entries(reviews).filter(([slug, r]) => accepts(r.areas, works[slug][3]));
   practice.querySelector('summary').textContent = `本仓实践与评估 · ${records.length} 件`;
   practice.querySelector('div').innerHTML = `
@@ -651,7 +674,7 @@ function renderGrid() {
       </button>`).join('')}
     </div>`;
   if (!visible.length) practice.open = records.length > 0;
-  references.open = !visible.length && !records.length;
+  references.open = !visible.length && !records.length && !matches.length;
   references.querySelector('summary').textContent = 'X 站外验证与待补 · ' + related.length + ' 条参考';
   references.querySelector('div').innerHTML = gaps.map(([id, [, name, , priority, gap, evidence, proof]]) => {
     const links = related.filter(([, post]) => post[2] === id);
@@ -684,16 +707,17 @@ function renderGrid() {
 
 function openLightbox(slug) {
   const d = DEMOS.find(item => item.slug === slug);
-  const r = reviews[slug];
-  const [title, status] = works[slug];
+  const trial = trials.find(r => r.slug === slug);
+  const r = trial || reviews[slug];
+  const [title, status] = trial ? [trial.heading,'本仓试验'] : works[slug];
   const el = id => document.getElementById('lb-' + id);
   el('kicker').textContent = [d?.code, status, ...r.areas.map(id => topics[id][1])].filter(Boolean).join(' · ');
   el('title').textContent = title;
   const img = el('img');
   img.hidden = slug === 'rain-in-la';
   if (img.hidden) img.removeAttribute('src');
-  else img.src = './demos/' + slug + '/preview.jpg';
-  img.alt = title + ' · 作品原有预览';
+  else img.src = trial ? './experiments/' + trial.preview : './demos/' + slug + '/preview.jpg';
+  img.alt = title + ' · ' + (trial ? '原型实景' : '作品原有预览');
   for (const field of ['use', 'action', 'result', 'next']) el(field).textContent = r[field];
   el('method').textContent = reviewDate + ' · ' + r.method;
   el('scope').textContent = r.scope || '仅覆盖上述操作。上架状态、真机验收和 X 站外验证单独记录。';
@@ -702,25 +726,29 @@ function openLightbox(slug) {
     el('evidence').textContent = '开始后的模拟输入，坐标相对视口左上角，单位为 CSS px。\n竖屏 390 × 780　' +
       r.taps[0] + '\n横屏 844 × 390　' + r.taps[1] + '\n两个视口的末句　' + r.end;
   }
+  el('location').textContent = trial ? '在仓库根目录运行' : '在作品目录运行';
   el('cmd').textContent = r.checks.join('\n');
   el('checks').textContent = r.checkResult || '';
   el('controls').textContent = d ? '作品操作　' + d.controls : '';
   el('metrics').textContent = d ? '原有记录（与本次复评分开）　' + d.metrics : '';
   el('skills').innerHTML = r.skills.map(name =>
     `<a href="${skillUrl(name)}" target="_blank" rel="noopener">${name} ↗</a>`).join(' · ');
-  const links = sources.filter(([, post]) => post[4].includes(slug));
+  const links = sources.filter(([id, post]) => trial ? trial.id === id : post[4].includes(slug));
   el('references').hidden = !links.length;
   el('references').innerHTML = '<h3>X 站外来源与参考</h3>' + links.map(postLink).join('　');
-  el('readme').href = './demos/' + slug + '/README.md';
-  el('record').href = './' + reviewPath(slug);
-  el('launch').hidden = !d;
-  if (d) el('launch').href = d.href;
+  el('readme').textContent = trial ? '动作对照' : '作品说明';
+  el('readme').href = trial ? './experiments/' + trial.compare : './demos/' + slug + '/README.md';
+  el('record').href = trial ? './experiments/README.md#' + slug : './' + reviewPath(slug);
+  el('launch').hidden = !d && !trial;
+  el('launch').textContent = trial ? '直接操作 ↗' : '打开作品 ↗';
+  if (trial) el('launch').href = './experiments/' + trial.entry;
+  else if (d) el('launch').href = d.href;
   else el('launch').removeAttribute('href');
 
   el('reproduce').open = false;
   el('source').open = false;
   el('file').textContent = r.source;
-  const url = './demos/' + slug + '/' + r.source;
+  const url = (trial ? './experiments/' : './demos/' + slug + '/') + r.source;
   el('full').href = url;
   // 每次切换作品都换一个容器。上一个文件迟到时只会写入已移除的节点。
   const snippet = document.createElement('pre');

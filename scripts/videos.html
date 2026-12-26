@@ -9,7 +9,7 @@ select,input,button{font:inherit;background:#203533;color:white;border:1px solid
 .table-wrap{overflow-x:auto;border:1px solid #40534e;border-radius:8px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;border-bottom:1px solid #40534e;padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}th{background:#203533;font-weight:600;white-space:nowrap}td:first-child{min-width:210px}td:nth-child(2){min-width:110px}small{display:block}.muted{color:#bdcfcb}.export{font-size:.9em}.active{font-weight:650}output{display:block}
 </style>
 <h1>App 与游戏开发实践库 · 本机索引</h1>
-<p>在 Demo 目录按实现方法、操作、评估结果或改进方向搜索，打开源码和复评记录。X 参考中的操作实测与整项验证只针对站外案例。</p>
+<p>在 Demo 目录按实现方法、操作、评估结果或改进方向搜索，打开源码和复评记录。在 X 参考的「状态」里选「有本仓试验」，可以操作原型、查看原片与实操对照。站外验证单独统计。</p>
 <div class="tabs" role="group" aria-label="表格">
 <button type="button" data-mode="posts" aria-pressed="true">X 参考</button>
 <button type="button" data-mode="demos" aria-pressed="false">Demo 目录</button>
@@ -27,7 +27,7 @@ select,input,button{font:inherit;background:#203533;color:white;border:1px solid
 <output aria-live="polite"></output>
 <div class="table-wrap"><table><thead></thead><tbody></tbody></table></div>
 <script>
-const {tracks,topics,skills,works,posts,clips,workRows} = /*CATALOG*/;
+const {tracks,topics,skills,works,posts,clips,workRows,experiments} = /*CATALOG*/;
 const track = document.querySelector('#track'), topic = document.querySelector('#topic'), skill = document.querySelector('#skill'), state = document.querySelector('#state'), search = document.querySelector('input');
 const buttons = [...document.querySelectorAll('[data-mode]')];
 const priority = document.querySelector('#priority');
@@ -56,12 +56,21 @@ function matches(keys,tags,text,...states){
     text.toLowerCase().includes(search.value.trim().toLowerCase());
 }
 const onlineLink=post=>link(post[6]?'站外操作实测':'站外入口待验证',post[5]);
-const workLinks=linked=>parts(linked.map(slug=>link(works[slug][0],workBySlug.get(slug).doc)));
+function workLinks(linked, ids){
+  const nodes=linked.map(slug=>link(works[slug][0],workBySlug.get(slug).doc));
+  for(const id of ids){
+    const r=experiments[id];
+    if(!r)continue;
+    nodes.push(link('试验 · '+r.title,r.entry),link('动作对照',r.compare));
+    if(r.review)nodes.push(link('实操与反馈',r.review));
+  }
+  return parts(nodes);
+}
 function render(){
   const body=document.querySelector('tbody'),head=document.querySelector('thead');
   body.replaceChildren();head.replaceChildren();
   const th=document.createElement('tr');
-  const headers=mode==='posts'?['X 参考名称','开发方向','共用标签','原帖与外部入口','本机视频','关联 Demo']:mode==='demos'?['作品','状态','开发方向','本仓评估','共用标签','关联 X 原帖','本机入口']:['参考视频','开发方向','共用标签','原帖与外部入口','关联 Demo','文件名'];
+  const headers=mode==='posts'?['X 参考名称','开发方向','共用标签','原帖与外部入口','本机视频','关联 Demo 与试验']:mode==='demos'?['作品','状态','开发方向','本仓评估','共用标签','关联 X 原帖','本机入口']:['参考视频','开发方向','共用标签','原帖与外部入口','关联 Demo 与试验','文件名'];
   for(const h of headers){const e=document.createElement('th');e.textContent=h;e.scope='col';th.append(e);}
   head.append(th);
   if(mode==='posts'){
@@ -69,8 +78,8 @@ function render(){
       const [account,title,key,tags,linked,live,trial]=post;
       const videos=byId.get(id)||[];
       const verified=topics[key][6]===id;
-      const text=[source(id),account,title,live,trial,...tags,...linked.map(s=>works[s][0]),...videos.map(c=>c.file)].join(' ');
-      if(!matches([key],tags,text,videos.length?'video':'link',live&&'online',trial?'trial':live&&'untested',verified&&'verified'))continue;
+      const text=[source(id),account,title,live,trial,experiments[id]?.title,...tags,...linked.map(s=>works[s][0]),...videos.map(c=>c.file)].join(' ');
+      if(!matches([key],tags,text,videos.length?'video':'link',live&&'online',trial?'trial':live&&'untested',verified&&'verified',experiments[id]&&'prototype'))continue;
       const sources=[link('@'+account,source(id))];
       if(live)sources.push(onlineLink(post));
       const entry=parts(sources);
@@ -79,7 +88,7 @@ function render(){
         note.textContent=(verified?'站外整项已验证 · ':'')+trial;
         entry.push(note);
       }
-      body.append(row([title,label(key),tags.join(' · '),entry,videos.length?parts(videos.map((c,i)=>link('视频 '+(i+1),c.path))):['未登记视频'],workLinks(linked)]));
+      body.append(row([title,label(key),tags.join(' · '),entry,videos.length?parts(videos.map((c,i)=>link('视频 '+(i+1),c.path))):['未登记视频'],workLinks(linked,[id])]));
     }
   }else if(mode==='demos'){
     for(const w of workRows){
@@ -98,9 +107,9 @@ function render(){
     for(const clip of clips){
       const refs=clip.sources.map(id=>posts[id]),key=refs[0][2],tags=[...new Set(refs.flatMap(r=>r[3]))],linked=[...new Set(refs.flatMap(r=>r[4]))];
       const title=refs.map(r=>r[1]).join(' / ');
-      if(!matches([key],tags,[title,clip.file,...clip.links,...linked.map(s=>works[s][0]),...tags].join(' '),'video'))continue;
+      if(!matches([key],tags,[title,clip.file,...clip.links,...clip.sources.map(id=>experiments[id]?.title),...linked.map(s=>works[s][0]),...tags].join(' '),'video'))continue;
       const sources=refs.flatMap((r,i)=>[link('@'+r[0],clip.links[i]),...(r[5]?[onlineLink(r)]:[])]);
-      body.append(row([[link(title,clip.path)],label(key),tags.join(' · '),parts(sources),workLinks(linked),clip.file]));
+      body.append(row([[link(title,clip.path)],label(key),tags.join(' · '),parts(sources),workLinks(linked,clip.sources),clip.file]));
     }
   }
   const total=mode==='posts'?Object.keys(posts).length:mode==='demos'?workRows.length:clips.length;
@@ -115,7 +124,7 @@ function setMode(next){
   mode=next;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   state.replaceChildren(new Option('全部状态',''));
   if(mode==='posts'){
-    for(const [value,name] of Object.entries({online:'有站外入口',trial:'站外有操作实测',verified:'站外整项已验证',untested:'入口待验证',video:'有本机视频',link:'无本机视频'}))state.add(new Option(name,value));
+    for(const [value,name] of Object.entries({prototype:'有本仓试验',online:'有站外入口',trial:'站外有操作实测',verified:'站外整项已验证',untested:'入口待验证',video:'有本机视频',link:'无本机视频'}))state.add(new Option(name,value));
   }
   else if(mode==='demos'){
     for(const s of ['展厅','已下架','仅源码'])state.add(new Option(s,s));

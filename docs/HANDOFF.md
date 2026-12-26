@@ -4,6 +4,12 @@
 
 [本仓实践与评估](PRACTICE.md) · [开发分类](X-BY-USE.md) · [X 站外待补清单](GAPS.md) · [维护方式](../README.md#维护分类)
 
+## 2026-12-26 参考链接的实现与实测
+
+[会议室时间轴、晚风到岸和琉璃潮汐](../experiments/README.md)可在展厅按数据与信息展示、交互动效、核心玩法筛选。用「源码与评估」查看实测与改进方向。三个试验都在 `experiments/`，独立于 54 个 Demo 目录和 X 站外验证。
+
+已复测会议冲突换房与短预约、船票双指接手与倾角保留、多球连锁与场外提示。入口和验证命令见[试验说明](../experiments/README.md#怎么对照)。新版实操同屏页按每项录屏校验值生成。旧版三项合并回放留作本机基线。继续复核时优先看真机双指操作、真人识别落球，以及多人同时预约的冲突处理。
+
 ## 2026-12-26 实践库与展厅
 
 [app-game-practice](https://github.com/luckyboy19900916/app-game-practice) 已为 54 件作品补齐实践记录。新增的[逐项实践](PRACTICE.md#逐项实践)包含 40 本绘本、两件氛围作品和仅源码的《洛杉矶雨夜》。维护 [practice-cases.mjs](../practice-cases.mjs) 后运行 `node scripts/build-catalog.mjs`，展厅和索引共用这些记录。原有本机目录和视频批次名保持不变。

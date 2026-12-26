@@ -111,9 +111,29 @@ test('28 楼 15:30 全满，提议 16:30，用户确认前不能写入',()=>{
   }
 });
 
+test('非整刻的短会在热力图和单间日程中都能点开，首尾之外不能误选',()=>{
+  for(const small of [false,true]){
+    const records=new Map(),store={getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v)};
+    let d=daylight(store,true);d.resize(small?390:1280);
+    const x=m=>(small?69:170)+(small?332:1056)*(m-420)/780;
+    const y=small?501:545,all=small?640:628,room=small?553:577;
+    d.key(']');
+    d.down({x:x(527),y,id:1});d.move({x:x(574),y,id:1});d.up({id:1});
+    d.key('1');
+    for(let n=0;n<3;n++)tap(d,small?255:1121,small?478:203);
+    d.key('Enter');assert.match(d.state.note,/09:34–09:49/);
+    d=daylight(store,true);d.resize(small?390:1280);d.key(']');d.key('0');
+    tap(d,x(576.2),all);assert.equal(d.state.floor,27);assert.equal(d.count(27),1);
+    tap(d,x(589.2),room);assert.equal(d.booking(0),undefined);d.key('Escape');
+    tap(d,x(576.2),room);assert.equal(d.state.selected,0);
+    assert.equal(d.booking(0).by,'Nina');d.key('Enter');assert.match(d.state.note,/撤销/);
+    assert.equal(d.count(27,576),0);
+  }
+});
+
 test('运动途中接手不跳动，双指转动后松开一指不跳位',()=>{
   for(const n of [1,4,8,18,40]){
-    const t=ticket();tap(t,210,160);run(t,n);
+    const t=ticket();tap(t,210,120);run(t,n);
     const before=JSON.stringify(t.state);
     t.down({id:1,x:210,y:t.state.y});run(t,10);
     assert.equal(JSON.stringify(t.state),before);
@@ -125,7 +145,9 @@ test('运动途中接手不跳动，双指转动后松开一指不跳位',()=>{
     t.up({id:1});t.move({id:2,x:210,y:305});
     assert.equal(JSON.stringify(t.state),held);
     t.up({id:2});run(t,120);assert.equal(t.state.p,0);
-    assert.equal(t.state.angle,0);
+    assert.equal(t.state.angle,Math.PI/2);
+    tap(t,t.state.x,t.state.y);run(t,120);
+    assert.equal(t.state.angle,0);assert.equal(t.state.p,1);
   }
 });
 test('减少动态效果、打断反向和取消操作可收尾',()=>{
@@ -135,6 +157,22 @@ test('减少动态效果、打断反向和取消操作可收尾',()=>{
   run(t,120);assert.equal(t.state.p,1);
   t.down({id:2,x:220,y:510});t.move({id:2,x:200,y:175});t.up({id:2},true);
   run(t,120);assert.equal(t.state.p,1);
+});
+
+test('倾斜收起后再次接手，取消保留角度，减少动态不遗留慢放状态',()=>{
+  const t=ticket();
+  for(let f=0;f<=630;f++){
+    replay('ticket',t,f);t.tick(1/60);
+    if(f===510||f===630)assert.equal(Math.round(t.state.angle*180/Math.PI),83);
+  }
+  t.key('s');run(t,100);
+  const {x,y,angle}=t.state;
+  t.down({id:1,x,y});t.move({id:1,x:x+30,y:y+140});
+  t.up({id:1},true);run(t,120);
+  assert.equal(t.state.angle,angle);assert.equal(t.state.p,0);
+  t.key('m');tap(t,x,y);assert.equal(t.state.p,1);
+  tap(t,x,t.state.y+125);assert.equal(t.state.p,0);
+  assert.doesNotMatch(t.describe(),/慢动作/);
 });
 
 test('暂停和切后台冻结，丢球保留当前进度，五次用尽后完整重开',()=>{
@@ -188,6 +226,32 @@ test('15 个发球位置，使用同样的重发规则对照三种输入',()=>{
     assert.equal(idle[0],'lost');assert.equal(idle[4],5);
   }
 });
+test('从发球到清屏，运行时所有文字均在球场外，密集阶段仍有分裂提示',()=>{
+  const v=shards(),s=v.state;
+  const noop=()=>{},gradient={addColorStop:noop};
+  let seen=false,frames=0,dense=0;
+  const pen={
+    beginPath:noop,roundRect:noop,ellipse:noop,fill:noop,moveTo:noop,lineTo:noop,closePath:noop,
+    fillRect:noop,strokeRect:noop,save:noop,clip:noop,stroke:noop,restore:noop,translate:noop,scale:noop,
+    createLinearGradient:()=>gradient,createRadialGradient:()=>gradient,
+    fillText(text,x,y){
+      const size=parseFloat(this.font.split(' ')[1]);
+      assert(y+size/2<89 || y-size/2>712,'球场被提示挡住 '+text+' @ '+x+','+y);
+      if(s.balls.length>15 && text.includes('分裂'))seen=true;
+    }
+  };
+  for(let f=0;f<3600;f++){
+    if(replay('game',v,f))break;
+    v.tick(1/60);
+    if(s.mode!=='running')continue;
+    v.draw(pen);frames++;
+    if(s.balls.length>15)dense++;
+  }
+  assert.equal(s.mode,'won');assert.equal(s.peak,48);
+  assert(seen && dense>500);
+  console.log('运行中',frames,'帧，超过 15 球',dense,'帧，文字遮挡 0 帧');
+});
+
 test('演示用普通操作从发球走到清屏',()=>{
   const v=shards();
   for(let f=0;f<3600;f++){if(replay('game',v,f))break;v.tick(1/60);}
@@ -195,12 +259,12 @@ test('演示用普通操作从发球走到清屏',()=>{
   v.key('Enter');assert.equal(v.state.broken,0);
 });
 
-test('十四个原片标记映射到可接手的交互状态',()=>{
+test('十六个原片标记映射到可接手的交互状态',()=>{
   for(let i=0;i<6;i++) {
     const d=daylight();
     lib.jumpToMoment('day',d,i);
     assert.equal(d.state.minute,[570,600,840,660,900,1173][i]);
-    if(i>=4){assert.equal(d.state.floor,0);continue;}
+    if(i>=4)assert.equal(d.state.floor,0);
     if(i===1)assert.equal(d.booking(d.state.selected).end,690);
     if(i===2){
       assert.match(d.state.note,/冲突/);
@@ -210,11 +274,14 @@ test('十四个原片标记映射到可接手的交互状态',()=>{
     const t=ticket();
     lib.jumpToMoment('ticket',t,i);
     if(i===1)assert(t.state.p>.3 && t.state.p<.95);
-    if(i===2)assert(t.state.angle>1);
-    if(i===3)assert(Math.abs(t.state.angle)<.001);
+    if(i===2)assert(t.state.p>.98);
+    if(i===3)assert(t.state.p>.4 && t.state.p<.6);
+    if(i===4)assert(t.state.angle>1);
+    if(i===5)assert(Math.abs(t.state.angle*180/Math.PI-83)<1);
     const {x,y,angle}=t.state;
     t.down({id:4,x,y});t.move({id:4,x:x+30,y});
     assert(t.state.angle>angle);t.up({id:4,x:x+30,y});
+    if(i>=4)continue;
     const g=shards(),s=g.state;
     lib.jumpToMoment('game',g,i);
     assert.deepEqual([s.broken,s.balls.length],[[49,1],[127,13],[1120,48],[1229,37]][i]);

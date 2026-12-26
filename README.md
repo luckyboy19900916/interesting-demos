@@ -6,7 +6,15 @@
 
 54 件作品都有操作与评估记录。43 件可从展厅启动，9 件已下架，2 件仅保留源码或研究入口。模拟输入、逻辑检查和画面对照分别标明范围。相邻行误触、未走完的章节和画面差距也会保留。X 原帖提供参考，站外验证独立统计。展厅和源码可离线查看，访问 X 和 agent-skills 需要联网。
 
-想知道参考链接里的效果能不能做出来，先看[链接可行性试验](experiments/README.md)。从[会议室时间轴](experiments/office.html)试一次冲突换房，或在[对照页](experiments/index.html)选择原片时间点，接手操作会议室、船票或多球破砖。三个原型单独评估，未计入展厅作品数。
+## 从参考到实操
+
+这三项[链接可行性试验](experiments/README.md)可以在本地展厅按方向筛选。选择「直接操作」从头试，或从时间点接手。原型单独评估，未计入上架作品和 X 站外达标数。
+
+| 开发方向 | 从哪个动作接手 | 这次解决了什么 |
+| --- | --- | --- |
+| App · 数据与信息展示 | [会议室时间轴](experiments/README.md#day) · [24.3 秒换房](experiments/index.html?mark=24.3#day) | 预约冲突后保留填单内容。跨刻度的短预约也能从热力图查到 |
+| App · 交互动效 | [晚风到岸](experiments/README.md#ticket) · [7.6 秒旋转](experiments/index.html?mark=7.6#ticket) | 收起时价签始终可读，抬起一指可以继续拖动，松手保留旋转 |
+| 游戏 · 核心玩法 | [琉璃潮汐](experiments/README.md#game) · [30.5 秒连锁](experiments/index.html?mark=30.5#game) | 分裂和加宽提示移到场外，亮圈标出接近挡板的落球 |
 
 ## 从四个实践样板开始
 
@@ -100,6 +108,8 @@
 上架状态取自 `works`，作品终验按[规划](docs/PLAN.md#目标)执行。本仓复评与 X 站外验证独立。下架作品仍可用于技术研究，复评不改变上架状态。
 
 [分类数据](catalog.mjs)记录方向、共用标签、Demo 状态和帖子关联。新增作品同步更新展厅的 `gallery.js` 与本页，新增视频只在[视频表](docs/REFERENCE-VIDEOS.md)登记帖子、文件名和校验值。按帖子 ID 关联。同一视频的多个来源写在同一行，一帖多段分别保留。站外入口可附实测日期和具体操作。只有同一案例满足整项目标时，才在方向末尾填写其帖子 ID，生成器会把该方向移到已验证案例。三件未确认独立 X 帖的旧作见[最早的 11 个作品](DEMO-SOURCES.md#最早的-11-个作品)。
+
+试验在 [cases.js](experiments/cases.js) 中维护，按原帖 ID 继承分类与标签。运行 `node --test experiments/test.mjs` 检查交互。构建本机目录时，已有匹配录屏的案例会生成同屏复核页，按动作对齐、逐段反馈。原片、录屏与个人反馈留在本机。[复核方式](experiments/README.md#怎么对照)
 
 运行 `node scripts/build-catalog.mjs` 生成逐项实践页、本仓实践索引、Demo 总表、分类索引和站外待补清单。运行 `node scripts/build-catalog.mjs ~/demo-references` 时，脚本还会核对各批次文件和 SHA-256，成功后重建该目录的 `index.html`（X 参考、Demo 目录、本机视频三张可筛选表）及两份 CSV。本机总表可按 P0、P1、P2 筛选。在 Demo 目录可筛选「本仓已复评」或「实践样板」，在 X 参考可筛选「站外有操作实测」或「站外整项已验证」。视频不提交。共用标签包括美术资产、动画制作、AI 制作流程、声音设计、技术实现、工程质量。
 
