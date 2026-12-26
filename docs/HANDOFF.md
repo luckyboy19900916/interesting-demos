@@ -4,9 +4,13 @@
 
 [本仓实践与评估](PRACTICE.md) · [开发分类](X-BY-USE.md) · [X 站外待补清单](GAPS.md) · [维护方式](../README.md#维护分类)
 
-## 2026-12-26 新增两项 App、两项游戏的原片实评
+## 2026-12-26 从交互开发问题回看 X 原片
 
-[11 个可操作原型](../experiments/README.md)独立于 54 件作品和 X 站外验证。展厅详情提供源码、操作结果、独立评分和仍需验证的差距。对照页有 79 个接手点。本机同屏复核有 83 组原片与实操时点，其中新做的 34 组可把左侧切成初版。可用半速、逐帧、叠放和反馈导出复查。
+[15 个可操作原型](../experiments/README.md)中有 8 个 App、7 个游戏，独立于 54 件作品和 X 站外验证。展厅详情提供源码、操作结果、独立评分和仍需验证的差距。原型可从 114 个动作接手，本机同屏可复核 123 组时点，其中最近两批共 74 组可把左侧切成初版。支持半速、逐帧、叠放和反馈导出。
+
+[本次评估和实操时码](../experiments/README.md#interaction-review)覆盖四个开发问题。[四隅日常](../experiments/README.md#mosaic)看多个组件如何独立响应触点。[炉边夜读](../experiments/README.md#loft)看机位切换、照明与定时怎样配合。[落地前一刻](../experiments/README.md#leap)复用一次输入，检查缓冲边界。[回潮引路](../experiments/README.md#reach)核对折返和放桥是否同屏可见，另走一次漏跳路线。后两项中跳跃时机按模拟时钟记录，横向探索只选原片三段。当前无实体手机延迟、真机图形性能或真人手感数据。
+
+## 2026-12-26 上批四项的原片实评
 
 从[独立评估](../experiments/README.md#visual-review)看四项能复用到哪里。[庭院灯语](../experiments/README.md#hearth)看绕屋、剖层和设备选择的一致性。[芽芽远足](../experiments/README.md#sprig)看两次出游的状态延续和车轮接地。[引灯深林](../experiments/README.md#glade)看命中支点与通行。[熄灯入弯](../experiments/README.md#grid)看视角、车阵和制动。下一步优先复测真机狭屏的选区辨认、角色合击时的提示遮挡、跨阶落脚与车群密集时的帧间隔。
 

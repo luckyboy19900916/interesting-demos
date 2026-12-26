@@ -46,8 +46,9 @@ function sceneWidth(wrap){
 function mount(canvas, scene) {
   const c = canvas.getContext('2d');
   const live = document.getElementById('live');
-  let frame, prev, message = '';
+  let frame, prev, message = '', moved = false;
   function paint() {
+    moved = false;
     c.setTransform(canvas.width / scene.w, 0, 0, canvas.height / scene.h, 0, 0);
     c.lineJoin = c.lineCap = 'round';
     scene.draw(c);
@@ -82,9 +83,10 @@ function mount(canvas, scene) {
     scene.down(point(e));
     paint();
   });
+  // Deliver every sample, but draw the latest pose once per display frame.
   listen(canvas, 'pointermove', e => {
-    if (canvas.hasPointerCapture(e.pointerId)) { scene.move(point(e)); paint(); }
-    else if (scene.hover && e.pointerType==='mouse') {scene.hover(point(e));paint();}
+    if (canvas.hasPointerCapture(e.pointerId)) { scene.move(point(e)); moved = true; }
+    else if (scene.hover && e.pointerType==='mouse') {scene.hover(point(e));moved=true;}
   });
   if (scene.hover) listen(canvas,'pointerleave',()=>{scene.hover(null);paint();});
   for (const type of ['pointerup', 'pointercancel']) listen(canvas, type, e => {
@@ -102,7 +104,7 @@ function mount(canvas, scene) {
   function loop(t) {
     const dt = prev === undefined ? 0 : Math.min(.08, (t - prev) / 1000);
     prev = t;
-    if (!document.hidden && scene.tick(dt)) paint();
+    if (!document.hidden && (scene.tick(dt) || moved)) paint();
     frame = requestAnimationFrame(loop);
   }
   frame = requestAnimationFrame(loop);

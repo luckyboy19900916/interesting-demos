@@ -55,6 +55,7 @@ export function buildLocal(local){
   for(const [entry,target] of [['index.html','交互试验.html'],['office.html','会议室时间轴.html']]){
     const page=read(entry).replace(/<script src="([\w-]+\.js)"><\/script>/g,(_,name)=>{
       const src=read(name)
+        .replace(/'(art\/[\w-]+\.webp)'/g,(_,file)=>"'data:image/webp;base64,"+readFileSync(join(root,file)).toString('base64')+"'")
         .replace('const localFiles = {};',()=> 'const localFiles = '+json(files)+';')
         .replace('const localReviews = {};',()=> 'const localReviews = '+json(reviews)+';');
       return '<script>\n'+src+'\n</script>';

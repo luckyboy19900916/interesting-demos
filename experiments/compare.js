@@ -2,12 +2,14 @@
 const localFiles = {};
 const localReviews = {};
 const options=new URLSearchParams(location.search);
+// An explicit zero freezes the opening frame. An unmarked visit starts live.
+const requestedMark=options.has('mark')?Number(options.get('mark')):null;
 const el=id=>document.getElementById(id);
 const video=document.querySelector('video');
 const canvas=el('canvas');
 let current, preview, removeCanvas, objectURL;
 const scenes={day:daylight,ticket:(_,reduce)=>ticket(reduce),game:(_,reduce)=>shards(reduce),
-  trip,vector,beacon,pulse,hearth,sprig,glade,grid};
+  trip,vector,beacon,pulse,hearth,sprig,glade,grid,mosaic,loft,leap,reach};
 const handoff={
   day:'已定位到示例日程，预约仅本次有效。点「复位」可返回个人日程。',
   ticket:'按住船票可从当前姿态接手拖动，或按空格继续。',
@@ -19,7 +21,11 @@ const handoff={
   hearth:'继续拖动、点标签或操作当前面板。0 返回院外，Z 撤销设备操作。',
   sprig:'点地面移动，或继续装扮。开车时按住加速，观察收星和回家后的累计。',
   glade:'点网边的亮结继续，或从灯下拖出光束。点桥面可改变行走方向，Z 回退。',
-  grid:'空格继续计时，已熄灯可直接点发车。比赛中横拖走线，按住 S 刹车。'
+  grid:'空格继续计时，已熄灯可直接点发车。比赛中横拖走线，按住 S 刹车。',
+  mosaic:'点各格继续操作，＋加水，左右键切换藏品，Z 可撤销。',
+  loft:'拖动或按空格继续，点实物调亮度，T 定时，Z 撤销灯光。',
+  leap:'点赛道或按空格接手，拖动下道缓冲重跑。Enter 复测，R 重置。',
+  reach:'方向键或点地面继续，E 操作，空格跳跃，R 回到检查点。'
 };
 for(const category of ['App 开发','游戏开发']){
   const group=document.createElement('div'),title=document.createElement('span'),menu=document.createElement('optgroup');
@@ -46,7 +52,7 @@ function run(auto=false, moment=-1) {
   const sample=moment>=0;
   if(localReviews[current]){
     const mark=sample&&prototypes[current].marks[moment][0];
-    const originalMark=mark===Number(options.get('mark'));
+    const originalMark=mark===requestedMark;
     const pair=originalMark&&Number(options.get('pair'));
     const first=originalMark&&options.get('first')==='1'?'&first=1':'';
     el('local-review').querySelector('a').href=localReviews[current]+(sample?'#mark='+(pair||mark)+first:'');
@@ -58,6 +64,17 @@ function run(auto=false, moment=-1) {
   el('how').textContent=sample?handoff[current]:prototypes[current].how;
   if(!auto&&!sample) {
     try {store=window.localStorage;} catch { /* private browsing, keep in memory */ }
+  }
+  // Load the three distant views only on first entry. A paused handoff needs one paint after decoding.
+  if(current==='reach'&&!window.reachArt){
+    window.reachArt=['art/glen.webp','art/fjord.webp','art/tide.webp'].map(src=>{
+      const image=new Image();
+      image.src=src;
+      return image;
+    });
+    Promise.allSettled(window.reachArt.map(image=>image.decode())).then(()=>{
+      if(current==='reach')window.dispatchEvent(new Event('resize'));
+    });
   }
   const view=scenes[current](store,reduce&&!(sample&&current==='ticket'));
   el('layout').classList.toggle('adaptive',!!view.replay);
@@ -72,7 +89,7 @@ function run(auto=false, moment=-1) {
       view.down=p=>{frozen=false;down(p);};
       view.blur=()=>{if(!frozen)blur();};
       view.key=(k,repeat,e)=>{
-        if(frozen && k===' '&&!['beacon','sprig','glade'].includes(current)&&(current!=='grid'||view.state.mode!=='go')){frozen=false;return true;}
+        if(frozen && k===' '&&!['beacon','sprig','glade','leap','reach'].includes(current)&&(current!=='grid'||view.state.mode!=='go')){frozen=false;return true;}
         const handled=key(k,repeat,e);
         if(handled)frozen=false;
         return handled;
@@ -141,7 +158,7 @@ function display() {
     };
     el('marks').append(btn);
   }
-  const selected=item.marks.findIndex(([time])=>time===Number(options.get('mark')));
+  const selected=item.marks.findIndex(([time])=>time===requestedMark);
   if(selected>=0)el('marks').children[selected].click();
   else run();
 }

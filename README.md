@@ -8,18 +8,22 @@
 
 ## 从参考到实操
 
-[11 项链接可行性试验](experiments/README.md)覆盖 6 个 App 和 5 个游戏原型。展厅支持按开发方向筛选，从头试或从 79 个动作中选一个接手。原型单列，未计入 54 件作品和 X 站外达标数。
+[15 项链接可行性试验](experiments/README.md)覆盖 8 个 App 和 7 个游戏原型。展厅支持按开发方向筛选，从头试或从 114 个动作中选一个接手。原型单列，未计入 54 件作品和 X 站外达标数。
 
-[新四项的原片对照与独立评估](experiments/README.md#visual-review)按画面、运动和交互分别记录初版与改后差距。建议先试引灯深林。只解开左结就点坡顶，再解开右结点同一处，看网面和人物能走到哪里。
+[最新四项的同屏评估](experiments/README.md#interaction-review)记录了画面、运动和操作分别还差在哪里。建议先试[落地前一刻](experiments/index.html?solo#leap)。按 `2` 试试提前 140 毫秒按跳，保持按键时机不变，把下道的缓冲从 100 拖到 160 毫秒，观察哪一道能摘到星。也可对照[上批四项](experiments/README.md#visual-review)的空间选房、角色陪伴、解结和赛车。
 
 | 开发方向 | 从哪个动作接手 | 这次解决了什么 |
 | --- | --- | --- |
+| App · UI 视觉设计 | [四隅日常](experiments/README.md#mosaic) · [9.67 秒回落](experiments/index.html?mark=9.67#mosaic) | 水量、波面和达成提示同步。两指可以同时改水位、翻图鉴，文件夹锁后不再露出预览 |
+| App · 情绪与氛围 | [炉边夜读](experiments/README.md#loft) · [14 秒书桌](experiments/index.html?mark=14#loft) | 点书页开始定时，换到阁楼再暂停。回到客厅时灯光和计时都延续 |
 | App · 数据与信息展示 | [会议室时间轴](experiments/README.md#day) · [24.3 秒换房](experiments/index.html?mark=24.3#day) | 预约冲突后保留填单内容。跨刻度的短预约也能从热力图查到 |
 | App · 交互动效 | [晚风到岸](experiments/README.md#ticket) · [7.6 秒旋转](experiments/index.html?mark=7.6#ticket) | 收起时价签始终可读，抬起一指可以继续拖动，松手保留旋转 |
 | App · 页面与导航 | [沿途叫车](experiments/README.md#trip) · [31.6 秒接驾](experiments/index.html?mark=31.6#trip) | 车尾随弯道转向，靠边时减速，到达和等候共享倒计时 |
 | App · 创意交互 | [星印工坊](experiments/README.md#vector) · [37 秒减去前景](experiments/index.html?mark=37#vector) | 两层联合后减去星形。下载并复开 SVG、PNG 检查透明孔 |
 | App · 系统与设备能力 | [庭院灯语](experiments/README.md#hearth) · [24.5 秒选房](experiments/index.html?mark=24.5#hearth) | 拖动剖开的住宅，核对绿色选区、房签和设备面板，再试全关与撤销 |
 | App · AI 与角色陪伴 | [芽芽远足](experiments/README.md#sprig) · [62.1 秒腾空](experiments/index.html?mark=62.1#sprig) | 换装跨场景保留，改变跳跃时机能影响收星。角色由本地状态驱动 |
+| 游戏 · 操作与手感 | [落地前一刻](experiments/README.md#leap) · [6 秒缓存](experiments/index.html?mark=6#leap) | 让两道收到同一次按跳。在下道把缓冲改成 0、100 和 160 毫秒，比较落地结果 |
+| 游戏 · 镜头与运镜 | [回潮引路](experiments/README.md#reach) · [16.2 秒取火](experiments/index.html?mark=16.2#reach) | 带火折返，走近才落桥。断口不跳会落水，保留已经点亮的桥灯 |
 | 游戏 · 核心玩法 | [引灯深林](experiments/README.md#glade) · [2.4 秒解网](experiments/index.html?mark=2.4#glade) | 先解任一端，另一端仍挂住丝网。双结解开才放行，撤回可重试 |
 | 游戏 · 核心玩法 | [熄灯入弯](experiments/README.md#grid) · [38.3 秒座舱](experiments/index.html?mark=38.3#grid) | 在同一群车中切换三个镜头，比较刹车、抢跑和不刹车的后果 |
 | 游戏 · 核心玩法 | [琉璃潮汐](experiments/README.md#game) · [30.5 秒连锁](experiments/index.html?mark=30.5#game) | 分裂和加宽提示移到场外，亮圈标出接近挡板的落球 |

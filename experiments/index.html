@@ -19,7 +19,7 @@ nav div{display:flex;align-items:center;gap:6px}
 nav span{font-size:13px;color:var(--muted);min-width:62px}
 nav a{white-space:nowrap}
 #switcher{display:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px;font:inherit;color:inherit;max-width:100%}
-@media(max-width:1130px){nav{display:none}#switcher{display:block}}
+@media(max-width:1220px){nav{display:none}#switcher{display:block}}
 @media(max-width:610px){#switcher{width:100%}}
 a{color:#305e50;text-underline-offset:4px}
 button,nav a{font:inherit;font-size:14px;font-weight:600;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);cursor:pointer}
@@ -75,7 +75,7 @@ video{width:100%;max-height:44vh;background:#17201d;border-radius:10px;display:b
 @media(max-width:420px){nav{gap:4px}nav a{font-size:12px;padding:8px}.controls button{font-size:13px;padding:8px 10px}}
 @media(max-width:365px){h1{font-size:21px}.controls,.controls .links{gap:5px}.controls button{padding:7px;font-size:12px}}
 @media(min-width:966px){
-  body:not(.solo) #layout.adaptive .play{max-width:max(518px,calc((100dvh - 200px)*var(--ratio,1)))}
+  body:not(.solo) #layout.adaptive:not(.portrait) .play{max-width:max(518px,calc((100dvh - 200px)*var(--ratio,1)))}
 }
 body.solo header,body.solo aside,body.solo .tip,body.solo .how,body.solo .keys,body.solo .eyebrow{display:none}
 body.solo main{padding:8px}
@@ -140,6 +140,10 @@ body.solo .play{max-width:calc((100dvh - 77px)*var(--ratio,.533))}
 <script src="sprig.js"></script>
 <script src="glade.js"></script>
 <script src="grid.js"></script>
+<script src="mosaic.js"></script>
+<script src="loft.js"></script>
+<script src="leap.js"></script>
+<script src="reach.js"></script>
 <script src="replay.js"></script>
 <script src="cases.js"></script>
 <script src="compare.js"></script>

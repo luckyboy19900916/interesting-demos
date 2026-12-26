@@ -43,22 +43,28 @@ footer{margin:14px 0 0}small{color:#71756d}
 .overlay figure{display:contents}
 .overlay figure .row{grid-row:1;justify-content:flex-start}
 .overlay figure:nth-child(2) .row{justify-content:flex-end}
-.overlay #source-window,.overlay figure>video,.overlay #divider{grid-area:2 / 1 / 3 / 3}
-.overlay figure>video{clip-path:inset(0 0 0 var(--divide));z-index:1}
+.overlay #source-window,.overlay #record-window,.overlay #divider{grid-area:2 / 1 / 3 / 3}
+.overlay #record-window{clip-path:inset(0 0 0 var(--divide));z-index:1}
 .overlay #divider{display:block;position:relative;z-index:2}
 #divider input{cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
 #divider:focus-within{outline:3px solid #93ce41;border-radius:14px}
 #divider::before,#divider::after{pointer-events:none;content:"";position:absolute;left:var(--divide);transform:translateX(-50%);background:white;box-shadow:0 1px 9px #071510a3}
 #divider::before{width:2px;top:0;bottom:0}
 #divider::after{content:"◂　▸";font-size:16px;font-weight:bold;text-align:center;border-radius:30px;width:48px;line-height:36px;top:calc(50% - 18px);left:clamp(24px,var(--divide),100% - 24px)}
+#region{color:inherit;background:white;font:inherit;border:1px solid #b8bcb5;border-radius:20px;padding:8px 10px;min-height:38px}
+.portrait .comparable video{height:auto}
+.pair.detail :is(#source-window,#record-window){position:relative;overflow:hidden;aspect-ratio:var(--ratio);border-radius:12px}
+.pair.detail video{position:absolute;inset:0 auto auto 0;width:var(--zoom);aspect-ratio:var(--film);transform:translate(var(--x),var(--y));border:none;border-radius:0}
 #wipe[aria-pressed=true]{background:#18372d;color:white}
 @media(max-width:760px){
  .pair.comparable:not(.overlay){max-width:calc(31dvh * var(--ratio))}
+ .portrait .pair.comparable:not(.detail,.overlay){max-width:calc(124dvh * var(--ratio))}
+ .portrait .pair.detail:not(.overlay){grid-template-columns:1fr;max-width:calc(35dvh * var(--ratio))}
  .overlay #author{display:none}
  .tools button{min-height:38px}
 }
 @media(max-width:580px){
- .portrait .pair{gap:6px}
+ .portrait .pair:not(.overlay){gap:6px}
  #source-window.zoom{height:auto;aspect-ratio:9/16;border-radius:8px}
  .portrait video{height:auto;aspect-ratio:9/16;border-radius:8px}
  .portrait .pair .row{gap:3px}
@@ -75,12 +81,13 @@ footer{margin:14px 0 0}small{color:#71756d}
  <figure><div class="row"><strong><span id="source-name">原片</span>　<a id="author"></a></strong><time id="left"></time></div>
  <div id="source-window"><video playsinline preload="auto" muted aria-label="原片"></video></div></figure>
  <figure><div class="row"><strong>本仓实操</strong><time id="right"></time></div>
- <video playsinline preload="auto" muted aria-label="本仓实操"></video></figure>
+ <div id="record-window"><video playsinline preload="auto" muted aria-label="本仓实操"></video></div></figure>
  <div id="divider"><input type="range" id="split" min="0" max="100" value="50" aria-label="拖动分界线，左为原片，右为实操"></div>
 </div>
 <div class="tools">
  <button id="toggle" disabled>▶　同时播放</button><button id="anchor">回到对照帧</button><button id="slow">1×</button>
  <button id="zoom" hidden>显示完整原片</button>
+ <select id="region" aria-label="同步放大两侧画面" hidden></select>
  <button id="revision" aria-pressed="false" hidden>与初版比</button>
  <button id="wipe" aria-pressed="false" hidden>拖动对比</button>
  <button id="prior" aria-label="两边后退 0.04 秒" hidden>−0.04 s</button><button id="next" aria-label="两边前进 0.04 秒" hidden>+0.04 s</button>
@@ -236,7 +243,27 @@ function review({key,portrait,title,description,clip,original,post,pairs,summary
     if(assessment){
       const pair=document.querySelector('.pair');
       pair.classList.add('comparable');
-      pair.style.setProperty('--ratio',films[1].videoWidth/films[1].videoHeight);
+      const ratio=films[1].videoWidth/films[1].videoHeight;
+      pair.style.setProperty('--ratio',ratio);
+      // A shared crop preserves alignment when wiping or swapping the left take.
+      if(key==='mosaic'||key==='leap'){
+        const views=key==='mosaic'?
+          [['烘焙指标',0,0,.5,.5],['注水卡',.5,0,.5,.5],['文件夹',0,.5,.5,.5],['蛋图鉴',.5,.5,.5,.5]]:
+          [['两条跑道',0,.18,1,.53],['按跳参数',0,.695,1,.305]];
+        views.unshift(['完整画面',0,0,1,1]);
+        const region=$('region');
+        region.hidden=false;
+        for(const [name] of views)region.add(new Option(name));
+        pair.style.setProperty('--film',ratio);
+        region.onchange=()=>{
+          const [,x,y,w,h]=views[region.selectedIndex];
+          pair.classList.toggle('detail',region.selectedIndex!==0);
+          pair.style.setProperty('--ratio',ratio*w/h);
+          pair.style.setProperty('--zoom',100/w+'%');
+          pair.style.setProperty('--x',-x*100+'%');
+          pair.style.setProperty('--y',-y*100+'%');
+        };
+      }
       $('assessment').textContent=assessment;
       for(const id of ['assessment','prior','next','wipe'])$(id).hidden=false;
       $('wipe').onclick=()=>{
